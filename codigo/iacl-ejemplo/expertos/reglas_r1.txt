@@ -1,0 +1,31 @@
+# Base de conocimiento del mini sistema experto: ¿por qué R-1 no entrega? (capítulo 10)
+#
+# Formato de una regla (una por línea):
+#   NOMBRE: SI hecho Y hecho Y NO hecho ENTONCES conclusión [FC 0.8] [PRIORIDAD 5]
+#   FC = factor de certeza de la regla (de 0 a 1; por omisión 1). PRIORIDAD = saliencia (por omisión 0).
+#   NO hecho se cumple cuando el hecho es falso o no se pudo establecer.
+# Formato de una pregunta (hechos que se le preguntan al operador):
+#   PREGUNTA hecho: texto de la pregunta
+# Las conclusiones que empiezan con diagnostico_ son las respuestas finales.
+# Cambia el orden de las reglas o sus prioridades y vuelve a correr el sistema.
+
+PREGUNTA no_avanza: ¿R-1 está detenido y no avanza?
+PREGUNTA luz_bateria_roja: ¿La luz de batería está roja?
+PREGUNTA ruedas_bloqueadas: ¿Las ruedas están trabadas (no giran ni empujándolo)?
+PREGUNTA gps_sin_senal: ¿El panel dice «GPS sin señal»?
+PREGUNTA se_pierde_en_el_centro: ¿Se desvía o da vueltas en las calles del centro?
+PREGUNTA paquete_no_detectado: ¿El sensor de carga dice que no hay paquete?
+PREGUNTA compartimento_abierto: ¿La puerta del compartimento está abierta?
+PREGUNTA calle_cerrada_en_ruta: ¿Hay una calle cerrada en la ruta que tenía planificada?
+
+R1: SI no_avanza Y luz_bateria_roja ENTONCES bateria_agotada FC 0.9
+R2: SI no_avanza Y NO luz_bateria_roja Y ruedas_bloqueadas ENTONCES falla_de_motor FC 0.8
+R3: SI gps_sin_senal ENTONCES falla_de_navegacion FC 0.7
+R4: SI se_pierde_en_el_centro ENTONCES falla_de_navegacion FC 0.5
+R5: SI paquete_no_detectado Y compartimento_abierto ENTONCES problema_de_carga FC 0.9
+R6: SI bateria_agotada ENTONCES diagnostico_llevar_a_recarga FC 1.0 PRIORIDAD 3
+R7: SI falla_de_motor ENTONCES diagnostico_enviar_tecnico FC 0.9 PRIORIDAD 5
+R8: SI falla_de_navegacion ENTONCES diagnostico_recalibrar_gps FC 0.8 PRIORIDAD 1
+R9: SI problema_de_carga ENTONCES diagnostico_cerrar_y_reiniciar_sensor FC 0.9 PRIORIDAD 2
+R10: SI calle_cerrada_en_ruta Y NO falla_de_navegacion ENTONCES diagnostico_replanificar_ruta FC 0.8 PRIORIDAD 4
+R11: SI falla_de_navegacion Y bateria_agotada ENTONCES diagnostico_llevar_a_recarga_en_grua FC 0.9 PRIORIDAD 0

@@ -1,0 +1,794 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Agentes y entornos · Inteligencia artificial clásica · Inteligencia artificial clásica</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Agentes racionales, búsqueda informada y adversaria, restricciones, lógica, razonamiento con incertidumbre, planificación y sistemas expertos: las ideas de la IA simbólica, con laboratorios donde ves a los algoritmos pensar paso a paso.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="agentes-y-entornos">
+<header class="topbar"><a class="brand" href="index.html">Inteligencia artificial <b>clásica</b></a><span class="eyebrow">Curso visual e interactivo · Datos e inteligencia artificial</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 02 DE 14</span><h1>Agentes, entornos y la formulación de problemas</h1><p class="lede">Un robot que cruza una ciudad, un programa que juega ajedrez y un bot de póker son agentes, pero sus mundos no se parecen. Este capítulo da el vocabulario para describir un entorno, presenta cuatro arquitecturas de agente y enseña el paso que va antes de cualquier algoritmo: convertir una tarea en un problema con estados, acciones, meta y costo.</p></header>
+<section><h2>Propiedades de un entorno: observable, determinista, episódico, estático, discreto, multiagente</h2><div class="prose"><p>En el capítulo 1, Inés Calderón y el jefe de operaciones de Reparto Ejemplo acordaron que R-1 debe elegir la acción que maximiza una medida de desempeño. Antes de escribir una línea de código, Inés necesita saber en qué clase de mundo va a actuar el robot, porque de eso depende qué tipo de programa sirve. No es lo mismo jugar al ajedrez, donde todo está a la vista y nada cambia mientras uno piensa, que manejar un taxi entre peatones que hacen lo que quieren.</p></div><div class="analogia"><b>Imagínalo así</b><p>Piensa en la diferencia entre armar un rompecabezas sobre la mesa y cocinar para invitados. En el rompecabezas ves todas las piezas, cada movimiento hace exactamente lo que esperas y nadie te apura: puedes pensar media hora antes de poner una pieza. En la cocina no ves dentro del horno, el arroz a veces se pasa aunque sigas la receta, los invitados llegan cuando llegan y el agua sigue hirviendo mientras dudas. Las dos son tareas, pero la segunda exige otro tipo de cocinero.</p></div><div class="prose"><p>Para describir un entorno con precisión, Russell y Norvig proponen un puñado de dimensiones, cada una con dos extremos. Se describe la <b>tarea</b>, no el agente: es el mundo el que es observable o no, determinista o no.</p><ul><li><b>Totalmente observable</b> (<i>fully observable</i>) frente a <b>parcialmente observable</b> (<i>partially observable</i>). Si los sensores dan en cada momento todo lo que importa para decidir, el entorno es totalmente observable. En el ajedrez, el tablero completo está a la vista. En el póker, las cartas del rival no. Un R-1 real ve unas pocas cuadras con su cámara, no la ciudad entera.</li><li><b>Agente único</b> (<i>single-agent</i>) frente a <b>multiagente</b> (<i>multiagent</i>). ¿Hay otros agentes cuyas decisiones afectan el desempeño del nuestro? El ajedrez es multiagente y <b>competitivo</b>: lo que gana uno lo pierde el otro. Los vehículos que se ceden el paso en una esquina forman un entorno multiagente <b>cooperativo</b>, o parcialmente cooperativo. Un robot que arma un rompecabezas solo es agente único.</li><li><b>Determinista</b> (<i>deterministic</i>) frente a <b>no determinista</b> o <b>estocástico</b> (<i>nondeterministic</i>, <i>stochastic</i>). Si el estado siguiente queda fijado por el estado actual y la acción del agente, el entorno es determinista. Si la misma acción puede dar resultados distintos, no lo es; cuando además esos resultados tienen probabilidades conocidas, se dice estocástico. Mover un alfil es determinista; doblar en una esquina con lluvia, no del todo.</li><li><b>Episódico</b> (<i>episodic</i>) frente a <b>secuencial</b> (<i>sequential</i>). En un entorno episódico, la experiencia se divide en episodios independientes: un sistema que revisa piezas en una línea de producción decide sobre cada pieza sin que la decisión anterior importe. En uno secuencial, cada decisión afecta las siguientes: el primer giro de R-1 determina por qué calles podrá seguir.</li><li><b>Estático</b> (<i>static</i>) frente a <b>dinámico</b> (<i>dynamic</i>). Si el mundo no cambia mientras el agente piensa, es estático. Si sigue cambiando, es dinámico, y pensar demasiado ya es una forma de decidir (no hacer nada). Cuando el mundo no cambia pero el desempeño sí corre con el tiempo, como en el ajedrez con reloj, se lo llama <b>semidinámico</b> (<i>semidynamic</i>).</li><li><b>Discreto</b> (<i>discrete</i>) frente a <b>continuo</b> (<i>continuous</i>). Se aplica al estado, al tiempo, a las percepciones y a las acciones. El ajedrez tiene un número finito de posiciones y de jugadas; la posición y la velocidad de un taxi varían de forma continua.</li><li><b>Conocido</b> (<i>known</i>) frente a <b>desconocido</b> (<i>unknown</i>). Esta dimensión no habla del mundo sino de lo que sabe el agente sobre sus reglas. Si el agente conoce el resultado de cada acción (o sus probabilidades), el entorno es conocido. Un robot recién llegado a una ciudad sin mapa tiene que aprender qué pasa al doblar en cada esquina.</li></ul><p>El caso más difícil combina todos los extremos complicados: parcialmente observable, multiagente, no determinista, secuencial, dinámico, continuo y desconocido. Es justamente el caso de manejar un taxi, y por eso los vehículos autónomos tardaron tanto en salir a la calle.</p></div><figure class="fig fig-comparacion" id="02-diagrama-1"><div class="lienzo"><svg viewBox="0 0 740 360" style="min-width:660px" role="img" aria-label="Tabla de siete propiedades del entorno para cinco tareas: ajedrez con reloj, póker, taxi autónomo, R-1 en la ciudad real y R-1 en la Parte 2 del curso. Las celdas del lado difícil están resaltadas; el taxi y el R-1 real tienen seis de siete, y el R-1 simplificado solo una, ser secuencial">
+<text x="20" y="24" class="t t-xs t-b t-m">SIETE PROPIEDADES, CINCO TAREAS · RESALTADO: EL LADO DIFÍCIL</text>
+<g class="t t-s t-b" text-anchor="middle">
+<text x="236" y="54">Ajedrez</text><text x="236" y="68" class="t-m" style="font-weight:400">con reloj</text>
+<text x="338" y="54">Póker</text>
+<text x="440" y="54">Taxi</text><text x="440" y="68" class="t-m" style="font-weight:400">autónomo</text>
+<text x="542" y="54">R-1</text><text x="542" y="68" class="t-m" style="font-weight:400">ciudad real</text>
+<text x="660" y="54" class="k-tra">R-1</text><text x="660" y="68" class="t-m" style="font-weight:400">Parte 2</text>
+</g>
+<rect x="608" y="36" width="104" height="314" rx="10" class="c-tra" style="opacity:.35"/>
+<g class="t t-s t-b">
+<text x="20" y="100">Observable</text><text x="20" y="136">Agentes</text><text x="20" y="172">Determinista</text><text x="20" y="208">Episódico</text>
+<text x="20" y="244">Estático</text><text x="20" y="280">Discreto</text><text x="20" y="316">Conocido</text>
+</g>
+<g class="ln" style="stroke:var(--line);stroke-width:1">
+<line x1="20" y1="80" x2="720" y2="80"/><line x1="20" y1="116" x2="720" y2="116"/><line x1="20" y1="152" x2="720" y2="152"/><line x1="20" y1="188" x2="720" y2="188"/>
+<line x1="20" y1="224" x2="720" y2="224"/><line x1="20" y1="260" x2="720" y2="260"/><line x1="20" y1="296" x2="720" y2="296"/><line x1="20" y1="332" x2="720" y2="332"/>
+</g>
+
+<g class="t t-s" text-anchor="middle">
+<text x="236" y="102">total</text>
+<rect x="296" y="86" width="84" height="24" rx="5" class="c-apl"/><text x="338" y="102" class="k-apl">parcial</text>
+<rect x="398" y="86" width="84" height="24" rx="5" class="c-apl"/><text x="440" y="102" class="k-apl">parcial</text>
+<rect x="500" y="86" width="84" height="24" rx="5" class="c-apl"/><text x="542" y="102" class="k-apl">parcial</text>
+<text x="660" y="102">total</text>
+<rect x="194" y="122" width="84" height="24" rx="5" class="c-apl"/><text x="236" y="138" class="k-apl">multi · rival</text>
+<rect x="296" y="122" width="84" height="24" rx="5" class="c-apl"/><text x="338" y="138" class="k-apl">multi · rival</text>
+<rect x="398" y="122" width="84" height="24" rx="5" class="c-apl"/><text x="440" y="138" class="k-apl">multi · mixto</text>
+<rect x="500" y="122" width="84" height="24" rx="5" class="c-apl"/><text x="542" y="138" class="k-apl">multi</text>
+<text x="660" y="138">uno solo</text>
+<text x="236" y="174">sí</text>
+<rect x="296" y="158" width="84" height="24" rx="5" class="c-apl"/><text x="338" y="174" class="k-apl">no (azar)</text>
+<rect x="398" y="158" width="84" height="24" rx="5" class="c-apl"/><text x="440" y="174" class="k-apl">no</text>
+<rect x="500" y="158" width="84" height="24" rx="5" class="c-apl"/><text x="542" y="174" class="k-apl">no</text>
+<text x="660" y="174">sí</text>
+<rect x="194" y="194" width="84" height="24" rx="5" class="c-apl"/><text x="236" y="210" class="k-apl">secuencial</text>
+<rect x="296" y="194" width="84" height="24" rx="5" class="c-apl"/><text x="338" y="210" class="k-apl">secuencial</text>
+<rect x="398" y="194" width="84" height="24" rx="5" class="c-apl"/><text x="440" y="210" class="k-apl">secuencial</text>
+<rect x="500" y="194" width="84" height="24" rx="5" class="c-apl"/><text x="542" y="210" class="k-apl">secuencial</text>
+<rect x="618" y="194" width="84" height="24" rx="5" class="c-apl"/><text x="660" y="210" class="k-apl">secuencial</text>
+<text x="236" y="246">semidinámico</text>
+<text x="338" y="246">estático</text>
+<rect x="398" y="230" width="84" height="24" rx="5" class="c-apl"/><text x="440" y="246" class="k-apl">dinámico</text>
+<rect x="500" y="230" width="84" height="24" rx="5" class="c-apl"/><text x="542" y="246" class="k-apl">dinámico</text>
+<text x="660" y="246">estático</text>
+<text x="236" y="282">discreto</text>
+<text x="338" y="282">discreto</text>
+<rect x="398" y="266" width="84" height="24" rx="5" class="c-apl"/><text x="440" y="282" class="k-apl">continuo</text>
+<rect x="500" y="266" width="84" height="24" rx="5" class="c-apl"/><text x="542" y="282" class="k-apl">continuo</text>
+<text x="660" y="282">discreto</text>
+<text x="236" y="318">conocido</text><text x="338" y="318">conocido</text><text x="440" y="318">conocido</text><text x="542" y="318">conocido</text><text x="660" y="318">conocido</text>
+</g>
+<g class="t t-s t-b" text-anchor="middle">
+<text x="236" y="350">2 de 7</text><text x="338" y="350">4 de 7</text><text x="440" y="350">6 de 7</text><text x="542" y="350">6 de 7</text><text x="660" y="350" class="k-tra">1 de 7</text>
+</g>
+</svg></div><figcaption><b>Cuatro entornos medidos con las mismas siete varas.</b> Cada fila es una propiedad y cada columna, una tarea: el ajedrez con reloj, el póker, un taxi autónomo y R-1 en su ciudad real. La celda dice de qué lado cae cada tarea; las celdas resaltadas son el lado difícil. La última columna, separada, es la versión simplificada de R-1 que usa la Parte 2 del curso: el mapa completo a la vista, calles que no cambian y movimientos que siempre salen como se planearon. Es una abstracción deliberada, que los capítulos 8, 11 y 13 irán deshaciendo.</figcaption></figure><div class="prose"><p>Que la Parte 2 use un R-1 tan simplificado no es hacer trampa: es el punto de partida estándar de la IA clásica. Si el mapa es completo, las calles no cambian y el robot siempre llega adonde quiso ir, el problema de decidir se reduce a encontrar una secuencia de acciones antes de moverse. El capítulo 8 le quita al robot la vista completa (tendrá que deducir qué calles están cerradas), el 11 le agrega sensores que fallan y el 13 cierra calles a mitad del plan.</p></div><div class="lab" id="02-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Clasifica entornos y mira qué agente hace falta</h3></div><p class="hint">Elige una tarea (ajedrez, taxi, póker, robot de reparto u otras) o arma la tuya moviendo cada propiedad. La lectura dice qué tan difícil es el entorno y qué tipo de agente necesitaría, con el capítulo del curso que lo trata.</p><style>
+[id="02-lab-1"] .i2l1-props{display:grid;gap:8px}
+[id="02-lab-1"] .i2l1-prop{display:grid;grid-template-columns:minmax(0,10rem) minmax(0,1fr);gap:4px 10px;align-items:center}
+[id="02-lab-1"] .i2l1-prop>span{font:600 .84rem var(--f-display);color:var(--ink)}
+[id="02-lab-1"] .i2l1-prop .btns button{font-size:.8rem;padding:4px 8px}
+[id="02-lab-1"] .i2l1-prop .btns button[aria-pressed="true"].dif{background:var(--warm);border-color:var(--warm);color:var(--card)}
+[id="02-lab-1"] .i2l1-barra{display:flex;gap:3px;margin:4px 0}
+[id="02-lab-1"] .i2l1-barra i{flex:1;height:14px;border-radius:3px;background:var(--grid)}
+[id="02-lab-1"] .i2l1-barra i.on{background:var(--warm)}
+[id="02-lab-1"] .i2l1-req{margin:0;padding-left:1.2rem;display:grid;gap:3px}
+@media (max-width:520px){[id="02-lab-1"] .i2l1-prop{grid-template-columns:1fr}}
+</style>
+<div class="opciones">
+  <label>Tarea
+    <select id="i2l1-tarea" aria-label="Tarea">
+      <option value="ajedrez">Ajedrez con reloj</option>
+      <option value="poker">Póker</option>
+      <option value="taxi">Taxi autónomo</option>
+      <option value="r1real">R-1 en la ciudad real</option>
+      <option value="r1">R-1 en la Parte 2 del curso</option>
+      <option value="cruci">Crucigrama</option>
+      <option value="piezas">Revisar piezas en una línea de producción</option>
+      <option value="nueva">Robot en una ciudad sin mapa</option>
+      <option value="propia">Mi propia tarea</option>
+    </select></label>
+</div>
+<div class="i2l1-props" id="i2l1-props"></div>
+<div><span class="hint">Dificultad del entorno: cada segmento rojo es una propiedad del lado difícil.</span><div class="i2l1-barra" id="i2l1-barra" aria-hidden="true"></div></div>
+<div class="readout texto" id="i2l1-out" aria-live="polite"></div></div></section>
+<section><h2>Agentes reactivos, con modelo, basados en metas y basados en utilidad</h2><div class="prose"><p>El capítulo 1 definió la conducta de un agente como una <b>función del agente</b> (<i>agent function</i>): de cada secuencia de percepciones a una acción. La manera más ingenua de programarla es una tabla gigante con una fila por cada secuencia posible. No sirve: para un taxi con una cámara, la tabla tendría más filas que átomos tiene el universo. El trabajo de la IA es escribir <b>programas del agente</b> (<i>agent programs</i>) cortos que produzcan una buena conducta sin esa tabla. Russell y Norvig describen cuatro arquitecturas, de la más simple a la más general.</p><p><b>Agente reactivo simple</b> (<i>simple reflex agent</i>). Mira solo la percepción actual y aplica <b>reglas condición-acción</b> (<i>condition-action rules</i>): «si la calle de enfrente está cerrada, dobla a la derecha». Es rápido y fácil de escribir, y funciona bien solo si la percepción actual alcanza para decidir, es decir, si el entorno es totalmente observable. Un R-1 reactivo puede quedarse dando vueltas para siempre alrededor de una manzana, porque no recuerda que ya pasó por ahí.</p><p><b>Agente reactivo basado en modelo</b> (<i>model-based reflex agent</i>). Guarda un <b>estado interno</b> (<i>internal state</i>) que resume lo que no ve ahora: «la calle del oeste estaba cerrada hace dos cuadras». Para mantenerlo al día necesita un <b>modelo de transición</b> (<i>transition model</i>), cómo cambia el mundo con sus acciones, y un <b>modelo de sensores</b> (<i>sensor model</i>), cómo se refleja el mundo en lo que percibe. Sigue decidiendo con reglas, pero sobre su estado interno.</p><p><b>Agente basado en metas</b> (<i>goal-based agent</i>). Además del modelo, tiene una <b>meta</b> (<i>goal</i>): una descripción de las situaciones deseables, como «estar en la entrega E». Ya no basta con reglas fijas: el agente tiene que preguntarse «si hago esto, ¿qué pasa?, ¿me acerca a la meta?». Encontrar la secuencia de acciones que lleva a la meta es <b>buscar</b> (capítulos 3 y 4) o <b>planificar</b> (capítulo 13). Es más lento que reaccionar, pero mucho más flexible: si cambia el destino, cambia la meta y el mismo programa sirve.</p><p><b>Agente basado en utilidad</b> (<i>utility-based agent</i>). Las metas solo distinguen «llegué» de «no llegué». Una <b>función de utilidad</b> (<i>utility function</i>) da un número a cada estado o secuencia: llegar en 19 minutos es mejor que en 30, y sin pasar por el centro es mejor todavía. Es la versión interna de la medida de desempeño del capítulo 1. Cuando hay incertidumbre, el agente elige la acción de mayor <b>utilidad esperada</b> (<i>expected utility</i>), el tema del capítulo 12.</p></div><figure class="fig fig-esquema" id="02-diagrama-2"><div class="lienzo"><svg viewBox="0 0 740 430" style="min-width:680px" role="img" aria-label="Cuatro arquitecturas de agente en columnas, de la percepción a la acción: el reactivo simple solo tiene reglas condición-acción; el basado en modelo agrega un estado interno actualizado con el modelo de transición y el de sensores; el basado en metas agrega la pregunta qué pasa si hago esto y una meta; el basado en utilidad cambia la meta por una utilidad. Abajo, qué haría R-1 con cada uno ante una calle cerrada">
+<defs><marker id="i2d2-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl-muted"/></marker></defs>
+<text x="20" y="24" class="t t-xs t-b t-m">CUATRO PROGRAMAS DE AGENTE · DE LA PERCEPCIÓN (ARRIBA) A LA ACCIÓN (ABAJO)</text>
+<g class="t t-b" text-anchor="middle">
+<text x="102" y="52">Reactivo simple</text><text x="282" y="52">Basado en modelo</text><text x="462" y="52">Basado en metas</text><text x="642" y="52">Basado en utilidad</text>
+</g>
+
+<rect x="22" y="64" width="160" height="30" rx="6" class="c-red"/><text x="102" y="84" class="t t-s k-red" text-anchor="middle">percepción actual</text>
+<path d="M102 96L102 196" class="ln" marker-end="url(#i2d2-m)"/>
+<rect x="22" y="200" width="160" height="44" rx="6" class="c-fis"/><text x="102" y="218" class="t t-s t-b k-fis" text-anchor="middle">reglas</text><text x="102" y="234" class="t t-s" text-anchor="middle">condición → acción</text>
+<path d="M102 246L102 290" class="ln" marker-end="url(#i2d2-m)"/>
+<rect x="22" y="294" width="160" height="30" rx="6" class="caja"/><text x="102" y="314" class="t t-s" text-anchor="middle">acción</text>
+
+<rect x="202" y="64" width="160" height="30" rx="6" class="c-red"/><text x="282" y="84" class="t t-s k-red" text-anchor="middle">percepción actual</text>
+<path d="M282 96L282 110" class="ln" marker-end="url(#i2d2-m)"/>
+<rect x="202" y="114" width="160" height="58" rx="6" class="c-tra"/><text x="282" y="132" class="t t-s t-b k-tra" text-anchor="middle">estado interno</text><text x="282" y="148" class="t t-xs t-m" text-anchor="middle">modelo de transición</text><text x="282" y="162" class="t t-xs t-m" text-anchor="middle">y modelo de sensores</text>
+<path d="M282 174L282 196" class="ln" marker-end="url(#i2d2-m)"/>
+<rect x="202" y="200" width="160" height="44" rx="6" class="c-fis"/><text x="282" y="218" class="t t-s t-b k-fis" text-anchor="middle">reglas</text><text x="282" y="234" class="t t-s" text-anchor="middle">sobre el estado</text>
+<path d="M282 246L282 290" class="ln" marker-end="url(#i2d2-m)"/>
+<rect x="202" y="294" width="160" height="30" rx="6" class="caja"/><text x="282" y="314" class="t t-s" text-anchor="middle">acción</text>
+
+<rect x="382" y="64" width="160" height="30" rx="6" class="c-red"/><text x="462" y="84" class="t t-s k-red" text-anchor="middle">percepción actual</text>
+<path d="M462 96L462 110" class="ln" marker-end="url(#i2d2-m)"/>
+<rect x="382" y="114" width="160" height="58" rx="6" class="c-tra"/><text x="462" y="132" class="t t-s t-b k-tra" text-anchor="middle">estado interno</text><text x="462" y="148" class="t t-xs t-m" text-anchor="middle">modelo de transición</text><text x="462" y="162" class="t t-xs t-m" text-anchor="middle">y modelo de sensores</text>
+<path d="M462 174L462 196" class="ln" marker-end="url(#i2d2-m)"/>
+<rect x="382" y="200" width="160" height="44" rx="6" class="c-enl"/><text x="462" y="218" class="t t-s t-b k-enl" text-anchor="middle">¿qué pasa si hago a?</text><text x="462" y="234" class="t t-s" text-anchor="middle">¿llego a la meta?</text>
+<rect x="392" y="254" width="140" height="26" rx="13" class="caja"/><text x="462" y="271" class="t t-xs t-b" text-anchor="middle">META: «estar en C»</text>
+<path d="M462 282L462 290" class="ln" marker-end="url(#i2d2-m)"/>
+<rect x="382" y="294" width="160" height="30" rx="6" class="caja"/><text x="462" y="314" class="t t-s" text-anchor="middle">acción (de un plan)</text>
+
+<rect x="562" y="64" width="160" height="30" rx="6" class="c-red"/><text x="642" y="84" class="t t-s k-red" text-anchor="middle">percepción actual</text>
+<path d="M642 96L642 110" class="ln" marker-end="url(#i2d2-m)"/>
+<rect x="562" y="114" width="160" height="58" rx="6" class="c-tra"/><text x="642" y="132" class="t t-s t-b k-tra" text-anchor="middle">estado interno</text><text x="642" y="148" class="t t-xs t-m" text-anchor="middle">modelo de transición</text><text x="642" y="162" class="t t-xs t-m" text-anchor="middle">y modelo de sensores</text>
+<path d="M642 174L642 196" class="ln" marker-end="url(#i2d2-m)"/>
+<rect x="562" y="200" width="160" height="44" rx="6" class="c-enl"/><text x="642" y="218" class="t t-s t-b k-enl" text-anchor="middle">¿qué pasa si hago a?</text><text x="642" y="234" class="t t-s" text-anchor="middle">¿qué tan bueno sería?</text>
+<rect x="572" y="254" width="140" height="26" rx="13" class="caja"/><text x="642" y="271" class="t t-xs t-b" text-anchor="middle">UTILIDAD: −minutos</text>
+<path d="M642 282L642 290" class="ln" marker-end="url(#i2d2-m)"/>
+<rect x="562" y="294" width="160" height="30" rx="6" class="caja"/><text x="642" y="314" class="t t-s" text-anchor="middle">la mejor acción</text>
+<line x1="20" y1="342" x2="720" y2="342" class="ln" style="stroke:var(--line);stroke-width:1"/>
+<text x="20" y="362" class="t t-xs t-b t-m">R-1 ANTE UNA CALLE CERRADA</text>
+<g class="t t-s">
+<text x="22" y="384">«Si hay X adelante,</text><text x="22" y="400">dobla a la derecha.»</text><text x="22" y="416" class="t-m">Puede dar vueltas sin fin.</text>
+<text x="202" y="384">Recuerda qué calles vio</text><text x="202" y="400">cerradas y no vuelve.</text><text x="202" y="416" class="t-m">Pero no sabe adónde va.</text>
+<text x="382" y="384">Busca otra ruta que</text><text x="382" y="400">llegue a C.</text><text x="382" y="416" class="t-m">Cualquiera que llegue.</text>
+<text x="562" y="384">Busca la ruta de menos</text><text x="562" y="400">minutos que llegue a C.</text><text x="562" y="416" class="t-m">La mejor según la medida.</text>
+</g>
+</svg></div><figcaption><b>Cuatro arquitecturas de agente, de la más simple a la más general.</b> Cada columna muestra qué piezas tiene el programa del agente entre la percepción (arriba) y la acción (abajo). El reactivo simple solo tiene reglas condición-acción. El basado en modelo agrega un estado interno que actualiza con el modelo de transición y el de sensores. El basado en metas agrega la pregunta «¿qué pasa si hago esto?» y una meta. El basado en utilidad cambia la meta por una utilidad: «¿qué tan bueno sería?». Abajo, qué haría R-1 con cada una ante una calle cerrada.</figcaption></figure><div class="prose"><p>Las cuatro arquitecturas pueden además <b>aprender</b> (<i>learning agents</i>): un elemento crítico compara lo que pasó con la medida de desempeño y un elemento de aprendizaje corrige las reglas, el modelo o la utilidad. Ese es el terreno de <a href="https://aaramirez.github.io/aprendizaje-por-refuerzo/temario.html" target="_blank" rel="noopener">Aprendizaje por refuerzo</a> y de <a href="https://aaramirez.github.io/aprendizaje-estadistico/temario.html" target="_blank" rel="noopener">Aprendizaje automático</a>. R-1 no aprende: Inés le da el mapa, la meta y la utilidad, y el curso estudia qué puede hacer un agente con eso.</p></div></section>
+<section><h2>Formular un problema: estado inicial, acciones, transiciones, prueba de meta y costo</h2><div class="prose"><p>Un agente basado en metas en un entorno observable, determinista, estático, discreto y conocido puede resolver su tarea en dos tiempos: primero piensa una secuencia de acciones que lo lleve a la meta y después la ejecuta sin mirar, porque nada lo va a sorprender. Esa manera de actuar se llama de <b>lazo abierto</b> (<i>open-loop</i>). Si el mundo puede sorprenderlo, conviene vigilar las percepciones mientras ejecuta, en <b>lazo cerrado</b> (<i>closed-loop</i>), y volver a pensar si algo sale distinto.</p><p>El primer tiempo, pensar, empieza por <b>formular el problema</b> (<i>problem formulation</i>): describir la tarea con cinco piezas que un algoritmo pueda manipular. Para R-1, que tiene que llevar un paquete del depósito a la entrega C:</p><ol class="steps"><li><span><b>Los estados</b> (<i>states</i>) y el <b>estado inicial</b> (<i>initial state</i>). Un estado describe una situación del mundo con el detalle que importa. Aquí, un estado es el cruce donde está el robot: un par (x, y) con x e y entre 0 y 9. Hay 100 estados. El inicial es el depósito, (0, 0).</span></li><li><span><b>Las acciones</b> (<i>actions</i>) disponibles en cada estado, ACCIONES(s). Desde un cruce, el robot puede ir al norte, al este, al sur o al oeste, siempre que la calle exista y no esté cerrada. Desde el depósito solo hay dos: este y sur.</span></li><li><span><b>El modelo de transición</b> (<i>transition model</i>), RESULTADO(s, a): el estado al que lleva la acción a desde s. RESULTADO((0, 0), este) = (1, 0). Las acciones disponibles más el modelo de transición se resumen en la función <b>sucesores</b> (<i>successors</i>): de cada estado, la lista de pares acción y estado siguiente.</span></li><li><span><b>La prueba de meta</b> (<i>goal test</i>). ¿Este estado es una meta? Aquí, ¿el cruce es (5, 4)? Puede haber varias metas («cualquier cruce con recarga») o una condición abstracta («jaque mate»).</span></li><li><span><b>El costo de acción</b> (<i>action cost</i>), c(s, a, s′): cuánto cuesta cada paso, siempre positivo. Aquí, los minutos de la calle: 1, 2 o 3. El <b>costo de un camino</b> (<i>path cost</i>) es la suma de los costos de sus pasos.</span></li></ol><p>Con esas piezas, una <b>solución</b> (<i>solution</i>) es una secuencia de acciones que lleva del estado inicial a uno que pasa la prueba de meta, y una <b>solución óptima</b> (<i>optimal solution</i>) es la de menor costo entre todas. Del depósito a C, la ruta óptima cuesta 15 minutos.</p></div><figure class="fig fig-esquema" id="02-diagrama-3"><div class="lienzo"><svg viewBox="0 0 740 430" style="min-width:600px" role="img" aria-label="El problema de llevar un paquete del depósito a la entrega C escrito con sus cinco piezas: estados (los 100 cruces), estado inicial (0, 0), acciones por calles abiertas, modelo de transición y sucesores, prueba de meta (5, 4) y costo en minutos; a la izquierda, la esquina noroeste del mapa con una solución punteada de 18 minutos, que no es la óptima de 15">
+<text x="20" y="24" class="t t-xs t-b t-m">FORMULAR EL PROBLEMA: «LLEVA EL PAQUETE DEL DEPÓSITO A C»</text>
+<text x="50" y="46" class="t t-xs t-m t-mono" text-anchor="middle">0</text>
+<text x="106" y="46" class="t t-xs t-m t-mono" text-anchor="middle">1</text>
+<text x="162" y="46" class="t t-xs t-m t-mono" text-anchor="middle">2</text>
+<text x="218" y="46" class="t t-xs t-m t-mono" text-anchor="middle">3</text>
+<text x="274" y="46" class="t t-xs t-m t-mono" text-anchor="middle">4</text>
+<text x="330" y="46" class="t t-xs t-m t-mono" text-anchor="middle">5</text>
+<text x="30" y="68" class="t t-xs t-m t-mono" text-anchor="end">0</text>
+<text x="30" y="124" class="t t-xs t-m t-mono" text-anchor="end">1</text>
+<text x="30" y="180" class="t t-xs t-m t-mono" text-anchor="end">2</text>
+<text x="30" y="236" class="t t-xs t-m t-mono" text-anchor="end">3</text>
+<text x="30" y="292" class="t t-xs t-m t-mono" text-anchor="end">4</text>
+<line x1="50" y1="64" x2="50" y2="120" class="ln s-enl" style="stroke-width:2.2;stroke-linecap:round;opacity:.75"/>
+<text x="50.0" y="95.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">1</text>
+<line x1="50" y1="64" x2="106" y2="64" class="ln s-enl" style="stroke-width:2.2;stroke-linecap:round;opacity:.75"/>
+<text x="78.0" y="67.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">1</text>
+<line x1="50" y1="120" x2="50" y2="176" class="ln s-enl" style="stroke-width:2.2;stroke-linecap:round;opacity:.75"/>
+<text x="50.0" y="151.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">1</text>
+<line x1="50" y1="120" x2="106" y2="120" class="ln s-enl" style="stroke-width:2.2;stroke-linecap:round;opacity:.75"/>
+<text x="78.0" y="123.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">1</text>
+<line x1="50" y1="176" x2="50" y2="232" class="ln s-enl" style="stroke-width:2.2;stroke-linecap:round;opacity:.75"/>
+<text x="50.0" y="207.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">1</text>
+<line x1="50" y1="176" x2="106" y2="176" class="ln s-enl" style="stroke-width:2.2;stroke-linecap:round;opacity:.75"/>
+<text x="78.0" y="179.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">1</text>
+<line x1="50" y1="232" x2="50" y2="288" class="ln s-enl" style="stroke-width:2.2;stroke-linecap:round;opacity:.75"/>
+<text x="50.0" y="263.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">1</text>
+<line x1="50" y1="232" x2="106" y2="232" class="ln s-enl" style="stroke-width:2.2;stroke-linecap:round;opacity:.75"/>
+<text x="78.0" y="235.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">1</text>
+<line x1="50" y1="288" x2="106" y2="288" class="ln s-enl" style="stroke-width:2.2;stroke-linecap:round;opacity:.75"/>
+<text x="78.0" y="291.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">1</text>
+<line x1="106" y1="64" x2="106" y2="120" class="ln s-enl" style="stroke-width:2.2;stroke-linecap:round;opacity:.75"/>
+<text x="106.0" y="95.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">1</text>
+<line x1="106" y1="64" x2="162" y2="64" class="ln s-enl" style="stroke-width:2.2;stroke-linecap:round;opacity:.75"/>
+<text x="134.0" y="67.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">1</text>
+<line x1="106" y1="120" x2="106" y2="176" class="ln s-fis" style="stroke-width:3.4;stroke-linecap:round;opacity:.75"/>
+<text x="106.0" y="151.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">2</text>
+<line x1="106" y1="120" x2="162" y2="120" class="ln s-fis" style="stroke-width:3.4;stroke-linecap:round;opacity:.75"/>
+<text x="134.0" y="123.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">2</text>
+<line x1="106" y1="176" x2="106" y2="232" class="ln s-fis" style="stroke-width:3.4;stroke-linecap:round;opacity:.75"/>
+<text x="106.0" y="207.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">2</text>
+<line x1="106" y1="176" x2="162" y2="176" class="ln s-fis" style="stroke-width:3.4;stroke-linecap:round;opacity:.75"/>
+<text x="134.0" y="179.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">2</text>
+<line x1="106" y1="232" x2="106" y2="288" class="ln s-fis" style="stroke-width:3.4;stroke-linecap:round;opacity:.75"/>
+<text x="106.0" y="263.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">2</text>
+<line x1="106" y1="232" x2="162" y2="232" class="ln s-fis" style="stroke-width:3.4;stroke-linecap:round;opacity:.75"/>
+<text x="134.0" y="235.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">2</text>
+<line x1="106" y1="288" x2="162" y2="288" class="ln s-fis" style="stroke-width:3.4;stroke-linecap:round;opacity:.75"/>
+<text x="134.0" y="291.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">2</text>
+<line x1="162" y1="64" x2="162" y2="120" class="ln s-enl" style="stroke-width:2.2;stroke-linecap:round;opacity:.75"/>
+<text x="162.0" y="95.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">1</text>
+<line x1="162" y1="64" x2="218" y2="64" class="ln ln-d" style="stroke-width:1.2"/>
+<path d="M185.0 59.0L195.0 69.0M195.0 59.0L185.0 69.0" class="ln s-warm" style="stroke-width:2.4"/>
+<line x1="162" y1="120" x2="162" y2="176" class="ln s-fis" style="stroke-width:3.4;stroke-linecap:round;opacity:.75"/>
+<text x="162.0" y="151.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">2</text>
+<line x1="162" y1="120" x2="218" y2="120" class="ln ln-d" style="stroke-width:1.2"/>
+<path d="M185.0 115.0L195.0 125.0M195.0 115.0L185.0 125.0" class="ln s-warm" style="stroke-width:2.4"/>
+<line x1="162" y1="176" x2="162" y2="232" class="ln s-fis" style="stroke-width:3.4;stroke-linecap:round;opacity:.75"/>
+<text x="162.0" y="207.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">2</text>
+<line x1="162" y1="176" x2="218" y2="176" class="ln ln-d" style="stroke-width:1.2"/>
+<path d="M185.0 171.0L195.0 181.0M195.0 171.0L185.0 181.0" class="ln s-warm" style="stroke-width:2.4"/>
+<line x1="162" y1="232" x2="162" y2="288" class="ln s-fis" style="stroke-width:3.4;stroke-linecap:round;opacity:.75"/>
+<text x="162.0" y="263.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">2</text>
+<line x1="162" y1="232" x2="218" y2="232" class="ln s-fis" style="stroke-width:3.4;stroke-linecap:round;opacity:.75"/>
+<text x="190.0" y="235.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">2</text>
+<line x1="162" y1="288" x2="218" y2="288" class="ln s-fis" style="stroke-width:3.4;stroke-linecap:round;opacity:.75"/>
+<text x="190.0" y="291.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">2</text>
+<line x1="218" y1="64" x2="218" y2="120" class="ln s-enl" style="stroke-width:2.2;stroke-linecap:round;opacity:.75"/>
+<text x="218.0" y="95.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">1</text>
+<line x1="218" y1="64" x2="274" y2="64" class="ln s-enl" style="stroke-width:2.2;stroke-linecap:round;opacity:.75"/>
+<text x="246.0" y="67.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">1</text>
+<line x1="218" y1="120" x2="218" y2="176" class="ln s-fis" style="stroke-width:3.4;stroke-linecap:round;opacity:.75"/>
+<text x="218.0" y="151.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">2</text>
+<line x1="218" y1="120" x2="274" y2="120" class="ln s-fis" style="stroke-width:3.4;stroke-linecap:round;opacity:.75"/>
+<text x="246.0" y="123.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">2</text>
+<line x1="218" y1="176" x2="218" y2="232" class="ln s-fis" style="stroke-width:3.4;stroke-linecap:round;opacity:.75"/>
+<text x="218.0" y="207.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">2</text>
+<line x1="218" y1="176" x2="274" y2="176" class="ln s-fis" style="stroke-width:3.4;stroke-linecap:round;opacity:.75"/>
+<text x="246.0" y="179.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">2</text>
+<line x1="218" y1="232" x2="218" y2="288" class="ln s-apl" style="stroke-width:4.8;stroke-linecap:round;opacity:.75"/>
+<text x="218.0" y="263.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">3</text>
+<line x1="218" y1="232" x2="274" y2="232" class="ln s-apl" style="stroke-width:4.8;stroke-linecap:round;opacity:.75"/>
+<text x="246.0" y="235.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">3</text>
+<line x1="218" y1="288" x2="274" y2="288" class="ln s-apl" style="stroke-width:4.8;stroke-linecap:round;opacity:.75"/>
+<text x="246.0" y="291.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">3</text>
+<line x1="274" y1="64" x2="274" y2="120" class="ln s-enl" style="stroke-width:2.2;stroke-linecap:round;opacity:.75"/>
+<text x="274.0" y="95.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">1</text>
+<line x1="274" y1="64" x2="330" y2="64" class="ln s-enl" style="stroke-width:2.2;stroke-linecap:round;opacity:.75"/>
+<text x="302.0" y="67.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">1</text>
+<line x1="274" y1="120" x2="274" y2="176" class="ln s-fis" style="stroke-width:3.4;stroke-linecap:round;opacity:.75"/>
+<text x="274.0" y="151.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">2</text>
+<line x1="274" y1="120" x2="330" y2="120" class="ln s-fis" style="stroke-width:3.4;stroke-linecap:round;opacity:.75"/>
+<text x="302.0" y="123.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">2</text>
+<line x1="274" y1="176" x2="274" y2="232" class="ln s-fis" style="stroke-width:3.4;stroke-linecap:round;opacity:.75"/>
+<text x="274.0" y="207.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">2</text>
+<line x1="274" y1="176" x2="330" y2="176" class="ln s-fis" style="stroke-width:3.4;stroke-linecap:round;opacity:.75"/>
+<text x="302.0" y="179.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">2</text>
+<line x1="274" y1="232" x2="274" y2="288" class="ln s-apl" style="stroke-width:4.8;stroke-linecap:round;opacity:.75"/>
+<text x="274.0" y="263.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">3</text>
+<line x1="274" y1="232" x2="330" y2="232" class="ln s-apl" style="stroke-width:4.8;stroke-linecap:round;opacity:.75"/>
+<text x="302.0" y="235.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">3</text>
+<line x1="274" y1="288" x2="330" y2="288" class="ln s-apl" style="stroke-width:4.8;stroke-linecap:round;opacity:.75"/>
+<text x="302.0" y="291.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">3</text>
+<line x1="330" y1="64" x2="330" y2="120" class="ln s-enl" style="stroke-width:2.2;stroke-linecap:round;opacity:.75"/>
+<text x="330.0" y="95.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">1</text>
+<line x1="330" y1="120" x2="330" y2="176" class="ln s-fis" style="stroke-width:3.4;stroke-linecap:round;opacity:.75"/>
+<text x="330.0" y="151.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">2</text>
+<line x1="330" y1="176" x2="330" y2="232" class="ln s-fis" style="stroke-width:3.4;stroke-linecap:round;opacity:.75"/>
+<text x="330.0" y="207.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">2</text>
+<line x1="330" y1="232" x2="330" y2="288" class="ln s-apl" style="stroke-width:4.8;stroke-linecap:round;opacity:.75"/>
+<text x="330.0" y="263.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">3</text>
+<polyline points="50,64 106,64 162,64 162,120 162,176 162,232 218,232 274,232 330,232 330,288" class="ln s-tra" style="stroke-width:5;stroke-linejoin:round;opacity:.9;stroke-dasharray:8 6"/>
+<circle cx="50" cy="64" r="2.6" class="fl-muted"/>
+<circle cx="106" cy="64" r="2.6" class="fl-muted"/>
+<circle cx="162" cy="64" r="2.6" class="fl-muted"/>
+<circle cx="218" cy="64" r="2.6" class="fl-muted"/>
+<circle cx="274" cy="64" r="2.6" class="fl-muted"/>
+<circle cx="330" cy="64" r="2.6" class="fl-muted"/>
+<circle cx="50" cy="120" r="2.6" class="fl-muted"/>
+<circle cx="106" cy="120" r="2.6" class="fl-muted"/>
+<circle cx="162" cy="120" r="2.6" class="fl-muted"/>
+<circle cx="218" cy="120" r="2.6" class="fl-muted"/>
+<circle cx="274" cy="120" r="2.6" class="fl-muted"/>
+<circle cx="330" cy="120" r="2.6" class="fl-muted"/>
+<circle cx="50" cy="176" r="2.6" class="fl-muted"/>
+<circle cx="106" cy="176" r="2.6" class="fl-muted"/>
+<circle cx="162" cy="176" r="2.6" class="fl-muted"/>
+<circle cx="218" cy="176" r="2.6" class="fl-muted"/>
+<circle cx="274" cy="176" r="2.6" class="fl-muted"/>
+<circle cx="330" cy="176" r="2.6" class="fl-muted"/>
+<circle cx="50" cy="232" r="2.6" class="fl-muted"/>
+<circle cx="106" cy="232" r="2.6" class="fl-muted"/>
+<circle cx="162" cy="232" r="2.6" class="fl-muted"/>
+<circle cx="218" cy="232" r="2.6" class="fl-muted"/>
+<circle cx="274" cy="232" r="2.6" class="fl-muted"/>
+<circle cx="330" cy="232" r="2.6" class="fl-muted"/>
+<circle cx="50" cy="288" r="2.6" class="fl-muted"/>
+<circle cx="106" cy="288" r="2.6" class="fl-muted"/>
+<circle cx="162" cy="288" r="2.6" class="fl-muted"/>
+<circle cx="218" cy="288" r="2.6" class="fl-muted"/>
+<circle cx="274" cy="288" r="2.6" class="fl-muted"/>
+<circle cx="330" cy="288" r="2.6" class="fl-muted"/>
+<polygon points="50.0,52.0 62.0,62.8 59.6,74.2 40.4,74.2 38.0,62.8" class="d-casa" style="stroke-width:1.8"/><rect x="47.4" y="67.0" width="5.3" height="7.2" class="d-casa" style="stroke-width:1.2"/>
+<circle cx="218" cy="120" r="11" class="c-red" style="stroke-width:1.6"/>
+<text x="218" y="124" class="t t-s t-b k-red" text-anchor="middle">A</text>
+<circle cx="330" cy="288" r="11" class="c-red" style="stroke-width:1.6"/>
+<text x="330" y="292" class="t t-s t-b k-red" text-anchor="middle">C</text>
+<text x="370" y="70" class="t t-s t-b">1  Estados</text>
+<text x="490" y="70" class="t t-s">el cruce (x, y) donde está R-1: 100 estados</text>
+<text x="370" y="100" class="t t-s t-b">Estado inicial</text>
+<text x="490" y="100" class="t t-s">el depósito, (0, 0)</text>
+<text x="370" y="130" class="t t-s t-b">2  Acciones</text>
+<text x="490" y="130" class="t t-s">norte, este, sur, oeste, por calles abiertas</text>
+<text x="370" y="160" class="t t-s t-b">3  Transición</text>
+<text x="490" y="160" class="t t-s t-mono">RESULTADO((0, 0), este) = (1, 0)</text>
+<text x="370" y="190" class="t t-s t-b">Sucesores</text>
+<text x="490" y="190" class="t t-s t-mono">sucesores((0, 0)) = [(este, (1, 0), 1),</text>
+<text x="490" y="220" class="t t-s t-mono">(sur, (0, 1), 1)]</text>
+<text x="370" y="250" class="t t-s t-b">4  Prueba de meta</text>
+<text x="490" y="250" class="t t-s">¿el cruce es (5, 4)?</text>
+<text x="370" y="280" class="t t-s t-b">5  Costo de acción</text>
+<text x="490" y="280" class="t t-s">minutos de la calle: 1, 2 o 3</text>
+<rect x="360" y="320" width="370" height="96" rx="10" class="c-tra"/>
+<text x="374" y="342" class="t t-s t-b k-tra">Una solución (punteada), no la óptima</text>
+<text x="374" y="362" class="t t-xs t-mono">este, este, sur, sur, sur, este, este, este, sur</text>
+<text x="374" y="382" class="t t-xs t-mono">1 + 1 + 1 + 2 + 2 + 2 + 3 + 3 + 3 = 18 minutos</text>
+<text x="374" y="402" class="t t-s t-m">La óptima cuesta 15: baja por la columna 0.</text>
+</svg></div><figcaption><b>El problema de R-1, escrito con las cinco piezas.</b> A la izquierda, la esquina noroeste del mapa, con el depósito (la casita), la obra que corta tres calles, la entrega A y la entrega C. A la derecha, las cinco piezas con su valor para este problema: los estados (100 cruces), el estado inicial, las acciones, el modelo de transición con la función sucesores aplicada al depósito, la prueba de meta y el costo de cada calle. Abajo, la solución punteada del mapa (no la óptima) y su costo, sumado calle por calle: 18 minutos, contra 15 de la óptima. Las mismas cinco piezas son las que exige la clase <code>Problema</code> del código de ejemplo.</figcaption></figure><div class="prose"><p>Los estados, las acciones y el modelo de transición definen juntos el <b>espacio de estados</b> (<i>state space</i>): un grafo dirigido cuyos nodos son los estados y cuyas aristas son las acciones. En la ciudad de R-1, ese grafo es literalmente el mapa, con 100 nodos y, como las calles son de doble sentido, dos aristas por cada calle abierta. Encontrar una ruta es encontrar un camino en ese grafo.</p><p>No siempre es así de literal. En el <b>8-<i>puzzle</b></i> (rompecabezas deslizante de ocho fichas), ocho fichas numeradas y un hueco ocupan un tablero de 3 × 3, y la meta es ordenarlas deslizando fichas hacia el hueco. Un estado es una disposición del tablero; las acciones conviene describirlas como movimientos del hueco (arriba, abajo, izquierda, derecha), porque así son siempre cuatro como máximo; cada movimiento cuesta 1. Nadie dibuja ese grafo: se genera a medida que se necesita, a partir de la función sucesores.</p><p>En el código de ejemplo del curso, todo problema hereda de la clase <code>Problema</code> (en <code>busqueda/nucleo.py</code>) y define <code>es_meta(estado)</code>, <code>sucesores(estado)</code>, que devuelve tuplas (acción, estado siguiente, costo), y opcionalmente <code>h(estado)</code>, la heurística del capítulo 4. Los algoritmos de búsqueda no saben nada de calles ni de fichas: solo llaman a esos métodos. Esa separación entre la descripción del problema y el algoritmo que lo resuelve es la idea más importante del capítulo.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Pide los sucesores y cuenta el árbol de búsqueda</h3></div><p>Vas a usar el código de ejemplo para ver la función sucesores en acción y medir la diferencia entre el espacio de estados de la ciudad (100 cruces) y el árbol de búsqueda que se genera desde el depósito. Si no lo bajaste en el capítulo 1, descárgalo como dice esa práctica. Entra a la carpeta <code>iacl-ejemplo</code> y activa el entorno.</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><p class="cmd-nota">Windows (PowerShell)</p><div class="cmd-l"><code>cd $HOME\iacl-ejemplo</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>.venv\Scripts\Activate.ps1</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>cd ~/iacl-ejemplo</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>source .venv/bin/activate</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Guarda este programa como <code>arbol.py</code> en <code>iacl-ejemplo</code>:</span></li></ol><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">"""Árbol de búsqueda contra espacio de estados en la ciudad de R-1 (capítulo 02).</span>
+<span class="ln"></span>
+<span class="ln">Cuenta, para cada profundidad, cuántos nodos tiene el árbol de búsqueda (todas las secuencias de</span>
+<span class="ln">acciones, aunque repitan cruces) y cuántos cruces distintos hay a esa distancia o menos.</span>
+<span class="ln">Uso (en la carpeta iacl-ejemplo): python arbol.py</span>
+<span class="ln">"""</span>
+<span class="ln">from mundo.ciudad import Ciudad, preparar_terminal</span>
+<span class="ln"></span>
+<span class="ln">preparar_terminal()</span>
+<span class="ln">c = Ciudad.cargar()</span>
+<span class="ln">print("Sucesores del depósito:", c.sucesores(c.deposito))</span>
+<span class="ln">print("Sucesores de C:", c.sucesores(c.punto("C")))</span>
+<span class="ln"></span>
+<span class="ln">nivel = {c.deposito: 1}          # cruce -&gt; cuántos caminos de esta longitud terminan en él</span>
+<span class="ln">vistos = {c.deposito}</span>
+<span class="ln">total = 1</span>
+<span class="ln">print(f"\n{'prof.':&gt;5} {'nodos en ese nivel':&gt;19} {'nodos acumulados':&gt;17} {'cruces distintos':&gt;17}")</span>
+<span class="ln">print(f"{0:&gt;5} {1:&gt;19} {1:&gt;17} {1:&gt;17}")</span>
+<span class="ln">for d in range(1, 21):</span>
+<span class="ln">    siguiente = {}</span>
+<span class="ln">    for cruce, n in nivel.items():</span>
+<span class="ln">        for _, vecino, _ in c.sucesores(cruce):</span>
+<span class="ln">            siguiente[vecino] = siguiente.get(vecino, 0) + n</span>
+<span class="ln">    nivel = siguiente</span>
+<span class="ln">    vistos |= set(nivel)</span>
+<span class="ln">    en_nivel = sum(nivel.values())</span>
+<span class="ln">    total += en_nivel</span>
+<span class="ln">    print(f"{d:&gt;5} {en_nivel:&gt;19,} {total:&gt;17,} {len(vistos):&gt;17}".replace(",", "."))</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 28 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps" start="2" style="counter-reset:st 1"><li><span>Córrelo con <code>python arbol.py</code> (en macOS y Linux, <code>python3 arbol.py</code>).</span></li><li><span>La solución del código de ejemplo, <code>python -m cap02</code>, hace esta misma cuenta y además la de la práctica siguiente.</span></li></ol><p><b>Qué observar:</b> el depósito tiene solo dos sucesores, este y sur, cada uno con costo 1, y C tiene cuatro, todos de 3 minutos porque está en el centro. En la tabla, los cruces distintos crecen despacio y se detienen en 100 a la profundidad 18: el espacio de estados es chico. Los nodos del árbol, en cambio, se multiplican por entre 3 y 3,7 en cada nivel, porque el árbol cuenta cada manera distinta de llegar, incluidas las que van y vuelven por la misma calle: a la profundidad 18 ya son 1.735.657.234. Un algoritmo que no recuerde por dónde pasó trabaja sobre el árbol, no sobre el mapa. El capítulo 3 empieza justamente por ahí.</p></div></section>
+<section><h2>El espacio de estados y su tamaño: del 8-<i>puzzle</i> al cubo de Rubik</h2><div class="prose"><p>El tamaño del espacio de estados dice mucho de qué algoritmos tienen alguna esperanza. Para contarlo hay que pensar en combinaciones. En el 8-<i>puzzle</i>, las nueve casillas (ocho fichas y el hueco) se pueden ordenar de 9! = 362.880 maneras, pero solo la mitad se puede alcanzar desde la meta deslizando fichas: el espacio tiene <b>181.440 estados</b>. Una computadora los recorre todos en menos de un segundo.</p><p>Un poco más grande, el 15-<i>puzzle</i> (4 × 4) tiene 16!/2, unos 1,05 × 10¹³ estados: diez billones. El 24-<i>puzzle</i> (5 × 5) tiene 25!/2, unos 7,8 × 10²⁴. El cubo de Rubik tiene exactamente 43.252.003.274.489.856.000 configuraciones alcanzables, unos 4,3 × 10¹⁹. Recorrerlas todas a mil millones por segundo llevaría más de mil años. Y los juegos de tablero son peores: Claude Shannon estimó en 1950 unas 10⁴³ posiciones de ajedrez, y el go en un tablero de 19 × 19 tiene unas 2,1 × 10¹⁷⁰ posiciones legales, según el cálculo exacto publicado en 2016.</p></div><figure class="fig fig-comparacion" id="02-diagrama-4"><div class="lienzo"><svg viewBox="0 0 740 380" style="min-width:640px" role="img" aria-label="Barras en escala logarítmica con el número de estados de cada problema: la ciudad de R-1 tiene 100, R-1 con seis entregas 6.400, el 8-puzzle 181.440, el 15-puzzle unos 10 a la 13, el cubo de Rubik unos 4,3 por 10 a la 19, el 24-puzzle unos 7,8 por 10 a la 24, el ajedrez unos 10 a la 43 y el go unos 2,1 por 10 a la 170. Una línea punteada marca 10 a la 14, lo que una computadora recorre en un día">
+<text x="20" y="24" class="t t-xs t-b t-m">CUÁNTOS ESTADOS · ESCALA LOGARÍTMICA: CADA 10 PÍXELES, UN DÍGITO MÁS</text>
+
+<g class="t t-s" text-anchor="end">
+<text x="190" y="62">Ciudad de R-1</text><text x="190" y="98">R-1 con 6 entregas</text><text x="190" y="134">8-puzzle</text><text x="190" y="170">15-puzzle</text>
+<text x="190" y="206">Cubo de Rubik</text><text x="190" y="242">24-puzzle</text><text x="190" y="278">Ajedrez (Shannon)</text><text x="190" y="314">Go 19 × 19</text>
+</g>
+<rect x="200" y="48" width="20" height="20" rx="3" class="c-tra"/><text x="228" y="62" class="t t-s t-mono">100</text>
+<rect x="200" y="84" width="38" height="20" rx="3" class="c-tra"/><text x="246" y="98" class="t t-s t-mono">6.400</text>
+<rect x="200" y="120" width="53" height="20" rx="3" class="c-tra"/><text x="261" y="134" class="t t-s t-mono">181.440</text>
+<rect x="200" y="156" width="130" height="20" rx="3" class="c-fis"/><text x="338" y="170" class="t t-s">≈ 1,05 × 10¹³</text>
+<rect x="200" y="192" width="196" height="20" rx="3" class="c-fis"/><text x="404" y="206" class="t t-s">≈ 4,3 × 10¹⁹</text>
+<rect x="200" y="228" width="249" height="20" rx="3" class="c-fis"/><text x="457" y="242" class="t t-s">≈ 7,8 × 10²⁴</text>
+<rect x="200" y="264" width="430" height="20" rx="3" class="c-apl"/><text x="638" y="278" class="t t-s">≈ 10⁴³</text>
+<rect x="200" y="300" width="470" height="20" rx="3" class="c-apl"/>
+<path d="M640 296L648 324M652 296L660 324" class="ln" style="stroke:var(--card);stroke-width:4"/>
+<text x="520" y="314" class="t t-s k-apl">≈ 2,1 × 10¹⁷⁰</text>
+<line x1="340" y1="40" x2="340" y2="330" class="ln ln-d s-warm" style="stroke-width:1.6"/>
+<text x="346" y="346" class="t t-s t-b k-warm">10¹⁴: lo que se recorre en un día</text>
+<text x="346" y="362" class="t t-s t-m">a mil millones de estados por segundo</text>
+<g class="t t-xs t-m" text-anchor="middle"><text x="200" y="346">1</text><text x="250" y="346">10⁵</text><text x="300" y="346">10¹⁰</text></g>
+<text x="20" y="376" class="t t-s t-m">Morado: cabe en memoria y se recorre en segundos. Ámbar y rosa: no cabe; hay que buscar con inteligencia. El go, cortado.</text>
+</svg></div><figcaption><b>Cuántos estados tiene cada problema, en escala logarítmica.</b> Cada barra es un problema y su largo es el número de dígitos de su cantidad de estados: la ciudad de R-1 (100 cruces, 3 dígitos), R-1 con seis entregas pendientes (6.400 estados), el 8-puzzle (181.440), el 15-puzzle, el cubo de Rubik, el ajedrez y el go. La línea punteada marca lo que una computadora puede recorrer entero en un día, a mil millones de estados por segundo: unos 10¹⁴. A la derecha de esa línea no alcanza con recorrer: hace falta buscar con inteligencia.</figcaption></figure><div class="prose"><p>El tamaño crece rápido en cuanto el estado tiene que recordar más cosas. Si R-1 tiene que entregar los seis paquetes del día, ya no le basta saber en qué cruce está: también importa cuáles entregó. El estado pasa a ser (cruce, conjunto de entregas hechas), y como cada una de las seis entregas puede estar hecha o no, hay 100 × 2⁶ = 6.400 estados. Si además importa la batería en niveles de 0 a 100, se multiplica por 101. Cada variable que se agrega al estado multiplica el espacio.</p><p>Dos números conviene separar desde ahora. El <b>factor de ramificación</b> (<i>branching factor</i>), b, es cuántos sucesores tiene un estado: hasta 4 en la ciudad, entre 2 y 4 en el 8-<i>puzzle</i>, unos 35 en promedio en el ajedrez. La <b>profundidad</b> (<i>depth</i>), d, es cuántos pasos tiene la solución más corta. Un árbol de búsqueda con factor b tiene del orden de b^d nodos a la profundidad d, y esa exponencial, más que el tamaño del espacio, es la que manda en el capítulo 3.</p></div><div class="lab" id="02-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Explorador del espacio de estados de R-1</h3></div><p class="hint">Toca un cruce del mapa para ponerlo como raíz y mueve la profundidad: el árbol de búsqueda crece nivel por nivel y el mapa marca los cruces que alcanza. Compara el número de nodos del árbol con el de cruces distintos, y activa «sin volver atrás» para ver cuánto se ahorra con solo no deshacer el último paso.</p><style>
+[id="02-lab-2"] .i2l2-rot{font:700 .7rem var(--f-display);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:4px}
+[id="02-lab-2"] canvas{width:100%;display:block;border-radius:8px}
+[id="02-lab-2"] #i2l2-c{cursor:pointer}
+[id="02-lab-2"] .i2l2-dos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;align-items:start}
+[id="02-lab-2"] .i2l2-ley{display:flex;flex-wrap:wrap;gap:6px 14px;font:500 .8rem var(--f-display);color:var(--muted);margin-top:6px}
+[id="02-lab-2"] .i2l2-ley i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+</style>
+<div class="ctls">
+  <label class="ctl">Profundidad del árbol <output id="i2l2-od">4</output><input type="range" id="i2l2-d" min="0" max="18" step="1" value="4"></label>
+</div>
+<div class="btns" role="group" aria-label="Cómo se generan los hijos" id="i2l2-modo">
+  <button type="button" data-m="todo" aria-pressed="true">Árbol completo</button>
+  <button type="button" data-m="atras" aria-pressed="false">Sin volver atrás</button>
+  <button type="button" data-m="grafo" aria-pressed="false">Sin repetir cruces</button>
+</div>
+<div class="i2l2-dos">
+  <div><span class="i2l2-rot">Cruces que alcanza el árbol (toca uno para cambiar la raíz)</span>
+    <canvas id="i2l2-c" role="img" aria-label="Mapa de la ciudad de R-1 con la raíz del árbol marcada y los cruces alcanzados coloreados según la profundidad a la que aparecen por primera vez"></canvas>
+    <div class="i2l2-ley"><span><i style="background:var(--warm)"></i>raíz (círculo rojo)</span><span><i style="background:var(--d-casa);border-radius:2px"></i>casa: el depósito</span><span><i style="background:var(--c-tra)"></i>alcanzado (más oscuro = más cerca)</span></div></div>
+  <div><span class="i2l2-rot">Nodos por nivel (escala logarítmica)</span>
+    <canvas id="i2l2-g" role="img" aria-label="Gráfico de barras en escala logarítmica con los nodos del árbol en cada nivel y la cantidad de cruces distintos alcanzados"></canvas>
+    <div class="i2l2-ley"><span><i style="background:var(--c-fis)"></i>nodos del árbol en el nivel</span><span><i style="background:var(--c-tra)"></i>cruces distintos hasta ese nivel</span></div></div>
+</div>
+<div class="readout texto" id="i2l2-out" aria-live="polite"></div></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Recorre los 181.440 estados del 8-puzzle</h3></div><p>Vas a usar la función <code>profundidades()</code> del código de ejemplo, que recorre en anchura todo el espacio de estados del 8-<i>puzzle</i> desde la meta, y a contar cuántos estados hay a cada distancia. En la carpeta <code>iacl-ejemplo</code>, con el entorno activado:</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>python -c "from busqueda.puzzle8 import profundidades; from collections import Counter; d = profundidades(); print(len(d), 'estados'); print(sorted(Counter(d.values()).items()))"</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 -c "from busqueda.puzzle8 import profundidades; from collections import Counter; d = profundidades(); print(len(d), 'estados'); print(sorted(Counter(d.values()).items()))"</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Busca en la lista cuántos estados están a 20 movimientos o menos de la meta, y cuál es la distancia máxima.</span></li><li><span>Abre <code>busqueda/puzzle8.py</code> y mira cómo están escritas las cinco piezas del problema: el estado es una tupla de nueve números, <code>vecinos</code> da las acciones y sus resultados, y cada paso cuesta 1.</span></li></ol><p><b>Qué observar:</b> el recorrido termina en menos de un segundo con 181.440 estados, exactamente 9!/2. La distribución tiene forma de campana: la mayoría de los estados está a entre 18 y 26 movimientos de la meta (la cima está en 24, con 24.047 estados) y solo 2 están a la distancia máxima, 31. Con el 15-<i>puzzle</i> este mismo programa necesitaría guardar diez billones de estados en memoria: el mismo algoritmo que aquí es instantáneo allá es imposible.</p></div></section>
+<section><h2>Abstraer: qué detalles del mundo se dejan fuera</h2><div class="prose"><p>La formulación de R-1 dice que un estado es «el cruce donde está el robot». Deja fuera muchísimo: el carril, la velocidad, el color de los semáforos, los baches, el viento, la carga de la batería, si el cliente está en casa. Ese acto de quitar detalles se llama <b>abstracción</b> (<i>abstraction</i>), y sin él no habría problema que resolver: un estado con todos los detalles del mundo real sería infinito.</p></div><div class="analogia"><b>Imagínalo así</b><p>Un plano del metro es una abstracción excelente. No respeta las distancias reales, no muestra calles ni edificios, dibuja curvas como rectas. Y aun así, para decidir dónde combinar, es mucho mejor que una foto satelital, justamente porque deja fuera lo que no importa para esa decisión.</p></div><div class="prose"><p>Una abstracción es <b>válida</b> (<i>valid</i>) si cada solución del problema abstracto se puede convertir en una solución del problema real. «Ir del cruce (0, 0) al (1, 0)» es una acción abstracta; la versión detallada incluye esperar el semáforo, cambiar de carril y esquivar un peatón, pero siempre existe alguna forma de hacerla. Si el mapa abstracto tuviera una calle que en realidad es de un solo sentido, la abstracción no sería válida: el robot planearía rutas imposibles. Y una abstracción es <b>útil</b> (<i>useful</i>) si ejecutar cada acción abstracta es más fácil que el problema original: cruzar una cuadra es un problema de control que el robot ya sabe resolver solo.</p></div><figure class="fig fig-esquema" id="02-diagrama-5"><div class="lienzo"><svg viewBox="0 0 740 420" style="min-width:640px" role="img" aria-label="Tres niveles de abstracción para el mismo viaje de R-1: arriba, la ciudad como grafo de cruces y calles con costos, donde busca la ruta; en el medio, una sola cuadra con carriles, semáforo y vereda, donde un planificador de movimiento decide cómo cruzarla; abajo, las ruedas, con velocidades y ángulos que cambian decenas de veces por segundo. Cada nivel le da al de abajo una meta más chica y a la derecha se indica qué deja fuera cada nivel">
+<defs><marker id="i2d5-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl-muted"/></marker></defs>
+<text x="20" y="24" class="t t-xs t-b t-m">EL MISMO VIAJE EN TRES NIVELES DE ABSTRACCIÓN</text>
+<rect x="20" y="38" width="460" height="110" rx="10" class="c-tra"/>
+<text x="36" y="60" class="t t-b k-tra">1 · Ruta en la ciudad</text>
+<text x="36" y="78" class="t t-s t-m">estado: el cruce · acción: «una cuadra al este»</text>
+<text x="36" y="96" class="t t-s t-m">la Parte 2 del curso: búsqueda en el grafo</text>
+<g><line x1="300" y1="70" x2="460" y2="70" class="ln" style="stroke-width:1.6"/><line x1="300" y1="110" x2="460" y2="110" class="ln" style="stroke-width:1.6"/>
+<line x1="300" y1="60" x2="300" y2="120" class="ln" style="stroke-width:1.6"/><line x1="380" y1="60" x2="380" y2="120" class="ln" style="stroke-width:1.6"/><line x1="460" y1="60" x2="460" y2="120" class="ln" style="stroke-width:1.6"/>
+<polyline points="300,70 300,110 380,110" class="ln s-tra" style="stroke-width:4"/>
+<circle cx="300" cy="70" r="5" class="c-tra"/><circle cx="380" cy="110" r="5" class="c-tra"/></g>
+<text x="36" y="132" class="t t-s">100 estados, rutas en milisegundos</text>
+<path d="M250 150L250 168" class="ln" marker-end="url(#i2d5-m)"/>
+<text x="258" y="164" class="t t-xs t-m">meta para el nivel 2: «llega al cruce (1, 0)»</text>
+<rect x="20" y="172" width="460" height="110" rx="10" class="c-red"/>
+<text x="36" y="194" class="t t-b k-red">2 · Cruzar una cuadra</text>
+<text x="36" y="212" class="t t-s t-m">estado: posición en metros, carril, semáforo</text>
+<text x="36" y="230" class="t t-s t-m">planificación de movimiento (curso de Robótica)</text>
+<rect x="300" y="196" width="160" height="60" rx="4" class="caja"/>
+<line x1="300" y1="226" x2="460" y2="226" class="ln ln-d"/>
+<circle cx="448" cy="206" r="5" class="c-enl"/><rect x="320" y="232" width="18" height="14" rx="3" class="c-tra"/>
+<path d="M340 239C380 239 400 214 440 214" class="ln s-red" style="stroke-width:2"/>
+<text x="36" y="264" class="t t-s">miles de estados, un plan por segundo</text>
+<path d="M250 284L250 302" class="ln" marker-end="url(#i2d5-m)"/>
+<text x="258" y="298" class="t t-xs t-m">meta para el nivel 3: «sigue esta curva a 2 m/s»</text>
+<rect x="20" y="306" width="460" height="100" rx="10" class="c-fis"/>
+<text x="36" y="328" class="t t-b k-fis">3 · Mover las ruedas</text>
+<text x="36" y="346" class="t t-s t-m">estado continuo: velocidad, ángulo, corriente</text>
+<text x="36" y="364" class="t t-s t-m">control: ajusta decenas de veces por segundo</text>
+<circle cx="380" cy="356" r="22" class="caja"/><circle cx="440" cy="356" r="22" class="caja"/>
+<path d="M380 356L396 342M440 356L456 342" class="ln s-fis" style="stroke-width:2"/>
+<text x="36" y="392" class="t t-s">infinitos estados, sin «búsqueda»</text>
+<g class="t t-s">
+<text x="500" y="60" class="t-b">Qué deja fuera</text>
+<text x="500" y="84">el nivel 1:</text><text x="500" y="100" class="t-m">carriles, semáforos,</text><text x="500" y="116" class="t-m">peatones, la velocidad</text>
+<text x="500" y="200">el nivel 2:</text><text x="500" y="216" class="t-m">la ciudad entera, los</text><text x="500" y="232" class="t-m">motores y su corriente</text>
+<text x="500" y="334">el nivel 3:</text><text x="500" y="350" class="t-m">adónde va el robot</text><text x="500" y="366" class="t-m">y por qué</text>
+</g>
+</svg></div><figcaption><b>Tres niveles de abstracción para el mismo viaje.</b> Arriba, la ciudad como grafo: cruces y calles con su costo, el nivel en el que busca la Parte 2. En el medio, una sola cuadra con sus carriles, el semáforo y la vereda: el nivel del planificador de movimiento, que decide cómo cruzar. Abajo, las ruedas: velocidades y ángulos que cambian decenas de veces por segundo, el nivel del control. Cada nivel resuelve su problema y le da al de abajo una meta más chica. La columna de la derecha dice qué deja fuera cada nivel.</figcaption></figure><div class="prose"><p>Elegir el nivel de abstracción es una decisión de diseño, no un detalle. Demasiado detalle hace el espacio enorme; demasiado poco hace que las soluciones no sirvan. Los robots reales trabajan con varios niveles a la vez: un planificador de rutas sobre el grafo de calles, un planificador de movimiento sobre un mapa local de unos metros y un controlador sobre los motores. Los dos niveles de abajo son el tema de <a href="https://aaramirez.github.io/robotica/temario.html" target="_blank" rel="noopener">Robótica</a>.</p></div></section>
+<section><h2>Descomponer problemas: submetas, grafos Y-O y cuándo conviene dividir</h2><div class="prose"><p>Algunas tareas se resuelven mejor partiéndolas. Si Inés le pide a R-1 «lleva el paquete a A y después vuelve al depósito», el problema se divide en dos <b>submetas</b> (<i>subgoals</i>): ir a A, y desde A volver. Cada una es una búsqueda de ruta más chica, y la solución completa es la concatenación de las dos. Dividir ayuda cuando las partes son <b>independientes</b>: resolver una no cambia la otra.</p><p>No siempre lo son. «Entrega A, B y C en cualquier orden» parece dividirse en tres rutas, pero el orden importa: la ruta a B depende de dónde quedó el robot después de A. Elegir el mejor orden de visita es el <b>problema del viajante</b> (<i>traveling salesman problem</i>, TSP), que es NP-difícil: no se conoce ningún algoritmo que lo resuelva en tiempo polinómico. Aquí descomponer sin cuidado da soluciones malas, y el capítulo 13 muestra cómo un planificador maneja metas que interactúan. Los problemas NP-difíciles se estudian en <a href="https://aaramirez.github.io/algoritmos/temario.html" target="_blank" rel="noopener">Algoritmos y estructuras de datos</a>.</p><p>Para representar descomposiciones se usan <b>grafos Y-O</b> (<i>AND-OR graphs</i>). Un <b>nodo O</b> (<i>OR node</i>) es una elección: basta con resolver <b>uno</b> de sus hijos (ir por la avenida o por el centro). Un <b>nodo Y</b> (<i>AND node</i>) es una descomposición: hay que resolver <b>todos</b> sus hijos (llegar a A <b>y</b> volver). Una solución ya no es un camino sino un <b>subárbol solución</b> que, en cada nodo O, elige un hijo y, en cada nodo Y, incluye a todos.</p><p>Los grafos Y-O tienen otro uso muy práctico: los entornos no deterministas. Si R-1 no sabe si la obra ya liberó la calle (2, 1)–(3, 1), que en el mapa figura cerrada, su plan tiene que cubrir los dos casos. El robot elige una acción (nodo O) y el mundo «elige» el resultado (nodo Y: el plan debe funcionar para cada resultado posible). La solución es un <b>plan de contingencia</b> (<i>contingency plan</i>), con ramas del tipo «si la calle está abierta, pasa; si está cerrada, baja a la fila 3 y rodea la obra». Russell y Norvig llaman a este algoritmo búsqueda Y-O (<i>AND-OR search</i>); es la base de los planes condicionales del capítulo 13.</p></div><figure class="fig fig-esquema" id="02-diagrama-6"><div class="lienzo"><svg viewBox="0 0 740 420" style="min-width:640px" role="img" aria-label="Grafo Y-O para la tarea entregar en A y volver: la raíz es un nodo Y con dos submetas, ir a A y volver al depósito; cada submeta es un nodo O con dos maneras de lograrla. Una de las maneras de ir a A pasa por la calle de la obra y lleva a un nodo Y del mundo no determinista con dos resultados, abierta o cerrada, cada uno con su respuesta. El subárbol solución está resaltado">
+<defs><marker id="i2d6-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl-muted"/></marker></defs>
+<text x="20" y="24" class="t t-xs t-b t-m">GRAFO Y-O · «ENTREGA EN A Y VUELVE AL DEPÓSITO»</text>
+<rect x="270" y="40" width="200" height="40" rx="8" class="c-tra" style="stroke-width:2.4"/>
+<text x="370" y="58" class="t t-s t-b k-tra" text-anchor="middle">entregar en A y volver</text><text x="370" y="73" class="t t-xs t-m" text-anchor="middle">nodo Y: las dos submetas</text>
+<path d="M330 82L180 130" class="ln s-tra" style="stroke-width:2.4"/><path d="M410 82L560 130" class="ln s-tra" style="stroke-width:2.4"/>
+<path d="M318 86Q370 104 422 86" class="ln" style="stroke-width:1.6"/>
+<rect x="90" y="132" width="180" height="40" rx="20" class="c-tra" style="stroke-width:2.4"/>
+<text x="180" y="150" class="t t-s t-b k-tra" text-anchor="middle">ir del depósito a A</text><text x="180" y="165" class="t t-xs t-m" text-anchor="middle">nodo O: basta una manera</text>
+<rect x="470" y="132" width="180" height="40" rx="20" class="c-tra" style="stroke-width:2.4"/>
+<text x="560" y="150" class="t t-s t-b k-tra" text-anchor="middle">volver de A al depósito</text><text x="560" y="165" class="t t-xs t-m" text-anchor="middle">nodo O: basta una manera</text>
+<path d="M150 174L90 220" class="ln" style="stroke-width:1.4"/><path d="M210 174L280 220" class="ln s-tra" style="stroke-width:2.4"/>
+<rect x="20" y="222" width="150" height="46" rx="8" class="caja"/>
+<text x="95" y="242" class="t t-s" text-anchor="middle">bajar a la fila 3 y</text><text x="95" y="258" class="t t-s" text-anchor="middle">rodear la obra (12 min)</text>
+<rect x="200" y="222" width="170" height="46" rx="8" class="c-tra" style="stroke-width:2.4"/>
+<text x="285" y="242" class="t t-s" text-anchor="middle">probar la calle de la obra</text><text x="285" y="258" class="t t-s" text-anchor="middle">(2, 1)–(3, 1)</text>
+<path d="M530 174L490 220" class="ln s-tra" style="stroke-width:2.4"/><path d="M590 174L650 220" class="ln" style="stroke-width:1.4"/>
+<rect x="400" y="222" width="170" height="46" rx="8" class="c-tra" style="stroke-width:2.4"/>
+<text x="485" y="242" class="t t-s" text-anchor="middle">el mismo camino</text><text x="485" y="258" class="t t-s" text-anchor="middle">al revés (12 min)</text>
+<rect x="590" y="222" width="130" height="46" rx="8" class="caja"/>
+<text x="655" y="242" class="t t-s" text-anchor="middle">por la avenida</text><text x="655" y="258" class="t t-s" text-anchor="middle">del norte</text>
+<path d="M285 270L285 290" class="ln s-tra" style="stroke-width:2.4"/>
+<rect x="190" y="292" width="190" height="36" rx="8" class="c-fis" style="stroke-width:2"/>
+<text x="285" y="315" class="t t-s t-b k-fis" text-anchor="middle">el mundo elige: nodo Y</text>
+<path d="M240 330L170 362" class="ln s-tra" style="stroke-width:2.4"/><path d="M330 330L400 362" class="ln s-tra" style="stroke-width:2.4"/>
+<path d="M232 336Q285 352 338 336" class="ln" style="stroke-width:1.6"/>
+<rect x="60" y="364" width="200" height="44" rx="8" class="c-enl"/>
+<text x="160" y="382" class="t t-s t-b k-enl" text-anchor="middle">si está abierta</text><text x="160" y="398" class="t t-s" text-anchor="middle">pasa y llega a A</text>
+<rect x="310" y="364" width="200" height="44" rx="8" class="c-apl"/>
+<text x="410" y="382" class="t t-s t-b k-apl" text-anchor="middle">si está cerrada</text><text x="410" y="398" class="t t-s" text-anchor="middle">baja a la fila 3 y rodea</text>
+<g class="t t-s">
+<text x="560" y="310" class="t-b">Cómo leerlo</text>
+<text x="560" y="330" class="t-m">arco entre ramas = nodo Y:</text><text x="560" y="346" class="t-m">hay que cumplir todas</text>
+<text x="560" y="366" class="t-m">sin arco = nodo O:</text><text x="560" y="382" class="t-m">se elige una</text>
+<text x="560" y="402" class="k-tra">morado grueso = la solución</text>
+</g>
+</svg></div><figcaption><b>Un grafo Y-O para la tarea «entregar en A y volver».</b> El nodo raíz es un nodo Y (el arco lo marca): hay que resolver las dos submetas, ir a A y volver al depósito. Cada submeta es un nodo O con dos maneras de lograrla. Debajo de la opción «probar la calle de la obra», un nodo Y de otro tipo: el mundo no determinista. Si R-1 decide probar la calle de la obra, (2, 1)–(3, 1), el resultado puede ser «abierta» o «cerrada», y el plan necesita una respuesta para cada una. El subárbol resaltado es una solución: una elección en cada nodo O y todas las ramas en cada nodo Y.</figcaption></figure><div class="prose"><p>¿Cuándo conviene dividir? Cuando las submetas son casi independientes, cuando cada parte es mucho más chica que el todo (resolver dos problemas de profundidad d/2 cuesta del orden de 2·b^(d/2), muchísimo menos que b^d) y cuando hay una buena manera de unir las soluciones. La búsqueda bidireccional del capítulo 3 aprovecha exactamente esa cuenta: dos búsquedas de media profundidad en lugar de una completa.</p></div><div class="caso"><b>Un caso real</b><p>Los robots que mueven estantes en los grandes centros de distribución, como los que Amazon incorporó en 2012 al comprar la empresa Kiva Systems, trabajan con una abstracción parecida a la de R-1: el piso del almacén se divide en una cuadrícula de celdas marcadas con códigos en el suelo, y cada robot es un agente que va de celda en celda. El problema real es multiagente (cientos de robots que no deben chocar) y dinámico (llegan pedidos nuevos todo el tiempo), así que la formulación se complica: el estado incluye la posición de todos los robots y el tiempo, y se buscan rutas que no se crucen. Esa familia de problemas se conoce como búsqueda de caminos para varios agentes (<i>multi-agent path finding</i>, MAPF) y tiene su propia línea de investigación.</p></div><div class="ml"><b>En la práctica</b><p><b>La ficha del problema.</b> Antes de programar nada, Inés escribió una ficha de una página para R-1, con las cinco piezas: estados (los 100 cruces), estado inicial (el depósito), acciones (las cuatro direcciones por calles abiertas), prueba de meta (el cruce de la entrega) y costo (los minutos de cada calle, que le pasó el equipo de operaciones a partir de los tiempos medidos). Al pie anotó lo que la ficha deja fuera a propósito: semáforos, tráfico variable, batería y calles que se cierran durante el día. El jefe de operaciones preguntó por qué no incluir todo desde el principio. La respuesta de Inés: «porque primero quiero un robot que encuentre una ruta; después le iremos devolviendo al mundo lo que le quitamos, de a una cosa por vez». El siguiente paso es elegir con qué estrategia buscar, el tema del capítulo 3.</p></div></section>
+<section><h2>La idea clave</h2><div class="prose"><p>Un entorno se describe por siete propiedades (observable, multiagente, determinista, episódico, estático, discreto y conocido) y cada combinación pide otra arquitectura de agente: reactivo simple, con modelo, basado en metas o basado en utilidad. Cuando el entorno es observable, determinista, estático, discreto y conocido, un agente basado en metas puede resolver su tarea buscando una secuencia de acciones antes de moverse. Para eso, <b>antes de buscar una solución hay que formular bien el problema: estados, acciones, meta y costo</b>. Esa formulación define un espacio de estados cuyo tamaño crece de forma explosiva con cada variable que se agrega, y elegir qué dejar fuera (abstraer) o en qué partes dividirlo (descomponer) es tan importante como el algoritmo que se use después.</p></div></section>
+<section><h2>Pruébate</h2><div class="quiz"><h3>Pruébate</h3><details><summary>¿Por qué un R-1 real vive en un entorno parcialmente observable y el de la Parte 2 en uno totalmente observable?</summary><p>El robot real solo ve unas pocas cuadras con sus cámaras y no sabe qué calles se cerraron más allá; el de la Parte 2 tiene el mapa completo y exacto, con todas las calles cerradas marcadas, y eso basta para decidir.</p></details><details><summary>¿Qué tiene un agente basado en metas que no tiene un reactivo basado en modelo?</summary><p>Una meta y la capacidad de preguntarse qué pasaría si hace cada acción: busca o planifica una secuencia que lleve a la meta, en lugar de aplicar reglas condición-acción fijas.</p></details><details><summary>¿Cuáles son las cinco piezas de la formulación de un problema?</summary><p>Los estados con su estado inicial, las acciones disponibles en cada estado, el modelo de transición (qué estado resulta de cada acción), la prueba de meta y el costo de cada acción.</p></details><details><summary>Si R-1 tiene que hacer las seis entregas del día, ¿por qué el estado ya no puede ser solo el cruce?</summary><p>Porque dos situaciones en el mismo cruce son distintas si en una ya entregó A y en la otra no: el estado tiene que recordar qué entregas faltan, y eso multiplica los estados por 2⁶ = 64, hasta 6.400.</p></details><details><summary>¿Cuándo es válida una abstracción?</summary><p>Cuando toda solución del problema abstracto se puede convertir en una solución del problema real; por ejemplo, cuando cada calle del mapa abstracto se puede recorrer de verdad.</p></details><details><summary>En un grafo Y-O, ¿qué diferencia hay entre un nodo O y un nodo Y?</summary><p>En un nodo O basta con resolver uno de los hijos (es una elección del agente); en un nodo Y hay que resolverlos todos (es una descomposición en submetas o los resultados posibles de una acción no determinista).</p></details></div></section>
+<section><h2>Para investigar</h2><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Por qué solo la mitad de las permutaciones del 8-puzzle es alcanzable? ¿Qué es la paridad de una permutación?<small>Pista: busca «paridad de permutaciones 15-puzzle Johnson Story 1879».</small></li><li>¿Qué es el «número de Dios» del cubo de Rubik y cómo se demostró en 2010 que vale 20?<small>Pista: busca «God's number is 20 cube20».</small></li><li>¿Qué es un sistema de producción en la psicología cognitiva y qué relación tiene con las reglas condición-acción?<small>Pista: busca «production system Newell Simon Human Problem Solving 1972».</small></li><li>¿Cómo se estimó que el go tiene unas 2,1 × 10¹⁷⁰ posiciones legales?<small>Pista: busca «number of legal Go positions Tromp Farnebäck».</small></li><li>¿Qué es el problema del viajante y qué algoritmos exactos y aproximados se usan hoy para resolverlo?<small>Pista: busca «Concorde TSP solver» y «heurística de Christofides».</small></li></ol></div></section>
+<section><h2>Para saber más</h2><div class="vids"><span>Para saber más</span><a class="vid" href="https://aima.cs.berkeley.edu/" target="_blank" rel="noopener">Artificial Intelligence: A Modern Approach <small>el libro de Russell y Norvig; los capítulos 2 y 3 tratan estos temas, en inglés</small></a><a class="vid" href="https://github.com/aimacode/aima-python" target="_blank" rel="noopener">aima-python <small>el código oficial del libro en Python, con los agentes, los entornos y la formulación de problemas, en inglés</small></a><a class="vid" href="https://cube20.org/" target="_blank" rel="noopener">cube20.org <small>el sitio del cálculo que demostró que todo cubo de Rubik se resuelve en 20 movimientos o menos, en inglés</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const raiz=document.querySelector('[id="02-lab-1"]'),$=s=>raiz.querySelector(s);
+  /* Cada propiedad: [clave, nombre, lado fácil, lado difícil]. Valor 0 = fácil, 1 = difícil. */
+  const P=[['obs','Observable','Totalmente','Parcialmente'],['ag','Agentes','Uno solo','Varios'],['det','Resultados','Deterministas','No deterministas'],
+    ['epi','Decisiones','Episódicas','Secuenciales'],['est','El mundo','Estático','Dinámico'],['dis','Estados y acciones','Discretos','Continuos'],['con','Las reglas','Conocidas','Desconocidas']];
+  const T={ajedrez:[0,1,0,1,0,0,0],poker:[1,1,1,1,0,0,0],taxi:[1,1,1,1,1,1,0],r1real:[1,1,1,1,1,1,0],r1:[0,0,0,1,0,0,0],
+    cruci:[0,0,0,1,0,0,0],piezas:[1,0,1,0,1,0,0],nueva:[1,0,0,1,0,0,1]};
+  const NOTA={ajedrez:'El reloj hace que el desempeño dependa del tiempo, aunque el tablero no cambie: es semidinámico (aquí cuenta como estático).',
+    poker:'El rival y el mazo son lo que no se ve: la incertidumbre viene de los dos lados.',taxi:'El caso más difícil del libro de Russell y Norvig: casi todas las propiedades del lado difícil.',
+    r1real:'El R-1 de verdad: ve pocas cuadras, comparte la calle y el tráfico cambia mientras decide.',r1:'La versión simplificada que usan los capítulos 3 a 7: el mapa completo, calles que no cambian y movimientos que siempre salen bien.',
+    cruci:'Un crucigrama es como R-1 en la Parte 2: todo a la vista y nada cambia mientras piensas.',piezas:'Cada pieza se decide sola: lo que pasó con la anterior no importa.',
+    nueva:'Sin mapa, el robot no sabe qué pasa al doblar en cada esquina: tiene que explorar o aprender.',propia:'Mueve las propiedades para describir tu tarea.'};
+  let v=T.ajedrez.slice();
+  $('#i2l1-props').innerHTML=P.map((p,i)=>'<div class="i2l1-prop"><span id="i2l1-n'+i+'">'+p[1]+'</span><div class="btns" role="group" aria-labelledby="i2l1-n'+i+'">'+
+    '<button type="button" data-i="'+i+'" data-v="0">'+p[2]+'</button><button type="button" class="dif" data-i="'+i+'" data-v="1">'+p[3]+'</button></div></div>').join('');
+  $('#i2l1-barra').innerHTML=P.map(()=>'<i></i>').join('');
+  function agente(){const [obs,ag,det,epi,est,dis,con]=v,req=[];
+    let tipo;
+    if(!epi&&!obs)tipo='Un <b>agente reactivo simple</b> alcanza: cada decisión depende solo de lo que ve ahora.';
+    else if(!epi)tipo='Un <b>agente reactivo con modelo</b>: cada decisión es independiente, pero tiene que estimar lo que no ve.';
+    else if(det)tipo='Un <b>agente basado en utilidad</b>: como las acciones pueden salir de varias maneras, tiene que pesar cada resultado por su probabilidad.';
+    else tipo='Un <b>agente basado en metas</b>: tiene que pensar secuencias de acciones antes de moverse.';
+    if(epi&&!obs&&!det&&!est&&!dis&&!con&&!ag)req.push('Buscar una secuencia de acciones antes de actuar, de lazo abierto: búsqueda no informada e informada (capítulos 3 y 4).');
+    if(ag)req.push('Tener en cuenta lo que harán los otros agentes; si compiten, búsqueda adversaria (capítulo 6).');
+    if(obs)req.push('Mantener un estado interno de lo que no ve: deducirlo con lógica (capítulos 8 y 9) o estimarlo con probabilidad (capítulo 11).');
+    if(det)req.push('Decidir con incertidumbre: planes de contingencia (grafos Y-O) o utilidad esperada (capítulo 12).');
+    if(est)req.push('Decidir rápido y vigilar mientras ejecuta: lazo cerrado y replanificación (capítulo 13).');
+    if(dis)req.push('Discretizar el mundo para poder buscar, o usar métodos continuos de control (en el curso de Robótica).');
+    if(con)req.push('Aprender las reglas del mundo explorando: aprendizaje por refuerzo (otro curso de la biblioteca).');
+    if(!epi)req.push('Como las decisiones no se encadenan, no hace falta planificar: basta con decidir bien cada vez.');
+    return {tipo,req};}
+  function pintar(){raiz.querySelectorAll('.i2l1-prop button').forEach(b=>b.setAttribute('aria-pressed',String(v[+b.dataset.i]===+b.dataset.v)));
+    const n=v.reduce((a,b)=>a+b,0);raiz.querySelectorAll('#i2l1-barra i').forEach((x,i)=>x.classList.toggle('on',!!v[i]));
+    const t=$('#i2l1-tarea').value,{tipo,req}=agente();
+    let h='<span class="big">'+n+' de 7 propiedades del lado difícil.</span><span>'+NOTA[t]+'</span><span>'+tipo+'</span><span>Lo que va a necesitar:</span><ul class="i2l1-req">'+req.map(r=>'<li>'+r+'</li>').join('')+'</ul>';
+    if(n>=6)h+='<span class="warn">Con casi todo del lado difícil, ningún método clásico solo alcanza: los sistemas reales combinan varios.</span>';
+    else if(n<=1)h+='<span class="ok">Es el tipo de entorno donde la IA clásica brilla: se puede resolver buscando antes de actuar.</span>';
+    $('#i2l1-out').innerHTML=h;}
+  $('#i2l1-tarea').addEventListener('change',e=>{const t=e.target.value;if(T[t])v=T[t].slice();pintar();});
+  $('#i2l1-props').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;v[+b.dataset.i]=+b.dataset.v;
+    const igual=Object.keys(T).find(k=>T[k].join()===v.join()&&k===$('#i2l1-tarea').value);if(!igual)$('#i2l1-tarea').value='propia';pintar();});
+  pintar();
+})();
+</script>
+<script>
+(function(){
+  const raiz=document.querySelector('[id="02-lab-2"]');
+/* MundoIA: biblioteca mínima común de los labs del curso «Inteligencia artificial clásica» (sin dependencias).
+   No se edita dentro de los labs: herramientas/armar_labs.py la copia DENTRO de la IIFE de cada lab que la pide
+   (el motor solo admite <script> en línea) junto con una copia de codigo/iacl-ejemplo/mundo/ciudad.json.
+   Uso típico:
+     const M=MundoIA, c=M.ciudad();                       // el mapa canónico (10 x 10 cruces)
+     const p=M.problemaRuta(c,c.punto('deposito'),c.punto('C'));
+     const r=M.aEstrella(p,{traza:true});                 // r.costo, r.expandidos, r.camino, r.traza[k]
+     M.dibujar(canvas,c,{raiz,ruta:r.camino});
+   Estados de la ciudad: s = y*ancho + x (x columna desde el oeste, y fila desde el norte), como [x, y] en ciudad.json.
+   Los sucesores salen en orden norte, este, sur, oeste y los empates de la cola de prioridad se rompen por orden de
+   llegada: las cifras coinciden con busqueda/algoritmos.py del código de ejemplo. */
+const MundoIA=(function(){
+  const DATOS={"nombre":"Ciudad de R-1 (mapa canónico)","ancho":10,"alto":10,"deposito":[0,0],"recarga":[9,5],"entregas":{"A":[3,1],"B":[8,1],"C":[5,4],"D":[1,6],"E":[7,7],"F":[4,9]},"calles":[{"de":[0,0],"a":[0,1],"costo":1,"cerrada":false},{"de":[0,0],"a":[1,0],"costo":1,"cerrada":false},{"de":[0,1],"a":[0,2],"costo":1,"cerrada":false},{"de":[0,1],"a":[1,1],"costo":1,"cerrada":false},{"de":[0,2],"a":[0,3],"costo":1,"cerrada":false},{"de":[0,2],"a":[1,2],"costo":1,"cerrada":false},{"de":[0,3],"a":[0,4],"costo":1,"cerrada":false},{"de":[0,3],"a":[1,3],"costo":1,"cerrada":false},{"de":[0,4],"a":[0,5],"costo":1,"cerrada":false},{"de":[0,4],"a":[1,4],"costo":1,"cerrada":false},{"de":[0,5],"a":[0,6],"costo":1,"cerrada":false},{"de":[0,5],"a":[1,5],"costo":1,"cerrada":false},{"de":[0,6],"a":[0,7],"costo":1,"cerrada":false},{"de":[0,6],"a":[1,6],"costo":1,"cerrada":false},{"de":[0,7],"a":[0,8],"costo":1,"cerrada":false},{"de":[0,7],"a":[1,7],"costo":1,"cerrada":false},{"de":[0,8],"a":[0,9],"costo":1,"cerrada":false},{"de":[0,8],"a":[1,8],"costo":1,"cerrada":false},{"de":[0,9],"a":[1,9],"costo":1,"cerrada":false},{"de":[1,0],"a":[1,1],"costo":1,"cerrada":false},{"de":[1,0],"a":[2,0],"costo":1,"cerrada":false},{"de":[1,1],"a":[1,2],"costo":2,"cerrada":false},{"de":[1,1],"a":[2,1],"costo":2,"cerrada":false},{"de":[1,2],"a":[1,3],"costo":2,"cerrada":false},{"de":[1,2],"a":[2,2],"costo":2,"cerrada":false},{"de":[1,3],"a":[1,4],"costo":2,"cerrada":false},{"de":[1,3],"a":[2,3],"costo":2,"cerrada":false},{"de":[1,4],"a":[1,5],"costo":2,"cerrada":false},{"de":[1,4],"a":[2,4],"costo":2,"cerrada":false},{"de":[1,5],"a":[1,6],"costo":2,"cerrada":false},{"de":[1,5],"a":[2,5],"costo":2,"cerrada":false},{"de":[1,6],"a":[1,7],"costo":2,"cerrada":false},{"de":[1,6],"a":[2,6],"costo":2,"cerrada":false},{"de":[1,7],"a":[1,8],"costo":2,"cerrada":false},{"de":[1,7],"a":[2,7],"costo":2,"cerrada":false},{"de":[1,8],"a":[1,9],"costo":1,"cerrada":false},{"de":[1,8],"a":[2,8],"costo":2,"cerrada":false},{"de":[1,9],"a":[2,9],"costo":1,"cerrada":false},{"de":[2,0],"a":[2,1],"costo":1,"cerrada":false},{"de":[2,0],"a":[3,0],"costo":1,"cerrada":true},{"de":[2,1],"a":[2,2],"costo":2,"cerrada":false},{"de":[2,1],"a":[3,1],"costo":2,"cerrada":true},{"de":[2,2],"a":[2,3],"costo":2,"cerrada":false},{"de":[2,2],"a":[3,2],"costo":2,"cerrada":true},{"de":[2,3],"a":[2,4],"costo":2,"cerrada":false},{"de":[2,3],"a":[3,3],"costo":2,"cerrada":false},{"de":[2,4],"a":[2,5],"costo":2,"cerrada":false},{"de":[2,4],"a":[3,4],"costo":2,"cerrada":false},{"de":[2,5],"a":[2,6],"costo":2,"cerrada":false},{"de":[2,5],"a":[3,5],"costo":2,"cerrada":false},{"de":[2,6],"a":[2,7],"costo":2,"cerrada":false},{"de":[2,6],"a":[3,6],"costo":2,"cerrada":false},{"de":[2,7],"a":[2,8],"costo":2,"cerrada":false},{"de":[2,7],"a":[3,7],"costo":2,"cerrada":false},{"de":[2,8],"a":[2,9],"costo":1,"cerrada":false},{"de":[2,8],"a":[3,8],"costo":2,"cerrada":false},{"de":[2,9],"a":[3,9],"costo":1,"cerrada":false},{"de":[3,0],"a":[3,1],"costo":1,"cerrada":false},{"de":[3,0],"a":[4,0],"costo":1,"cerrada":false},{"de":[3,1],"a":[3,2],"costo":2,"cerrada":false},{"de":[3,1],"a":[4,1],"costo":2,"cerrada":false},{"de":[3,2],"a":[3,3],"costo":2,"cerrada":false},{"de":[3,2],"a":[4,2],"costo":2,"cerrada":false},{"de":[3,3],"a":[3,4],"costo":3,"cerrada":false},{"de":[3,3],"a":[4,3],"costo":3,"cerrada":false},{"de":[3,4],"a":[3,5],"costo":3,"cerrada":false},{"de":[3,4],"a":[4,4],"costo":3,"cerrada":false},{"de":[3,5],"a":[3,6],"costo":3,"cerrada":false},{"de":[3,5],"a":[4,5],"costo":3,"cerrada":false},{"de":[3,6],"a":[3,7],"costo":2,"cerrada":false},{"de":[3,6],"a":[4,6],"costo":3,"cerrada":false},{"de":[3,7],"a":[3,8],"costo":2,"cerrada":false},{"de":[3,7],"a":[4,7],"costo":2,"cerrada":false},{"de":[3,8],"a":[3,9],"costo":1,"cerrada":false},{"de":[3,8],"a":[4,8],"costo":2,"cerrada":false},{"de":[3,9],"a":[4,9],"costo":1,"cerrada":false},{"de":[4,0],"a":[4,1],"costo":1,"cerrada":false},{"de":[4,0],"a":[5,0],"costo":1,"cerrada":false},{"de":[4,1],"a":[4,2],"costo":2,"cerrada":false},{"de":[4,1],"a":[5,1],"costo":2,"cerrada":false},{"de":[4,2],"a":[4,3],"costo":2,"cerrada":false},{"de":[4,2],"a":[5,2],"costo":2,"cerrada":false},{"de":[4,3],"a":[4,4],"costo":3,"cerrada":false},{"de":[4,3],"a":[5,3],"costo":3,"cerrada":false},{"de":[4,4],"a":[4,5],"costo":3,"cerrada":false},{"de":[4,4],"a":[5,4],"costo":3,"cerrada":false},{"de":[4,5],"a":[4,6],"costo":3,"cerrada":false},{"de":[4,5],"a":[5,5],"costo":3,"cerrada":false},{"de":[4,6],"a":[4,7],"costo":2,"cerrada":false},{"de":[4,6],"a":[5,6],"costo":3,"cerrada":false},{"de":[4,7],"a":[4,8],"costo":2,"cerrada":false},{"de":[4,7],"a":[5,7],"costo":2,"cerrada":false},{"de":[4,8],"a":[4,9],"costo":1,"cerrada":true},{"de":[4,8],"a":[5,8],"costo":2,"cerrada":false},{"de":[4,9],"a":[5,9],"costo":1,"cerrada":false},{"de":[5,0],"a":[5,1],"costo":1,"cerrada":false},{"de":[5,0],"a":[6,0],"costo":1,"cerrada":false},{"de":[5,1],"a":[5,2],"costo":2,"cerrada":false},{"de":[5,1],"a":[6,1],"costo":2,"cerrada":false},{"de":[5,2],"a":[5,3],"costo":2,"cerrada":false},{"de":[5,2],"a":[6,2],"costo":2,"cerrada":false},{"de":[5,3],"a":[5,4],"costo":3,"cerrada":false},{"de":[5,3],"a":[6,3],"costo":3,"cerrada":false},{"de":[5,4],"a":[5,5],"costo":3,"cerrada":false},{"de":[5,4],"a":[6,4],"costo":3,"cerrada":false},{"de":[5,5],"a":[5,6],"costo":3,"cerrada":false},{"de":[5,5],"a":[6,5],"costo":3,"cerrada":false},{"de":[5,6],"a":[5,7],"costo":2,"cerrada":false},{"de":[5,6],"a":[6,6],"costo":3,"cerrada":false},{"de":[5,7],"a":[5,8],"costo":2,"cerrada":true},{"de":[5,7],"a":[6,7],"costo":2,"cerrada":false},{"de":[5,8],"a":[5,9],"costo":1,"cerrada":false},{"de":[5,8],"a":[6,8],"costo":2,"cerrada":false},{"de":[5,9],"a":[6,9],"costo":1,"cerrada":false},{"de":[6,0],"a":[6,1],"costo":1,"cerrada":false},{"de":[6,0],"a":[7,0],"costo":1,"cerrada":false},{"de":[6,1],"a":[6,2],"costo":2,"cerrada":false},{"de":[6,1],"a":[7,1],"costo":2,"cerrada":false},{"de":[6,2],"a":[6,3],"costo":2,"cerrada":false},{"de":[6,2],"a":[7,2],"costo":2,"cerrada":false},{"de":[6,3],"a":[6,4],"costo":3,"cerrada":false},{"de":[6,3],"a":[7,3],"costo":2,"cerrada":false},{"de":[6,4],"a":[6,5],"costo":3,"cerrada":true},{"de":[6,4],"a":[7,4],"costo":2,"cerrada":false},{"de":[6,5],"a":[6,6],"costo":3,"cerrada":false},{"de":[6,5],"a":[7,5],"costo":2,"cerrada":false},{"de":[6,6],"a":[6,7],"costo":2,"cerrada":false},{"de":[6,6],"a":[7,6],"costo":2,"cerrada":false},{"de":[6,7],"a":[6,8],"costo":2,"cerrada":false},{"de":[6,7],"a":[7,7],"costo":2,"cerrada":false},{"de":[6,8],"a":[6,9],"costo":1,"cerrada":false},{"de":[6,8],"a":[7,8],"costo":2,"cerrada":false},{"de":[6,9],"a":[7,9],"costo":1,"cerrada":false},{"de":[7,0],"a":[7,1],"costo":1,"cerrada":false},{"de":[7,0],"a":[8,0],"costo":1,"cerrada":false},{"de":[7,1],"a":[7,2],"costo":2,"cerrada":false},{"de":[7,1],"a":[8,1],"costo":2,"cerrada":false},{"de":[7,2],"a":[7,3],"costo":2,"cerrada":false},{"de":[7,2],"a":[8,2],"costo":2,"cerrada":false},{"de":[7,3],"a":[7,4],"costo":2,"cerrada":false},{"de":[7,3],"a":[8,3],"costo":2,"cerrada":false},{"de":[7,4],"a":[7,5],"costo":2,"cerrada":true},{"de":[7,4],"a":[8,4],"costo":2,"cerrada":false},{"de":[7,5],"a":[7,6],"costo":2,"cerrada":false},{"de":[7,5],"a":[8,5],"costo":2,"cerrada":false},{"de":[7,6],"a":[7,7],"costo":2,"cerrada":false},{"de":[7,6],"a":[8,6],"costo":2,"cerrada":false},{"de":[7,7],"a":[7,8],"costo":2,"cerrada":false},{"de":[7,7],"a":[8,7],"costo":2,"cerrada":false},{"de":[7,8],"a":[7,9],"costo":1,"cerrada":false},{"de":[7,8],"a":[8,8],"costo":2,"cerrada":false},{"de":[7,9],"a":[8,9],"costo":1,"cerrada":false},{"de":[8,0],"a":[8,1],"costo":1,"cerrada":false},{"de":[8,0],"a":[9,0],"costo":1,"cerrada":false},{"de":[8,1],"a":[8,2],"costo":2,"cerrada":false},{"de":[8,1],"a":[9,1],"costo":1,"cerrada":false},{"de":[8,2],"a":[8,3],"costo":2,"cerrada":false},{"de":[8,2],"a":[9,2],"costo":1,"cerrada":false},{"de":[8,3],"a":[8,4],"costo":2,"cerrada":false},{"de":[8,3],"a":[9,3],"costo":1,"cerrada":false},{"de":[8,4],"a":[8,5],"costo":2,"cerrada":false},{"de":[8,4],"a":[9,4],"costo":1,"cerrada":false},{"de":[8,5],"a":[8,6],"costo":2,"cerrada":false},{"de":[8,5],"a":[9,5],"costo":1,"cerrada":false},{"de":[8,6],"a":[8,7],"costo":2,"cerrada":false},{"de":[8,6],"a":[9,6],"costo":1,"cerrada":true},{"de":[8,7],"a":[8,8],"costo":2,"cerrada":false},{"de":[8,7],"a":[9,7],"costo":1,"cerrada":false},{"de":[8,8],"a":[8,9],"costo":1,"cerrada":false},{"de":[8,8],"a":[9,8],"costo":1,"cerrada":false},{"de":[8,9],"a":[9,9],"costo":1,"cerrada":false},{"de":[9,0],"a":[9,1],"costo":1,"cerrada":false},{"de":[9,1],"a":[9,2],"costo":1,"cerrada":false},{"de":[9,2],"a":[9,3],"costo":1,"cerrada":false},{"de":[9,3],"a":[9,4],"costo":1,"cerrada":false},{"de":[9,4],"a":[9,5],"costo":1,"cerrada":false},{"de":[9,5],"a":[9,6],"costo":1,"cerrada":false},{"de":[9,6],"a":[9,7],"costo":1,"cerrada":false},{"de":[9,7],"a":[9,8],"costo":1,"cerrada":false},{"de":[9,8],"a":[9,9],"costo":1,"cerrada":false}]};
+  const DIRS=[['norte',0,-1],['este',1,0],['sur',0,1],['oeste',-1,0]];
+
+  /* ---------- Números en español ---------- */
+  const nf=(n,d=0)=>{if(n===Infinity)return '∞';if(!isFinite(n))return '—';const s=Math.abs(n).toFixed(d).split('.');s[0]=s[0].replace(/\B(?=(\d{3})+(?!\d))/g,'.');return (n<0&&Number(Math.abs(n).toFixed(d))!==0?'−':'')+s.join(',');};
+
+  /* ---------- La ciudad ---------- */
+  function redondeoPar(v){const f=Math.floor(v),d=v-f;if(Math.abs(d-0.5)<1e-9)return f%2===0?f:f+1;return Math.round(v);}
+  function costoPorZona(a,b,ancho,alto){const mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2,cx=(ancho-1)/2,cy=(alto-1)/2;
+    const d=Math.max(Math.abs(mx-cx),Math.abs(my-cy)),esc=(Math.max(ancho,alto)-1)/9;
+    if(d<=1.5*esc)return 3;if(d<=3.5*esc)return 2;return 1;}
+  function ciudad(datos){
+    datos=datos||DATOS;
+    const W=datos.ancho,H=datos.alto,id=(x,y)=>y*W+x;
+    const c={W,H,n:W*H,datos,id,x:s=>s%W,y:s=>Math.floor(s/W),
+      deposito:id(...datos.deposito),recarga:datos.recarga?id(...datos.recarga):-1,entregas:{}};
+    for(const k in datos.entregas)c.entregas[k]=id(...datos.entregas[k]);
+    const clave=(a,b)=>a<b?a+'-'+b:b+'-'+a;
+    c.clave=clave;
+    c.calles=datos.calles.map(k=>({a:id(...k.de),b:id(...k.a),costo:k.costo,cerrada:!!k.cerrada}));
+    const idx=new Map();c.calles.forEach(k=>idx.set(clave(k.a,k.b),k));
+    c.calle=(a,b)=>idx.get(clave(a,b));
+    c.abierta=(a,b)=>{const k=idx.get(clave(a,b));return !!k&&!k.cerrada;};
+    c.costo=(a,b)=>idx.get(clave(a,b)).costo;
+    c.cerrar=(a,b,v)=>{const k=idx.get(clave(a,b));if(k)k.cerrada=(v===undefined?!k.cerrada:!!v);return k;};
+    c.sucesores=s=>{const x=s%W,y=Math.floor(s/W),out=[];
+      for(const [nom,dx,dy] of DIRS){const x2=x+dx,y2=y+dy;if(x2<0||y2<0||x2>=W||y2>=H)continue;const s2=id(x2,y2);
+        if(c.abierta(s,s2))out.push([nom,s2,c.costo(s,s2)]);}
+      return out;};
+    c.costoMinimo=()=>Math.min(...c.calles.filter(k=>!k.cerrada).map(k=>k.costo));
+    c.punto=nom=>{const n=String(nom).toLowerCase();if(n==='deposito'||n==='depósito')return c.deposito;if(n==='recarga')return c.recarga;
+      if(c.entregas[String(nom).toUpperCase()]!==undefined)return c.entregas[String(nom).toUpperCase()];const [x,y]=String(nom).split(',').map(Number);return id(x,y);};
+    c.nombre=s=>{if(s===c.deposito)return 'depósito';if(s===c.recarga)return 'recarga';for(const k in c.entregas)if(c.entregas[k]===s)return k;return '('+(s%W)+', '+Math.floor(s/W)+')';};
+    c.xy=s=>'('+(s%W)+', '+Math.floor(s/W)+')';
+    c.copia=()=>{const d=JSON.parse(JSON.stringify(datos));d.calles=c.calles.map(k=>({de:[k.a%W,Math.floor(k.a/W)],a:[k.b%W,Math.floor(k.b/W)],costo:k.costo,cerrada:k.cerrada}));return ciudad(d);};
+    return c;}
+  /* Variante n x n con la misma regla de costos y sin calles cerradas (ciudad_ampliada de mundo/ciudad.py). */
+  function ampliada(n){const b=DATOS,esc=p=>[redondeoPar(p[0]*(n-1)/(b.ancho-1)),redondeoPar(p[1]*(n-1)/(b.alto-1))];
+    const calles=[];for(let y=0;y<n;y++)for(let x=0;x<n;x++)for(const q of [[x+1,y],[x,y+1]])if(q[0]<n&&q[1]<n)calles.push({de:[x,y],a:q,costo:costoPorZona([x,y],q,n,n),cerrada:false});
+    const ent={};for(const k in b.entregas)ent[k]=esc(b.entregas[k]);
+    return ciudad({nombre:'variante ampliada '+n+' x '+n,ancho:n,alto:n,deposito:[0,0],recarga:esc(b.recarga),entregas:ent,calles});}
+
+  /* ---------- Problemas ---------- */
+  /* Un problema: {inicial, meta, esMeta(s), sucesores(s) -> [[accion, s2, costo]], h(s)}. Estados: números o cadenas. */
+  function problemaRuta(c,origen,destino,o={}){
+    const pasos=o.costos==='pasos',minimo=pasos?1:c.costoMinimo(),W=c.W;
+    const man=(a,b)=>Math.abs(a%W-b%W)+Math.abs(Math.floor(a/W)-Math.floor(b/W));
+    const h=o.h||(o.heuristica==='cero'?()=>0:s=>minimo*man(s,destino));
+    return {inicial:origen,meta:destino,esMeta:s=>s===destino,h,
+      sucesores:o.costoCalle?s=>c.sucesores(s).map(([a,s2])=>[a,s2,o.costoCalle(s,s2)]):pasos?s=>c.sucesores(s).map(([a,s2])=>[a,s2,1]):c.sucesores};}
+
+  /* ---------- Cola de prioridad: montículo binario por (f, orden de llegada) ---------- */
+  function Monticulo(){const a=[];const menor=(i,j)=>a[i][0]<a[j][0]||(a[i][0]===a[j][0]&&a[i][1]<a[j][1]);
+    const sw=(i,j)=>{const t=a[i];a[i]=a[j];a[j]=t;};
+    return {a,get length(){return a.length;},
+      push(e){a.push(e);let i=a.length-1;while(i>0){const p=(i-1)>>1;if(menor(i,p)){sw(i,p);i=p;}else break;}},
+      pop(){const top=a[0],last=a.pop();if(a.length){a[0]=last;let i=0;for(;;){const l=2*i+1,r=l+1;let m=i;if(l<a.length&&menor(l,m))m=l;if(r<a.length&&menor(r,m))m=r;if(m===i)break;sw(i,m);i=m;}}return top;},
+      peek(){return a[0];}};}
+
+  /* ---------- Resultado y nodos ---------- */
+  function resultado(nombre){return {algoritmo:nombre,exito:false,camino:[],costo:0,expandidos:0,generados:1,maxFrontera:1,memoria:1,orden:[],traza:[],notas:{}};}
+  const nodo=(s,padre,g,prof)=>({s,padre,g,prof});
+  function conSolucion(r,n){if(n){const L=[];let m=n;while(m){L.push(m.s);m=m.padre;}r.camino=L.reverse();r.costo=n.g;r.exito=true;}return r;}
+  function enCamino(n,s){for(let m=n;m;m=m.padre)if(m.s===s)return true;return false;}
+
+  /* Primero el mejor (costo uniforme, voraz, A*). o.traza: guarda la frontera después de cada expansión. o.max: tope de expansiones. */
+  function primeroElMejor(p,f,nombre,o={}){
+    const r=resultado(nombre);let cnt=0;const raiz=nodo(p.inicial,null,0,0);const fr=Monticulo();fr.push([f(raiz),cnt++,raiz]);
+    const alc=new Map([[p.inicial,raiz]]);
+    while(fr.length){const [,,n]=fr.pop();if(alc.get(n.s)!==n)continue;
+      if(p.esMeta(n.s)){if(o.traza)r.traza.push({meta:n.s,g:n.g});return conSolucion(r,n);}
+      r.expandidos++;r.orden.push(n.s);
+      for(const [,s2,cost] of p.sucesores(n.s)){r.generados++;const h=nodo(s2,n,n.g+cost,n.prof+1);const v=alc.get(s2);
+        if(!v||h.g<v.g){alc.set(s2,h);fr.push([f(h),cnt++,h]);}}
+      r.maxFrontera=Math.max(r.maxFrontera,fr.length);r.memoria=Math.max(r.memoria,alc.size);
+      if(o.traza)r.traza.push({s:n.s,g:n.g,frontera:fr.a.filter(e=>alc.get(e[2].s)===e[2]).map(e=>[e[2].s,e[2].g,e[0]]),alcanzados:new Map([...alc].map(([k,v])=>[k,v.g]))});
+      if(o.max&&r.expandidos>=o.max){r.notas.cortado=true;return r;}}
+    return r;}
+  const costoUniforme=(p,o)=>primeroElMejor(p,n=>n.g,'costo uniforme',o);
+  const voraz=(p,o)=>primeroElMejor(p,n=>p.h(n.s),'voraz',o);
+  const aEstrella=(p,o={})=>{const w=o.peso===undefined?1:o.peso;return primeroElMejor(p,n=>n.g+w*p.h(n.s),w===1?'A*':'A* (peso '+nf(w,1)+')',o);};
+
+  function anchura(p,o={}){const r=resultado('anchura');const raiz=nodo(p.inicial,null,0,0);if(p.esMeta(raiz.s))return conSolucion(r,raiz);
+    const fr=[raiz];let cab=0;const alc=new Set([p.inicial]);
+    while(cab<fr.length){const n=fr[cab++];r.expandidos++;r.orden.push(n.s);
+      for(const [,s2,cost] of p.sucesores(n.s)){r.generados++;const h=nodo(s2,n,n.g+cost,n.prof+1);
+        if(p.esMeta(s2)){if(o.traza)r.traza.push({s:n.s,g:n.g,frontera:fr.slice(cab).map(m=>[m.s,m.g,m.prof]),meta:s2});return conSolucion(r,h);}
+        if(!alc.has(s2)){alc.add(s2);fr.push(h);}}
+      r.maxFrontera=Math.max(r.maxFrontera,fr.length-cab);r.memoria=Math.max(r.memoria,alc.size);
+      if(o.traza)r.traza.push({s:n.s,g:n.g,frontera:fr.slice(cab).map(m=>[m.s,m.g,m.prof])});
+      if(o.max&&r.expandidos>=o.max){r.notas.cortado=true;return r;}}
+    return r;}
+
+  function profundidad(p,o={}){const r=resultado('profundidad');const fr=[nodo(p.inicial,null,0,0)];const exp=new Set();
+    while(fr.length){const n=fr.pop();if(exp.has(n.s))continue;
+      if(p.esMeta(n.s)){if(o.traza)r.traza.push({meta:n.s,g:n.g});return conSolucion(r,n);}
+      exp.add(n.s);r.expandidos++;r.orden.push(n.s);
+      const hijos=p.sucesores(n.s).filter(([,s2])=>!exp.has(s2)).map(([,s2,cost])=>nodo(s2,n,n.g+cost,n.prof+1));
+      r.generados+=hijos.length;for(let i=hijos.length-1;i>=0;i--)fr.push(hijos[i]);
+      r.maxFrontera=Math.max(r.maxFrontera,fr.length);r.memoria=Math.max(r.memoria,fr.length+exp.size);
+      if(o.traza)r.traza.push({s:n.s,g:n.g,frontera:fr.filter(m=>!exp.has(m.s)).map(m=>[m.s,m.g,m.prof]).reverse()});
+      if(o.max&&r.expandidos>=o.max){r.notas.cortado=true;return r;}}
+    return r;}
+
+  /* Profundidad limitada en árbol (sin explorados, evita ciclos en el camino). Devuelve [r, seCorto]. */
+  function profundidadLimitada(p,limite,r,o={}){r=r||resultado('profundidad limitada ('+limite+')');const fr=[nodo(p.inicial,null,0,0)];let corto=false;
+    while(fr.length){const n=fr.pop();if(p.esMeta(n.s)){conSolucion(r,n);return [r,false];}
+      if(n.prof>=limite){corto=true;continue;}
+      r.expandidos++;if(o.orden!==false)r.orden.push(n.s);
+      const hijos=p.sucesores(n.s).filter(([,s2])=>!enCamino(n,s2)).map(([,s2,cost])=>nodo(s2,n,n.g+cost,n.prof+1));
+      r.generados+=hijos.length;for(let i=hijos.length-1;i>=0;i--)fr.push(hijos[i]);
+      r.maxFrontera=Math.max(r.maxFrontera,fr.length);r.memoria=Math.max(r.memoria,fr.length);
+      if(o.max&&r.expandidos>=o.max){r.notas.cortado=true;return [r,false];}}
+    return [r,corto];}
+  function profundizacionIterativa(p,o={}){let r=resultado('profundización iterativa');const tope=o.limiteMaximo||200;
+    for(let lim=0;lim<=tope;lim++){r.orden=[];let corto;[r,corto]=profundidadLimitada(p,lim,r,{max:o.max,orden:o.orden});r.notas.limite=lim;
+      if(r.exito||!corto||r.notas.cortado)return r;}
+    return r;}
+
+  function bidireccional(p,o={}){const r=resultado('bidireccional');let cnt=0;const ini=nodo(p.inicial,null,0,0),fin=nodo(p.meta,null,0,0);
+    if(p.esMeta(ini.s))return conSolucion(r,ini);
+    const L={ida:{fr:Monticulo(),alc:new Map([[ini.s,ini]])},vuelta:{fr:Monticulo(),alc:new Map([[fin.s,fin]])}};
+    L.ida.fr.push([0,cnt++,ini]);L.vuelta.fr.push([0,cnt++,fin]);let mejor=null;
+    const limpiar=l=>{while(l.fr.length&&l.alc.get(l.fr.peek()[2].s)!==l.fr.peek()[2])l.fr.pop();};
+    for(;;){limpiar(L.ida);limpiar(L.vuelta);const fi=L.ida.fr,fv=L.vuelta.fr;if(!fi.length||!fv.length)break;
+      if(mejor&&fi.peek()[0]+fv.peek()[0]>=mejor[0])break;
+      const nom=fi.peek()[0]<=fv.peek()[0]?'ida':'vuelta',lado=L[nom],otro=L[nom==='ida'?'vuelta':'ida'];
+      const [,,n]=lado.fr.pop();r.expandidos++;r.orden.push(n.s);(r.lados=r.lados||[]).push(nom);
+      for(const [,s2,cost] of p.sucesores(n.s)){r.generados++;const h=nodo(s2,n,n.g+cost,n.prof+1);const v=lado.alc.get(s2);
+        if(!v||h.g<v.g){lado.alc.set(s2,h);lado.fr.push([h.g,cnt++,h]);
+          if(otro.alc.has(s2)){const tot=h.g+otro.alc.get(s2).g;if(!mejor||tot<mejor[0])mejor=nom==='ida'?[tot,h,otro.alc.get(s2)]:[tot,otro.alc.get(s2),h];}}}
+      r.maxFrontera=Math.max(r.maxFrontera,fi.length+fv.length);r.memoria=Math.max(r.memoria,L.ida.alc.size+L.vuelta.alc.size);
+      if(o.max&&r.expandidos>=o.max){r.notas.cortado=true;return r;}}
+    if(!mejor)return r;const est=[];for(let m=mejor[1];m;m=m.padre)est.push(m.s);est.reverse();for(let m=mejor[2].padre;m;m=m.padre)est.push(m.s);
+    r.exito=true;r.camino=est;r.costo=mejor[0];return r;}
+
+  /* ---------- Dibujo ---------- */
+  function color(raiz,n){return getComputedStyle(raiz).getPropertyValue(n).trim();}
+  function rgb(c){if(!c)return [128,128,128];if(c[0]==='#'){if(c.length===4)c='#'+c[1]+c[1]+c[2]+c[2]+c[3]+c[3];return [1,3,5].map(i=>parseInt(c.substr(i,2),16));}
+    const m=c.match(/[\d.]+/g);return m?m.slice(0,3).map(Number):[128,128,128];}
+  function mezcla(a,b,t){const A=rgb(a),B=rgb(b);return 'rgb('+A.map((x,i)=>Math.round(x+(B[i]-x)*t)).join(',')+')';}
+  function lienzo(cv,prop){const w=Math.max(160,cv.clientWidth||cv.parentNode.clientWidth||300),h=Math.round(w*prop),k=window.devicePixelRatio||1;
+    cv.style.height=h+'px';cv.width=Math.round(w*k);cv.height=Math.round(h*k);const g=cv.getContext('2d');g.setTransform(k,0,0,k,0,0);return {g,w,h};}
+  /* Dibuja la ciudad. o: {raiz, ruta:[estados], ruta2:[estados] (otra ruta, punteada), explorados:[estados en orden],
+     frontera:[estados], actual, etiquetas:{s:texto}, costos:true (número en cada calle), resaltarCalle:[a,b],
+     prop (alto/ancho, 1 por defecto), apagarCostos}. Devuelve {cruce(px,py)->s o -1, calle(px,py)->[a,b] o null, paso, m}. */
+  function dibujar(cv,c,o={}){const raiz=o.raiz||cv,C=n=>color(raiz,n);const {g,w,h}=lienzo(cv,o.prop||1);
+    const m=Math.max(14,Math.min(26,w*.045)),ma=o.ejes===false?0:14,paso=Math.min((w-2*m-ma)/(c.W-1),(h-2*m-ma)/(c.H-1)),x0=ma+(w-ma-paso*(c.W-1))/2,y0=ma+(h-ma-paso*(c.H-1))/2;
+    const X=s=>x0+(s%c.W)*paso,Y=s=>y0+Math.floor(s/c.W)*paso;
+    const card=C('--card'),ink=C('--ink'),muted=C('--muted'),line=C('--line'),warm=C('--warm');
+    const colCosto={1:C('--good'),2:C('--c-fis'),3:C('--c-apl')};
+    g.clearRect(0,0,w,h);g.fillStyle=card;g.fillRect(0,0,w,h);
+    const R=Math.max(3,Math.min(9,paso*.17)),f=Math.max(9,Math.min(13,paso*.3));
+    g.lineCap='round';
+    for(const k of c.calles){const xa=X(k.a),ya=Y(k.a),xb=X(k.b),yb=Y(k.b);
+      if(k.cerrada){g.strokeStyle=mezcla(card,muted,.5);g.lineWidth=1.2;g.setLineDash([3,3]);g.beginPath();g.moveTo(xa,ya);g.lineTo(xb,yb);g.stroke();g.setLineDash([]);
+        const mx=(xa+xb)/2,my=(ya+yb)/2,d=Math.max(3.5,paso*.13);g.strokeStyle=warm;g.lineWidth=2.2;g.beginPath();g.moveTo(mx-d,my-d);g.lineTo(mx+d,my+d);g.moveTo(mx+d,my-d);g.lineTo(mx-d,my+d);g.stroke();continue;}
+      g.strokeStyle=o.apagarCostos?mezcla(card,muted,.45):mezcla(card,colCosto[k.costo]||muted,.75);g.lineWidth=o.apagarCostos?1.6:1+k.costo*.9;g.beginPath();g.moveTo(xa,ya);g.lineTo(xb,yb);g.stroke();
+      if(o.costos&&paso>30){g.fillStyle=muted;g.font='600 '+Math.round(f*.8)+'px '+C('--f-mono');g.textAlign='center';g.textBaseline='middle';
+        const mx=(xa+xb)/2,my=(ya+yb)/2;g.fillStyle=card;g.fillRect(mx-f*.35,my-f*.45,f*.7,f*.9);g.fillStyle=muted;g.fillText(String(k.costo),mx,my+.5);}}
+    if(o.resaltarCalle){const [a,b]=o.resaltarCalle;g.strokeStyle=C('--c-tra');g.lineWidth=5;g.globalAlpha=.6;g.beginPath();g.moveTo(X(a),Y(a));g.lineTo(X(b),Y(b));g.stroke();g.globalAlpha=1;}
+    const traza=(ruta,col,anch,punt)=>{if(!ruta||ruta.length<2)return;g.strokeStyle=col;g.lineWidth=anch;g.lineJoin='round';g.setLineDash(punt?[7,5]:[]);g.beginPath();ruta.forEach((s,i)=>i?g.lineTo(X(s),Y(s)):g.moveTo(X(s),Y(s)));g.stroke();g.setLineDash([]);};
+    traza(o.ruta2,C(o.color2||'--c-tra'),Math.max(3,paso*.1),true);
+    traza(o.ruta,C(o.colorRuta||'--accent'),Math.max(3.5,paso*.12),false);
+    const exp=new Map();(o.explorados||[]).forEach((s,i)=>exp.set(s,i));const fr=new Set(o.frontera||[]);
+    const nExp=Math.max(1,(o.explorados||[]).length);
+    for(let s=0;s<c.n;s++){const x=X(s),y=Y(s);let r=R*.55,fill=mezcla(card,muted,.55),st=null;
+      if(exp.has(s)){r=R;fill=mezcla(card,C('--c-tra'),.35+.5*(o.gradiente===false?1:(exp.get(s)+1)/nExp));st=C('--c-tra');}
+      if(fr.has(s)){r=R;fill=card;st=C('--c-fis');}
+      g.fillStyle=fill;g.beginPath();g.arc(x,y,r,0,7);g.fill();if(st){g.strokeStyle=st;g.lineWidth=fr.has(s)?2.4:1.2;g.stroke();}}
+    /* Puntos con nombre */
+    const marca=(s,txt,col,cuadrado)=>{const x=X(s),y=Y(s),r=Math.max(7,Math.min(12,paso*.27));g.fillStyle=col;g.strokeStyle=card;g.lineWidth=2;
+      g.beginPath();if(cuadrado)g.rect(x-r,y-r,2*r,2*r);else g.arc(x,y,r,0,7);g.fill();g.stroke();
+      g.fillStyle=card;g.font='700 '+Math.round(r*1.15)+'px '+C('--f-display');g.textAlign='center';g.textBaseline='middle';g.fillText(txt,x,y+.5);};
+    {const x=X(c.deposito),y=Y(c.deposito),r=Math.max(8,Math.min(13,paso*.3));g.fillStyle=C('--d-casa');g.strokeStyle=card;g.lineWidth=2;g.beginPath();g.moveTo(x,y-r);g.lineTo(x+r,y-r*.1);g.lineTo(x+r*.8,y+r*.85);g.lineTo(x-r*.8,y+r*.85);g.lineTo(x-r,y-r*.1);g.closePath();g.fill();g.stroke();g.fillStyle=card;g.fillRect(x-r*.22,y+r*.25,r*.44,r*.6);}if(c.recarga>=0)marca(c.recarga,'R',C('--good'),true);
+    for(const k in c.entregas)marca(c.entregas[k],k,C('--c-red'),false);
+    if(o.actual!==undefined&&o.actual>=0){const x=X(o.actual),y=Y(o.actual),r=Math.max(9,Math.min(15,paso*.34));g.strokeStyle=C('--warm');g.lineWidth=3;g.beginPath();g.arc(x,y,r,0,7);g.stroke();}
+    if(o.etiquetas&&paso>27){g.font='600 '+Math.max(8,Math.round(f*.78))+'px '+C('--f-mono');g.textAlign='left';g.textBaseline='top';
+      for(const s in o.etiquetas){const x=X(+s)+R*.7,y=Y(+s)+R*.5,t=o.etiquetas[s];const tw=g.measureText(t).width;g.fillStyle=mezcla(card,card,0);g.globalAlpha=.85;g.fillRect(x-1,y-1,tw+2,f*.8+2);g.globalAlpha=1;g.fillStyle=ink;g.fillText(t,x,y);}}
+    if(o.ejes!==false&&paso>22){g.fillStyle=muted;g.font='500 '+Math.round(f*.8)+'px '+C('--f-mono');g.textAlign='center';g.textBaseline='bottom';
+      const mk=Math.max(7,Math.min(12,paso*.27));for(let x=0;x<c.W;x++)g.fillText(String(x),x0+x*paso,y0-mk-2);g.textAlign='right';g.textBaseline='middle';for(let y=0;y<c.H;y++)g.fillText(String(y),x0-mk-3,y0+y*paso);}
+    return {paso,x0,y0,X,Y,
+      cruce(px,py){const x=Math.round((px-x0)/paso),y=Math.round((py-y0)/paso);if(x<0||y<0||x>=c.W||y>=c.H)return -1;
+        const s=y*c.W+x;return Math.hypot(px-X(s),py-Y(s))<=paso*.4?s:-1;},
+      calle(px,py){const fx=(px-x0)/paso,fy=(py-y0)/paso,x=Math.floor(fx),y=Math.floor(fy),dx=fx-x,dy=fy-y;
+        let a=-1,b=-1;const tol=.22;
+        if(Math.abs(dy)<tol||Math.abs(dy-1)<tol){const yy=Math.abs(dy)<tol?y:y+1;if(x>=0&&x<c.W-1&&yy>=0&&yy<c.H&&dx>.2&&dx<.8){a=yy*c.W+x;b=a+1;}}
+        if(a<0&&(Math.abs(dx)<tol||Math.abs(dx-1)<tol)){const xx=Math.abs(dx)<tol?x:x+1;if(y>=0&&y<c.H-1&&xx>=0&&xx<c.W&&dy>.2&&dy<.8){a=y*c.W+xx;b=a+c.W;}}
+        return a>=0&&c.calle(a,b)?[a,b]:null;}};}
+  function tema(raiz,fn){let t;const re=()=>{clearTimeout(t);t=setTimeout(fn,60);};
+    if(window.ResizeObserver)new ResizeObserver(re).observe(raiz);
+    new MutationObserver(re).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme','class']});
+    if(window.matchMedia)matchMedia('(prefers-color-scheme: dark)').addEventListener('change',re);}
+  const quieto=()=>!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+  return {DATOS,DIRS,nf,ciudad,ampliada,costoPorZona,problemaRuta,Monticulo,primeroElMejor,costoUniforme,voraz,aEstrella,anchura,profundidad,
+    profundidadLimitada,profundizacionIterativa,bidireccional,color,rgb,mezcla,lienzo,dibujar,tema,quieto};
+})();
+
+  const M=MundoIA,nf=M.nf,$=s=>raiz.querySelector(s),c=M.ciudad();
+  let r0=c.deposito,modo='todo';
+  /* Cuenta nodos por nivel con programación dinámica: estado (cruce, cruce previo) para «sin volver atrás». */
+  function contar(D){const niveles=[1],distintos=[1],primera=new Map([[r0,0]]);
+    if(modo==='grafo'){let fr=[r0];for(let d=1;d<=D;d++){const nx=[];for(const s of fr)for(const [,s2] of c.sucesores(s))if(!primera.has(s2)){primera.set(s2,d);nx.push(s2);}
+        niveles.push(nx.length);distintos.push(primera.size);fr=nx;}
+      return {niveles,distintos,primera};}
+    let nivel=new Map([[r0+'|-1',1]]);
+    for(let d=1;d<=D;d++){const nx=new Map();let tot=0;
+      for(const [k,n] of nivel){const [s,prev]=k.split('|').map(Number);
+        for(const [,s2] of c.sucesores(s)){if(modo==='atras'&&s2===prev)continue;const kk=s2+'|'+s;nx.set(kk,(nx.get(kk)||0)+n);tot+=n;if(!primera.has(s2))primera.set(s2,d);}}
+      nivel=nx;niveles.push(tot);distintos.push(primera.size);}
+    return {niveles,distintos,primera};}
+  function grafico(cv,res){const {g,w,h}=M.lienzo(cv,.62),C=n=>M.color(raiz,n);g.fillStyle=C('--card');g.fillRect(0,0,w,h);
+    const iz=40,ab=24,ar=10,W=w-iz-8,H=h-ab-ar,n=res.niveles.length,maxL=Math.max(2,Math.ceil(Math.log10(Math.max(...res.niveles,100))));
+    const Y=v=>ar+H-(v<=0?0:Math.log10(v)/maxL)*H;
+    g.strokeStyle=C('--grid');g.fillStyle=C('--muted');g.font='10px '+C('--f-mono');g.textAlign='right';g.textBaseline='middle';
+    for(let k=0;k<=maxL;k+=maxL>8?2:1){const y=Y(10**k);g.beginPath();g.moveTo(iz,y);g.lineTo(iz+W,y);g.stroke();g.fillText(k===0?'1':k<4?String(10**k):'10'+String(k).split('').map(d=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[+d]).join(''),iz-4,y);}
+    const bw=W/n;for(let d=0;d<n;d++){const x=iz+d*bw;g.fillStyle=C('--c-fis');const y=Y(Math.max(1,res.niveles[d]));g.fillRect(x+bw*.12,y,bw*.38,ar+H-y);
+      g.fillStyle=C('--c-tra');const y2=Y(res.distintos[d]);g.fillRect(x+bw*.5,y2,bw*.38,ar+H-y2);}
+    g.fillStyle=C('--muted');g.textAlign='center';g.textBaseline='top';for(let d=0;d<n;d+=n>12?3:1)g.fillText(String(d),iz+(d+.5)*bw,ar+H+5);
+    g.textAlign='right';g.fillText('profundidad',iz+W,ar+H+14);}
+  function pintar(){const D=+$('#i2l2-d').value;$('#i2l2-od').textContent=D;
+    const res=contar(D);const orden=[...res.primera.entries()].sort((a,b)=>b[1]-a[1]).map(e=>e[0]);
+    const et={};if(D<=4)for(const [s,d] of res.primera)if(s!==r0)et[s]=String(d);
+    M.dibujar($('#i2l2-c'),c,{raiz,explorados:orden.filter(s=>s!==r0),actual:r0,etiquetas:et,apagarCostos:true,prop:1});
+    grafico($('#i2l2-g'),res);
+    const tot=res.niveles.reduce((a,b)=>a+b,0),dist=res.primera.size,ult=res.niveles[D];
+    const b=D>0&&res.niveles[D-1]>0?ult/res.niveles[D-1]:0;
+    let t='<span class="big">Raíz '+c.nombre(r0)+', profundidad '+D+': '+nf(tot)+' nodos en el árbol, '+nf(dist)+' cruces distintos.</span>';
+    t+='<span>Nodos en el último nivel: '+nf(ult)+(D>1&&modo!=='grafo'?' (cada nivel tiene unas '+nf(b,2)+' veces los nodos del anterior: ese es el factor de ramificación efectivo).':'.')+'</span>';
+    if(modo==='todo')t+='<span>El árbol completo cuenta cada camino, aunque vaya y vuelva por la misma calle. Por eso, con 100 cruces, puede tener miles de millones de nodos.</span>';
+    if(modo==='atras')t+='<span>Prohibir deshacer el último paso es casi gratis (solo mira al padre) y baja el factor de ramificación efectivo de unos 3,5 a unos 2,7. Pero el árbol sigue creciendo de forma exponencial: todavía da vueltas a las manzanas.</span>';
+    if(modo==='grafo')t+='<span class="ok">Sin repetir cruces, cada cruce aparece una sola vez: el árbol nunca pasa de 100 nodos. A cambio hay que recordar todos los cruces ya vistos. Es la búsqueda en grafo del capítulo 3.</span>';
+    if(dist===100&&modo!=='grafo')t+='<span>Ya alcanzó los 100 cruces de la ciudad: todo nodo nuevo es una manera más de llegar a un cruce conocido.</span>';
+    $('#i2l2-out').innerHTML=t;}
+  $('#i2l2-d').addEventListener('input',pintar);
+  $('#i2l2-modo').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;modo=b.dataset.m;$('#i2l2-modo').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));pintar();});
+  $('#i2l2-c').addEventListener('click',e=>{const cv=e.currentTarget,rc=cv.getBoundingClientRect();const d=M.dibujar(cv,c,{raiz,prop:1});const s=d.cruce(e.clientX-rc.left,e.clientY-rc.top);if(s>=0)r0=s;pintar();});
+  M.tema(raiz,pintar);pintar();
+})();
+</script>
+</body>
+</html>

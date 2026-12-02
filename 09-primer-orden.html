@@ -1,0 +1,571 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Primer orden · Inteligencia artificial clásica · Inteligencia artificial clásica</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Agentes racionales, búsqueda informada y adversaria, restricciones, lógica, razonamiento con incertidumbre, planificación y sistemas expertos: las ideas de la IA simbólica, con laboratorios donde ves a los algoritmos pensar paso a paso.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous" referrerpolicy="no-referrer">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="primer-orden">
+<header class="topbar"><a class="brand" href="index.html">Inteligencia artificial <b>clásica</b></a><span class="eyebrow">Curso visual e interactivo · Datos e inteligencia artificial</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 09 DE 14</span><h1>Lógica de primer orden para representar conocimiento</h1><p class="lede">Con lógica proposicional, Inés Calderón tenía que escribir una regla por cada calle de la ciudad. Con lógica de primer orden escribe una sola, que habla de todas las calles a la vez. Este capítulo elige el vocabulario de la ciudad de R-1, muestra cómo se unifican y se encadenan reglas con variables y termina en lo que la lógica no sabe decir: el tiempo, las excepciones y el sentido común.</p></header>
+<section><h2>Por qué no alcanza la lógica proposicional: objetos y relaciones</h2><div class="prose"><p>En el capítulo anterior, R-1 aprendió a deducir qué calles eran seguras con una base de conocimiento proposicional. Funcionaba, pero Inés Calderón, la ingeniera de Reparto Ejemplo que lo programa, terminó con un archivo enorme. La ciudad tiene 100 cruces y 180 calles, y cada símbolo proposicional nombra un hecho entero: <code>Cerrada_2_0_3_0</code> dice que la calle entre los cruces (2, 0) y (3, 0) está cerrada, y no tiene partes. Para decir «si una calle está cerrada, R-1 no puede pasar por ella» hacía falta escribir 180 reglas casi idénticas, una por calle, y otras 180 para el sentido contrario.</p></div><div class="analogia"><b>Imagínalo así</b><p>Imagina un reglamento de tránsito escrito sin la palabra «vehículo». En lugar de «ningún vehículo puede estacionar en la esquina», diría «el auto de placa AB-123 no puede estacionar en la esquina», «el auto de placa AB-124 no puede…», y así con todos los autos del país. Cada auto nuevo obligaría a reescribir el reglamento. La lógica de primer orden agrega lo que falta: palabras para hablar de «cualquier auto» y de cómo se relacionan los autos con las esquinas.</p></div><div class="prose"><p>La <b>lógica de primer orden</b> (<i>first-order logic</i>, también llamada lógica de predicados) supone que el mundo está hecho de <b>objetos</b> (los cruces, las calles, los paquetes, R-1) que tienen <b>relaciones</b> entre ellos. Su vocabulario tiene cuatro piezas:</p><ul><li><b>Constantes</b> (<i>constants</i>), que nombran objetos: <code>r1</code>, <code>deposito</code>, <code>p3</code>.</li><li><b>Predicados</b> (<i>predicates</i>), que dicen si una relación vale entre objetos: <code>cerrada(X, Y)</code>, <code>entrega(a, c(3, 1))</code>. El número de argumentos es su <b>aridad</b> (<i>arity</i>): <code>cerrada/2</code> tiene dos.</li><li><b>Funciones</b> (<i>functions</i>), que construyen un objeto a partir de otros: <code>c(3, 1)</code> es el cruce de la columna 3 y la fila 1, y <code>hora(10, 30)</code> es una hora.</li><li><b>Variables</b> (<i>variables</i>) y <b>cuantificadores</b> (<i>quantifiers</i>): ∀ («para todo») y ∃ («existe»). En el estilo de Prolog que usa este capítulo, las variables empiezan con mayúscula y todo lo demás con minúscula.</li></ul><p>Con eso, las 360 reglas de Inés se vuelven una:</p><div class="math-display">\forall x\, \forall y\; \big(\mathit{calle}(x, y) \land \lnot \mathit{cerrada}(x, y) \rightarrow \mathit{abierta}(x, y)\big)</div><p>La sintaxis completa, la semántica con modelos y las demostraciones de corrección y completitud están en el curso <a href="https://aaramirez.github.io/logica-simbolica/temario.html" target="_blank" rel="noopener">Lógica simbólica</a>. Aquí importa otra cosa: cómo se usa esta lógica para escribir lo que sabe un agente y cómo deduce con eso una máquina.</p></div><figure class="fig fig-comparacion" id="09-diagrama-1"><div class="lienzo"><svg viewBox="0 0 740 340" style="min-width:600px" role="img" aria-label="Comparación: a la izquierda, la versión proposicional con un símbolo por hecho y 360 reglas para la ciudad de 10 por 10; a la derecha, la versión de primer orden con un predicado cerrada de dos argumentos y una sola regla con variables; abajo, al pasar a una ciudad de 20 por 20, la proposicional sube a 1.520 reglas y la de primer orden sigue con una">
+<text x="20" y="26" class="t t-xs t-b t-m">EL MISMO CONOCIMIENTO EN DOS LÓGICAS</text>
+<rect x="20" y="42" width="340" height="216" rx="10" class="c-fis"/>
+<text x="36" y="66" class="t t-b k-fis">Lógica proposicional</text>
+<text x="36" y="86" class="t t-s t-m">un símbolo por hecho, sin partes</text>
+<text x="36" y="112" class="t t-s t-mono">Cerrada_2_0_3_0</text>
+<text x="36" y="130" class="t t-s t-mono">Cerrada_2_1_3_1</text>
+<text x="36" y="148" class="t t-s t-mono">…</text>
+<text x="36" y="174" class="t t-s t-mono">Calle_0_0_1_0 ∧ ¬Cerrada_0_0_1_0</text>
+<text x="56" y="192" class="t t-s t-mono">→ Abierta_0_0_1_0</text>
+<text x="36" y="210" class="t t-s t-mono">Calle_0_0_0_1 ∧ ¬Cerrada_0_0_0_1</text>
+<text x="56" y="228" class="t t-s t-mono">→ Abierta_0_0_0_1   … y 358 más</text>
+<rect x="380" y="42" width="340" height="216" rx="10" class="c-red"/>
+<text x="396" y="66" class="t t-b k-red">Lógica de primer orden</text>
+<text x="396" y="86" class="t t-s t-m">objetos, relaciones y variables</text>
+<text x="396" y="112" class="t t-s t-mono">cerrada(c(2,0), c(3,0)).</text>
+<text x="396" y="130" class="t t-s t-mono">cerrada(c(2,1), c(3,1)).</text>
+<text x="396" y="148" class="t t-s t-mono">…</text>
+<text x="396" y="174" class="t t-s t-mono">∀x ∀y  calle(x, y) ∧ ¬cerrada(x, y)</text>
+<text x="436" y="192" class="t t-s t-mono">→ abierta(x, y)</text>
+<text x="396" y="222" class="t t-s k-red t-b">una regla para todas las calles,</text>
+<text x="396" y="238" class="t t-s k-red t-b">incluso las que todavía no existen</text>
+<rect x="20" y="272" width="700" height="56" rx="10" class="caja"/>
+<text x="36" y="294" class="t t-xs t-b t-m">REGLAS NECESARIAS</text>
+<text x="36" y="316" class="t t-s">Proposicional: <tspan class="k-fis t-b">360</tspan> con 10 × 10 (180 calles) y <tspan class="k-fis t-b">1.520</tspan> con 20 × 20 (760 calles)</text>
+<text x="470" y="316" class="t t-s">Primer orden: <tspan class="k-red t-b">1</tspan> en las dos ciudades</text>
+</svg></div><figcaption><b>El mismo conocimiento en dos lógicas.</b> A la izquierda, la versión proposicional: un símbolo por hecho (<code>Cerrada_2_0_3_0</code>, <code>Cerrada_2_1_3_1</code>…) y una regla por calle, 360 en total para la ciudad de 10 × 10. A la derecha, la versión de primer orden: los mismos hechos como un predicado con argumentos y una sola regla con variables. La fila de abajo cuenta cuánto crece cada una cuando la ciudad pasa a 20 × 20.</figcaption></figure><div class="prose"><p>La diferencia no es solo de tamaño. Una regla con variables vale para objetos que todavía no existen: si mañana Reparto Ejemplo agrega un barrio, la regla de las calles abiertas sigue sirviendo sin cambiar una letra. Y una base de primer orden se puede <b>preguntar</b> con variables: «¿qué cruces alcanza R-1?» no es una pregunta de sí o no, sino una pregunta cuya respuesta es una lista de objetos.</p></div></section>
+<section><h2>Ingeniería del conocimiento: elegir el vocabulario de un dominio</h2><div class="prose"><p>Antes de escribir reglas hay que decidir de qué se va a hablar. A ese trabajo se le llama <b>ingeniería del conocimiento</b> (<i>knowledge engineering</i>): investigar un dominio, elegir qué objetos y relaciones importan y escribir con ellos lo que se sabe. Quien lo hace es un <b>ingeniero del conocimiento</b> (<i>knowledge engineer</i>), que casi nunca es el experto del dominio: Inés no sabe de reparto tanto como los despachadores de Reparto Ejemplo, pero sabe escribir lo que ellos saben.</p></div><figure class="fig fig-flujo" id="09-diagrama-2"><div class="lienzo"><svg viewBox="0 0 740 300" style="min-width:620px" role="img" aria-label="El proceso de la ingeniería del conocimiento en siete pasos: identificar las preguntas, reunir el conocimiento con los expertos, elegir el vocabulario, escribir el conocimiento general, escribir el caso concreto, preguntar y depurar; una flecha vuelve de depurar a elegir el vocabulario">
+<defs><marker id="c9d2-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl-muted"/></marker><marker id="c9d2-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-apl)"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b t-m">INGENIERÍA DEL CONOCIMIENTO: DEL DOMINIO A UNA BASE QUE RESPONDE</text>
+<rect x="20" y="48" width="160" height="80" rx="10" class="c-fis"/><text x="32" y="72" class="t t-b k-fis">① Preguntas</text><text x="32" y="92" class="t t-s">¿qué debe responder?</text><text x="32" y="108" class="t t-s t-m">«¿qué entregas</text><text x="32" y="122" class="t t-s t-m">son posibles hoy?»</text>
+<rect x="200" y="48" width="160" height="80" rx="10" class="c-fis"/><text x="212" y="72" class="t t-b k-fis">② Reunir</text><text x="212" y="92" class="t t-s">entrevistar a quienes</text><text x="212" y="108" class="t t-s">saben: despacho,</text><text x="212" y="122" class="t t-s">tránsito, choferes</text>
+<rect x="380" y="48" width="160" height="80" rx="10" class="c-red"/><text x="392" y="72" class="t t-b k-red">③ Vocabulario</text><text x="392" y="92" class="t t-s">predicados, funciones</text><text x="392" y="108" class="t t-s">y constantes:</text><text x="392" y="122" class="t t-s t-mono">calle/2, c/2, r1</text>
+<rect x="560" y="48" width="160" height="80" rx="10" class="c-tra"/><text x="572" y="72" class="t t-b k-tra">④ Reglas</text><text x="572" y="92" class="t t-s">lo que vale siempre:</text><text x="572" y="108" class="t t-s t-mono">abierta(X,Y) :-</text><text x="586" y="122" class="t t-s t-mono">calle(X,Y), …</text>
+<rect x="560" y="176" width="160" height="80" rx="10" class="c-tra"/><text x="572" y="200" class="t t-b k-tra">⑤ Caso de hoy</text><text x="572" y="220" class="t t-s">los hechos del día:</text><text x="572" y="236" class="t t-s t-mono">cerrada(c(2,1),</text><text x="628" y="250" class="t t-s t-mono">c(3,1)).</text>
+<rect x="380" y="176" width="160" height="80" rx="10" class="c-enl"/><text x="392" y="200" class="t t-b k-enl">⑥ Preguntar</text><text x="392" y="220" class="t t-s">al motor de</text><text x="392" y="236" class="t t-s">inferencia:</text><text x="392" y="250" class="t t-s t-mono">alcanzable(X)?</text>
+<rect x="200" y="176" width="160" height="80" rx="10" class="c-apl"/><text x="212" y="200" class="t t-b k-apl">⑦ Depurar</text><text x="212" y="220" class="t t-s">¿falta un hecho,</text><text x="212" y="236" class="t t-s">sobra una regla o</text><text x="212" y="250" class="t t-s">el vocabulario es malo?</text>
+<path d="M180 88H198" class="ln" marker-end="url(#c9d2-m)"/><path d="M360 88H378" class="ln" marker-end="url(#c9d2-m)"/><path d="M540 88H558" class="ln" marker-end="url(#c9d2-m)"/>
+<path d="M640 128V174" class="ln" marker-end="url(#c9d2-m)"/><path d="M560 216H542" class="ln" marker-end="url(#c9d2-m)"/><path d="M380 216H362" class="ln" marker-end="url(#c9d2-m)"/>
+<path d="M280 176V152H440V130" class="ln s-apl" style="stroke-width:2" marker-end="url(#c9d2-w)"/>
+<text x="290" y="146" class="t t-s k-apl t-b">la vuelta más frecuente</text>
+<text x="20" y="284" class="t t-s t-m">Casi todos los errores de una base son de vocabulario (③), no de reglas (④).</text>
+</svg></div><figcaption><b>El proceso de la ingeniería del conocimiento.</b> Siete pasos en un ciclo: identificar las preguntas que la base debe responder, reunir el conocimiento con los expertos, elegir el vocabulario (predicados, funciones y constantes), escribir el conocimiento general (las reglas), escribir el caso concreto (los hechos de hoy), preguntar y depurar. La flecha de vuelta, de «depurar» a «elegir el vocabulario», es la que más se recorre: casi todos los errores son de vocabulario, no de reglas.</figcaption></figure><div class="prose"><p>Para la ciudad de R-1, Inés siguió esos pasos. Las preguntas que la base tenía que responder eran tres: qué cruces se pueden alcanzar, qué entregas son posibles hoy y cuáles son urgentes. De ahí salió este vocabulario, que usan el laboratorio y el código del curso:</p><div class="tbl"><table><thead><tr><th>Predicado</th><th>Significa</th><th>Ejemplo</th></tr></thead><tbody><tr><td><code>calle(X, Y)</code></td><td>hay una calle entre los cruces vecinos X e Y</td><td><code>calle(c(0, 0), c(1, 0))</code></td></tr><tr><td><code>cerrada(X, Y)</code></td><td>esa calle está cerrada hoy</td><td><code>cerrada(c(2, 1), c(3, 1))</code></td></tr><tr><td><code>costo(X, Y, N)</code></td><td>recorrerla toma N minutos</td><td><code>costo(c(4, 4), c(5, 4), 3)</code></td></tr><tr><td><code>deposito(X)</code>, <code>recarga(X)</code></td><td>dónde sale R-1 y dónde se recarga</td><td><code>deposito(c(0, 0))</code></td></tr><tr><td><code>entrega(L, X)</code></td><td>el punto de entrega L está en el cruce X</td><td><code>entrega(a, c(3, 1))</code></td></tr><tr><td><code>paquete(P, L, H)</code></td><td>el paquete P va a L antes de la hora H</td><td><code>paquete(p1, a, 9)</code></td></tr></tbody></table></div><p>Cada decisión de esa tabla tiene consecuencias. Inés escribió los cruces con una función, <code>c(3, 1)</code>, y no como constantes sueltas (<code>cruce31</code>), para que una regla pueda mirar las coordenadas: con <code>c(X, Y)</code> se puede escribir «el cruce de al lado» o «la distancia al depósito». Decidió que <code>calle</code> fuera <b>simétrica</b> escribiéndola en los dos sentidos, en lugar de agregar una regla <code>calle(Y, X) :- calle(X, Y)</code>. Y dejó la hora como un número entero, sin minutos, porque ninguna pregunta de hoy los necesita. Representar es elegir qué se deja fuera, la misma idea de abstraer del capítulo 2.</p><p>Dos errores aparecen siempre. El primero es mezclar niveles: escribir <code>rojo(semaforo3)</code> y <code>color(semaforo4, verde)</code> en la misma base, de modo que ninguna regla sirve para los dos. El segundo es confundir una <b>clase</b> (<i>class</i>) con un <b>individuo</b> (<i>individual</i>): «los paquetes urgentes van primero» habla de una categoría, y <code>p1</code> es un objeto de esa categoría. El capítulo siguiente trata esas categorías como ciudadanas de primera, con herencia.</p></div></section>
+<section><h2>Unificación y encadenamiento en primer orden</h2><div class="prose"><p>Las reglas con variables obligan a resolver un problema nuevo. En lógica proposicional, para usar la regla <code>A ∧ B → C</code> bastaba con ver si <code>A</code> y <code>B</code> estaban en la base. Ahora la regla dice <code>abierta(X, Y) :- calle(X, Y), \+ cerrada(X, Y)</code>, y la base tiene <code>calle(c(0, 0), c(1, 0))</code>. Para usarla hay que darse cuenta de que, si X vale <code>c(0, 0)</code> e Y vale <code>c(1, 0)</code>, la condición de la regla y el hecho dicen lo mismo.</p><h3>La unificación</h3><p>Una <b>sustitución</b> (<i>substitution</i>) es una lista de ligaduras de variables a términos, como <code>{X ↦ c(0, 0), Y ↦ c(1, 0)}</code>. <b>Unificar</b> (<i>unify</i>) dos expresiones es encontrar una sustitución que, aplicada a las dos, las vuelva idénticas. El algoritmo que la encuentra se llama <b>unificación</b> (<i>unification</i>) y lo publicó John Alan Robinson en 1965, como pieza central de su método de resolución.</p></div><div class="analogia"><b>Imagínalo así</b><p>Unificar es como completar dos formularios que deben quedar iguales. Uno dice «Entrega de: R-1, paquete: ___, a las ___:30» y el otro, «Entrega de: ___, paquete: p7, a las 10:___». Se puede llenar cada blanco con lo que dice el otro formulario en el mismo lugar, y al final los dos dicen «R-1, p7, 10:30». Si en el mismo lugar uno dijera «R-1» y el otro «Veloz», no habría forma de igualarlos.</p></div><div class="prose"><p>El algoritmo trabaja con una lista de pares pendientes, empezando por el par de las dos expresiones, y una sustitución vacía. Toma un par por vez y aplica la primera regla que corresponda:</p><ol class="steps"><li><span>Si los dos lados ya son iguales, se descarta el par.</span></li><li><span>Si un lado es una variable, se liga la variable al otro lado y se aplica esa ligadura a todo lo pendiente, salvo que la variable aparezca dentro del otro lado (abajo).</span></li><li><span>Si los dos son compuestos con el mismo nombre y la misma aridad, se reemplaza el par por los pares de sus argumentos, uno a uno.</span></li><li><span>En cualquier otro caso (dos constantes distintas, nombres distintos o aridades distintas), falla.</span></li></ol><p>Si la lista se vacía, la sustitución acumulada es el <b>unificador más general</b> (<i>most general unifier</i>, MGU): el que liga lo justo y nada más. Unificar <code>entrega(r1, P, hora(H, 30))</code> con <code>entrega(X, p7, hora(10, M))</code> da <code>{X ↦ r1, P ↦ p7, H ↦ 10, M ↦ 30}</code>. Hay otros unificadores (uno que además ligue alguna variable de más), pero todos se obtienen del más general, y por eso es el que conviene usar.</p><p>La excepción del paso 2 se llama <b>verificación de ocurrencia</b> (<i>occurs check</i>). Unificar <code>X</code> con <code>sig(X)</code> no tiene solución finita: ligar X a <code>sig(X)</code> daría <code>sig(sig(sig(…)))</code>, un término infinito. El algoritmo debe revisar si la variable aparece dentro del otro término y fallar. Esa revisión cuesta tiempo, y por eso Prolog la omite por defecto: con ella, unificar se puede hacer en tiempo lineal en el tamaño de los términos (Paterson y Wegman, 1978) o casi lineal (Martelli y Montanari, 1982); sin ella, es más rápido en la práctica, pero se arriesga a aceptar ligaduras circulares.</p></div><figure class="fig fig-flujo" id="09-diagrama-3"><div class="lienzo"><svg viewBox="0 0 740 470" style="min-width:600px" role="img" aria-label="Diagrama de flujo del algoritmo de unificación: se toma el primer par pendiente y se le aplica la sustitución; si son iguales se descarta; si uno es variable se hace la verificación de ocurrencia y, si pasa, se liga la variable; si tienen el mismo nombre y aridad se descompone en pares de argumentos; si no, falla. Mientras queden pares se repite; con la lista vacía, la sustitución es el unificador más general">
+<defs><marker id="c9d3-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl-muted"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b t-m">UNIFICACIÓN: UNA LISTA DE PARES PENDIENTES Y UNA SUSTITUCIÓN</text>
+<rect x="200" y="42" width="300" height="46" rx="10" class="caja"/><text x="350" y="62" class="t t-b" text-anchor="middle">Inicio: pares = [ e1 = e2 ]</text><text x="350" y="79" class="t t-s t-m" text-anchor="middle">sustitución θ = { }</text>
+<rect x="200" y="112" width="300" height="46" rx="10" class="c-red"/><text x="350" y="132" class="t t-b k-red" text-anchor="middle">¿Quedan pares?</text><text x="350" y="149" class="t t-s" text-anchor="middle">toma el primero, s = t, y aplícale θ</text>
+<rect x="540" y="112" width="180" height="46" rx="10" class="c-enl"/><text x="630" y="132" class="t t-b k-enl" text-anchor="middle">No: éxito</text><text x="630" y="149" class="t t-s" text-anchor="middle">θ: unificador más general</text>
+<rect x="200" y="184" width="300" height="40" rx="10" class="caja"/><text x="350" y="209" class="t t-s" text-anchor="middle">① ¿s y t ya son idénticos?</text>
+<rect x="540" y="184" width="180" height="40" rx="10" class="caja"/><text x="630" y="209" class="t t-s" text-anchor="middle">sí: se descarta el par</text>
+<rect x="200" y="248" width="300" height="40" rx="10" class="caja"/><text x="350" y="273" class="t t-s" text-anchor="middle">② ¿alguno es una variable X?</text>
+<rect x="540" y="234" width="180" height="66" rx="10" class="c-fis"/><text x="552" y="253" class="t t-s k-fis t-b">¿X aparece dentro del otro?</text><text x="552" y="271" class="t t-s">no: θ ← θ ∪ {X ↦ t}</text><text x="552" y="289" class="t t-s k-apl t-b">sí: falla (ocurrencia)</text>
+<rect x="200" y="312" width="300" height="40" rx="10" class="caja"/><text x="350" y="337" class="t t-s" text-anchor="middle">③ ¿mismo nombre y misma aridad?</text>
+<rect x="540" y="308" width="180" height="50" rx="10" class="c-tra"/><text x="552" y="327" class="t t-s k-tra t-b">sí: descomponer</text><text x="552" y="346" class="t t-s">en un par por argumento</text>
+<rect x="200" y="376" width="300" height="46" rx="10" class="c-apl"/><text x="350" y="396" class="t t-b k-apl" text-anchor="middle">④ Falla</text><text x="350" y="413" class="t t-s" text-anchor="middle">constantes, nombres o aridades distintos</text>
+<path d="M350 88V110" class="ln" marker-end="url(#c9d3-m)"/>
+<path d="M500 135H538" class="ln" marker-end="url(#c9d3-m)"/>
+<path d="M350 158V182" class="ln" marker-end="url(#c9d3-m)"/>
+<path d="M500 204H538" class="ln" marker-end="url(#c9d3-m)"/>
+<path d="M350 224V246" class="ln" marker-end="url(#c9d3-m)"/><text x="358" y="240" class="t t-s t-m">no</text>
+<path d="M500 268H538" class="ln" marker-end="url(#c9d3-m)"/>
+<path d="M350 288V310" class="ln" marker-end="url(#c9d3-m)"/><text x="358" y="304" class="t t-s t-m">no</text>
+<path d="M500 332H538" class="ln" marker-end="url(#c9d3-m)"/>
+<path d="M350 352V374" class="ln" marker-end="url(#c9d3-m)"/><text x="358" y="368" class="t t-s t-m">no</text>
+<path d="M720 204H730V444H40V135H198" class="ln" marker-end="url(#c9d3-m)"/>
+<path d="M720 268H730" class="ln"/><path d="M720 332H730" class="ln"/>
+<text x="48" y="460" class="t t-s t-m">después de descartar, ligar o descomponer, se vuelve a «¿quedan pares?»</text>
+</svg></div><figcaption><b>El algoritmo de unificación.</b> De arriba abajo: se toma el primer par pendiente y se aplica la sustitución acumulada. Cuatro preguntas en orden: ¿son iguales? (se descarta), ¿alguno es variable? (verificación de ocurrencia y, si pasa, se liga), ¿mismo nombre y aridad? (se descompone en los pares de argumentos) y, si nada de eso, falla. La flecha de la izquierda vuelve al inicio mientras queden pares; al vaciarse la lista, la sustitución es el unificador más general.</figcaption></figure><div class="lab" id="09-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Unificador visual: dos expresiones y la sustitución que las hace iguales, o el punto donde fallan</h3></div><p class="hint">Pulsa «Un paso» y sigue en los árboles el par que se compara (en naranja): las variables son óvalos rojos y las constantes, recuadros verdes. Prueba los seis ejemplos y después escribe los tuyos. Con «X contra f(X)», apaga la verificación de ocurrencia: ¿qué sustitución acepta el algoritmo y qué tiene de raro? En «La misma variable en los dos lados», ¿en qué paso se descubre la falla y por qué no antes?</p><style>
+[id="09-lab-2"] .c9l2-in{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px 16px}
+[id="09-lab-2"] .c9l2-in label{display:grid;gap:4px;font:600 .82rem var(--f-display);color:var(--muted)}
+[id="09-lab-2"] .c9l2-in input{font:500 .95rem var(--f-mono);padding:7px 9px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);width:100%;min-width:0}
+[id="09-lab-2"] .c9l2-arb{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+[id="09-lab-2"] .c9l2-arb figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px;min-width:0}
+[id="09-lab-2"] .c9l2-arb figcaption{font:700 .7rem var(--f-display);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+[id="09-lab-2"] .c9l2-arb .c9l2-lz{overflow-x:auto}
+[id="09-lab-2"] svg{display:block;width:100%;height:auto;font-family:var(--f-mono)}
+[id="09-lab-2"] .c9l2-chk{display:flex;align-items:center;gap:8px;font:500 .86rem var(--f-display)}
+[id="09-lab-2"] .c9l2-ley{display:flex;flex-wrap:wrap;gap:4px 14px;font:500 .8rem var(--f-display);color:var(--muted)}
+[id="09-lab-2"] .c9l2-ley i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px;border:2px solid}
+[id="09-lab-2"] .c9l2-pasos{font:500 .84rem var(--f-mono);margin:0;padding-left:1.6em;display:grid;gap:3px}
+[id="09-lab-2"] .c9l2-pasos li.c9l2-act{color:var(--warm);font-weight:700}
+[id="09-lab-2"] .c9l2-pasos li.c9l2-fut{color:var(--muted);opacity:.55}
+</style>
+<div class="opciones">
+  <label for="c9l2-pre">Ejemplo
+    <select id="c9l2-pre">
+      <option value="0">Entrega de R-1 (se unifica)</option>
+      <option value="1">Ruta con variable compartida (se unifica)</option>
+      <option value="2">Dos constantes distintas (falla)</option>
+      <option value="3">Distinta cantidad de argumentos (falla)</option>
+      <option value="4">X contra f(X): la verificación de ocurrencia</option>
+      <option value="5">La misma variable en los dos lados (falla tarde)</option>
+    </select>
+  </label>
+</div>
+<div class="c9l2-in">
+  <label for="c9l2-a">Expresión 1 <input id="c9l2-a" type="text" spellcheck="false" autocomplete="off"></label>
+  <label for="c9l2-b">Expresión 2 <input id="c9l2-b" type="text" spellcheck="false" autocomplete="off"></label>
+</div>
+<div class="btns">
+  <button type="button" id="c9l2-paso" class="primary">Un paso</button>
+  <button type="button" id="c9l2-todo">Hasta el final</button>
+  <button type="button" id="c9l2-ini">Volver al inicio</button>
+  <label class="c9l2-chk"><input type="checkbox" id="c9l2-oc" checked> Verificación de ocurrencia</label>
+</div>
+<div class="c9l2-arb">
+  <figure><figcaption>Expresión 1</figcaption><div class="c9l2-lz"><svg id="c9l2-sa" role="img" aria-label="Árbol de la expresión 1"></svg></div></figure>
+  <figure><figcaption>Expresión 2</figcaption><div class="c9l2-lz"><svg id="c9l2-sb" role="img" aria-label="Árbol de la expresión 2"></svg></div></figure>
+</div>
+<div class="c9l2-ley"><span><i style="border-color:var(--c-red)"></i>Variable (mayúscula)</span><span><i style="border-color:var(--good)"></i>Constante</span><span><i style="border-color:var(--muted)"></i>Función o predicado</span><span><i style="border-color:var(--warm);background:var(--warm-soft)"></i>Par que se compara ahora</span><span><i style="border-color:var(--good);background:var(--good-soft)"></i>Par ya resuelto</span></div>
+<ol class="c9l2-pasos" id="c9l2-lista" aria-label="Pasos del algoritmo"></ol>
+<div class="readout texto" id="c9l2-out" aria-live="polite"></div></div><div class="prose"><h3>Encadenar con variables</h3><p>Con la unificación, el <b>modus ponens generalizado</b> (<i>generalized modus ponens</i>) es directo: si una regla dice <code>p1, p2, …, pn ⇒ q</code> y hay hechos que unifican con cada <code>pi</code> bajo una misma sustitución θ, se puede concluir <code>q</code> con θ aplicada. Las dos estrategias del capítulo anterior siguen valiendo, ahora con variables:</p><ul><li>El <b>encadenamiento hacia adelante</b> (<i>forward chaining</i>) parte de los hechos, dispara toda regla cuyas condiciones se cumplan, agrega lo deducido y repite hasta que una ronda entera no produzca nada nuevo. Ese punto se llama <b>punto fijo</b> (<i>fixed point</i>). Con la regla <code>alcanzable(Y) :- alcanzable(X), abierta(X, Y)</code>, la primera ronda agrega los vecinos del depósito; la segunda, los vecinos de esos, y así se expande una mancha por la ciudad, como un recorrido en anchura.</li><li>El <b>encadenamiento hacia atrás</b> (<i>backward chaining</i>) parte de la pregunta. Para probar <code>alcanzable(c(3, 1))</code> busca una regla cuya cabeza unifique con la pregunta y trata de probar sus condiciones, que se vuelven preguntas nuevas. Es lo que hace Prolog: una búsqueda en profundidad sobre un árbol de submetas.</li></ul></div><figure class="fig fig-esquema" id="09-diagrama-4"><div class="lienzo"><svg viewBox="0 0 740 420" style="min-width:640px" role="img" aria-label="Árbol de submetas del encadenamiento hacia atrás para la pregunta puede_entregar de p1: se prueban paquete de p1 con L igual a a, entrega de a con C igual al cruce 3,1 y alcanzable del cruce 3,1; para este último, la rama que pasa por el cruce 2,1 falla porque la calle está cerrada, y la rama que pasa por el cruce 3,2 sigue hasta el depósito y tiene éxito">
+<defs><marker id="c9d4-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl-muted"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b t-m">ENCADENAR HACIA ATRÁS: LA PREGUNTA SE VUELVE SUBMETAS</text>
+<rect x="250" y="40" width="240" height="40" rx="10" class="c-red"/><text x="370" y="65" class="t t-b t-mono k-red" text-anchor="middle">puede_entregar(p1)</text>
+<text x="520" y="54" class="t t-s t-m">regla: puede_entregar(P) :-</text><text x="532" y="70" class="t t-s t-m">paquete(P, L, _), entrega(L, C),</text><text x="532" y="86" class="t t-s t-m">alcanzable(C).</text>
+<rect x="20" y="132" width="200" height="40" rx="10" class="c-enl"/><text x="120" y="157" class="t t-s t-mono" text-anchor="middle">paquete(p1, L, _)</text>
+<rect x="270" y="132" width="200" height="40" rx="10" class="c-enl"/><text x="370" y="157" class="t t-s t-mono" text-anchor="middle">entrega(a, C)</text>
+<rect x="520" y="132" width="200" height="40" rx="10" class="c-red"/><text x="620" y="157" class="t t-s t-mono" text-anchor="middle">alcanzable(c(3,1))</text>
+<path d="M300 80L130 130" class="ln" marker-end="url(#c9d4-m)"/><path d="M370 80V130" class="ln" marker-end="url(#c9d4-m)"/><path d="M440 80L610 130" class="ln" marker-end="url(#c9d4-m)"/>
+<text x="120" y="190" class="t t-s k-enl t-b" text-anchor="middle">hecho · θ = {L ↦ a}</text>
+<text x="370" y="190" class="t t-s k-enl t-b" text-anchor="middle">hecho · θ = {C ↦ c(3,1)}</text>
+<rect x="370" y="250" width="170" height="40" rx="10" class="c-apl"/><text x="455" y="268" class="t t-s t-mono" text-anchor="middle">abierta(c(2,1),</text><text x="455" y="282" class="t t-s t-mono" text-anchor="middle">c(3,1))</text>
+<rect x="560" y="250" width="160" height="40" rx="10" class="c-enl"/><text x="640" y="268" class="t t-s t-mono" text-anchor="middle">abierta(c(3,2),</text><text x="640" y="282" class="t t-s t-mono" text-anchor="middle">c(3,1))</text>
+<path d="M590 172L470 248" class="ln" marker-end="url(#c9d4-m)"/><path d="M630 172L640 248" class="ln" marker-end="url(#c9d4-m)"/>
+<text x="455" y="308" class="t t-s k-apl t-b" text-anchor="middle">X ↦ c(2,1): falla,</text><text x="455" y="324" class="t t-s k-apl t-b" text-anchor="middle">la calle está cerrada</text>
+<text x="455" y="340" class="t t-s t-m" text-anchor="middle">vuelve atrás ↺</text>
+<rect x="560" y="320" width="160" height="40" rx="10" class="c-red"/><text x="640" y="345" class="t t-s t-mono" text-anchor="middle">alcanzable(c(3,2))</text>
+<path d="M640 290V318" class="ln" marker-end="url(#c9d4-m)"/>
+<text x="640" y="380" class="t t-s t-m" text-anchor="middle">(3,3) · (2,3) · (2,2) · …</text>
+<text x="640" y="398" class="t t-s k-enl t-b" text-anchor="middle">… hasta deposito(c(0,0)) ✓</text>
+<rect x="20" y="226" width="320" height="180" rx="10" class="caja"/>
+<text x="36" y="248" class="t t-xs t-b t-m">CÓMO LEERLO</text>
+<text x="36" y="270" class="t t-s">Cada recuadro es una meta por probar.</text>
+<text x="36" y="288" class="t t-s">Verde: un hecho de la base la prueba.</text>
+<text x="36" y="306" class="t t-s">Azul: hay que probarla con otra regla.</text>
+<text x="36" y="324" class="t t-s">Rosa: falla, y la búsqueda vuelve atrás</text>
+<text x="36" y="340" class="t t-s">para probar otro valor de X.</text>
+<text x="36" y="366" class="t t-s t-m">Regla de alcanzable usada aquí:</text><text x="36" y="384" class="t t-s t-mono">alcanzable(Y) :- abierta(X, Y),</text><text x="150" y="398" class="t t-s t-mono">alcanzable(X).</text>
+</svg></div><figcaption><b>Encadenar hacia atrás: el árbol de submetas.</b> Arriba, la pregunta <code>puede_entregar(p1)</code>. Cada recuadro es una meta y debajo están las condiciones de la regla que la prueba, con la sustitución que salió de unificar escrita en la flecha. Las hojas verdes son hechos de la base. La rama rosa, <code>abierta(c(2, 1), c(3, 1))</code>, falla porque la calle está cerrada, y la búsqueda vuelve atrás para probar otro vecino. La ruta que queda prueba que el paquete p1 se puede entregar en A.</figcaption></figure><div class="prose"><p>Una base hecha solo de hechos sin variables y reglas de este tipo, sin funciones que creen objetos nuevos, se llama <b>Datalog</b>. Su encadenamiento hacia adelante siempre termina, porque hay un número finito de hechos posibles, y se calcula en tiempo polinomial en la cantidad de hechos. Por eso Datalog vive hoy dentro de herramientas muy concretas: CodeQL, el analizador de código de GitHub, escribe sus consultas en un lenguaje derivado de Datalog; el motor Soufflé corre análisis de programas Java como Doop; y la consulta recursiva <code>WITH RECURSIVE</code> de SQL calcula, en el fondo, el mismo punto fijo.</p></div><div class="lab" id="09-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Escribe reglas sobre la ciudad del robot (calles, horarios, paquetes) y pregunta qué se puede deducir</h3></div><p class="hint">Empieza con la base 2: el mapa marca en azul los cruces que R-1 alcanza desde el depósito. Toca las calles que rodean la entrega E (7, 7) hasta cerrarla por completo y mira cómo cambia la mancha y el número de rondas. Pasa a la base 3 y pregunta por las entregas aisladas. En la base 4, cambia la hora límite de un paquete y mira quién deja de ser urgente. La base 5 tiene un error: lee el mensaje y corrige la regla.</p><style>
+[id="09-lab-1"] .c9l1-dos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px;align-items:start}
+[id="09-lab-1"] .c9l1-mapa{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px}
+[id="09-lab-1"] .c9l1-mapa svg{display:block;width:100%;height:auto;font-family:var(--f-display)}
+[id="09-lab-1"] .c9l1-mapa .c9l1-hit{stroke:transparent;stroke-width:12;cursor:pointer}
+[id="09-lab-1"] .c9l1-mapa .c9l1-hit:hover+.c9l1-st,[id="09-lab-1"] .c9l1-mapa .c9l1-hit:focus+.c9l1-st{stroke:var(--accent)!important}
+[id="09-lab-1"] .c9l1-mapa .c9l1-hit:focus{outline:none}
+[id="09-lab-1"] label.c9l1-l{display:grid;gap:4px;font:600 .82rem var(--f-display);color:var(--muted)}
+[id="09-lab-1"] textarea,[id="09-lab-1"] input.c9l1-q{font:500 .84rem/1.45 var(--f-mono);padding:8px 9px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);width:100%;min-width:0;resize:vertical}
+[id="09-lab-1"] textarea{min-height:190px;white-space:pre;overflow-x:auto}
+[id="09-lab-1"] .c9l1-der{display:grid;gap:10px;min-width:0}
+[id="09-lab-1"] .c9l1-ley{display:flex;flex-wrap:wrap;gap:4px 14px;font:500 .8rem var(--f-display);color:var(--muted)}
+[id="09-lab-1"] .c9l1-ley i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+[id="09-lab-1"] .c9l1-ley i.c9l1-x{border-radius:0;height:3px;width:16px;vertical-align:middle}
+[id="09-lab-1"] .c9l1-res{max-height:170px;overflow:auto;font:500 .8rem var(--f-mono);background:var(--paper);border-radius:8px;padding:8px 10px;margin:0;white-space:pre-wrap}
+</style>
+<div class="opciones">
+  <label for="c9l1-pre">Base de conocimiento de ejemplo
+    <select id="c9l1-pre">
+      <option value="0">1. Calles abiertas</option>
+      <option value="1" selected>2. Cruces que alcanza R-1</option>
+      <option value="2">3. Entregas aisladas</option>
+      <option value="3">4. Paquetes urgentes</option>
+      <option value="4">5. Una regla con un error</option>
+    </select>
+  </label>
+</div>
+<div class="c9l1-dos">
+  <div>
+    <div class="c9l1-mapa"><svg id="c9l1-svg" viewBox="0 0 360 360" role="img" aria-label="Mapa de la ciudad de R-1: diez por diez cruces; las calles cerradas en rojo; los cruces que responden la pregunta se marcan en azul"></svg></div>
+    <div class="c9l1-ley"><span><i style="background:var(--c-red)"></i>Responde la pregunta</span><span><i class="c9l1-x" style="background:var(--warm)"></i>Calle cerrada (toca una calle para abrirla o cerrarla)</span><span><i style="background:var(--ink)"></i>Depósito ⌂, recarga ϟ, entregas A–F</span></div>
+  </div>
+  <div class="c9l1-der">
+    <label class="c9l1-l" for="c9l1-reglas"><span>Reglas (estilo Prolog: <code>cabeza :- cuerpo.</code>, la coma es «y», <code>\+</code> es «no se puede deducir»)</span>
+      <textarea id="c9l1-reglas" spellcheck="false" wrap="off"></textarea></label>
+    <label class="c9l1-l" for="c9l1-q">Pregunta (una o más condiciones separadas por coma)
+      <input id="c9l1-q" class="c9l1-q" type="text" spellcheck="false" autocomplete="off"></label>
+    <div class="btns"><button type="button" class="primary" id="c9l1-go">Deducir</button><button type="button" id="c9l1-hechos">Ver los hechos del mapa</button></div>
+  </div>
+</div>
+<div class="readout texto" id="c9l1-out" aria-live="polite"></div>
+<pre class="c9l1-res" id="c9l1-res" aria-label="Respuestas"></pre></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Unificar y encadenar con el código del curso</h3></div><p>Vas a usar el módulo <code>logica</code> del proyecto <code>iacl-ejemplo</code> para unificar expresiones y para deducir, hacia adelante y hacia atrás, qué paquetes puede entregar R-1. Necesitas Python 3.11 o más nuevo, sin bibliotecas extra. Descarga y descomprime el proyecto (los dos primeros comandos), entra a su carpeta y crea un entorno virtual:</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>curl.exe -L -o iacl-ejemplo.zip https://aaramirez.github.io/inteligencia-artificial/iacl-ejemplo.zip</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>tar -xf iacl-ejemplo.zip</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>cd iacl-ejemplo</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python -m venv .venv</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>.venv\Scripts\activate</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>curl -L -o iacl-ejemplo.zip https://aaramirez.github.io/inteligencia-artificial/iacl-ejemplo.zip</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>unzip iacl-ejemplo.zip</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>cd iacl-ejemplo</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python3 -m venv .venv</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>source .venv/bin/activate</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Corre la solución de este capítulo y lee sus tres partes: las unificaciones paso a paso, el encadenamiento hacia adelante ronda por ronda y las preguntas hacia atrás.</span></li></ol><div class="cmds"><div class="cmd-panel" data-so="win mac linux"><div class="cmd-l"><code>python -m cap09</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps" start="2" style="counter-reset:st 1"><li><span>Abre <code>logica/ciudad.kb</code>, la base que usa: los puntos con nombre del mapa (el depósito, las entregas, la recarga) unidos por tramos, cuatro paquetes y siete reglas. Ojo con la notación, que no es la de Prolog: las variables empiezan con <code>?</code> (<code>?x</code>), las constantes con mayúscula (<code>Deposito</code>) y las reglas se escriben <code>condición &amp; condición =&gt; conclusión</code>.</span></li><li><span>Haz tu propia pregunta hacia atrás: a qué lugares llega R-1 saliendo de D.</span></li></ol><div class="cmds"><div class="cmd-panel" data-so="win mac linux"><div class="cmd-l"><code>python -m cap09 --pregunta "Llega(D, ?z)"</code><button type="button" class="copiar">Copiar</button></div></div></div><p><b>Qué observar:</b> la unificación de <code>Llega(?x, F(?x))</code> con <code>Llega(?y, ?y)</code> falla por la verificación de ocurrencia, como «X contra f(X)» en el laboratorio, y la de <code>Tramo(?x, ?x)</code> con <code>Tramo(A, B)</code> falla tarde, al encontrar dos constantes distintas. El encadenamiento hacia adelante parte de 29 hechos y 7 reglas, agrega 28, 18, 25, 24, 10 y 1 hechos en seis rondas, y se detiene en el punto fijo con 135 hechos. P4 no es entregable: su destino, <code>Bodega</code>, no está en el mapa, y ninguna regla puede probar que R-1 llegue allí. La recursión de <code>Llega</code> es la misma de <code>alcanzable</code> en el laboratorio.</p></div></section>
+<section><h2>Resolución y Prolog en una línea (completos en Lógica simbólica)</h2><div class="prose"><p>El encadenamiento funciona con reglas de la forma «si esto y esto, entonces aquello», las <b>cláusulas de Horn</b> (<i>Horn clauses</i>). Para la lógica de primer orden completa, con disyunciones en la conclusión y negaciones en cualquier lugar, el método general es la <b>resolución</b> (<i>resolution</i>) de Robinson: se pasa todo a cláusulas, se niega lo que se quiere probar y se combinan cláusulas, unificando, hasta encontrar una contradicción. Prolog, creado por Alain Colmerauer y Philippe Roussel en Marsella en 1972, es la resolución restringida a cláusulas de Horn y buscada en profundidad, de izquierda a derecha. Las dos cosas se desarrollan en <a href="https://aaramirez.github.io/logica-simbolica/temario.html" target="_blank" rel="noopener">Lógica simbólica</a>, con sus formas normales, su completitud y la programación en Prolog. Aquí basta con probar las reglas de la ciudad en un Prolog de verdad.</p></div><div class="practica"><div class="practica-title"><span class="tag">En el navegador</span><h3>Las reglas de la ciudad en SWISH, el Prolog del navegador</h3></div><p>Vas a escribir una parte de la base de R-1 en SWI-Prolog, que se puede usar desde el navegador sin instalar nada ni registrarse, y a comparar su encadenamiento hacia atrás con el del laboratorio.</p><ol class="steps"><li><span>Abre https://swish.swi-prolog.org/ y elige «Program» para crear un programa nuevo.</span></li><li><span>Pega este programa en el panel de la izquierda (una esquina de la ciudad, con las tres calles cerradas junto a la entrega A):</span></li></ol><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">calle(c(X1,Y), c(X2,Y)) :- between(0, 3, Y), between(0, 3, X1), X2 is X1 + 1, X2 =&lt; 3.</span>
+<span class="ln">calle(c(X,Y1), c(X,Y2)) :- between(0, 3, X), between(0, 3, Y1), Y2 is Y1 + 1, Y2 =&lt; 3.</span>
+<span class="ln">vecino(A, B) :- calle(A, B).</span>
+<span class="ln">vecino(A, B) :- calle(B, A).</span>
+<span class="ln">cerrada(c(2,0), c(3,0)).</span>
+<span class="ln">cerrada(c(2,1), c(3,1)).</span>
+<span class="ln">cerrada(c(2,2), c(3,2)).</span>
+<span class="ln">cerrada_ab(A, B) :- cerrada(A, B).</span>
+<span class="ln">cerrada_ab(A, B) :- cerrada(B, A).</span>
+<span class="ln">abierta(A, B) :- vecino(A, B), \+ cerrada_ab(A, B).</span>
+<span class="ln">ruta(A, A, _, [A]).</span>
+<span class="ln">ruta(A, B, Vistos, [A|Resto]) :- abierta(A, C), \+ member(C, Vistos), ruta(C, B, [C|Vistos], Resto).</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps" start="3" style="counter-reset:st 2"><li><span>En el panel de abajo a la derecha escribe <code>ruta(c(0,0), c(3,1), [c(0,0)], R).</code> y pulsa «Run!». Pide más respuestas con «Next».</span></li><li><span>Prueba también <code>abierta(c(2,1), X).</code> y <code>unify_with_occurs_check(X, f(X)).</code> frente a <code>X = f(X).</code></span></li></ol><p><b>Qué observar:</b> Prolog encuentra primero una ruta larga y extraña, no la más corta: busca en profundidad y prueba los vecinos en el orden en que están escritas las reglas. Cada «Next» vuelve atrás y prueba otra rama del árbol de submetas. La lista <code>Vistos</code> evita que entre en un ciclo, el mismo problema de la búsqueda en profundidad del capítulo 3. Y <code>X = f(X)</code> no falla: SWI-Prolog crea un término cíclico porque, como todo Prolog, no hace la verificación de ocurrencia salvo que se le pida.</p></div></section>
+<section><h2>Eventos, tiempo y cambio: el problema del marco</h2><div class="prose"><p>Hasta aquí, la base describe una fotografía: las calles cerradas de hoy, los paquetes de hoy. Pero R-1 se mueve, entrega paquetes y gasta batería, y una base útil tiene que decir qué cambia con cada acción. La primera respuesta formal fue el <b>cálculo de situaciones</b> (<i>situation calculus</i>) de John McCarthy y Patrick Hayes, en su artículo de 1969 «Some Philosophical Problems from the Standpoint of Artificial Intelligence». La idea es agregar a cada hecho que cambia un argumento más, la <b>situación</b> (<i>situation</i>) en que vale:</p><ul><li><code>en(r1, c(0, 0), s0)</code>: en la situación inicial, R-1 está en el depósito.</li><li><code>resultado(mover(c(0, 0), c(1, 0)), s0)</code> es la situación que resulta de moverse.</li><li>Los hechos que cambian con el tiempo se llaman <b>fluentes</b> (<i>fluents</i>): la posición de R-1, la carga de la batería, qué paquetes lleva.</li></ul><p>Con eso se escribe el <b>efecto</b> de una acción: después de moverse de A a B, R-1 está en B. Y aquí aparece el problema. ¿Sigue cerrada la calle (2, 1)–(3, 1) después de que R-1 se mueve? ¿Sigue el paquete p3 en el depósito? Para la lógica, nada lo garantiza: la regla de efecto dice qué cambió, no qué siguió igual. Habría que escribir, para cada acción y cada fluente, un <b>axioma de marco</b> (<i>frame axiom</i>) que diga «moverse no cambia las calles cerradas», «moverse no cambia los paquetes del depósito»… Con A acciones y F fluentes, son del orden de A × F axiomas. McCarthy y Hayes le pusieron nombre: el <b>problema del marco</b> (<i>frame problem</i>).</p></div><figure class="fig fig-esquema" id="09-diagrama-5"><div class="lienzo"><svg viewBox="0 0 740 360" style="min-width:620px" role="img" aria-label="El problema del marco: en la situación s0 valen cuatro fluentes, la posición de R-1, la batería, la calle cerrada y el paquete p3 en el depósito; la acción mover lleva a s1 y solo cambia la posición; los otros tres siguen iguales, pero la lógica no lo sabe si nadie lo escribe. Abajo, dos salidas: un axioma de marco por cada par acción y fluente, o un axioma de estado sucesor por fluente">
+<defs><marker id="c9d5-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl-muted"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b t-m">EL PROBLEMA DEL MARCO: ¿QUÉ SIGUE IGUAL DESPUÉS DE UNA ACCIÓN?</text>
+<rect x="20" y="42" width="270" height="170" rx="10" class="caja"/>
+<text x="36" y="66" class="t t-b">Situación s0</text>
+<text x="36" y="92" class="t t-s t-mono k-red t-b">en(r1, c(0,0), s0)</text>
+<text x="36" y="116" class="t t-s t-mono">bateria(r1, 80, s0)</text>
+<text x="36" y="140" class="t t-s t-mono">cerrada(c(2,1), c(3,1), s0)</text>
+<text x="36" y="164" class="t t-s t-mono">en(p3, deposito, s0)</text>
+<text x="36" y="196" class="t t-s t-m">cuatro fluentes: hechos que pueden cambiar</text>
+<rect x="450" y="42" width="270" height="170" rx="10" class="caja"/>
+<text x="466" y="66" class="t t-b">Situación s1</text>
+<text x="466" y="92" class="t t-s t-mono k-red t-b">en(r1, c(1,0), s1)</text>
+<text x="466" y="116" class="t t-s t-mono t-m">bateria(r1, 80, s1) ?</text>
+<text x="466" y="140" class="t t-s t-mono t-m">cerrada(c(2,1), c(3,1), s1) ?</text>
+<text x="466" y="164" class="t t-s t-mono t-m">en(p3, deposito, s1) ?</text>
+<text x="466" y="196" class="t t-s t-m">sin axiomas extra, nada lo garantiza</text>
+<path d="M290 92H448" class="ln s-red" style="stroke-width:2" marker-end="url(#c9d5-m)"/>
+<text x="370" y="84" class="t t-s t-b k-red" text-anchor="middle">mover(c(0,0), c(1,0))</text>
+<text x="370" y="110" class="t t-s t-m" text-anchor="middle">efecto: cambia la posición</text>
+<path d="M290 140H448" class="ln ln-d"/><text x="370" y="132" class="t t-s t-m" text-anchor="middle">¿y lo demás?</text>
+<rect x="20" y="230" width="340" height="114" rx="10" class="c-fis"/>
+<text x="36" y="252" class="t t-b k-fis">Axiomas de marco</text>
+<text x="36" y="272" class="t t-s">uno por cada par acción-fluente:</text>
+<text x="36" y="290" class="t t-s t-mono">«mover no cambia la batería»</text>
+<text x="36" y="306" class="t t-s t-mono">«mover no cambia las calles» …</text>
+<text x="36" y="330" class="t t-s k-fis t-b">del orden de A × F axiomas</text>
+<rect x="380" y="230" width="340" height="114" rx="10" class="c-enl"/>
+<text x="396" y="252" class="t t-b k-enl">Axioma de estado sucesor (Reiter)</text>
+<text x="396" y="272" class="t t-s">uno por fluente: vale después si</text>
+<text x="396" y="290" class="t t-s">la acción lo hizo verdadero, o si ya</text>
+<text x="396" y="306" class="t t-s">valía y la acción no lo hizo falso</text>
+<text x="396" y="330" class="t t-s k-enl t-b">del orden de F axiomas</text>
+</svg></div><figcaption><b>El problema del marco.</b> A la izquierda, la situación s0 con cuatro fluentes: dónde está R-1, la batería, la calle cerrada y el paquete p3 en el depósito. La acción <code>mover</code> lleva a la situación s1. Solo un fluente cambia (la posición, en azul); los otros tres siguen iguales (gris), pero la lógica no lo sabe si nadie lo escribe. Abajo, las dos salidas: un axioma de marco por cada par acción-fluente o un axioma de estado sucesor por fluente, que dice «cambia solo si alguna acción lo cambió».</figcaption></figure><div class="analogia"><b>Imagínalo así</b><p>Es como dejar instrucciones a alguien que cuida tu casa y lo toma todo al pie de la letra. Le dices «riega las plantas» y vuelves para encontrar la cocina inundada, porque nadie le dijo que regar no incluía dejar la llave abierta. Las personas suponemos que todo lo que no se mencionó queda como estaba; una lógica clásica no supone nada.</p></div><div class="prose"><p>Hubo dos salidas prácticas. Raymond Reiter propuso en 1991 los <b>axiomas de estado sucesor</b> (<i>successor-state axioms</i>): uno por fluente, que dice «este fluente vale después de la acción si la acción lo hizo verdadero, o si ya valía y la acción no lo hizo falso». Así hacen falta del orden de F axiomas, no A × F. La otra salida fue el <b>cálculo de eventos</b> (<i>event calculus</i>) de Robert Kowalski y Marek Sergot (1986), que razona con eventos que ocurren en instantes y con fluentes que se inician y se terminan, y supone que un fluente persiste mientras ningún evento lo termine. Esa suposición de inercia es la misma que STRIPS convierte en ingeniería en el capítulo 13: una acción se describe solo por lo que agrega y lo que borra, y todo lo demás se copia igual.</p><p>Junto al problema del marco hay dos parientes. El <b>problema de la calificación</b> (<i>qualification problem</i>): para que «moverse lleva a R-1 al cruce vecino» sea cierto, habría que enumerar todas las condiciones que lo impiden (batería agotada, rueda trabada, un camión estacionado encima de la acera), y la lista no termina. El <b>problema de la ramificación</b> (<i>ramification problem</i>): los efectos indirectos, como que al moverse R-1 también se mueven los paquetes que lleva.</p></div></section>
+<section><h2>Expresividad frente a tratabilidad: el precio de decir más</h2><div class="prose"><p>La lógica de primer orden puede decir casi cualquier cosa, y eso se paga. Alonzo Church y Alan Turing demostraron en 1936 que no existe un algoritmo que decida siempre si una fórmula de primer orden es consecuencia de otras. La consecuencia lógica es <b>semidecidible</b> (<i>semidecidable</i>): si la fórmula se sigue, la resolución termina encontrando la prueba; si no se sigue, puede buscar para siempre sin poder anunciarlo. Hector Levesque y Ronald Brachman resumieron el dilema en 1985: cuanto más expresivo es un lenguaje de representación, más difícil es razonar con él, y un diseñador sensato elige el lenguaje menos expresivo que alcance para su problema.</p></div><figure class="fig fig-comparacion" id="09-diagrama-6"><div class="lienzo"><svg viewBox="0 0 740 380" style="min-width:620px" role="img" aria-label="Escalera de la expresividad: de abajo arriba, cláusulas de Horn proposicionales en tiempo lineal, Datalog polinomial, lógica proposicional completa NP-completa, lógicas de descripción como OWL 2 DL decidibles pero costosas, y lógica de primer orden semidecidible; a la derecha, dónde se usa cada una">
+<defs><marker id="c9d6-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl-muted"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b t-m">DECIR MÁS CUESTA MÁS: EXPRESIVIDAD FRENTE A TRATABILIDAD</text>
+<text x="20" y="50" class="t t-xs t-b t-m">LENGUAJE</text><text x="330" y="50" class="t t-xs t-b t-m">RESPONDER UNA PREGUNTA</text><text x="540" y="50" class="t t-xs t-b t-m">DÓNDE VIVE HOY</text>
+<rect x="20" y="62" width="460" height="50" rx="8" class="c-apl"/><text x="34" y="84" class="t t-b k-apl">Primer orden completa</text><text x="34" y="102" class="t t-s">∃, ∨, funciones, todo</text><text x="330" y="84" class="t t-s t-b k-apl">semidecidible</text><text x="330" y="102" class="t t-s">puede no terminar nunca</text><text x="540" y="84" class="t t-s">demostradores como</text><text x="540" y="102" class="t t-s">Vampire o E</text>
+<rect x="60" y="122" width="420" height="50" rx="8" class="c-tra"/><text x="74" y="144" class="t t-b k-tra">Lógicas de descripción</text><text x="74" y="162" class="t t-s">OWL 2 DL: clases y relaciones</text><text x="330" y="144" class="t t-s t-b k-tra">decidible</text><text x="330" y="162" class="t t-s">a veces muy costosa</text><text x="540" y="144" class="t t-s">ontologías médicas</text><text x="540" y="162" class="t t-s">y biológicas</text>
+<rect x="100" y="182" width="380" height="50" rx="8" class="c-red"/><text x="114" y="204" class="t t-b k-red">Proposicional completa</text><text x="114" y="222" class="t t-s">sin objetos</text><text x="330" y="204" class="t t-s t-b k-red">NP-completa (SAT)</text><text x="330" y="222" class="t t-s">exponencial en el peor caso</text><text x="540" y="204" class="t t-s">verificación de circuitos,</text><text x="540" y="222" class="t t-s">planificadores</text>
+<rect x="140" y="242" width="340" height="50" rx="8" class="c-enl"/><text x="154" y="264" class="t t-b k-enl">Datalog</text><text x="154" y="282" class="t t-s">Horn con variables</text><text x="330" y="264" class="t t-s t-b k-enl">polinomial</text><text x="330" y="282" class="t t-s">en el número de hechos</text><text x="540" y="264" class="t t-s">CodeQL, Soufflé,</text><text x="540" y="282" class="t t-s">SQL recursivo, la base de R-1</text>
+<rect x="180" y="302" width="300" height="50" rx="8" class="c-fis"/><text x="194" y="324" class="t t-b k-fis">Horn proposicional</text><text x="194" y="342" class="t t-s">si … y … entonces …</text><text x="330" y="324" class="t t-s t-b k-fis">lineal</text><text x="330" y="342" class="t t-s">encadenamiento simple</text><text x="540" y="324" class="t t-s">reglas de negocio</text><text x="540" y="342" class="t t-s">sencillas</text>
+<path d="M14 352V66" class="ln" style="stroke-width:2" marker-end="url(#c9d6-m)"/>
+<text x="20" y="372" class="t t-s t-m">↑ más expresivo, más caro de razonar · los sistemas reales eligen el escalón más bajo que alcance</text>
+</svg></div><figcaption><b>La escalera de la expresividad.</b> De abajo arriba, lenguajes cada vez más expresivos, con lo que cuesta responder una pregunta en cada uno: cláusulas de Horn proposicionales (tiempo lineal), Datalog (polinomial en el número de hechos), lógica proposicional completa (SAT, NP-completo), lógicas de descripción como OWL 2 DL (decidibles, pero con casos muy costosos) y lógica de primer orden completa (semidecidible). A la derecha, dónde vive cada uno hoy: reglas de negocio, CodeQL, verificadores de circuitos, ontologías médicas y demostradores de teoremas.</figcaption></figure><div class="prose"><p>La escalera explica decisiones que parecen arbitrarias. Prolog se limita a cláusulas de Horn para que su búsqueda sea simple. Datalog prohíbe las funciones que crean objetos nuevos para garantizar que todo cálculo termine. Las <b>lógicas de descripción</b> (<i>description logics</i>), que el capítulo siguiente presenta como la base de las ontologías, se escriben sin variables y sin funciones para seguir siendo <b>decidibles</b> (<i>decidable</i>): siempre hay una respuesta, aunque a veces tarde. El estándar OWL 2 del W3C llega más lejos y define tres <b>perfiles</b> (<i>profiles</i>), EL, QL y RL, recortados a propósito para responder en tiempo polinomial con bases enormes. SNOMED CT, la terminología médica con más de 300.000 conceptos, cabe en el perfil EL justamente por eso.</p><p>La moraleja para Inés fue práctica: la base de R-1 es Datalog con negación estratificada, la que usa el laboratorio. No puede decir «hay alguna calle cerrada en la fila 4, pero no sé cuál», que pide una disyunción. A cambio, cada pregunta se responde en milisegundos y siempre termina.</p></div></section>
+<section><h2>Los límites de la lógica: excepciones, sentido común y razonamiento no monótono</h2><div class="prose"><p>La lógica clásica tiene una propiedad que en matemática es una virtud y en el mundo, un problema: es <b>monótona</b> (<i>monotonic</i>). Si una conclusión se sigue de una base, se sigue también de cualquier base más grande. Agregar hechos nunca obliga a retirar una conclusión. Pero el razonamiento cotidiano no funciona así. «Las calles de la ciudad están abiertas» es una buena regla hasta que llega el aviso de una obra, y entonces hay que retirar la conclusión «la calle (5, 7)–(5, 8) está abierta», no sumar una contradicción.</p><p>La base del laboratorio ya hace trampa en ese sentido. La regla <code>abierta(X, Y) :- calle(X, Y), \+ cerrada(X, Y)</code> no dice «la calle no está cerrada», sino «no puedo deducir que esté cerrada». Esa lectura del <code>\+</code> se llama <b>negación como falla</b> (<i>negation as failure</i>), y descansa en la <b>suposición de mundo cerrado</b> (<i>closed-world assumption</i>) que formuló Raymond Reiter en 1978: lo que no está en la base, o no se deduce de ella, se toma por falso. Una base de datos la usa siempre: si un vuelo no aparece en la tabla, no existe. Con ella, agregar <code>cerrada(c(5,7), c(5,8))</code> retira la conclusión <code>abierta(c(5,7), c(5,8))</code>. El razonamiento dejó de ser monótono.</p><p>Las lógicas que formalizan esto se llaman <b>no monótonas</b> (<i>nonmonotonic</i>). Las dos clásicas son de 1980: la <b>lógica por defecto</b> (<i>default logic</i>) de Reiter, con reglas del tipo «si algo es un ave y no hay razón para pensar que no vuela, entonces vuela», y la <b>circunscripción</b> (<i>circumscription</i>) de McCarthy, que minimiza lo anormal: supone que solo son excepciones las cosas que se sabe que lo son. Las dos responden la pregunta de las excepciones, pero razonar con ellas es todavía más costoso que con lógica clásica, y nunca se volvieron una herramienta de uso diario. Lo que sí quedó fue la versión práctica: la negación como falla de Prolog y Datalog, y la <b>programación de conjuntos de respuestas</b> (<i>answer set programming</i>), que usan hoy resolutores como clingo.</p><p>Detrás de las excepciones está un problema más grande: el <b>conocimiento de sentido común</b> (<i>commonsense knowledge</i>). Que un paquete mojado puede romperse, que una persona no puede recibir una entrega si no está en casa, que una calle en obra suele seguir en obra mañana. Douglas Lenat empezó en 1984 el proyecto Cyc para escribir ese conocimiento a mano en lógica, y en cuatro décadas reunió millones de afirmaciones sin llegar a cubrir lo que sabe un niño. La lección que dejó es la que motiva los capítulos que siguen: hay conocimiento que no cabe en reglas ciertas. Las excepciones con herencia y valores por defecto son el tema del capítulo 10, y el «suele» y el «probablemente», el del capítulo 11.</p></div><div class="caso"><b>Un caso real</b><p>Un operador de mapas para reparto, como los que usan las empresas de logística, guarda en su base las restricciones de cada calle: sentido, cierres programados, horarios de carga y descarga, peso máximo. Muchas se escriben como reglas con variables, no como una lista calle por calle: «ningún vehículo de más de 3,5 toneladas entra al casco histórico entre las 7 y las 10», «las calles de una feria se cierran los sábados». Un motor de reglas las evalúa antes de que el planificador de rutas calcule nada, con negación como falla: una calle sin restricción registrada se considera abierta. Cuando llega un cierre no previsto, se agrega un hecho y las conclusiones que dependían de esa calle se retiran solas.</p></div><div class="ml"><b>En la práctica</b><p><b>La base de la ciudad, en una pantalla.</b> Inés reemplazó las 360 reglas proposicionales de R-1 por seis predicados y cuatro reglas. Probó la base con la pregunta que más le importaba a Reparto Ejemplo, «¿qué entregas son posibles hoy?», y descubrió que A, a cuatro cuadras del depósito, solo se alcanza por un rodeo de ocho: las tres calles de obra entre las columnas 2 y 3 la separan. Cuando el jefe de operaciones le preguntó si la base podía decir «la obra termina el jueves», Inés le mostró el problema del marco: para eso hacía falta tiempo, y el tiempo, bien hecho, era trabajo del planificador. Y cuando le preguntó por qué un furgón no podía usar las aceras que R-1 sí usa, abrió el capítulo de las categorías.</p></div></section>
+<section><h2>La idea clave</h2><div class="prose"><p>La lógica de primer orden habla de objetos y relaciones, con variables y cuantificadores, y por eso una sola regla vale para todas las calles de la ciudad, incluso las que todavía no existen. Escribir una base es sobre todo elegir el vocabulario: qué objetos, qué predicados y qué se deja fuera. Para razonar con variables hace falta la unificación, que encuentra la sustitución más general que iguala dos expresiones, con la verificación de ocurrencia para no aceptar términos infinitos; con ella, el encadenamiento hacia adelante llega a un punto fijo y el hacia atrás construye un árbol de submetas. Decir más cuesta: la lógica de primer orden completa es semidecidible, y por eso Datalog, Prolog y OWL eligen subconjuntos que siempre responden. El tiempo trae el problema del marco, y las excepciones obligan a abandonar la monotonía con la negación como falla. Elegir bien los objetos y las relaciones del dominio es la mitad del trabajo de representar conocimiento.</p></div></section>
+<section><h2>Pruébate</h2><div class="quiz"><h3>Pruébate</h3><details><summary>¿Por qué la base proposicional de R-1 necesitaba 360 reglas y la de primer orden, una?</summary><p>Porque en lógica proposicional cada símbolo es un hecho entero sin partes (<code>Cerrada_2_0_3_0</code>), así que hace falta una regla por calle y por sentido. En primer orden, <code>cerrada(X, Y)</code> tiene argumentos, y una regla con variables vale para todas las calles.</p></details><details><summary>¿Cuál es el unificador más general de <code>ruta(deposito, Y, Y)</code> y <code>ruta(X, puntoB, X)</code>?</summary><p>No existe: X se liga a <code>deposito</code>, Y a <code>puntoB</code>, y el tercer par queda <code>puntoB = deposito</code>, dos constantes distintas. Falla.</p></details><details><summary>¿Qué es la verificación de ocurrencia y por qué Prolog la omite?</summary><p>Es comprobar, antes de ligar una variable X a un término t, que X no aparezca dentro de t (si aparece, la ligadura daría un término infinito). Prolog la omite por defecto porque cuesta tiempo en cada unificación.</p></details><details><summary>¿Qué es el punto fijo del encadenamiento hacia adelante?</summary><p>El momento en que una ronda completa de disparar reglas no agrega ningún hecho nuevo; ahí el encadenamiento se detiene, porque ya se dedujo todo lo que se podía.</p></details><details><summary>¿Qué dice el problema del marco?</summary><p>Que, al describir una acción con lógica, no basta con escribir lo que cambia: también habría que escribir todo lo que no cambia (los axiomas de marco), del orden de acciones por fluentes.</p></details><details><summary>¿Por qué la regla <code>abierta(X, Y) :- calle(X, Y), \+ cerrada(X, Y)</code> hace que el razonamiento sea no monótono?</summary><p>Porque <code>\+</code> es negación como falla: con la base actual concluye que una calle está abierta, pero al agregar el hecho de que está cerrada, esa conclusión se retira. En lógica monótona, agregar hechos nunca retira conclusiones.</p></details></div></section>
+<section><h2>Para investigar</h2><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es la skolemización y por qué hace falta para pasar una fórmula con ∃ a la forma clausal de la resolución?<small>Pista: busca «Skolem functions clausal form resolution».</small></li><li>¿Qué es la indexación de términos (<i>term indexing</i>) y cómo encuentran los motores de reglas, entre millones de hechos, los que pueden unificar con una condición?<small>Pista: busca «first-argument indexing Prolog» y «discrimination trees».</small></li><li>¿En qué se diferencia la evaluación seminaive de Datalog de la evaluación ingenua, y cuánto trabajo ahorra?<small>Pista: busca «semi-naive evaluation Datalog».</small></li><li>¿Qué es la lógica de segundo orden y qué puede decir que la de primer orden no puede?<small>Pista: busca «second-order logic transitive closure expressiveness».</small></li><li>¿Qué es el modelo estable (<i>stable model</i>) de un programa con negación, y por qué <code>p :- \+ q. q :- \+ p.</code> tiene dos?<small>Pista: busca «stable model semantics Gelfond Lifschitz 1988».</small></li></ol></div></section>
+<section><h2>Para saber más</h2><div class="vids"><span>Para saber más</span><a class="vid" href="https://www-formal.stanford.edu/jmc/mcchay69.pdf" target="_blank" rel="noopener">Some Philosophical Problems from the Standpoint of Artificial Intelligence <small>el artículo de McCarthy y Hayes (1969) donde nacen el cálculo de situaciones y el problema del marco, en inglés</small></a><a class="vid" href="https://plato.stanford.edu/entries/frame-problem/" target="_blank" rel="noopener">The Frame Problem <small>la entrada de la Stanford Encyclopedia of Philosophy, en inglés</small></a><a class="vid" href="https://plato.stanford.edu/entries/logic-nonmonotonic/" target="_blank" rel="noopener">Non-monotonic Logic <small>lógica por defecto, circunscripción y sus parientes, en inglés</small></a><a class="vid" href="https://swish.swi-prolog.org/" target="_blank" rel="noopener">SWISH <small>SWI-Prolog en el navegador, sin instalar nada</small></a><a class="vid" href="https://www.w3.org/TR/owl2-profiles/" target="_blank" rel="noopener">OWL 2 Web Ontology Language Profiles <small>los perfiles EL, QL y RL y por qué son tratables, en inglés</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const raiz=document.querySelector('[id="09-lab-2"]');
+  const $=s=>raiz.querySelector(s);
+  const NS='http://www.w3.org/2000/svg';
+  const PRE=[
+    ['entrega(r1, P, hora(H, 30))','entrega(X, p7, hora(10, M))'],
+    ['ruta(deposito, Y, Z)','ruta(X, puntoB, X)'],
+    ['cerrada(c34, c35)','cerrada(c34, c44)'],
+    ['costo(c11, c12, 3)','costo(c11, c12)'],
+    ['igual(X, X)','igual(Y, sig(Y))'],
+    ['par(X, X, a)','par(Y, b, Y)']
+  ];
+  /* ---------- Términos: {v:'X'} variable, {f:'nombre', a:[...]} constante o compuesto ---------- */
+  let uid=0;
+  function parse(txt){
+    let i=0;const s=txt;
+    const ws=()=>{while(i<s.length&&/\s/.test(s[i]))i++;};
+    function term(){ws();const m=/^[A-Za-z_0-9][A-Za-z_0-9]*/.exec(s.slice(i));
+      if(!m)throw new Error('falta un nombre en la posición '+(i+1));
+      i+=m[0].length;const nom=m[0];ws();
+      if(/^[A-Z_]/.test(nom)){if(s[i]==='(')throw new Error('una variable ('+nom+') no puede llevar argumentos');return {v:nom,id:uid++};}
+      if(s[i]==='('){i++;const a=[term()];ws();while(s[i]===','){i++;a.push(term());ws();}
+        if(s[i]!==')')throw new Error('falta «)» en la posición '+(i+1));i++;return {f:nom,a,id:uid++};}
+      return {f:nom,a:[],id:uid++};}
+    const t=term();ws();if(i<s.length)throw new Error('sobra texto en la posición '+(i+1));return t;}
+  const esVar=t=>t.v!==undefined;
+  function txt(t,prof){prof=prof||0;if(prof>12)return '…';if(esVar(t))return t.v;return t.a.length?t.f+'('+t.a.map(x=>txt(x,prof+1)).join(', ')+')':t.f;}
+  function aplicar(t,S,prof){prof=prof||0;if(prof>40)return t;
+    if(esVar(t)){return S[t.v]?aplicar(S[t.v],S,prof+1):t;}
+    return t.a.length?{f:t.f,a:t.a.map(x=>aplicar(x,S,prof+1)),id:t.id}:t;}
+  function ocurre(v,t){if(esVar(t))return t.v===v;return t.a.some(x=>ocurre(v,x));}
+  function igual(a,b){if(esVar(a)||esVar(b))return esVar(a)&&esVar(b)&&a.v===b.v;return a.f===b.f&&a.a.length===b.a.length&&a.a.every((x,k)=>igual(x,b.a[k]));}
+  /* ---------- Algoritmo (Martelli y Montanari): una lista de ecuaciones pendientes y una sustitución ---------- */
+  function unificar(A,B,oc){
+    const pasos=[];let E=[{s:A,t:B,na:A.id,nb:B.id}],S={},fin=null;
+    const sus=()=>Object.keys(S).map(k=>k+' ↦ '+txt(S[k])).join(', ')||'vacía';
+    let guard=0;
+    while(E.length&&!fin&&guard++<200){
+      const e=E.shift();const s=aplicar(e.s,S),t=aplicar(e.t,S);
+      const par=txt(s)+'  =  '+txt(t);
+      if(igual(s,t)){pasos.push({na:e.na,nb:e.nb,txt:par+'  →  ya son iguales: se descarta',sus:sus(),ok:true});continue;}
+      if(!esVar(s)&&esVar(t)){E.unshift({s:t,t:s,na:e.na,nb:e.nb});pasos.push({na:e.na,nb:e.nb,txt:par+'  →  la variable a la izquierda: se da vuelta',sus:sus(),ok:false});continue;}
+      if(esVar(s)){
+        if(oc&&ocurre(s.v,t)){fin={ok:false,motivo:s.v+' aparece dentro de '+txt(t)+': ligarla daría un término infinito'};pasos.push({na:e.na,nb:e.nb,txt:par+'  →  FALLA: '+s.v+' ocurre en '+txt(t),sus:sus(),falla:true});break;}
+        S[s.v]=t;
+        for(const k in S)S[k]=aplicar(S[k],S);
+        pasos.push({na:e.na,nb:e.nb,txt:par+'  →  se liga '+s.v+' ↦ '+txt(t),sus:sus(),ok:true,liga:s.v});continue;}
+      if(s.f!==t.f||s.a.length!==t.a.length){
+        const mot=s.f!==t.f?(s.a.length||t.a.length?'los nombres '+s.f+' y '+t.f+' no coinciden':'las constantes '+s.f+' y '+t.f+' son distintas'):s.f+' tiene '+s.a.length+' argumentos de un lado y '+t.a.length+' del otro';
+        fin={ok:false,motivo:mot};pasos.push({na:e.na,nb:e.nb,txt:par+'  →  FALLA: '+mot,sus:sus(),falla:true});break;}
+      const oa=findNode(e.na),ob=findNode(e.nb);
+      const hijos=s.a.map((x,k)=>({s:x,t:t.a[k],na:oa&&oa.a&&oa.a[k]?oa.a[k].id:null,nb:ob&&ob.a&&ob.a[k]?ob.a[k].id:null}));
+      E=hijos.concat(E);
+      pasos.push({na:e.na,nb:e.nb,txt:par+'  →  mismo nombre ('+s.f+'/'+s.a.length+'): se compara argumento por argumento',sus:sus(),ok:true});
+    }
+    if(!fin)fin={ok:true,S};
+    return {pasos,fin};
+  }
+  let nodos={};
+  function indexar(t){nodos[t.id]=t;if(!esVar(t))t.a.forEach(indexar);}
+  function findNode(id){return id==null?null:nodos[id];}
+  /* ---------- Dibujo del árbol ---------- */
+  function medir(t){if(esVar(t)||!t.a.length){t._w=1;return 1;}t._w=t.a.reduce((s,x)=>s+medir(x),0);return t._w;}
+  function hondo(t){return esVar(t)||!t.a.length?1:1+Math.max(...t.a.map(hondo));}
+  function dibujar(svg,t,activo,hechos){
+    while(svg.firstChild)svg.removeChild(svg.firstChild);
+    medir(t);const H=hondo(t),cw=74,rh=58,W=Math.max(t._w*cw,160),Ht=H*rh+10;
+    svg.setAttribute('viewBox','0 0 '+W+' '+Ht);svg.style.minWidth=Math.min(W,560)+'px';
+    function pos(n,x0,d){n._x=x0+n._w*cw/2;n._y=24+d*rh;if(!esVar(n)&&n.a.length){let x=x0;n.a.forEach(c=>{pos(c,x,d+1);x+=c._w*cw;});}}
+    pos(t,(W-t._w*cw)/2,0);
+    function lineas(n){if(esVar(n))return;n.a.forEach(c=>{const l=document.createElementNS(NS,'line');l.setAttribute('x1',n._x);l.setAttribute('y1',n._y+12);l.setAttribute('x2',c._x);l.setAttribute('y2',c._y-12);l.setAttribute('stroke','var(--line)');l.setAttribute('stroke-width','1.5');svg.appendChild(l);lineas(c);});}
+    lineas(t);
+    function nodo(n){
+      const g=document.createElementNS(NS,'g');const r=document.createElementNS(NS,'rect');
+      const etq=esVar(n)?n.v:(n.a.length?n.f+'/'+n.a.length:n.f);
+      const w=Math.max(34,etq.length*8+14);
+      r.setAttribute('x',n._x-w/2);r.setAttribute('y',n._y-12);r.setAttribute('width',w);r.setAttribute('height',24);r.setAttribute('rx',esVar(n)?12:5);
+      const col=esVar(n)?'var(--c-red)':(n.a.length?'var(--muted)':'var(--good)');
+      let fill='var(--card)',stroke=col,sw=1.6;
+      if(hechos.has(n.id)){fill='var(--good-soft)';}
+      if(activo===n.id){fill='var(--warm-soft)';stroke='var(--warm)';sw=3;}
+      r.setAttribute('fill',fill);r.setAttribute('stroke',stroke);r.setAttribute('stroke-width',sw);
+      const tx=document.createElementNS(NS,'text');tx.setAttribute('x',n._x);tx.setAttribute('y',n._y+4.5);tx.setAttribute('text-anchor','middle');tx.setAttribute('font-size','13');tx.setAttribute('fill','var(--ink)');tx.setAttribute('font-weight',esVar(n)?'700':'500');tx.textContent=etq;
+      g.appendChild(r);g.appendChild(tx);svg.appendChild(g);
+      if(!esVar(n))n.a.forEach(nodo);}
+    nodo(t);
+  }
+  /* ---------- Estado y pantalla ---------- */
+  let A=null,B=null,res=null,k=0,err=null;
+  function preparar(){
+    uid=0;nodos={};err=null;
+    try{A=parse($('#c9l2-a').value);B=parse($('#c9l2-b').value);}catch(e){err=e.message;A=B=null;}
+    if(!err){indexar(A);indexar(B);res=unificar(A,B,$('#c9l2-oc').checked);}
+    k=0;pintar();
+  }
+  function pintar(){
+    const out=$('#c9l2-out'),lista=$('#c9l2-lista');lista.innerHTML='';
+    if(err){out.innerHTML='<span class="warn">No pude leer la expresión: '+err+'.</span> Usa nombres en minúscula para constantes y predicados, en mayúscula para variables, y paréntesis con comas.';
+      ['#c9l2-sa','#c9l2-sb'].forEach(s=>{const v=$(s);while(v.firstChild)v.removeChild(v.firstChild);});return;}
+    const hechos=new Set();let act=null,actb=null;
+    res.pasos.forEach((p,i)=>{if(i<k-1||(i===k-1&&!p.falla)){if(p.na!=null)hechos.add(p.na);if(p.nb!=null)hechos.add(p.nb);}});
+    if(k>0){const p=res.pasos[k-1];act=p.na;actb=p.nb;}
+    dibujar($('#c9l2-sa'),A,act,hechos);dibujar($('#c9l2-sb'),B,actb,hechos);
+    res.pasos.forEach((p,i)=>{const li=document.createElement('li');li.textContent=p.txt;if(i===k-1)li.className='c9l2-act';else if(i>=k)li.className='c9l2-fut';lista.appendChild(li);});
+    const total=res.pasos.length;
+    let h='<span>Paso '+k+' de '+total+'.</span>';
+    if(k>0)h+='<span>Sustitución hasta aquí: { '+res.pasos[k-1].sus+' }</span>';
+    if(k===total){
+      if(res.fin.ok){const S=res.fin.S;const u=aplicar(A,S);
+        h+='<span class="ok">Se unifican. Unificador más general: { '+(Object.keys(S).map(x=>x+' ↦ '+txt(S[x])).join(', ')||'vacío: ya eran iguales')+' }</span><span>Aplicado a cualquiera de las dos, da la misma expresión: '+txt(u)+'</span>';
+        if(!$('#c9l2-oc').checked&&Object.keys(S).some(x=>ocurre(x,S[x])))h+='<span class="warn">Sin la verificación de ocurrencia se aceptó una ligadura circular: el término «resultante» sería infinito (sig(sig(sig(…)))). Prolog hace esto por omisión, por velocidad.</span>';
+      }else h+='<span class="warn">No se unifican: '+res.fin.motivo+'.</span>';
+    }else h+='<span>Pulsa «Un paso» para ver la siguiente comparación (en naranja en los árboles).</span>';
+    out.innerHTML=h;
+  }
+  function cargar(i){$('#c9l2-a').value=PRE[i][0];$('#c9l2-b').value=PRE[i][1];preparar();}
+  $('#c9l2-pre').addEventListener('change',e=>cargar(+e.target.value));
+  ['#c9l2-a','#c9l2-b'].forEach(s=>$(s).addEventListener('input',preparar));
+  $('#c9l2-oc').addEventListener('change',preparar);
+  $('#c9l2-paso').addEventListener('click',()=>{if(res&&k<res.pasos.length){k++;pintar();}});
+  $('#c9l2-todo').addEventListener('click',()=>{if(res){k=res.pasos.length;pintar();}});
+  $('#c9l2-ini').addEventListener('click',()=>{k=0;pintar();});
+  cargar(0);
+})();
+</script>
+<script>
+(function(){
+  const raiz=document.querySelector('[id="09-lab-1"]');
+  const $=s=>raiz.querySelector(s);
+  const NS='http://www.w3.org/2000/svg';
+  /* Copia del mapa canónico mundo/ciudad.json (calles: x1, y1, x2, y2, costo, cerrada). */
+  const CIUDAD={"ancho":10,"alto":10,"deposito":[0,0],"recarga":[9,5],"entregas":{"A":[3,1],"B":[8,1],"C":[5,4],"D":[1,6],"E":[7,7],"F":[4,9]},"calles":[[0,0,0,1,1,0],[0,0,1,0,1,0],[0,1,0,2,1,0],[0,1,1,1,1,0],[0,2,0,3,1,0],[0,2,1,2,1,0],[0,3,0,4,1,0],[0,3,1,3,1,0],[0,4,0,5,1,0],[0,4,1,4,1,0],[0,5,0,6,1,0],[0,5,1,5,1,0],[0,6,0,7,1,0],[0,6,1,6,1,0],[0,7,0,8,1,0],[0,7,1,7,1,0],[0,8,0,9,1,0],[0,8,1,8,1,0],[0,9,1,9,1,0],[1,0,1,1,1,0],[1,0,2,0,1,0],[1,1,1,2,2,0],[1,1,2,1,2,0],[1,2,1,3,2,0],[1,2,2,2,2,0],[1,3,1,4,2,0],[1,3,2,3,2,0],[1,4,1,5,2,0],[1,4,2,4,2,0],[1,5,1,6,2,0],[1,5,2,5,2,0],[1,6,1,7,2,0],[1,6,2,6,2,0],[1,7,1,8,2,0],[1,7,2,7,2,0],[1,8,1,9,1,0],[1,8,2,8,2,0],[1,9,2,9,1,0],[2,0,2,1,1,0],[2,0,3,0,1,1],[2,1,2,2,2,0],[2,1,3,1,2,1],[2,2,2,3,2,0],[2,2,3,2,2,1],[2,3,2,4,2,0],[2,3,3,3,2,0],[2,4,2,5,2,0],[2,4,3,4,2,0],[2,5,2,6,2,0],[2,5,3,5,2,0],[2,6,2,7,2,0],[2,6,3,6,2,0],[2,7,2,8,2,0],[2,7,3,7,2,0],[2,8,2,9,1,0],[2,8,3,8,2,0],[2,9,3,9,1,0],[3,0,3,1,1,0],[3,0,4,0,1,0],[3,1,3,2,2,0],[3,1,4,1,2,0],[3,2,3,3,2,0],[3,2,4,2,2,0],[3,3,3,4,3,0],[3,3,4,3,3,0],[3,4,3,5,3,0],[3,4,4,4,3,0],[3,5,3,6,3,0],[3,5,4,5,3,0],[3,6,3,7,2,0],[3,6,4,6,3,0],[3,7,3,8,2,0],[3,7,4,7,2,0],[3,8,3,9,1,0],[3,8,4,8,2,0],[3,9,4,9,1,0],[4,0,4,1,1,0],[4,0,5,0,1,0],[4,1,4,2,2,0],[4,1,5,1,2,0],[4,2,4,3,2,0],[4,2,5,2,2,0],[4,3,4,4,3,0],[4,3,5,3,3,0],[4,4,4,5,3,0],[4,4,5,4,3,0],[4,5,4,6,3,0],[4,5,5,5,3,0],[4,6,4,7,2,0],[4,6,5,6,3,0],[4,7,4,8,2,0],[4,7,5,7,2,0],[4,8,4,9,1,1],[4,8,5,8,2,0],[4,9,5,9,1,0],[5,0,5,1,1,0],[5,0,6,0,1,0],[5,1,5,2,2,0],[5,1,6,1,2,0],[5,2,5,3,2,0],[5,2,6,2,2,0],[5,3,5,4,3,0],[5,3,6,3,3,0],[5,4,5,5,3,0],[5,4,6,4,3,0],[5,5,5,6,3,0],[5,5,6,5,3,0],[5,6,5,7,2,0],[5,6,6,6,3,0],[5,7,5,8,2,1],[5,7,6,7,2,0],[5,8,5,9,1,0],[5,8,6,8,2,0],[5,9,6,9,1,0],[6,0,6,1,1,0],[6,0,7,0,1,0],[6,1,6,2,2,0],[6,1,7,1,2,0],[6,2,6,3,2,0],[6,2,7,2,2,0],[6,3,6,4,3,0],[6,3,7,3,2,0],[6,4,6,5,3,1],[6,4,7,4,2,0],[6,5,6,6,3,0],[6,5,7,5,2,0],[6,6,6,7,2,0],[6,6,7,6,2,0],[6,7,6,8,2,0],[6,7,7,7,2,0],[6,8,6,9,1,0],[6,8,7,8,2,0],[6,9,7,9,1,0],[7,0,7,1,1,0],[7,0,8,0,1,0],[7,1,7,2,2,0],[7,1,8,1,2,0],[7,2,7,3,2,0],[7,2,8,2,2,0],[7,3,7,4,2,0],[7,3,8,3,2,0],[7,4,7,5,2,1],[7,4,8,4,2,0],[7,5,7,6,2,0],[7,5,8,5,2,0],[7,6,7,7,2,0],[7,6,8,6,2,0],[7,7,7,8,2,0],[7,7,8,7,2,0],[7,8,7,9,1,0],[7,8,8,8,2,0],[7,9,8,9,1,0],[8,0,8,1,1,0],[8,0,9,0,1,0],[8,1,8,2,2,0],[8,1,9,1,1,0],[8,2,8,3,2,0],[8,2,9,2,1,0],[8,3,8,4,2,0],[8,3,9,3,1,0],[8,4,8,5,2,0],[8,4,9,4,1,0],[8,5,8,6,2,0],[8,5,9,5,1,0],[8,6,8,7,2,0],[8,6,9,6,1,1],[8,7,8,8,2,0],[8,7,9,7,1,0],[8,8,8,9,1,0],[8,8,9,8,1,0],[8,9,9,9,1,0],[9,0,9,1,1,0],[9,1,9,2,1,0],[9,2,9,3,1,0],[9,3,9,4,1,0],[9,4,9,5,1,0],[9,5,9,6,1,0],[9,6,9,7,1,0],[9,7,9,8,1,0],[9,8,9,9,1,0]]};
+  const nf=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+  const cerradas=new Set(CIUDAD.calles.filter(c=>c[5]).map(c=>c.slice(0,4).join(',')));
+  const PAQUETES='% Paquetes del día: paquete(Id, Entrega, Hora límite)\npaquete(p1, a, 9).\npaquete(p2, c, 11).\npaquete(p3, e, 10).\npaquete(p4, f, 15).\npaquete(p5, d, 9).\n';
+  const PRE=[
+    {r:'% Una calle está abierta si existe y no se sabe que esté cerrada.\nabierta(X, Y) :- calle(X, Y), \\+ cerrada(X, Y).',
+     q:'abierta(c(2, 1), Y)'},
+    {r:'abierta(X, Y) :- calle(X, Y), \\+ cerrada(X, Y).\n\n% Recursión: el depósito es alcanzable, y lo es todo\n% cruce al que se llega por una calle abierta\n% desde un cruce alcanzable.\nalcanzable(X) :- deposito(X).\nalcanzable(Y) :- alcanzable(X), abierta(X, Y).',
+     q:'alcanzable(X)'},
+    {r:'abierta(X, Y) :- calle(X, Y), \\+ cerrada(X, Y).\nalcanzable(X) :- deposito(X).\nalcanzable(Y) :- alcanzable(X), abierta(X, Y).\n\n% Negación sobre algo deducido: se calcula\n% alcanzable completo antes de usar \\+.\naislada(L) :- entrega(L, P), \\+ alcanzable(P).\nservible(L) :- entrega(L, P), alcanzable(P).',
+     q:'entrega(L, P), \\+ aislada(L)'},
+    {r:PAQUETES+'\nabierta(X, Y) :- calle(X, Y), \\+ cerrada(X, Y).\nalcanzable(X) :- deposito(X).\nalcanzable(Y) :- alcanzable(X), abierta(X, Y).\n\nurgente(P) :- paquete(P, _, H), H < 10.\nhacer(P, L) :- urgente(P), paquete(P, L, _), entrega(L, C), alcanzable(C).',
+     q:'hacer(P, L), entrega(L, C)'},
+    {r:'% Error a propósito: Y aparece en la cabeza\n% pero no en ninguna condición positiva.\nlejos(X, Y) :- deposito(X), \\+ calle(X, Y).',
+     q:'lejos(X, Y)'}
+  ];
+  /* ---------- Términos y lectura ---------- */
+  const esVar=t=>t.v!==undefined;
+  function txt(t){if(esVar(t))return t.v;if(t.n!==undefined)return String(t.n);return t.a.length?t.f+'('+t.a.map(txt).join(', ')+')':t.f;}
+  function lexer(s){const toks=[];let i=0;
+    while(i<s.length){const c=s[i];
+      if(c==='%'){while(i<s.length&&s[i]!=='\n')i++;continue;}
+      if(/\s/.test(c)){i++;continue;}
+      if(s.startsWith(':-',i)){toks.push({k:':-'});i+=2;continue;}
+      if(s.startsWith('\\+',i)){toks.push({k:'no'});i+=2;continue;}
+      if(s.startsWith('=<',i)||s.startsWith('>=',i)){toks.push({k:'op',v:s.substr(i,2)});i+=2;continue;}
+      if('<>'.includes(c)){toks.push({k:'op',v:c});i++;continue;}
+      if('(),.'.includes(c)){toks.push({k:c});i++;continue;}
+      const m=/^[A-Za-z_0-9]+/.exec(s.slice(i));
+      if(!m)throw new Error('no entiendo el carácter «'+c+'»');
+      toks.push({k:'id',v:m[0]});i+=m[0].length;}
+    return toks;}
+  let anon=0;
+  function Parser(s){const T=lexer(s);let p=0;
+    const ver=k=>T[p]&&T[p].k===k, tomar=k=>{if(!ver(k))throw new Error('esperaba «'+k+'» cerca de «'+(T[p]?(T[p].v||T[p].k):'el final')+'»');return T[p++];};
+    function termino(){const t=tomar('id');const v=t.v;
+      if(/^[0-9]+$/.test(v))return {n:+v};
+      if(v==='_')return {v:'_'+(anon++)};
+      if(/^[A-Z_]/.test(v))return {v};
+      if(ver('(')){p++;const a=[termino()];while(ver(',')){p++;a.push(termino());}tomar(')');return {f:v,a};}
+      return {f:v,a:[]};}
+    function literal(){
+      if(ver('no')){p++;const a=termino();if(esVar(a)||a.n!==undefined)throw new Error('después de \\+ va una condición');return {neg:true,at:a};}
+      const a=termino();
+      if(ver('op')){const op=T[p++].v;const b=termino();return {cmp:op,x:a,y:b};}
+      if(esVar(a)||a.n!==undefined)throw new Error('una condición no puede ser solo '+txt(a));
+      return {at:a};}
+    function cuerpo(){const L=[literal()];while(ver(',')){p++;L.push(literal());}return L;}
+    return {
+      programa(){const R=[];while(p<T.length){const h=termino();if(esVar(h)||h.n!==undefined)throw new Error('la cabeza de una regla debe ser una relación');
+        let b=[];if(ver(':-')){p++;b=cuerpo();}tomar('.');R.push({h,b});}return R;},
+      pregunta(){const b=cuerpo();if(ver('.'))p++;if(p<T.length)throw new Error('sobra texto en la pregunta');return b;}
+    };}
+  /* ---------- Coincidencia con hechos (los hechos no tienen variables) ---------- */
+  function sustituir(t,S){if(esVar(t))return S[t.v]!==undefined?S[t.v]:t;if(t.n!==undefined||!t.a.length)return t;return {f:t.f,a:t.a.map(x=>sustituir(x,S))};}
+  function casar(pat,hecho,S){
+    if(esVar(pat)){if(pat.v.startsWith('_')&&S[pat.v]===undefined){const R=Object.assign({},S);R[pat.v]=hecho;return R;}
+      if(S[pat.v]!==undefined)return igual(S[pat.v],hecho)?S:null;const R=Object.assign({},S);R[pat.v]=hecho;return R;}
+    if(pat.n!==undefined)return hecho.n===pat.n?S:null;
+    if(hecho.n!==undefined||pat.f!==hecho.f||pat.a.length!==hecho.a.length)return null;
+    for(let k=0;k<pat.a.length;k++){S=casar(pat.a[k],hecho.a[k],S);if(!S)return null;}
+    return S;}
+  function igual(a,b){if(a.n!==undefined||b.n!==undefined)return a.n===b.n;if(esVar(a)||esVar(b))return false;return a.f===b.f&&a.a.length===b.a.length&&a.a.every((x,k)=>igual(x,b.a[k]));}
+  function vars(t,out){if(esVar(t)){if(!t.v.startsWith('_'))out.add(t.v);}else if(t.a)t.a.forEach(x=>vars(x,out));return out;}
+  const tieneVar=t=>esVar(t)||(t.a?t.a.some(tieneVar):false);
+  /* ---------- Base de hechos ---------- */
+  const c=(x,y)=>({f:'c',a:[{n:x},{n:y}]}), at=(f,...a)=>({f,a});
+  function hechosDelMapa(){const H=[];
+    for(const k of CIUDAD.calles){const A=c(k[0],k[1]),B=c(k[2],k[3]);
+      H.push(at('calle',A,B),at('calle',B,A),at('costo',A,B,{n:k[4]}),at('costo',B,A,{n:k[4]}));
+      if(cerradas.has(k.slice(0,4).join(',')))H.push(at('cerrada',A,B),at('cerrada',B,A));}
+    H.push(at('deposito',c(...CIUDAD.deposito)),at('recarga',c(...CIUDAD.recarga)));
+    for(const L in CIUDAD.entregas)H.push(at('entrega',{f:L.toLowerCase(),a:[]},c(...CIUDAD.entregas[L])));
+    return H;}
+  function Base(){const por={},claves=new Set();return {por,
+    add(h){const k=txt(h);if(claves.has(k))return false;claves.add(k);(por[h.f]=por[h.f]||[]).push(h);return true;},
+    tiene(h){return claves.has(txt(h));},n(){return claves.size;}};}
+  /* Evalúa un cuerpo de izquierda a derecha y llama a fin(S) por cada forma de cumplirlo. */
+  function resolver(body,base,S,fin,i){i=i||0;if(i===body.length){fin(S);return;}
+    const L=body[i];
+    if(L.cmp){const x=sustituir(L.x,S),y=sustituir(L.y,S);if(x.n===undefined||y.n===undefined)throw new Error('para comparar con '+L.cmp+' las dos partes deben ser números ya conocidos');
+      const ok={'<':x.n<y.n,'>':x.n>y.n,'=<':x.n<=y.n,'>=':x.n>=y.n}[L.cmp];if(ok)resolver(body,base,S,fin,i+1);return;}
+    if(L.neg){const g=sustituir(L.at,S);if(tieneVar(g)){const lista=base.por[g.f]||[];if(!lista.some(h=>casar(g,h,S)))resolver(body,base,S,fin,i+1);return;}
+      if(!base.tiene(g))resolver(body,base,S,fin,i+1);return;}
+    const lista=base.por[L.at.f]||[];
+    for(const h of lista.slice()){const R=casar(L.at,h,S);if(R)resolver(body,base,R,fin,i+1);}}
+  /* Estratos: una relación que se niega se calcula completa antes. */
+  function estratos(R,base){const preds=new Set(R.map(r=>r.h.f));const st={};preds.forEach(p=>st[p]=0);
+    for(let vuelta=0;vuelta<=preds.size+1;vuelta++){let cambio=false;
+      for(const r of R)for(const L of r.b){if(L.cmp)continue;const q=L.at.f;if(!preds.has(q))continue;
+        const need=st[q]+(L.neg?1:0);if(st[r.h.f]<need){st[r.h.f]=need;cambio=true;}}
+      if(!cambio)return st;}
+    throw new Error('hay una relación que depende de su propia negación (por ejemplo p :- \\+ p): no tiene un significado único');}
+  function correr(){
+    const out=$('#c9l1-out'),res=$('#c9l1-res');anon=0;
+    let R,Q;
+    try{R=Parser($('#c9l1-reglas').value).programa();Q=Parser($('#c9l1-q').value).pregunta();}
+    catch(e){out.innerHTML='<span class="warn">No pude leer: '+e.message+'.</span>';res.textContent='';marcar(new Set());return;}
+    try{
+      for(const r of R){const pos=new Set();r.b.forEach(L=>{if(L.at&&!L.neg)vars(L.at,pos);});
+        const hv=vars(r.h,new Set());for(const v of hv)if(!pos.has(v))throw new Error('en «'+txt(r.h)+'» la variable '+v+' no aparece en ninguna condición positiva del cuerpo: la regla diría algo de infinitos objetos (es una regla «insegura»)');
+        r.b.forEach(L=>{if(L.neg){const nv=vars(L.at,new Set());}});}
+      const base=Base();const iniciales=hechosDelMapa();iniciales.forEach(h=>base.add(h));
+      const hechosR=R.filter(r=>!r.b.length),reglas=R.filter(r=>r.b.length);
+      hechosR.forEach(r=>{if(tieneVar(r.h))throw new Error('el hecho '+txt(r.h)+' tiene variables');base.add(r.h);});
+      const n0=base.n();const st=estratos(reglas,base);
+      const niveles=[...new Set(Object.values(st))].sort((a,b)=>a-b);
+      const rondas=[];let derivados=0;
+      for(const nv of niveles){const rs=reglas.filter(r=>st[r.h.f]===nv);let ronda=0;
+        while(true){ronda++;const nuevos=[];
+          for(const r of rs)resolver(r.b,base,{},S=>{nuevos.push(sustituir(r.h,S));});
+          let k=0;nuevos.forEach(h=>{if(base.add(h))k++;});
+          if(!k)break;rondas.push(k);derivados+=k;if(ronda>400)throw new Error('demasiadas rondas');}
+      }
+      const resp=[],vistos=new Set(),qv=[];Q.forEach(L=>{if(L.at&&!L.neg)vars(L.at,new Set()).forEach(v=>{if(!qv.includes(v))qv.push(v);});});
+      resolver(Q,base,{},S=>{const k=qv.map(v=>v+' = '+txt(S[v])).join(',  ');if(!vistos.has(k)){vistos.add(k);resp.push({k,S});}});
+      const marcados=new Set();
+      resp.forEach(r=>qv.forEach(v=>{const t=r.S[v];if(t&&t.f==='c'&&t.a.length===2)marcados.add(t.a[0].n+','+t.a[1].n);}));
+      marcar(marcados);
+      let h='<span>Hechos del mapa y del programa: '+nf(n0)+'. Deducidos por las reglas: <b>'+nf(derivados)+'</b>, en '+rondas.length+' rondas de encadenamiento hacia adelante'+(rondas.length?' (nuevos por ronda: '+rondas.slice(0,14).join(', ')+(rondas.length>14?', …':'')+')':'')+'.</span>';
+      if(niveles.length>1)h+='<span>Hubo '+niveles.length+' estratos: lo que aparece después de \\+ se calculó completo antes de negarlo.</span>';
+      h+=resp.length?'<span class="ok">'+nf(resp.length)+(resp.length===1?' respuesta':' respuestas')+(marcados.size?'; '+marcados.size+' cruces marcados en el mapa.':'.')+'</span>':'<span class="warn">Ninguna respuesta: con lo que dice la base, la pregunta no se puede deducir.</span>';
+      out.innerHTML=h;
+      res.textContent=resp.length?(qv.length?resp.slice(0,300).map(r=>r.k).join('\n')+(resp.length>300?'\n…':''):'Sí: se deduce.'):'(sin respuestas)';
+    }catch(e){out.innerHTML='<span class="warn">'+e.message.charAt(0).toUpperCase()+e.message.slice(1)+'.</span>';res.textContent='';marcar(new Set());}
+  }
+  /* ---------- Mapa ---------- */
+  const svg=$('#c9l1-svg'),M=18,P=36;const X=x=>M+x*P,Y=y=>M+y*P;
+  const puntos={};puntos[CIUDAD.deposito.join(',')]='⌂';puntos[CIUDAD.recarga.join(',')]='ϟ';for(const L in CIUDAD.entregas)puntos[CIUDAD.entregas[L].join(',')]=L;
+  function el(n,a,p){const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);(p||svg).appendChild(e);return e;}
+  const calles=[],cruces={};
+  CIUDAD.calles.forEach(k=>{const key=k.slice(0,4).join(',');const g=el('g',{});
+    const hit=el('line',{x1:X(k[0]),y1:Y(k[1]),x2:X(k[2]),y2:Y(k[3]),class:'c9l1-hit',tabindex:'0',role:'button','aria-label':'Calle de ('+k[0]+', '+k[1]+') a ('+k[2]+', '+k[3]+')'},g);
+    const st=el('line',{x1:X(k[0]),y1:Y(k[1]),x2:X(k[2]),y2:Y(k[3]),class:'c9l1-st','pointer-events':'none'},g);
+    calles.push({key,st,hit});
+    const tog=()=>{if(cerradas.has(key))cerradas.delete(key);else cerradas.add(key);pintarCalles();correr();};
+    hit.addEventListener('click',tog);hit.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();}});});
+  for(let y=0;y<CIUDAD.alto;y++)for(let x=0;x<CIUDAD.ancho;x++){const k=x+','+y;
+    const r=puntos[k]?7:4;cruces[k]=el('circle',{cx:X(x),cy:Y(y),r,fill:'var(--card)',stroke:'var(--muted)','stroke-width':1.4,'pointer-events':'none'});
+    if(puntos[k]){const t=el('text',{x:X(x),y:Y(y)+4,'text-anchor':'middle','font-size':'10','font-weight':'700',fill:'var(--ink)','pointer-events':'none'});t.textContent=puntos[k];cruces[k].t=t;}}
+  function pintarCalles(){calles.forEach(o=>{const ce=cerradas.has(o.key);o.st.setAttribute('stroke',ce?'var(--warm)':'var(--line)');o.st.setAttribute('stroke-width',ce?4:2.2);o.st.setAttribute('stroke-dasharray',ce?'4 3':'');o.hit.setAttribute('aria-pressed',ce?'true':'false');});}
+  function marcar(S){for(const k in cruces){const on=S.has(k);cruces[k].setAttribute('fill',on?'var(--c-red)':'var(--card)');cruces[k].setAttribute('stroke',on?'var(--c-red)':'var(--muted)');if(cruces[k].t)cruces[k].t.setAttribute('fill',on?'var(--card)':'var(--ink)');}}
+  pintarCalles();
+  function cargar(i){$('#c9l1-reglas').value=PRE[i].r;$('#c9l1-q').value=PRE[i].q;correr();}
+  $('#c9l1-pre').addEventListener('change',e=>cargar(+e.target.value));
+  $('#c9l1-go').addEventListener('click',correr);
+  $('#c9l1-q').addEventListener('keydown',e=>{if(e.key==='Enter')correr();});
+  $('#c9l1-hechos').addEventListener('click',()=>{const H=hechosDelMapa();const mues=H.filter(h=>h.f!=='costo'&&h.f!=='calle').concat(H.filter(h=>h.f==='calle').slice(0,6),H.filter(h=>h.f==='costo').slice(0,4));
+    $('#c9l1-res').textContent='% '+nf(H.length)+' hechos generados del mapa; una muestra:\n'+mues.map(h=>txt(h)+'.').join('\n')+'\n% … y el resto de calle/2 y costo/3 (cada calle en los dos sentidos).';});
+  cargar(1);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1192 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Qué es la IA · Inteligencia artificial clásica · Inteligencia artificial clásica</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Agentes racionales, búsqueda informada y adversaria, restricciones, lógica, razonamiento con incertidumbre, planificación y sistemas expertos: las ideas de la IA simbólica, con laboratorios donde ves a los algoritmos pensar paso a paso.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="que-es-la-ia">
+<header class="topbar"><a class="brand" href="index.html">Inteligencia artificial <b>clásica</b></a><span class="eyebrow">Curso visual e interactivo · Datos e inteligencia artificial</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 01 DE 14</span><h1>Qué es la inteligencia artificial: de Dartmouth al agente racional</h1><p class="lede">Antes de buscar rutas o deducir hechos hay que ponerse de acuerdo en qué se busca. Este capítulo presenta cuatro maneras de definir la inteligencia artificial, su historia de entusiasmos y decepciones, y la idea que ordena el resto del curso: el agente racional. También presenta a R-1, el robot de reparto que recorre el curso, y a Inés Calderón, la ingeniera que lo programa.</p></header>
+<section><h2>Pensar como humano, actuar como humano, pensar racionalmente, actuar racionalmente</h2><div class="prose"><p>Inés Calderón es ingeniera de software en Reparto Ejemplo, una empresa ficticia que lleva paquetes de tiendas a casas. La empresa compró un robot de reparto autónomo, <b>R-1</b>, una caja con ruedas del tamaño de una maleta que circula por las calles de una ciudad de cuadras regulares. El robot ya sabe moverse: tiene motores, frenos, cámaras y un mapa. Lo que no sabe es <b>decidir</b>: por qué calle ir, en qué orden entregar, qué hacer si una calle está cerrada o si se le acaba la batería. Esa es la tarea de Inés, y la de este curso.</p><p>Cuando el jefe de operaciones le preguntó «¿entonces el robot va a tener inteligencia artificial?», Inés le pidió que antes le dijera qué entendía por eso. No es una evasiva: el campo lleva setenta años discutiendo la definición, y la respuesta cambia lo que se construye.</p></div><div class="analogia"><b>Imagínalo así</b><p>Piensa en cómo calificarías a un nuevo repartidor humano. Podrías mirar si razona como un repartidor experto (si piensa «a esta hora la avenida está llena, mejor voy por atrás»), o si simplemente se comporta como uno, sin importar cómo lo decide. También podrías pedirle que siga las reglas de un manual al pie de la letra, o juzgarlo solo por los resultados: paquetes entregados a tiempo, sin accidentes y gastando poco. Son cuatro varas de medir distintas, y cada una produce un repartidor distinto.</p></div><div class="prose"><p>Las definiciones de <b>inteligencia artificial</b> (<i>artificial intelligence</i>, IA), el campo que estudia cómo construir máquinas que hagan cosas que llamaríamos inteligentes, se ordenan en dos ejes. El primero pregunta si importa lo que la máquina <b>piensa</b> (su proceso interno) o lo que <b>hace</b> (su conducta). El segundo pregunta contra qué se compara: contra las <b>personas</b>, con sus aciertos y errores, o contra un ideal de <b>racionalidad</b>, hacer lo correcto según lo que se sabe. Stuart Russell y Peter Norvig, autores del libro de referencia del campo, usan estos dos ejes para ordenar cuatro enfoques:</p><ul><li><b>Pensar como humano.</b> Construir programas cuyo razonamiento imite el de las personas, paso a paso. Es el proyecto de la <b>ciencia cognitiva</b> (<i>cognitive science</i>), que une psicología, lingüística y computación. Allen Newell y Herbert Simon compararon en los años sesenta las huellas de su programa GPS (<i>General Problem Solver</i>, solucionador general de problemas) con lo que decían en voz alta personas que resolvían los mismos acertijos.</li><li><b>Actuar como humano.</b> Que la conducta sea indistinguible de la de una persona, sin importar cómo se produce por dentro. Es la idea de la prueba de Turing, que viene en la sección siguiente.</li><li><b>Pensar racionalmente.</b> Razonar con las <b>leyes del pensamiento</b> (<i>laws of thought</i>): la lógica, desde los silogismos de Aristóteles hasta la lógica matemática del siglo XIX. Si el conocimiento se escribe en lógica, un programa puede deducir conclusiones correctas. Es la tradición <b>logicista</b> (<i>logicist</i>), y la Parte 3 del curso trabaja con ella.</li><li><b>Actuar racionalmente.</b> Hacer lo que más conviene, según lo que se sabe, para lograr un objetivo. Deducir bien ayuda, pero no siempre alcanza: a veces hay que actuar sin certezas, o tan rápido que no hay tiempo de deducir nada (retirar la mano de una plancha caliente es racional y no pasa por un silogismo).</li></ul></div><figure class="fig fig-comparacion" id="01-diagrama-1"><div class="lienzo"><svg viewBox="0 0 740 430" style="min-width:620px" role="img" aria-label="Cuadro de dos por dos con las cuatro maneras de definir la inteligencia artificial: pensar como humano (ciencia cognitiva), pensar racionalmente (la lógica), actuar como humano (la prueba de Turing) y actuar racionalmente (el agente racional), que es la casilla resaltada que adopta el curso">
+<defs><marker id="i1d1-fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-tra)"/></marker></defs>
+<text x="20" y="24" class="t t-xs t-b t-m">CUATRO MANERAS DE DEFINIR LA IA · DOS EJES</text>
+<text x="275" y="56" class="t t-b" text-anchor="middle">Comparar con las personas</text>
+<text x="275" y="72" class="t t-s t-m" text-anchor="middle">con sus aciertos y sus errores</text>
+<text x="575" y="56" class="t t-b" text-anchor="middle">Comparar con la racionalidad</text>
+<text x="575" y="72" class="t t-s t-m" text-anchor="middle">hacer lo correcto con lo que se sabe</text>
+<text x="62" y="160" class="t t-b" text-anchor="middle">PENSAR</text>
+<text x="62" y="178" class="t t-s t-m" text-anchor="middle">el proceso</text>
+<text x="62" y="192" class="t t-s t-m" text-anchor="middle">interno</text>
+<text x="62" y="320" class="t t-b" text-anchor="middle">ACTUAR</text>
+<text x="62" y="338" class="t t-s t-m" text-anchor="middle">la conducta</text>
+<rect x="125" y="88" width="296" height="148" rx="10" class="caja"/>
+<text x="141" y="112" class="t t-b">Pensar como humano</text>
+<text x="141" y="132" class="t t-s t-m">Tradición: ciencia cognitiva</text>
+<text x="141" y="154" class="t t-s">¿Razona paso a paso como una persona?</text>
+<text x="141" y="172" class="t t-s">GPS de Newell y Simon (1959), comparado</text>
+<text x="141" y="188" class="t t-s">con personas que piensan en voz alta.</text>
+<text x="141" y="214" class="t t-s t-m">R-1: «¿elige la calle como un repartidor?»</text>
+<rect x="429" y="88" width="296" height="148" rx="10" class="caja"/>
+<text x="445" y="112" class="t t-b">Pensar racionalmente</text>
+<text x="445" y="132" class="t t-s t-m">Tradición: logicista (leyes del pensamiento)</text>
+<text x="445" y="154" class="t t-s">¿Deduce conclusiones correctas?</text>
+<text x="445" y="172" class="t t-s">Silogismos, lógica de predicados,</text>
+<text x="445" y="188" class="t t-s">demostradores de teoremas (Parte 3).</text>
+<text x="445" y="214" class="t t-s t-m">R-1: «si la calle está cerrada, no paso»</text>
+<rect x="125" y="248" width="296" height="148" rx="10" class="caja"/>
+<text x="141" y="272" class="t t-b">Actuar como humano</text>
+<text x="141" y="292" class="t t-s t-m">Tradición: la prueba de Turing (1950)</text>
+<text x="141" y="314" class="t t-s">¿Su conducta es indistinguible?</text>
+<text x="141" y="332" class="t t-s">ELIZA, los concursos de conversación,</text>
+<text x="141" y="348" class="t t-s">los asistentes que conversan.</text>
+<text x="141" y="374" class="t t-s t-m">R-1: «¿parece manejado por una persona?»</text>
+<rect x="429" y="248" width="296" height="148" rx="10" class="c-tra" style="stroke-width:2.4"/>
+<text x="445" y="272" class="t t-b k-tra">Actuar racionalmente · el del curso</text>
+<text x="445" y="292" class="t t-s t-m">Tradición: el agente racional</text>
+<text x="445" y="314" class="t t-s">¿Elige la acción que maximiza el</text>
+<text x="445" y="332" class="t t-s">desempeño esperado con lo que sabe?</text>
+<text x="445" y="348" class="t t-s">Búsqueda, lógica, probabilidad, decisión.</text>
+<text x="445" y="374" class="t t-s t-m">R-1: «la ruta que mejor cumple la meta»</text>
+<path d="M577 238L577 246" class="ln" style="stroke:var(--c-tra);stroke-width:2" marker-end="url(#i1d1-fl)"/>
+<path d="M415 322L427 322" class="ln" style="stroke:var(--c-tra);stroke-width:2" marker-end="url(#i1d1-fl)"/>
+<text x="20" y="420" class="t t-s t-m">Las flechas: el agente racional usa la lógica cuando sirve y aprende de cómo resuelven problemas las personas.</text>
+</svg></div><figcaption><b>Las cuatro maneras de definir la IA.</b> Las columnas separan el patrón con que se compara (a la izquierda, las personas; a la derecha, la racionalidad) y las filas, qué se mira (arriba, cómo piensa; abajo, cómo actúa). Cada casilla tiene su pregunta, su tradición y un ejemplo con el robot de reparto. La casilla de abajo a la derecha, resaltada, es el enfoque que adopta el curso: el agente racional. Las flechas recuerdan que se apoya en las otras: usa la lógica cuando sirve y aprende de cómo resuelven las personas.</figcaption></figure><div class="prose"><p>El curso adopta el cuarto enfoque, el del <b>agente racional</b> (<i>rational agent</i>). Tiene dos ventajas. Es más general que «pensar racionalmente», porque la deducción lógica es una forma de actuar bien, pero no la única. Y se puede medir: «racional» se define con matemática (elegir la acción que maximiza un desempeño esperado), mientras que «humano» es un patrón difícil de precisar, que además incluye errores que nadie quiere copiar en un robot que cruza calles.</p></div></section>
+<section><h2>La prueba de Turing y sus críticas</h2><div class="prose"><p>En octubre de 1950, el matemático británico Alan Turing publicó en la revista de filosofía <i>Mind</i> el artículo «Computing Machinery and Intelligence». Empieza con una pregunta, «¿pueden pensar las máquinas?», y la descarta enseguida por imprecisa: habría que definir «máquina» y «pensar», y cualquier definición se volvería una encuesta de opiniones. En su lugar propone un juego que se puede jugar de verdad.</p><p>Turing lo llamó <b>juego de la imitación</b> (<i>imitation game</i>); hoy se conoce como <b>prueba de Turing</b> (<i>Turing test</i>). Un interrogador conversa por escrito, sin ver ni oír a nadie, con dos interlocutores escondidos: uno es una persona y el otro una máquina. Puede preguntar lo que quiera. Si después de la conversación no logra distinguir cuál es cuál con más acierto que si tirara una moneda, la máquina pasó la prueba.</p></div><figure class="fig fig-flujo" id="01-diagrama-2"><div class="lienzo"><svg viewBox="0 0 740 400" style="min-width:620px" role="img" aria-label="Diagrama de secuencia de la prueba de Turing: el interrogador manda preguntas escritas a dos interlocutores escondidos detrás de una pared, A (una máquina) y B (una persona), recibe sus respuestas escritas durante unos minutos y al final dice cuál cree que es la máquina">
+<defs><marker id="i1d2-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-apl)"/></marker><marker id="i1d2-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-red)"/></marker><marker id="i1d2-t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-tra)"/></marker></defs>
+<text x="20" y="24" class="t t-xs t-b t-m">EL JUEGO DE LA IMITACIÓN (TURING, 1950)</text>
+<rect x="30" y="40" width="170" height="46" rx="8" class="caja"/>
+<text x="42" y="60" class="t t-b">Interrogador</text><text x="42" y="76" class="t t-s t-m">C, quien juzga</text>
+<rect x="300" y="40" width="180" height="46" rx="8" class="c-apl"/>
+<text x="312" y="60" class="t t-b k-apl">A · máquina</text><text x="312" y="76" class="t t-s t-m">quiere pasar por persona</text>
+<rect x="490" y="40" width="170" height="46" rx="8" class="c-red"/>
+<text x="502" y="60" class="t t-b k-red">B · persona</text><text x="502" y="76" class="t t-s t-m">quiere ayudar a C</text>
+<rect x="262" y="34" width="8" height="326" class="d-inet" style="stroke-width:1"/>
+<text x="266" y="378" class="t t-xs t-m" text-anchor="middle">PARED</text>
+<line x1="115" y1="86" x2="115" y2="356" class="vida"/><line x1="390" y1="86" x2="390" y2="356" class="vida"/><line x1="575" y1="86" x2="575" y2="356" class="vida"/>
+<path d="M117 122L388 122" class="ln" style="stroke:var(--c-tra);stroke-width:1.8" marker-end="url(#i1d2-t)"/>
+<path d="M117 130L573 130" class="ln" style="stroke:var(--c-tra);stroke-width:1.8" marker-end="url(#i1d2-t)"/>
+<text x="282" y="114" class="t t-s"><tspan class="t-b">①</tspan> «¿Cuánto es 34.957 + 70.764?»</text>
+<path d="M388 172L117 172" class="ln" style="stroke:var(--c-apl);stroke-width:1.8" marker-end="url(#i1d2-a)"/>
+<text x="282" y="164" class="t t-s"><tspan class="t-b">②</tspan> A, tras una pausa: «105.621»</text>
+<path d="M573 212L117 212" class="ln" style="stroke:var(--c-red);stroke-width:1.8" marker-end="url(#i1d2-r)"/>
+<text x="282" y="204" class="t t-s"><tspan class="t-b">③</tspan> B: «La persona soy yo, no le crea»</text>
+<rect x="282" y="228" width="262" height="52" rx="8" class="caja" style="stroke-dasharray:4 4"/>
+<text x="294" y="249" class="t t-s"><tspan class="t-b">④</tspan> Se repite unos minutos, con</text>
+<text x="294" y="267" class="t t-s">cualquier tema: poesía, ajedrez, chistes.</text>
+<path d="M117 316L250 316" class="ln" style="stroke:var(--c-tra);stroke-width:2.2" marker-end="url(#i1d2-t)"/>
+<text x="124" y="306" class="t t-s"><tspan class="t-b">⑤</tspan> Veredicto:</text><text x="124" y="338" class="t t-s">«A es la máquina»</text>
+<text x="282" y="320" class="t t-s t-m">Si C acierta solo como al azar, A pasa la prueba.</text>
+<rect x="684" y="100" width="36" height="230" rx="6" class="c-tra"/>
+<text x="702" y="215" class="t t-xs t-b k-tra" text-anchor="middle" transform="rotate(-90 702 215)">SOLO PASA TEXTO, NI VOZ NI CARA</text>
+</svg></div><figcaption><b>La prueba de Turing como un intercambio de mensajes.</b> A la izquierda, el interrogador; a la derecha, detrás de una pared, una persona (B) y una máquina (A), que el interrogador solo conoce por sus etiquetas. ① El interrogador manda una pregunta escrita a los dos; la suma es uno de los ejemplos del propio artículo de Turing. ② y ③ Cada uno responde por escrito: la máquina intenta pasar por persona (en el ejemplo de Turing tarda en responder y la suma tiene un error, 105.621 en lugar de 105.721, como lo tendría la de una persona apurada) y la persona intenta ayudar al interrogador a acertar. ④ Se repite durante unos minutos. ⑤ Al final, el interrogador dice cuál cree que es la máquina. La barra de la derecha marca la condición del juego: solo pasa texto, nunca la voz ni la apariencia.</figcaption></figure><div class="prose"><p>La idea tiene una virtud enorme: cambia una pregunta filosófica por una prueba de conducta. Turing incluso arriesgó una predicción: que hacia el año 2000 habría máquinas con unos 10⁹ bits de memoria capaces de jugar tan bien que un interrogador promedio no tendría más del 70 % de probabilidad de identificarlas tras cinco minutos de preguntas. El resto del artículo responde nueve objeciones, entre ellas la de Lady Lovelace («una máquina solo hace lo que se le ordena»).</p><p>Las críticas llegaron por tres lados.</p><ul><li><b>Engañar no es pensar.</b> En 1966, Joseph Weizenbaum, del MIT, escribió ELIZA, un programa que imitaba a un psicoterapeuta devolviendo las frases del usuario como preguntas («dices que estás triste; ¿por qué estás triste?»). No entendía nada: buscaba palabras clave y aplicaba plantillas. Aun así, algunas personas le contaban intimidades y se convencían de que las comprendía. Weizenbaum quedó tan inquieto que dedicó años a advertir contra esa ilusión, que hoy se llama <b>efecto ELIZA</b> (<i>ELIZA effect</i>).</li><li><b>La habitación china.</b> En 1980, el filósofo John Searle propuso un experimento mental: una persona que no sabe chino está encerrada en una habitación con un manual de reglas que dice qué símbolos devolver para cada símbolo que entra. Desde afuera, sus respuestas en chino son perfectas; adentro, nadie entiende una palabra. Para Searle, manipular símbolos según reglas, que es lo que hace un programa, no basta para entender. El argumento sigue discutiéndose: muchos responden que el que entiende es el sistema completo, persona más manual.</li><li><b>No es una buena meta de ingeniería.</b> Russell y Norvig lo resumen con una comparación: los ingenieros aeronáuticos no definen su meta como «hacer máquinas que vuelen tan parecido a las palomas que engañen a otras palomas». Se estudia la aerodinámica, no la imitación. Del mismo modo, la mayoría de los investigadores de IA dedica poco esfuerzo a pasar la prueba de Turing y mucho a entender cómo se actúa bien.</li></ul><p>La prueba sobrevivió como idea y como competencia. El premio Loebner la organizó cada año entre 1991 y 2019, con jueces que conversaban unos minutos con programas y personas. Y con los modelos de lenguaje actuales la pregunta volvió a ponerse seria: hoy un sistema conversacional puede engañar a muchos interrogadores en una charla corta, y justamente por eso queda claro que conversar bien y entender no son lo mismo. Cómo funcionan esos modelos se explica en <a href="https://aaramirez.github.io/modelos-de-ia/temario.html" target="_blank" rel="noopener">Modelos de IA</a>.</p></div><div class="practica"><div class="practica-title"><span class="tag">En el navegador</span><h3>Conversa con ELIZA y busca la plantilla</h3></div><p>Vas a hablar unos minutos con una reconstrucción de ELIZA que corre en el navegador, sin registro, y a descubrir sus reglas.</p><ol class="steps"><li><span>Abre la recreación de Anthony Hay, <a href="https://anthay.github.io/eliza.html" target="_blank" rel="noopener">anthay.github.io/eliza.html</a>, que reproduce el ELIZA de 1966 con su guion «DOCTOR» a partir del código original recuperado de los archivos del MIT. Responde en inglés y en mayúsculas, como las terminales de la época.</span></li><li><span>Escribe frases sobre ti: «I am tired», «My mother does not listen to me», «I feel sad today». Anota qué te responde.</span></li><li><span>Escribe ahora frases sin palabras clave: «The robot turns left at the corner» o «Blue twelve because Tuesday».</span></li><li><span>Repite exactamente la misma frase tres veces.</span></li></ol><p><b>Qué observar:</b> ELIZA transforma tu frase con plantillas: cambia «I am» por «you are», toma lo que viene después de «my» y lo devuelve en una pregunta, y ante palabras como «mother» salta a frases sobre la familia. Cuando no encuentra ninguna palabra clave responde con frases comodín («Please go on», «Tell me more»), y si repites la frase, rota entre unas pocas respuestas. Es conducta que parece humana durante un minuto, sin ningún modelo del mundo detrás: exactamente lo que criticaban Weizenbaum y Searle.</p></div></section>
+<section><h2>Dartmouth (1956), el entusiasmo simbólico y los inviernos de la IA</h2><div class="prose"><p>El nombre del campo tiene fecha. El 31 de agosto de 1955, cuatro investigadores, John McCarthy (del Dartmouth College), Marvin Minsky (de Harvard), Nathaniel Rochester (de IBM) y Claude Shannon (de los Laboratorios Bell), firmaron una propuesta para la Fundación Rockefeller. Pedían financiar «un estudio de dos meses, con diez personas, sobre la inteligencia artificial» durante el verano de 1956 en el Dartmouth College, en Hanover (Nuevo Hampshire, Estados Unidos). Fue la primera vez que se usó la expresión <b>inteligencia artificial</b> en un documento.</p><p>La propuesta se apoyaba en una conjetura atrevida: que todo aspecto del aprendizaje, o cualquier otro rasgo de la inteligencia, se puede describir con tanta precisión que una máquina pueda simularlo. Enumeraba siete problemas: las computadoras automáticas, cómo programarlas para usar el lenguaje, las redes de neuronas, la teoría del tamaño de un cálculo, la automejora, las abstracciones y el papel del azar en la creatividad. Y confiaba en que un grupo bien elegido podría lograr «un avance significativo» en uno o más de ellos «en un verano».</p><p>El taller se hizo en el verano de 1956. Los participantes entraban y salían durante semanas, pero allí se encontraron quienes dirigirían el campo durante dos décadas, y allí Newell y Simon mostraron el <b>Logic Theorist</b> (teórico de la lógica), un programa que demostraba teoremas de lógica de los <i>Principia Mathematica</i> de Whitehead y Russell.</p></div><figure class="fig fig-esquema" id="01-diagrama-3"><div class="lienzo"><svg viewBox="0 0 740 380" style="min-width:640px" role="img" aria-label="Curva cualitativa del entusiasmo y la financiación de la IA de 1950 a hoy: sube después de Dartmouth en 1956, cae en el primer invierno hacia 1974 a 1980 tras el informe Lighthill, sube con los sistemas expertos en los ochenta, cae en el segundo invierno de 1987 a 1993 y sube con fuerza desde 2012 con el aprendizaje profundo">
+<text x="20" y="24" class="t t-xs t-b t-m">PRIMAVERAS E INVIERNOS DE LA IA · CURVA CUALITATIVA, NO A ESCALA</text>
+
+<rect x="112" y="40" width="155" height="230" class="c-enl" style="stroke:none;opacity:.55"/>
+<rect x="267" y="40" width="52" height="230" class="d-inet" style="stroke:none;opacity:.7"/>
+<rect x="319" y="40" width="60" height="230" class="c-enl" style="stroke:none;opacity:.55"/>
+<rect x="379" y="40" width="52" height="230" class="d-inet" style="stroke:none;opacity:.7"/>
+<rect x="594" y="40" width="111" height="230" class="c-enl" style="stroke:none;opacity:.55"/>
+<text x="190" y="56" class="t t-xs t-b k-enl" text-anchor="middle">PRIMAVERA SIMBÓLICA</text>
+<text x="293" y="262" class="t t-xs t-b t-m" text-anchor="middle">INVIERNO</text>
+<text x="349" y="56" class="t t-xs t-b k-enl" text-anchor="middle">EXPERTOS</text>
+<text x="405" y="262" class="t t-xs t-b t-m" text-anchor="middle">INVIERNO</text>
+<text x="650" y="56" class="t t-xs t-b k-enl" text-anchor="middle">APRENDIZAJE PROFUNDO</text>
+<line x1="60" y1="270" x2="710" y2="270" class="ln"/>
+<line x1="60" y1="40" x2="60" y2="270" class="ln"/>
+<text x="52" y="160" class="t t-xs t-m" text-anchor="middle" transform="rotate(-90 52 160)">ENTUSIASMO Y FONDOS</text>
+<path d="M60 250 C 90 248, 100 240, 112 215 C 140 150, 200 110, 245 112 C 262 114, 268 170, 285 225 C 300 240, 312 230, 330 170 C 345 120, 365 105, 380 120 C 395 140, 405 225, 431 232 C 470 238, 520 205, 560 190 C 580 182, 590 175, 600 150 C 630 95, 680 70, 705 62" class="ln s-tra" style="stroke-width:3.2"/>
+<g class="t t-xs t-mono t-m" text-anchor="middle">
+<text x="60" y="286">1950</text><text x="146" y="286">1960</text><text x="232" y="286">1970</text><text x="318" y="286">1980</text><text x="404" y="286">1990</text><text x="490" y="286">2000</text><text x="576" y="286">2010</text><text x="662" y="286">2020</text>
+</g>
+<circle cx="112" cy="215" r="5" class="c-tra"/><circle cx="257" cy="128" r="5" class="c-tra"/><circle cx="335" cy="160" r="5" class="c-tra"/><circle cx="378" cy="118" r="5" class="c-tra"/><circle cx="465" cy="225" r="5" class="c-tra"/><circle cx="600" cy="150" r="5" class="c-tra"/>
+<text x="112" y="306" class="t t-s t-b" text-anchor="middle">1956</text><text x="112" y="322" class="t t-s t-m" text-anchor="middle">Dartmouth</text>
+<text x="230" y="306" class="t t-s t-b" text-anchor="middle">1966 · 1973</text><text x="230" y="322" class="t t-s t-m" text-anchor="middle">ALPAC, Lighthill</text>
+<text x="335" y="306" class="t t-s t-b" text-anchor="middle">1980</text><text x="335" y="322" class="t t-s t-m" text-anchor="middle">XCON</text>
+<text x="400" y="342" class="t t-s t-b" text-anchor="middle">1987</text><text x="400" y="358" class="t t-s t-m" text-anchor="middle">cae Lisp</text>
+<text x="465" y="306" class="t t-s t-b" text-anchor="middle">1997</text><text x="465" y="322" class="t t-s t-m" text-anchor="middle">Deep Blue</text>
+<text x="600" y="306" class="t t-s t-b" text-anchor="middle">2012</text><text x="600" y="322" class="t t-s t-m" text-anchor="middle">red de ImageNet</text>
+<text x="690" y="306" class="t t-s t-b" text-anchor="middle">2022</text><text x="690" y="322" class="t t-s t-m" text-anchor="middle">ChatGPT</text>
+<text x="160" y="96" class="t t-s">«en veinte años...»</text>
+<text x="450" y="150" class="t t-s t-m">IA modesta y matemática:</text>
+<text x="450" y="166" class="t t-s t-m">probabilidad y aprendizaje</text>
+</svg></div><figcaption><b>Primaveras e inviernos de la IA.</b> El eje horizontal es el tiempo, de 1950 a hoy; la curva, que es cualitativa y no mide nada exacto, sube con el entusiasmo y la financiación y baja con las decepciones. Las franjas verdes son las épocas de optimismo (la de los programas simbólicos después de Dartmouth, la de los sistemas expertos en los ochenta y la del aprendizaje profundo desde 2012) y las grises, los dos inviernos (hacia 1974-1980 y 1987-1993). Debajo del eje, los hitos que explican cada subida y cada caída: Dartmouth, los informes ALPAC y Lighthill, XCON, el derrumbe del mercado de las máquinas Lisp, Deep Blue, la red de ImageNet de 2012 y ChatGPT.</figcaption></figure><div class="prose"><h3>La primera primavera: «en veinte años»</h3><p>Los primeros años fueron de resultados que deslumbraban. El programa de damas de Arthur Samuel, en IBM, mejoraba jugando contra sí mismo (1959). El GPS de Newell y Simon resolvía acertijos con un método general, el <b>análisis de medios y fines</b> (<i>means-ends analysis</i>): comparar el estado actual con la meta y elegir una acción que achique la diferencia. McCarthy inventó en 1958 el lenguaje <b>Lisp</b>, que dominaría la IA durante treinta años. En el Instituto de Investigación de Stanford (SRI), entre 1966 y 1972, el robot <b>Shakey</b> combinó cámaras, un planificador y búsqueda de rutas; de ese proyecto salió en 1968 el algoritmo A*, que es el tema del capítulo 4, y el planificador STRIPS, del capítulo 13.</p><p>El optimismo era proporcional: Simon escribió en 1965 que «las máquinas serán capaces, en veinte años, de hacer cualquier trabajo que pueda hacer un hombre».</p><h3>El primer invierno</h3><p>No bastaba. Tres obstáculos aparecieron a la vez:</p><ul><li><b>La explosión combinatoria</b> (<i>combinatorial explosion</i>). Un programa que prueba todas las combinaciones funciona con diez piezas y se vuelve imposible con cien, porque el número de casos crece de forma exponencial. Es el tema central de la Parte 2.</li><li><b>La falta de conocimiento.</b> Los traductores automáticos de los años cincuenta reemplazaban palabras con un diccionario y una gramática. Un informe del gobierno de Estados Unidos (ALPAC, 1966) concluyó que no había perspectivas a corto plazo y la financiación se cortó: traducir exige saber de qué se habla.</li><li><b>Los límites de las primeras redes neuronales.</b> En 1969, Minsky y Seymour Papert publicaron <i>Perceptrons</i>, un análisis de lo que no podía aprender un perceptrón de una sola capa. Las redes neuronales casi desaparecieron por quince años.</li></ul><p>En 1973, el matemático James Lighthill entregó al gobierno británico un informe que concluía que la IA no había cumplido sus promesas fuera de problemas de juguete. El Reino Unido recortó casi todo el financiamiento y en Estados Unidos la agencia DARPA hizo lo propio. Así empezó el primer <b>invierno de la IA</b> (<i>AI winter</i>), como se llama a los períodos de desencanto y fondos escasos.</p><h3>Sistemas expertos y segundo invierno</h3><p>La salida fue cambiar de estrategia: en lugar de métodos generales que razonan desde cero, programas con mucho conocimiento de un tema estrecho. Así nacieron los <b>sistemas expertos</b> (<i>expert systems</i>), que el capítulo 10 desarrolla: MYCIN, en Stanford, recomendaba antibióticos para infecciones de la sangre con unos cientos de reglas escritas a partir de entrevistas con médicos; XCON (llamado al principio R1) configuraba desde 1980 los pedidos de computadoras VAX en la empresa Digital Equipment. En 1982, Japón lanzó su proyecto de la Quinta Generación de computadoras, basado en programación lógica, y Estados Unidos y Europa respondieron con programas propios. A mediados de los ochenta, cientos de empresas vendían herramientas para sistemas expertos y máquinas especializadas para correr Lisp.</p><p>En 1987 el mercado de esas máquinas se derrumbó, superado por estaciones de trabajo y computadoras personales más baratas. Los sistemas expertos resultaron caros de mantener, frágiles ante casos que nadie había previsto e incapaces de aprender: cada regla había que sacársela a un experto en entrevistas. La Quinta Generación terminó en 1992 sin cumplir sus metas. Fue el segundo invierno.</p><h3>Lo que vino después</h3><p>Desde los años noventa la IA se volvió más modesta y más matemática. Adoptó la probabilidad para razonar con incertidumbre (las redes bayesianas del capítulo 11), la teoría de la decisión (capítulo 12) y el aprendizaje estadístico. Los éxitos fueron llegando sin tanta fanfarria: en 1997 Deep Blue, de IBM, venció al campeón mundial de ajedrez Garry Kasparov con búsqueda adversaria (capítulo 6); en 2005 el vehículo Stanley, de la Universidad de Stanford, ganó el desafío de DARPA recorriendo 212 km de desierto sin conductor. Y desde 2012, cuando una red neuronal profunda ganó por amplio margen la competencia de reconocimiento de imágenes ImageNet, vino la primavera más larga, la del aprendizaje profundo y, después, la de los modelos de lenguaje.</p></div><div class="lab" id="01-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Línea de tiempo interactiva de la IA</h3></div><p class="hint">Filtra los hitos por enfoque (simbólico, estadístico o los que mezclan los dos) y toca cada uno para leer qué pasó y por qué importa. Las franjas de fondo marcan las primaveras y los inviernos. Mira en qué época domina cada tradición y cuándo empiezan a cruzarse.</p><style>
+[id="01-lab-1"] canvas{width:100%;display:block;border-radius:8px;cursor:pointer;touch-action:manipulation}
+[id="01-lab-1"] .i1l1-fila{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+[id="01-lab-1"] .i1l1-ficha{background:var(--paper);border-radius:8px;padding:10px 12px;display:grid;gap:4px;font:400 .95rem var(--f-body)}
+[id="01-lab-1"] .i1l1-ficha b.t{font:700 1rem var(--f-display)}
+[id="01-lab-1"] .i1l1-ficha .tag{font:700 .68rem var(--f-display);letter-spacing:.08em;text-transform:uppercase;padding:2px 7px;border-radius:4px;color:var(--card);margin-right:6px}
+[id="01-lab-1"] .i1l1-ley{display:flex;flex-wrap:wrap;gap:6px 14px;font:500 .8rem var(--f-display);color:var(--muted)}
+[id="01-lab-1"] .i1l1-ley i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+[id="01-lab-1"] .i1l1-ley s{display:inline-block;width:16px;height:10px;margin-right:5px;vertical-align:-1px;text-decoration:none}
+</style>
+<div class="btns" role="group" aria-label="Filtrar hitos por enfoque" id="i1l1-fil">
+  <button type="button" data-f="todos" aria-pressed="true">Todos</button>
+  <button type="button" data-f="sim" aria-pressed="false">Simbólica</button>
+  <button type="button" data-f="est" aria-pressed="false">Estadística</button>
+  <button type="button" data-f="mix" aria-pressed="false">Mezcla de las dos</button>
+  <button type="button" data-f="ctx" aria-pressed="false">Contexto (informes y fondos)</button>
+</div>
+<canvas id="i1l1-c" role="img" aria-label="Línea de tiempo de la inteligencia artificial de 1940 a 2025, con franjas de primaveras e inviernos y un punto por hito en la fila de su enfoque"></canvas>
+<div class="i1l1-ley"><span><i style="background:var(--c-red)"></i>simbólica</span><span><i style="background:var(--c-apl)"></i>estadística</span><span><i style="background:var(--c-tra)"></i>mezcla</span><span><i style="background:var(--muted)"></i>contexto</span><span><s style="background:color-mix(in srgb,var(--good) 18%,transparent)"></s>primavera</span><span><s style="background:color-mix(in srgb,var(--muted) 22%,transparent)"></s>invierno</span></div>
+<div class="i1l1-fila"><button type="button" id="i1l1-ant" aria-label="Hito anterior">← Anterior</button><button type="button" id="i1l1-sig" aria-label="Hito siguiente">Siguiente →</button><span class="hint" id="i1l1-cuenta"></span></div>
+<div class="i1l1-ficha" id="i1l1-ficha" aria-live="polite"></div>
+<div class="readout texto" id="i1l1-out" aria-live="polite"></div></div></section>
+<section><h2>IA simbólica frente a IA estadística: dos tradiciones que hoy se mezclan</h2><div class="prose"><p>La historia anterior esconde una pelea de fondo entre dos maneras de construir inteligencia.</p><p>La <b>IA simbólica</b> (<i>symbolic AI</i>), apodada a veces con cariño GOFAI (<i>Good Old-Fashioned AI</i>, la IA de toda la vida), representa el conocimiento con <b>símbolos</b> legibles (<code>calle_cerrada(5, 3)</code>, <code>entregado(paquete_A)</code>) y razona manipulándolos con reglas explícitas: búsqueda, lógica, planificación. Newell y Simon la formularon en 1976 como la <b>hipótesis del sistema de símbolos físicos</b> (<i>physical symbol system hypothesis</i>): un sistema que manipula símbolos tiene los medios necesarios y suficientes para la acción inteligente general.</p><p>La <b>IA estadística</b> o <b>conexionista</b> (<i>connectionist</i>) no escribe el conocimiento: lo <b>aprende</b> de datos. Un modelo con millones de parámetros numéricos (hoy, casi siempre una red neuronal) ajusta esos números para reproducir ejemplos, y el conocimiento queda repartido en ellos, sin una regla que se pueda leer.</p></div><figure class="fig fig-comparacion" id="01-diagrama-4"><div class="lienzo"><svg viewBox="0 0 740 430" style="min-width:640px" role="img" aria-label="Comparación de las dos tradiciones para decidir por dónde va el robot: la IA simbólica escribe el mapa como un grafo de cruces y calles con costos y un algoritmo de búsqueda devuelve una ruta justificada; la IA estadística entrena un modelo con miles de recorridos registrados y lo usa para imitar, sin mapa explícito. Abajo se comparan lo que necesita, lo que garantiza y lo que explica cada una">
+<defs><marker id="i1d4-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-red)"/></marker><marker id="i1d4-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-apl)"/></marker></defs>
+<text x="20" y="24" class="t t-xs t-b t-m">LA MISMA PREGUNTA, DOS TRADICIONES: ¿POR DÓNDE VA R-1?</text>
+<rect x="20" y="38" width="345" height="250" rx="10" class="c-red"/>
+<text x="36" y="62" class="t t-b k-red">IA simbólica</text>
+<text x="36" y="80" class="t t-s t-m">el conocimiento se escribe</text>
+<g>
+<line x1="50" y1="110" x2="150" y2="110" class="ln s-red" style="stroke-width:2"/><line x1="50" y1="110" x2="50" y2="190" class="ln s-red" style="stroke-width:2"/>
+<line x1="100" y1="110" x2="100" y2="190" class="ln s-red" style="stroke-width:2"/><line x1="150" y1="110" x2="150" y2="190" class="ln s-red" style="stroke-width:2"/>
+<line x1="50" y1="150" x2="150" y2="150" class="ln s-red" style="stroke-width:2"/><line x1="50" y1="190" x2="150" y2="190" class="ln s-red" style="stroke-width:2"/>
+<circle cx="50" cy="110" r="5" class="c-red"/><circle cx="100" cy="110" r="5" class="c-red"/><circle cx="150" cy="110" r="5" class="c-red"/>
+<circle cx="50" cy="150" r="5" class="c-red"/><circle cx="100" cy="150" r="5" class="c-red"/><circle cx="150" cy="150" r="5" class="c-red"/>
+<circle cx="50" cy="190" r="5" class="c-red"/><circle cx="100" cy="190" r="5" class="c-red"/><circle cx="150" cy="190" r="5" class="c-red"/>
+<text x="75" y="105" class="t t-xs t-mono" text-anchor="middle">1</text><text x="125" y="105" class="t t-xs t-mono" text-anchor="middle">2</text><text x="106" y="134" class="t t-xs t-mono">3</text>
+</g>
+<text x="100" y="212" class="t t-s t-m" text-anchor="middle">grafo: cruces, calles, costos</text>
+<path d="M165 150L205 150" class="ln" style="stroke:var(--c-red);stroke-width:2" marker-end="url(#i1d4-r)"/>
+<rect x="210" y="120" width="140" height="60" rx="8" class="caja"/>
+<text x="280" y="145" class="t t-s t-b" text-anchor="middle">búsqueda (A*)</text>
+<text x="280" y="163" class="t t-s t-m" text-anchor="middle">reglas explícitas</text>
+<text x="36" y="244" class="t t-s">Salida: «norte, norte, este...» y por qué:</text>
+<text x="36" y="262" class="t t-s">«cuesta 15 min; ninguna ruta cuesta menos».</text>
+<rect x="375" y="38" width="345" height="250" rx="10" class="c-apl"/>
+<text x="391" y="62" class="t t-b k-apl">IA estadística</text>
+<text x="391" y="80" class="t t-s t-m">el conocimiento se aprende de datos</text>
+<g class="t t-xs t-mono t-m">
+<text x="395" y="112">viaje 1: N N E E S...</text><text x="395" y="128">viaje 2: E E S S S...</text><text x="395" y="144">viaje 3: N E E S E...</text><text x="395" y="160">... 10.000 viajes</text>
+</g>
+<path d="M530 140L560 140" class="ln" style="stroke:var(--c-apl);stroke-width:2" marker-end="url(#i1d4-a)"/>
+<rect x="565" y="110" width="140" height="70" rx="8" class="caja"/>
+<g class="fl-muted"><circle cx="590" cy="128" r="4"/><circle cx="590" cy="146" r="4"/><circle cx="590" cy="164" r="4"/><circle cx="635" cy="137" r="4"/><circle cx="635" cy="155" r="4"/><circle cx="680" cy="146" r="4"/></g>
+<path d="M590 128L635 137M590 146L635 137M590 164L635 155M590 128L635 155M635 137L680 146M635 155L680 146M590 146L635 155M590 164L635 137" class="ln" style="stroke-width:.8"/>
+<text x="635" y="196" class="t t-s t-m" text-anchor="middle">modelo: millones de números</text>
+<text x="391" y="244" class="t t-s">Salida: «este» (lo que hacían los viajes</text>
+<text x="391" y="262" class="t t-s">parecidos), sin una razón que se pueda leer.</text>
+<g class="t t-s">
+<text x="20" y="320" class="t-b">Necesita</text><text x="130" y="320">un mapa y reglas bien escritos</text><text x="485" y="320">muchos ejemplos</text>
+<text x="20" y="346" class="t-b">Garantiza</text><text x="130" y="346">la ruta óptima, demostrable</text><text x="485" y="346">un buen promedio</text>
+<text x="20" y="372" class="t-b">Explica</text><text x="130" y="372">cada paso</text><text x="485" y="372">casi nada</text>
+<text x="20" y="398" class="t-b">Falla con</text><text x="130" y="398">lo que nadie escribió (una obra nueva)</text><text x="485" y="398">lo que nunca vio (un caso raro)</text>
+</g>
+<line x1="20" y1="330" x2="720" y2="330" class="ln" style="stroke:var(--line)"/><line x1="20" y1="356" x2="720" y2="356" class="ln" style="stroke:var(--line)"/><line x1="20" y1="382" x2="720" y2="382" class="ln" style="stroke:var(--line)"/>
+<text x="20" y="422" class="t t-s t-m">Un robot real usa las dos: aprendizaje para ver (¿peatón o poste?) y búsqueda para decidir la ruta.</text>
+</svg></div><figcaption><b>Dos tradiciones para el mismo problema: ¿por dónde va R-1?</b> A la izquierda, la IA simbólica: el mapa se escribe como un grafo de cruces y calles con sus costos, y un algoritmo de búsqueda recorre ese grafo y devuelve una ruta con su justificación. A la derecha, la IA estadística: un modelo recibe miles de recorridos registrados y aprende a imitarlos, sin un mapa explícito. Abajo, la fila de comparación: qué necesita cada una (conocimiento escrito o datos), qué garantiza (una ruta óptima demostrable o un buen promedio) y qué explica (cada paso o casi nada).</figcaption></figure><div class="prose"><div class="tbl"><table><thead><tr><th></th><th>IA simbólica</th><th>IA estadística</th></tr></thead><tbody><tr><td>El conocimiento</td><td>Lo escribe una persona: reglas, mapas, acciones</td><td>Lo aprende el modelo de los datos</td></tr><tr><td>Necesita</td><td>Una buena formulación del problema</td><td>Muchos ejemplos</td></tr><tr><td>Es fuerte en</td><td>Garantías, explicación, pocos datos, razonar en varios pasos</td><td>Percepción (ver, oír, leer), patrones difusos</td></tr><tr><td>Es débil en</td><td>Casos que nadie escribió, ruido, percepción</td><td>Garantías, explicar sus decisiones, casos raros</td></tr><tr><td>En el robot</td><td>Busca la ruta en el mapa</td><td>Reconoce un semáforo en la cámara</td></tr></tbody></table></div><p>Las dos tradiciones se pelearon durante décadas por fondos y prestigio, pero hoy se mezclan en casi cualquier sistema serio. Un robot de reparto real usa redes neuronales para ver (¿eso es un peatón o un poste?) y búsqueda para decidir por dónde ir. AlphaGo, en 2016, combinó redes neuronales con búsqueda de árbol Monte Carlo (capítulo 6). Y los agentes con modelos de lenguaje que se popularizaron desde 2023 usan el modelo para proponer ideas y herramientas simbólicas (planificadores, verificadores, bases de datos) para comprobarlas, como muestra el capítulo 14.</p><p>Este curso se ocupa de la tradición simbólica y de sus herramientas para la incertidumbre. El aprendizaje automático está en <a href="https://aaramirez.github.io/aprendizaje-estadistico/temario.html" target="_blank" rel="noopener">Aprendizaje automático</a> y las redes neuronales en <a href="https://aaramirez.github.io/aprendizaje-profundo/temario.html" target="_blank" rel="noopener">Aprendizaje profundo</a>. El curso hermano <a href="https://aaramirez.github.io/aprendizaje-por-refuerzo/temario.html" target="_blank" rel="noopener">Aprendizaje por refuerzo</a> tiene su propio robot, en un almacén, que <b>aprende</b> a moverse probando y equivocándose; R-1, en cambio, <b>planifica</b>: no aprende nada, recibe un mapa y razona sobre él.</p></div></section>
+<section><h2>El agente racional: percepciones, acciones y medida de desempeño</h2><div class="prose"><p>Un <b>agente</b> (<i>agent</i>) es cualquier cosa que percibe su entorno mediante <b>sensores</b> (<i>sensors</i>) y actúa sobre él mediante <b>actuadores</b> (<i>actuators</i>). Una persona es un agente (ojos y oídos; manos y voz), un termostato también (un termómetro; un interruptor) y R-1 también: sus sensores son las cámaras, el GPS, el nivel de batería y la radio por la que recibe pedidos; sus actuadores, los motores, los frenos y la compuerta por la que entrega el paquete.</p><p>Lo que el agente recibe en un instante es una <b>percepción</b> (<i>percept</i>), y toda la historia de lo que ha percibido es su <b>secuencia de percepciones</b> (<i>percept sequence</i>). Lo que el agente hace en cada momento depende solo de esa secuencia y de lo que ya sabía. Matemáticamente, la conducta del agente es una <b>función del agente</b> (<i>agent function</i>) que asigna a cada secuencia de percepciones una acción; el <b>programa del agente</b> (<i>agent program</i>) es el código que la implementa en una máquina concreta. El capítulo 2 muestra varias maneras de escribir ese programa.</p></div><figure class="fig fig-flujo" id="01-diagrama-5"><div class="lienzo"><svg viewBox="0 0 740 420" style="min-width:640px" role="img" aria-label="Ciclo percibir, decidir y actuar de R-1: el entorno (la ciudad) produce una percepción que captan los sensores, el programa del agente la combina con el mapa y los pedidos y elige una acción, los actuadores la ejecutan y el entorno cambia; aparte, la medida de desempeño califica desde afuera cómo cambió el mundo">
+<defs><marker id="i1d5-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-red)"/></marker><marker id="i1d5-t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-tra)"/></marker><marker id="i1d5-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl-muted"/></marker></defs>
+<text x="20" y="24" class="t t-xs t-b t-m">EL AGENTE Y SU ENTORNO · EL CICLO SE REPITE EN CADA CRUCE</text>
+<rect x="20" y="40" width="250" height="250" rx="12" class="d-casa"/>
+<text x="36" y="64" class="t t-b k-casa">Entorno: la ciudad</text>
+<text x="36" y="88" class="t t-s">calles, calles cerradas, tráfico,</text>
+<text x="36" y="104" class="t t-s">clientes, la batería, el clima</text>
+<g>
+<line x1="60" y1="140" x2="230" y2="140" class="ln" style="stroke-width:1.6"/><line x1="60" y1="190" x2="230" y2="190" class="ln" style="stroke-width:1.6"/><line x1="60" y1="240" x2="230" y2="240" class="ln" style="stroke-width:1.6"/>
+<line x1="80" y1="125" x2="80" y2="255" class="ln" style="stroke-width:1.6"/><line x1="145" y1="125" x2="145" y2="255" class="ln" style="stroke-width:1.6"/><line x1="210" y1="125" x2="210" y2="255" class="ln" style="stroke-width:1.6"/>
+<path d="M172 185L182 195M182 185L172 195" class="ln s-warm" style="stroke-width:2.4"/>
+<rect x="133" y="178" width="24" height="24" rx="5" class="c-tra"/><text x="145" y="194" class="t t-xs t-b k-tra" text-anchor="middle">R-1</text>
+</g>
+<rect x="420" y="40" width="300" height="250" rx="12" class="caja"/>
+<text x="436" y="64" class="t t-b">Agente: R-1</text>
+<rect x="436" y="80" width="268" height="44" rx="8" class="c-red"/>
+<text x="448" y="99" class="t t-s t-b k-red">Sensores</text><text x="448" y="115" class="t t-s">cámaras, GPS, batería, radio</text>
+<rect x="436" y="140" width="268" height="62" rx="8" class="c-tra"/>
+<text x="448" y="159" class="t t-s t-b k-tra">Programa del agente</text><text x="448" y="175" class="t t-s">percepción + lo que ya sabe</text><text x="448" y="191" class="t t-s">(mapa, pedidos) → una acción</text>
+<rect x="436" y="218" width="268" height="44" rx="8" class="c-fis"/>
+<text x="448" y="237" class="t t-s t-b k-fis">Actuadores</text><text x="448" y="253" class="t t-s">motores, frenos, compuerta</text>
+<path d="M272 100L430 100" class="ln" style="stroke:var(--c-red);stroke-width:2" marker-end="url(#i1d5-r)"/>
+<text x="282" y="80" class="t t-s"><tspan class="t-b">①</tspan> percepción</text>
+<text x="282" y="94" class="t t-xs t-m">«en (2, 2), batería al 64 %,</text>
+<text x="282" y="120" class="t t-xs t-m">la calle al este, cerrada»</text>
+<path d="M570 126L570 136" class="ln" style="stroke:var(--c-tra);stroke-width:2" marker-end="url(#i1d5-t)"/>
+<text x="584" y="135" class="t t-xs t-m"><tspan class="t-b">②</tspan> decide</text>
+<path d="M570 204L570 214" class="ln" style="stroke:var(--c-tra);stroke-width:2" marker-end="url(#i1d5-t)"/>
+<path d="M430 240L274 240" class="ln" style="stroke:var(--c-fis);stroke-width:2" marker-end="url(#i1d5-m)"/>
+<text x="282" y="232" class="t t-s"><tspan class="t-b">③</tspan> acción: «avanzar al sur»</text>
+<text x="282" y="262" class="t t-s t-m"><tspan class="t-b">④</tspan> el mundo cambia</text>
+<rect x="20" y="314" width="700" height="92" rx="12" class="caja" style="stroke-dasharray:5 4"/>
+<text x="36" y="338" class="t t-b">Medida de desempeño · la escribe el diseñador y mira el mundo, no al robot</text>
+<text x="36" y="360" class="t t-s">«paquetes entregados a tiempo», «minutos de viaje», «cuadras recorridas», «riesgo en el centro», o una mezcla.</text>
+<text x="36" y="380" class="t t-s">Agente racional: en cada momento elige la acción que se espera que maximice esa medida,</text>
+<text x="36" y="396" class="t t-s">dadas sus percepciones y lo que sabe.</text>
+<path d="M145 292L145 312" class="ln ln-d" marker-end="url(#i1d5-m)"/>
+</svg></div><figcaption><b>El ciclo percibir-decidir-actuar de R-1.</b> A la izquierda, el entorno (la ciudad, con sus calles, el tráfico y los clientes); a la derecha, el agente, dividido en sensores, programa y actuadores. ① Los sensores captan una percepción: «estoy en el cruce (2, 2), batería al 64 %, la calle al este está cerrada». ② El programa la combina con lo que ya sabe (el mapa, los pedidos) y elige una acción. ③ Los actuadores la ejecutan: «avanzar al sur». ④ El entorno cambia y el ciclo vuelve a empezar. Abajo, aparte, la medida de desempeño: la califica alguien de afuera mirando cómo cambió el mundo, no el robot.</figcaption></figure><div class="prose"><p>¿Cuándo hace el agente «lo correcto»? Aquí entra la pieza clave: la <b>medida de desempeño</b> (<i>performance measure</i>), el criterio con que se califica la secuencia de estados del mundo que produjo el agente. Lo importante es que <b>la define quien diseña el sistema, no el agente</b>, y que mide el <b>mundo</b>, no lo que el agente cree. Para R-1 podría ser «paquetes entregados en la ventana prometida», «metros recorridos», «energía gastada», «riesgo de accidente» o una mezcla de todo.</p><p>Con eso, Russell y Norvig dan la definición que usa el curso:</p><blockquote><p>Un <b>agente racional</b> elige, para cada secuencia de percepciones posible, la acción que se espera que maximice su medida de desempeño, dada la evidencia que aportan sus percepciones y el conocimiento que el agente tenga incorporado.</p></blockquote><p>Cada palabra de la definición importa:</p><ul><li><b>«Se espera».</b> Racional no es omnisciente. Si R-1 elige la mejor calle según lo que sabe y un camión se queda atravesado justo después, no fue irracional: actuó bien con la información que tenía. Racional maximiza el desempeño <b>esperado</b>; el perfecto maximizaría el real, y eso exige ver el futuro.</li><li><b>«Dada la evidencia».</b> El agente responde por lo que percibe y por lo que <b>podría</b> percibir. Si mirar el estado del tráfico cuesta poco y el robot sale sin mirar, no es racional: recoger información también es una acción. El capítulo 12 pone precio a esa información.</li><li><b>«Conocimiento incorporado».</b> Un agente que depende solo de lo que le escribió su diseñador, sin aprender nada de su experiencia, tiene poca <b>autonomía</b> (<i>autonomy</i>). R-1 empieza así a propósito: todo lo que sabe se lo da Inés, y el curso se concentra en qué puede hacer un agente con ese conocimiento.</li></ul><p>La consecuencia más práctica es que <b>cambiar la medida de desempeño cambia la conducta racional</b>. En la ciudad de R-1, las calles del centro tienen más tráfico y se recorren más despacio. Si al robot solo se le pide llegar rápido, la ruta racional rodea por las avenidas del borde, aunque sean más cuadras; si se le pide gastar poca batería, que depende de las cuadras recorridas, la ruta racional cruza el centro en línea casi recta; si se castiga el riesgo de circular entre el tráfico, evita el centro a cualquier precio. El robot es el mismo y el mapa es el mismo: lo que cambia es qué significa «lo mejor». Russell y Norvig lo resumen en un consejo: diseña la medida según lo que quieres que pase en el mundo, no según cómo crees que debería comportarse el agente. Una aspiradora a la que se paga por «suciedad recogida» puede aprender a tirar la basura al piso para volver a recogerla.</p></div><figure class="fig fig-mapa" id="01-diagrama-6"><div class="lienzo"><svg viewBox="0 0 740 480" style="min-width:600px" role="img" aria-label="Mapa de la ciudad de R-1: una cuadrícula de 10 por 10 cruces con el depósito en la esquina noroeste (0, 0), la recarga en (9, 5), seis puntos de entrega A (3, 1), B (8, 1), C (5, 4), D (1, 6), E (7, 7) y F (4, 9), calles de 1 minuto en el borde, de 2 en el anillo medio y de 3 en el centro, y ocho calles cerradas, tres de ellas entre las columnas 2 y 3 cerca del depósito">
+<text x="20" y="20" class="t t-xs t-b t-m">LA CIUDAD DE R-1 · 10 × 10 CRUCES · MAPA CANÓNICO (mundo/ciudad.json)</text>
+<text x="50" y="38" class="t t-xs t-m t-mono" text-anchor="middle">0</text>
+<text x="94" y="38" class="t t-xs t-m t-mono" text-anchor="middle">1</text>
+<text x="138" y="38" class="t t-xs t-m t-mono" text-anchor="middle">2</text>
+<text x="182" y="38" class="t t-xs t-m t-mono" text-anchor="middle">3</text>
+<text x="226" y="38" class="t t-xs t-m t-mono" text-anchor="middle">4</text>
+<text x="270" y="38" class="t t-xs t-m t-mono" text-anchor="middle">5</text>
+<text x="314" y="38" class="t t-xs t-m t-mono" text-anchor="middle">6</text>
+<text x="358" y="38" class="t t-xs t-m t-mono" text-anchor="middle">7</text>
+<text x="402" y="38" class="t t-xs t-m t-mono" text-anchor="middle">8</text>
+<text x="446" y="38" class="t t-xs t-m t-mono" text-anchor="middle">9</text>
+<text x="30" y="60" class="t t-xs t-m t-mono" text-anchor="end">0</text>
+<text x="30" y="104" class="t t-xs t-m t-mono" text-anchor="end">1</text>
+<text x="30" y="148" class="t t-xs t-m t-mono" text-anchor="end">2</text>
+<text x="30" y="192" class="t t-xs t-m t-mono" text-anchor="end">3</text>
+<text x="30" y="236" class="t t-xs t-m t-mono" text-anchor="end">4</text>
+<text x="30" y="280" class="t t-xs t-m t-mono" text-anchor="end">5</text>
+<text x="30" y="324" class="t t-xs t-m t-mono" text-anchor="end">6</text>
+<text x="30" y="368" class="t t-xs t-m t-mono" text-anchor="end">7</text>
+<text x="30" y="412" class="t t-xs t-m t-mono" text-anchor="end">8</text>
+<text x="30" y="456" class="t t-xs t-m t-mono" text-anchor="end">9</text>
+<line x1="50" y1="56" x2="50" y2="100" class="ln s-enl" style="stroke-width:2.2;stroke-linecap:round;opacity:.75"/>
+<text x="50.0" y="81.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">1</text>
+<line x1="50" y1="56" x2="94" y2="56" class="ln s-enl" style="stroke-width:2.2;stroke-linecap:round;opacity:.75"/>
+<text x="72.0" y="59.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">1</text>
+<line x1="50" y1="100" x2="50" y2="144" class="ln s-enl" style="stroke-width:2.2;stroke-linecap:round;opacity:.75"/>
+<text x="50.0" y="125.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">1</text>
+<line x1="50" y1="100" x2="94" y2="100" class="ln s-enl" style="stroke-width:2.2;stroke-linecap:round;opacity:.75"/>
+<text x="72.0" y="103.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">1</text>
+<line x1="50" y1="144" x2="50" y2="188" class="ln s-enl" style="stroke-width:2.2;stroke-linecap:round;opacity:.75"/>
+<text x="50.0" y="169.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">1</text>
+<line x1="50" y1="144" x2="94" y2="144" class="ln s-enl" style="stroke-width:2.2;stroke-linecap:round;opacity:.75"/>
+<text x="72.0" y="147.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">1</text>
+<line x1="50" y1="188" x2="50" y2="232" class="ln s-enl" style="stroke-width:2.2;stroke-linecap:round;opacity:.75"/>
+<text x="50.0" y="213.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">1</text>
+<line x1="50" y1="188" x2="94" y2="188" class="ln s-enl" style="stroke-width:2.2;stroke-linecap:round;opacity:.75"/>
+<text x="72.0" y="191.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">1</text>
+<line x1="50" y1="232" x2="50" y2="276" class="ln s-enl" style="stroke-width:2.2;stroke-linecap:round;opacity:.75"/>
+<text x="50.0" y="257.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">1</text>
+<line x1="50" y1="232" x2="94" y2="232" class="ln s-enl" style="stroke-width:2.2;stroke-linecap:round;opacity:.75"/>
+<text x="72.0" y="235.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">1</text>
+<line x1="50" y1="276" x2="50" y2="320" class="ln s-enl" style="stroke-width:2.2;stroke-linecap:round;opacity:.75"/>
+<text x="50.0" y="301.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">1</text>
+<line x1="50" y1="276" x2="94" y2="276" class="ln s-enl" style="stroke-width:2.2;stroke-linecap:round;opacity:.75"/>
+<text x="72.0" y="279.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">1</text>
+<line x1="50" y1="320" x2="50" y2="364" class="ln s-enl" style="stroke-width:2.2;stroke-linecap:round;opacity:.75"/>
+<text x="50.0" y="345.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">1</text>
+<line x1="50" y1="320" x2="94" y2="320" class="ln s-enl" style="stroke-width:2.2;stroke-linecap:round;opacity:.75"/>
+<text x="72.0" y="323.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">1</text>
+<line x1="50" y1="364" x2="50" y2="408" class="ln s-enl" style="stroke-width:2.2;stroke-linecap:round;opacity:.75"/>
+<text x="50.0" y="389.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">1</text>
+<line x1="50" y1="364" x2="94" y2="364" class="ln s-enl" style="stroke-width:2.2;stroke-linecap:round;opacity:.75"/>
+<text x="72.0" y="367.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">1</text>
+<line x1="50" y1="408" x2="50" y2="452" class="ln s-enl" style="stroke-width:2.2;stroke-linecap:round;opacity:.75"/>
+<text x="50.0" y="433.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">1</text>
+<line x1="50" y1="408" x2="94" y2="408" class="ln s-enl" style="stroke-width:2.2;stroke-linecap:round;opacity:.75"/>
+<text x="72.0" y="411.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">1</text>
+<line x1="50" y1="452" x2="94" y2="452" class="ln s-enl" style="stroke-width:2.2;stroke-linecap:round;opacity:.75"/>
+<text x="72.0" y="455.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">1</text>
+<line x1="94" y1="56" x2="94" y2="100" class="ln s-enl" style="stroke-width:2.2;stroke-linecap:round;opacity:.75"/>
+<text x="94.0" y="81.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">1</text>
+<line x1="94" y1="56" x2="138" y2="56" class="ln s-enl" style="stroke-width:2.2;stroke-linecap:round;opacity:.75"/>
+<text x="116.0" y="59.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">1</text>
+<line x1="94" y1="100" x2="94" y2="144" class="ln s-fis" style="stroke-width:3.4;stroke-linecap:round;opacity:.75"/>
+<text x="94.0" y="125.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">2</text>
+<line x1="94" y1="100" x2="138" y2="100" class="ln s-fis" style="stroke-width:3.4;stroke-linecap:round;opacity:.75"/>
+<text x="116.0" y="103.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">2</text>
+<line x1="94" y1="144" x2="94" y2="188" class="ln s-fis" style="stroke-width:3.4;stroke-linecap:round;opacity:.75"/>
+<text x="94.0" y="169.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">2</text>
+<line x1="94" y1="144" x2="138" y2="144" class="ln s-fis" style="stroke-width:3.4;stroke-linecap:round;opacity:.75"/>
+<text x="116.0" y="147.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">2</text>
+<line x1="94" y1="188" x2="94" y2="232" class="ln s-fis" style="stroke-width:3.4;stroke-linecap:round;opacity:.75"/>
+<text x="94.0" y="213.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">2</text>
+<line x1="94" y1="188" x2="138" y2="188" class="ln s-fis" style="stroke-width:3.4;stroke-linecap:round;opacity:.75"/>
+<text x="116.0" y="191.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">2</text>
+<line x1="94" y1="232" x2="94" y2="276" class="ln s-fis" style="stroke-width:3.4;stroke-linecap:round;opacity:.75"/>
+<text x="94.0" y="257.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">2</text>
+<line x1="94" y1="232" x2="138" y2="232" class="ln s-fis" style="stroke-width:3.4;stroke-linecap:round;opacity:.75"/>
+<text x="116.0" y="235.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">2</text>
+<line x1="94" y1="276" x2="94" y2="320" class="ln s-fis" style="stroke-width:3.4;stroke-linecap:round;opacity:.75"/>
+<text x="94.0" y="301.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">2</text>
+<line x1="94" y1="276" x2="138" y2="276" class="ln s-fis" style="stroke-width:3.4;stroke-linecap:round;opacity:.75"/>
+<text x="116.0" y="279.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">2</text>
+<line x1="94" y1="320" x2="94" y2="364" class="ln s-fis" style="stroke-width:3.4;stroke-linecap:round;opacity:.75"/>
+<text x="94.0" y="345.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">2</text>
+<line x1="94" y1="320" x2="138" y2="320" class="ln s-fis" style="stroke-width:3.4;stroke-linecap:round;opacity:.75"/>
+<text x="116.0" y="323.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">2</text>
+<line x1="94" y1="364" x2="94" y2="408" class="ln s-fis" style="stroke-width:3.4;stroke-linecap:round;opacity:.75"/>
+<text x="94.0" y="389.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">2</text>
+<line x1="94" y1="364" x2="138" y2="364" class="ln s-fis" style="stroke-width:3.4;stroke-linecap:round;opacity:.75"/>
+<text x="116.0" y="367.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">2</text>
+<line x1="94" y1="408" x2="94" y2="452" class="ln s-enl" style="stroke-width:2.2;stroke-linecap:round;opacity:.75"/>
+<text x="94.0" y="433.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">1</text>
+<line x1="94" y1="408" x2="138" y2="408" class="ln s-fis" style="stroke-width:3.4;stroke-linecap:round;opacity:.75"/>
+<text x="116.0" y="411.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">2</text>
+<line x1="94" y1="452" x2="138" y2="452" class="ln s-enl" style="stroke-width:2.2;stroke-linecap:round;opacity:.75"/>
+<text x="116.0" y="455.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">1</text>
+<line x1="138" y1="56" x2="138" y2="100" class="ln s-enl" style="stroke-width:2.2;stroke-linecap:round;opacity:.75"/>
+<text x="138.0" y="81.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">1</text>
+<line x1="138" y1="56" x2="182" y2="56" class="ln ln-d" style="stroke-width:1.2"/>
+<path d="M155.0 51.0L165.0 61.0M165.0 51.0L155.0 61.0" class="ln s-warm" style="stroke-width:2.4"/>
+<line x1="138" y1="100" x2="138" y2="144" class="ln s-fis" style="stroke-width:3.4;stroke-linecap:round;opacity:.75"/>
+<text x="138.0" y="125.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">2</text>
+<line x1="138" y1="100" x2="182" y2="100" class="ln ln-d" style="stroke-width:1.2"/>
+<path d="M155.0 95.0L165.0 105.0M165.0 95.0L155.0 105.0" class="ln s-warm" style="stroke-width:2.4"/>
+<line x1="138" y1="144" x2="138" y2="188" class="ln s-fis" style="stroke-width:3.4;stroke-linecap:round;opacity:.75"/>
+<text x="138.0" y="169.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">2</text>
+<line x1="138" y1="144" x2="182" y2="144" class="ln ln-d" style="stroke-width:1.2"/>
+<path d="M155.0 139.0L165.0 149.0M165.0 139.0L155.0 149.0" class="ln s-warm" style="stroke-width:2.4"/>
+<line x1="138" y1="188" x2="138" y2="232" class="ln s-fis" style="stroke-width:3.4;stroke-linecap:round;opacity:.75"/>
+<text x="138.0" y="213.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">2</text>
+<line x1="138" y1="188" x2="182" y2="188" class="ln s-fis" style="stroke-width:3.4;stroke-linecap:round;opacity:.75"/>
+<text x="160.0" y="191.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">2</text>
+<line x1="138" y1="232" x2="138" y2="276" class="ln s-fis" style="stroke-width:3.4;stroke-linecap:round;opacity:.75"/>
+<text x="138.0" y="257.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">2</text>
+<line x1="138" y1="232" x2="182" y2="232" class="ln s-fis" style="stroke-width:3.4;stroke-linecap:round;opacity:.75"/>
+<text x="160.0" y="235.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">2</text>
+<line x1="138" y1="276" x2="138" y2="320" class="ln s-fis" style="stroke-width:3.4;stroke-linecap:round;opacity:.75"/>
+<text x="138.0" y="301.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">2</text>
+<line x1="138" y1="276" x2="182" y2="276" class="ln s-fis" style="stroke-width:3.4;stroke-linecap:round;opacity:.75"/>
+<text x="160.0" y="279.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">2</text>
+<line x1="138" y1="320" x2="138" y2="364" class="ln s-fis" style="stroke-width:3.4;stroke-linecap:round;opacity:.75"/>
+<text x="138.0" y="345.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">2</text>
+<line x1="138" y1="320" x2="182" y2="320" class="ln s-fis" style="stroke-width:3.4;stroke-linecap:round;opacity:.75"/>
+<text x="160.0" y="323.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">2</text>
+<line x1="138" y1="364" x2="138" y2="408" class="ln s-fis" style="stroke-width:3.4;stroke-linecap:round;opacity:.75"/>
+<text x="138.0" y="389.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">2</text>
+<line x1="138" y1="364" x2="182" y2="364" class="ln s-fis" style="stroke-width:3.4;stroke-linecap:round;opacity:.75"/>
+<text x="160.0" y="367.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">2</text>
+<line x1="138" y1="408" x2="138" y2="452" class="ln s-enl" style="stroke-width:2.2;stroke-linecap:round;opacity:.75"/>
+<text x="138.0" y="433.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">1</text>
+<line x1="138" y1="408" x2="182" y2="408" class="ln s-fis" style="stroke-width:3.4;stroke-linecap:round;opacity:.75"/>
+<text x="160.0" y="411.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">2</text>
+<line x1="138" y1="452" x2="182" y2="452" class="ln s-enl" style="stroke-width:2.2;stroke-linecap:round;opacity:.75"/>
+<text x="160.0" y="455.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">1</text>
+<line x1="182" y1="56" x2="182" y2="100" class="ln s-enl" style="stroke-width:2.2;stroke-linecap:round;opacity:.75"/>
+<text x="182.0" y="81.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">1</text>
+<line x1="182" y1="56" x2="226" y2="56" class="ln s-enl" style="stroke-width:2.2;stroke-linecap:round;opacity:.75"/>
+<text x="204.0" y="59.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">1</text>
+<line x1="182" y1="100" x2="182" y2="144" class="ln s-fis" style="stroke-width:3.4;stroke-linecap:round;opacity:.75"/>
+<text x="182.0" y="125.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">2</text>
+<line x1="182" y1="100" x2="226" y2="100" class="ln s-fis" style="stroke-width:3.4;stroke-linecap:round;opacity:.75"/>
+<text x="204.0" y="103.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">2</text>
+<line x1="182" y1="144" x2="182" y2="188" class="ln s-fis" style="stroke-width:3.4;stroke-linecap:round;opacity:.75"/>
+<text x="182.0" y="169.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">2</text>
+<line x1="182" y1="144" x2="226" y2="144" class="ln s-fis" style="stroke-width:3.4;stroke-linecap:round;opacity:.75"/>
+<text x="204.0" y="147.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">2</text>
+<line x1="182" y1="188" x2="182" y2="232" class="ln s-apl" style="stroke-width:4.8;stroke-linecap:round;opacity:.75"/>
+<text x="182.0" y="213.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">3</text>
+<line x1="182" y1="188" x2="226" y2="188" class="ln s-apl" style="stroke-width:4.8;stroke-linecap:round;opacity:.75"/>
+<text x="204.0" y="191.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">3</text>
+<line x1="182" y1="232" x2="182" y2="276" class="ln s-apl" style="stroke-width:4.8;stroke-linecap:round;opacity:.75"/>
+<text x="182.0" y="257.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">3</text>
+<line x1="182" y1="232" x2="226" y2="232" class="ln s-apl" style="stroke-width:4.8;stroke-linecap:round;opacity:.75"/>
+<text x="204.0" y="235.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">3</text>
+<line x1="182" y1="276" x2="182" y2="320" class="ln s-apl" style="stroke-width:4.8;stroke-linecap:round;opacity:.75"/>
+<text x="182.0" y="301.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">3</text>
+<line x1="182" y1="276" x2="226" y2="276" class="ln s-apl" style="stroke-width:4.8;stroke-linecap:round;opacity:.75"/>
+<text x="204.0" y="279.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">3</text>
+<line x1="182" y1="320" x2="182" y2="364" class="ln s-fis" style="stroke-width:3.4;stroke-linecap:round;opacity:.75"/>
+<text x="182.0" y="345.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">2</text>
+<line x1="182" y1="320" x2="226" y2="320" class="ln s-apl" style="stroke-width:4.8;stroke-linecap:round;opacity:.75"/>
+<text x="204.0" y="323.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">3</text>
+<line x1="182" y1="364" x2="182" y2="408" class="ln s-fis" style="stroke-width:3.4;stroke-linecap:round;opacity:.75"/>
+<text x="182.0" y="389.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">2</text>
+<line x1="182" y1="364" x2="226" y2="364" class="ln s-fis" style="stroke-width:3.4;stroke-linecap:round;opacity:.75"/>
+<text x="204.0" y="367.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">2</text>
+<line x1="182" y1="408" x2="182" y2="452" class="ln s-enl" style="stroke-width:2.2;stroke-linecap:round;opacity:.75"/>
+<text x="182.0" y="433.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">1</text>
+<line x1="182" y1="408" x2="226" y2="408" class="ln s-fis" style="stroke-width:3.4;stroke-linecap:round;opacity:.75"/>
+<text x="204.0" y="411.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">2</text>
+<line x1="182" y1="452" x2="226" y2="452" class="ln s-enl" style="stroke-width:2.2;stroke-linecap:round;opacity:.75"/>
+<text x="204.0" y="455.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">1</text>
+<line x1="226" y1="56" x2="226" y2="100" class="ln s-enl" style="stroke-width:2.2;stroke-linecap:round;opacity:.75"/>
+<text x="226.0" y="81.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">1</text>
+<line x1="226" y1="56" x2="270" y2="56" class="ln s-enl" style="stroke-width:2.2;stroke-linecap:round;opacity:.75"/>
+<text x="248.0" y="59.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">1</text>
+<line x1="226" y1="100" x2="226" y2="144" class="ln s-fis" style="stroke-width:3.4;stroke-linecap:round;opacity:.75"/>
+<text x="226.0" y="125.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">2</text>
+<line x1="226" y1="100" x2="270" y2="100" class="ln s-fis" style="stroke-width:3.4;stroke-linecap:round;opacity:.75"/>
+<text x="248.0" y="103.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">2</text>
+<line x1="226" y1="144" x2="226" y2="188" class="ln s-fis" style="stroke-width:3.4;stroke-linecap:round;opacity:.75"/>
+<text x="226.0" y="169.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">2</text>
+<line x1="226" y1="144" x2="270" y2="144" class="ln s-fis" style="stroke-width:3.4;stroke-linecap:round;opacity:.75"/>
+<text x="248.0" y="147.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">2</text>
+<line x1="226" y1="188" x2="226" y2="232" class="ln s-apl" style="stroke-width:4.8;stroke-linecap:round;opacity:.75"/>
+<text x="226.0" y="213.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">3</text>
+<line x1="226" y1="188" x2="270" y2="188" class="ln s-apl" style="stroke-width:4.8;stroke-linecap:round;opacity:.75"/>
+<text x="248.0" y="191.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">3</text>
+<line x1="226" y1="232" x2="226" y2="276" class="ln s-apl" style="stroke-width:4.8;stroke-linecap:round;opacity:.75"/>
+<text x="226.0" y="257.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">3</text>
+<line x1="226" y1="232" x2="270" y2="232" class="ln s-apl" style="stroke-width:4.8;stroke-linecap:round;opacity:.75"/>
+<text x="248.0" y="235.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">3</text>
+<line x1="226" y1="276" x2="226" y2="320" class="ln s-apl" style="stroke-width:4.8;stroke-linecap:round;opacity:.75"/>
+<text x="226.0" y="301.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">3</text>
+<line x1="226" y1="276" x2="270" y2="276" class="ln s-apl" style="stroke-width:4.8;stroke-linecap:round;opacity:.75"/>
+<text x="248.0" y="279.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">3</text>
+<line x1="226" y1="320" x2="226" y2="364" class="ln s-fis" style="stroke-width:3.4;stroke-linecap:round;opacity:.75"/>
+<text x="226.0" y="345.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">2</text>
+<line x1="226" y1="320" x2="270" y2="320" class="ln s-apl" style="stroke-width:4.8;stroke-linecap:round;opacity:.75"/>
+<text x="248.0" y="323.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">3</text>
+<line x1="226" y1="364" x2="226" y2="408" class="ln s-fis" style="stroke-width:3.4;stroke-linecap:round;opacity:.75"/>
+<text x="226.0" y="389.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">2</text>
+<line x1="226" y1="364" x2="270" y2="364" class="ln s-fis" style="stroke-width:3.4;stroke-linecap:round;opacity:.75"/>
+<text x="248.0" y="367.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">2</text>
+<line x1="226" y1="408" x2="226" y2="452" class="ln ln-d" style="stroke-width:1.2"/>
+<path d="M221.0 425.0L231.0 435.0M231.0 425.0L221.0 435.0" class="ln s-warm" style="stroke-width:2.4"/>
+<line x1="226" y1="408" x2="270" y2="408" class="ln s-fis" style="stroke-width:3.4;stroke-linecap:round;opacity:.75"/>
+<text x="248.0" y="411.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">2</text>
+<line x1="226" y1="452" x2="270" y2="452" class="ln s-enl" style="stroke-width:2.2;stroke-linecap:round;opacity:.75"/>
+<text x="248.0" y="455.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">1</text>
+<line x1="270" y1="56" x2="270" y2="100" class="ln s-enl" style="stroke-width:2.2;stroke-linecap:round;opacity:.75"/>
+<text x="270.0" y="81.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">1</text>
+<line x1="270" y1="56" x2="314" y2="56" class="ln s-enl" style="stroke-width:2.2;stroke-linecap:round;opacity:.75"/>
+<text x="292.0" y="59.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">1</text>
+<line x1="270" y1="100" x2="270" y2="144" class="ln s-fis" style="stroke-width:3.4;stroke-linecap:round;opacity:.75"/>
+<text x="270.0" y="125.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">2</text>
+<line x1="270" y1="100" x2="314" y2="100" class="ln s-fis" style="stroke-width:3.4;stroke-linecap:round;opacity:.75"/>
+<text x="292.0" y="103.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">2</text>
+<line x1="270" y1="144" x2="270" y2="188" class="ln s-fis" style="stroke-width:3.4;stroke-linecap:round;opacity:.75"/>
+<text x="270.0" y="169.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">2</text>
+<line x1="270" y1="144" x2="314" y2="144" class="ln s-fis" style="stroke-width:3.4;stroke-linecap:round;opacity:.75"/>
+<text x="292.0" y="147.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">2</text>
+<line x1="270" y1="188" x2="270" y2="232" class="ln s-apl" style="stroke-width:4.8;stroke-linecap:round;opacity:.75"/>
+<text x="270.0" y="213.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">3</text>
+<line x1="270" y1="188" x2="314" y2="188" class="ln s-apl" style="stroke-width:4.8;stroke-linecap:round;opacity:.75"/>
+<text x="292.0" y="191.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">3</text>
+<line x1="270" y1="232" x2="270" y2="276" class="ln s-apl" style="stroke-width:4.8;stroke-linecap:round;opacity:.75"/>
+<text x="270.0" y="257.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">3</text>
+<line x1="270" y1="232" x2="314" y2="232" class="ln s-apl" style="stroke-width:4.8;stroke-linecap:round;opacity:.75"/>
+<text x="292.0" y="235.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">3</text>
+<line x1="270" y1="276" x2="270" y2="320" class="ln s-apl" style="stroke-width:4.8;stroke-linecap:round;opacity:.75"/>
+<text x="270.0" y="301.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">3</text>
+<line x1="270" y1="276" x2="314" y2="276" class="ln s-apl" style="stroke-width:4.8;stroke-linecap:round;opacity:.75"/>
+<text x="292.0" y="279.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">3</text>
+<line x1="270" y1="320" x2="270" y2="364" class="ln s-fis" style="stroke-width:3.4;stroke-linecap:round;opacity:.75"/>
+<text x="270.0" y="345.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">2</text>
+<line x1="270" y1="320" x2="314" y2="320" class="ln s-apl" style="stroke-width:4.8;stroke-linecap:round;opacity:.75"/>
+<text x="292.0" y="323.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">3</text>
+<line x1="270" y1="364" x2="270" y2="408" class="ln ln-d" style="stroke-width:1.2"/>
+<path d="M265.0 381.0L275.0 391.0M275.0 381.0L265.0 391.0" class="ln s-warm" style="stroke-width:2.4"/>
+<line x1="270" y1="364" x2="314" y2="364" class="ln s-fis" style="stroke-width:3.4;stroke-linecap:round;opacity:.75"/>
+<text x="292.0" y="367.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">2</text>
+<line x1="270" y1="408" x2="270" y2="452" class="ln s-enl" style="stroke-width:2.2;stroke-linecap:round;opacity:.75"/>
+<text x="270.0" y="433.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">1</text>
+<line x1="270" y1="408" x2="314" y2="408" class="ln s-fis" style="stroke-width:3.4;stroke-linecap:round;opacity:.75"/>
+<text x="292.0" y="411.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">2</text>
+<line x1="270" y1="452" x2="314" y2="452" class="ln s-enl" style="stroke-width:2.2;stroke-linecap:round;opacity:.75"/>
+<text x="292.0" y="455.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">1</text>
+<line x1="314" y1="56" x2="314" y2="100" class="ln s-enl" style="stroke-width:2.2;stroke-linecap:round;opacity:.75"/>
+<text x="314.0" y="81.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">1</text>
+<line x1="314" y1="56" x2="358" y2="56" class="ln s-enl" style="stroke-width:2.2;stroke-linecap:round;opacity:.75"/>
+<text x="336.0" y="59.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">1</text>
+<line x1="314" y1="100" x2="314" y2="144" class="ln s-fis" style="stroke-width:3.4;stroke-linecap:round;opacity:.75"/>
+<text x="314.0" y="125.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">2</text>
+<line x1="314" y1="100" x2="358" y2="100" class="ln s-fis" style="stroke-width:3.4;stroke-linecap:round;opacity:.75"/>
+<text x="336.0" y="103.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">2</text>
+<line x1="314" y1="144" x2="314" y2="188" class="ln s-fis" style="stroke-width:3.4;stroke-linecap:round;opacity:.75"/>
+<text x="314.0" y="169.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">2</text>
+<line x1="314" y1="144" x2="358" y2="144" class="ln s-fis" style="stroke-width:3.4;stroke-linecap:round;opacity:.75"/>
+<text x="336.0" y="147.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">2</text>
+<line x1="314" y1="188" x2="314" y2="232" class="ln s-apl" style="stroke-width:4.8;stroke-linecap:round;opacity:.75"/>
+<text x="314.0" y="213.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">3</text>
+<line x1="314" y1="188" x2="358" y2="188" class="ln s-fis" style="stroke-width:3.4;stroke-linecap:round;opacity:.75"/>
+<text x="336.0" y="191.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">2</text>
+<line x1="314" y1="232" x2="314" y2="276" class="ln ln-d" style="stroke-width:1.2"/>
+<path d="M309.0 249.0L319.0 259.0M319.0 249.0L309.0 259.0" class="ln s-warm" style="stroke-width:2.4"/>
+<line x1="314" y1="232" x2="358" y2="232" class="ln s-fis" style="stroke-width:3.4;stroke-linecap:round;opacity:.75"/>
+<text x="336.0" y="235.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">2</text>
+<line x1="314" y1="276" x2="314" y2="320" class="ln s-apl" style="stroke-width:4.8;stroke-linecap:round;opacity:.75"/>
+<text x="314.0" y="301.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">3</text>
+<line x1="314" y1="276" x2="358" y2="276" class="ln s-fis" style="stroke-width:3.4;stroke-linecap:round;opacity:.75"/>
+<text x="336.0" y="279.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">2</text>
+<line x1="314" y1="320" x2="314" y2="364" class="ln s-fis" style="stroke-width:3.4;stroke-linecap:round;opacity:.75"/>
+<text x="314.0" y="345.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">2</text>
+<line x1="314" y1="320" x2="358" y2="320" class="ln s-fis" style="stroke-width:3.4;stroke-linecap:round;opacity:.75"/>
+<text x="336.0" y="323.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">2</text>
+<line x1="314" y1="364" x2="314" y2="408" class="ln s-fis" style="stroke-width:3.4;stroke-linecap:round;opacity:.75"/>
+<text x="314.0" y="389.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">2</text>
+<line x1="314" y1="364" x2="358" y2="364" class="ln s-fis" style="stroke-width:3.4;stroke-linecap:round;opacity:.75"/>
+<text x="336.0" y="367.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">2</text>
+<line x1="314" y1="408" x2="314" y2="452" class="ln s-enl" style="stroke-width:2.2;stroke-linecap:round;opacity:.75"/>
+<text x="314.0" y="433.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">1</text>
+<line x1="314" y1="408" x2="358" y2="408" class="ln s-fis" style="stroke-width:3.4;stroke-linecap:round;opacity:.75"/>
+<text x="336.0" y="411.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">2</text>
+<line x1="314" y1="452" x2="358" y2="452" class="ln s-enl" style="stroke-width:2.2;stroke-linecap:round;opacity:.75"/>
+<text x="336.0" y="455.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">1</text>
+<line x1="358" y1="56" x2="358" y2="100" class="ln s-enl" style="stroke-width:2.2;stroke-linecap:round;opacity:.75"/>
+<text x="358.0" y="81.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">1</text>
+<line x1="358" y1="56" x2="402" y2="56" class="ln s-enl" style="stroke-width:2.2;stroke-linecap:round;opacity:.75"/>
+<text x="380.0" y="59.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">1</text>
+<line x1="358" y1="100" x2="358" y2="144" class="ln s-fis" style="stroke-width:3.4;stroke-linecap:round;opacity:.75"/>
+<text x="358.0" y="125.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">2</text>
+<line x1="358" y1="100" x2="402" y2="100" class="ln s-fis" style="stroke-width:3.4;stroke-linecap:round;opacity:.75"/>
+<text x="380.0" y="103.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">2</text>
+<line x1="358" y1="144" x2="358" y2="188" class="ln s-fis" style="stroke-width:3.4;stroke-linecap:round;opacity:.75"/>
+<text x="358.0" y="169.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">2</text>
+<line x1="358" y1="144" x2="402" y2="144" class="ln s-fis" style="stroke-width:3.4;stroke-linecap:round;opacity:.75"/>
+<text x="380.0" y="147.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">2</text>
+<line x1="358" y1="188" x2="358" y2="232" class="ln s-fis" style="stroke-width:3.4;stroke-linecap:round;opacity:.75"/>
+<text x="358.0" y="213.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">2</text>
+<line x1="358" y1="188" x2="402" y2="188" class="ln s-fis" style="stroke-width:3.4;stroke-linecap:round;opacity:.75"/>
+<text x="380.0" y="191.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">2</text>
+<line x1="358" y1="232" x2="358" y2="276" class="ln ln-d" style="stroke-width:1.2"/>
+<path d="M353.0 249.0L363.0 259.0M363.0 249.0L353.0 259.0" class="ln s-warm" style="stroke-width:2.4"/>
+<line x1="358" y1="232" x2="402" y2="232" class="ln s-fis" style="stroke-width:3.4;stroke-linecap:round;opacity:.75"/>
+<text x="380.0" y="235.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">2</text>
+<line x1="358" y1="276" x2="358" y2="320" class="ln s-fis" style="stroke-width:3.4;stroke-linecap:round;opacity:.75"/>
+<text x="358.0" y="301.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">2</text>
+<line x1="358" y1="276" x2="402" y2="276" class="ln s-fis" style="stroke-width:3.4;stroke-linecap:round;opacity:.75"/>
+<text x="380.0" y="279.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">2</text>
+<line x1="358" y1="320" x2="358" y2="364" class="ln s-fis" style="stroke-width:3.4;stroke-linecap:round;opacity:.75"/>
+<text x="358.0" y="345.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">2</text>
+<line x1="358" y1="320" x2="402" y2="320" class="ln s-fis" style="stroke-width:3.4;stroke-linecap:round;opacity:.75"/>
+<text x="380.0" y="323.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">2</text>
+<line x1="358" y1="364" x2="358" y2="408" class="ln s-fis" style="stroke-width:3.4;stroke-linecap:round;opacity:.75"/>
+<text x="358.0" y="389.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">2</text>
+<line x1="358" y1="364" x2="402" y2="364" class="ln s-fis" style="stroke-width:3.4;stroke-linecap:round;opacity:.75"/>
+<text x="380.0" y="367.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">2</text>
+<line x1="358" y1="408" x2="358" y2="452" class="ln s-enl" style="stroke-width:2.2;stroke-linecap:round;opacity:.75"/>
+<text x="358.0" y="433.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">1</text>
+<line x1="358" y1="408" x2="402" y2="408" class="ln s-fis" style="stroke-width:3.4;stroke-linecap:round;opacity:.75"/>
+<text x="380.0" y="411.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">2</text>
+<line x1="358" y1="452" x2="402" y2="452" class="ln s-enl" style="stroke-width:2.2;stroke-linecap:round;opacity:.75"/>
+<text x="380.0" y="455.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">1</text>
+<line x1="402" y1="56" x2="402" y2="100" class="ln s-enl" style="stroke-width:2.2;stroke-linecap:round;opacity:.75"/>
+<text x="402.0" y="81.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">1</text>
+<line x1="402" y1="56" x2="446" y2="56" class="ln s-enl" style="stroke-width:2.2;stroke-linecap:round;opacity:.75"/>
+<text x="424.0" y="59.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">1</text>
+<line x1="402" y1="100" x2="402" y2="144" class="ln s-fis" style="stroke-width:3.4;stroke-linecap:round;opacity:.75"/>
+<text x="402.0" y="125.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">2</text>
+<line x1="402" y1="100" x2="446" y2="100" class="ln s-enl" style="stroke-width:2.2;stroke-linecap:round;opacity:.75"/>
+<text x="424.0" y="103.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">1</text>
+<line x1="402" y1="144" x2="402" y2="188" class="ln s-fis" style="stroke-width:3.4;stroke-linecap:round;opacity:.75"/>
+<text x="402.0" y="169.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">2</text>
+<line x1="402" y1="144" x2="446" y2="144" class="ln s-enl" style="stroke-width:2.2;stroke-linecap:round;opacity:.75"/>
+<text x="424.0" y="147.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">1</text>
+<line x1="402" y1="188" x2="402" y2="232" class="ln s-fis" style="stroke-width:3.4;stroke-linecap:round;opacity:.75"/>
+<text x="402.0" y="213.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">2</text>
+<line x1="402" y1="188" x2="446" y2="188" class="ln s-enl" style="stroke-width:2.2;stroke-linecap:round;opacity:.75"/>
+<text x="424.0" y="191.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">1</text>
+<line x1="402" y1="232" x2="402" y2="276" class="ln s-fis" style="stroke-width:3.4;stroke-linecap:round;opacity:.75"/>
+<text x="402.0" y="257.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">2</text>
+<line x1="402" y1="232" x2="446" y2="232" class="ln s-enl" style="stroke-width:2.2;stroke-linecap:round;opacity:.75"/>
+<text x="424.0" y="235.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">1</text>
+<line x1="402" y1="276" x2="402" y2="320" class="ln s-fis" style="stroke-width:3.4;stroke-linecap:round;opacity:.75"/>
+<text x="402.0" y="301.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">2</text>
+<line x1="402" y1="276" x2="446" y2="276" class="ln s-enl" style="stroke-width:2.2;stroke-linecap:round;opacity:.75"/>
+<text x="424.0" y="279.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">1</text>
+<line x1="402" y1="320" x2="402" y2="364" class="ln s-fis" style="stroke-width:3.4;stroke-linecap:round;opacity:.75"/>
+<text x="402.0" y="345.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">2</text>
+<line x1="402" y1="320" x2="446" y2="320" class="ln ln-d" style="stroke-width:1.2"/>
+<path d="M419.0 315.0L429.0 325.0M429.0 315.0L419.0 325.0" class="ln s-warm" style="stroke-width:2.4"/>
+<line x1="402" y1="364" x2="402" y2="408" class="ln s-fis" style="stroke-width:3.4;stroke-linecap:round;opacity:.75"/>
+<text x="402.0" y="389.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">2</text>
+<line x1="402" y1="364" x2="446" y2="364" class="ln s-enl" style="stroke-width:2.2;stroke-linecap:round;opacity:.75"/>
+<text x="424.0" y="367.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">1</text>
+<line x1="402" y1="408" x2="402" y2="452" class="ln s-enl" style="stroke-width:2.2;stroke-linecap:round;opacity:.75"/>
+<text x="402.0" y="433.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">1</text>
+<line x1="402" y1="408" x2="446" y2="408" class="ln s-enl" style="stroke-width:2.2;stroke-linecap:round;opacity:.75"/>
+<text x="424.0" y="411.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">1</text>
+<line x1="402" y1="452" x2="446" y2="452" class="ln s-enl" style="stroke-width:2.2;stroke-linecap:round;opacity:.75"/>
+<text x="424.0" y="455.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">1</text>
+<line x1="446" y1="56" x2="446" y2="100" class="ln s-enl" style="stroke-width:2.2;stroke-linecap:round;opacity:.75"/>
+<text x="446.0" y="81.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">1</text>
+<line x1="446" y1="100" x2="446" y2="144" class="ln s-enl" style="stroke-width:2.2;stroke-linecap:round;opacity:.75"/>
+<text x="446.0" y="125.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">1</text>
+<line x1="446" y1="144" x2="446" y2="188" class="ln s-enl" style="stroke-width:2.2;stroke-linecap:round;opacity:.75"/>
+<text x="446.0" y="169.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">1</text>
+<line x1="446" y1="188" x2="446" y2="232" class="ln s-enl" style="stroke-width:2.2;stroke-linecap:round;opacity:.75"/>
+<text x="446.0" y="213.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">1</text>
+<line x1="446" y1="232" x2="446" y2="276" class="ln s-enl" style="stroke-width:2.2;stroke-linecap:round;opacity:.75"/>
+<text x="446.0" y="257.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">1</text>
+<line x1="446" y1="276" x2="446" y2="320" class="ln s-enl" style="stroke-width:2.2;stroke-linecap:round;opacity:.75"/>
+<text x="446.0" y="301.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">1</text>
+<line x1="446" y1="320" x2="446" y2="364" class="ln s-enl" style="stroke-width:2.2;stroke-linecap:round;opacity:.75"/>
+<text x="446.0" y="345.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">1</text>
+<line x1="446" y1="364" x2="446" y2="408" class="ln s-enl" style="stroke-width:2.2;stroke-linecap:round;opacity:.75"/>
+<text x="446.0" y="389.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">1</text>
+<line x1="446" y1="408" x2="446" y2="452" class="ln s-enl" style="stroke-width:2.2;stroke-linecap:round;opacity:.75"/>
+<text x="446.0" y="433.5" class="t t-xs t-m t-mono" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px">1</text>
+<circle cx="50" cy="56" r="2.6" class="fl-muted"/>
+<circle cx="94" cy="56" r="2.6" class="fl-muted"/>
+<circle cx="138" cy="56" r="2.6" class="fl-muted"/>
+<circle cx="182" cy="56" r="2.6" class="fl-muted"/>
+<circle cx="226" cy="56" r="2.6" class="fl-muted"/>
+<circle cx="270" cy="56" r="2.6" class="fl-muted"/>
+<circle cx="314" cy="56" r="2.6" class="fl-muted"/>
+<circle cx="358" cy="56" r="2.6" class="fl-muted"/>
+<circle cx="402" cy="56" r="2.6" class="fl-muted"/>
+<circle cx="446" cy="56" r="2.6" class="fl-muted"/>
+<circle cx="50" cy="100" r="2.6" class="fl-muted"/>
+<circle cx="94" cy="100" r="2.6" class="fl-muted"/>
+<circle cx="138" cy="100" r="2.6" class="fl-muted"/>
+<circle cx="182" cy="100" r="2.6" class="fl-muted"/>
+<circle cx="226" cy="100" r="2.6" class="fl-muted"/>
+<circle cx="270" cy="100" r="2.6" class="fl-muted"/>
+<circle cx="314" cy="100" r="2.6" class="fl-muted"/>
+<circle cx="358" cy="100" r="2.6" class="fl-muted"/>
+<circle cx="402" cy="100" r="2.6" class="fl-muted"/>
+<circle cx="446" cy="100" r="2.6" class="fl-muted"/>
+<circle cx="50" cy="144" r="2.6" class="fl-muted"/>
+<circle cx="94" cy="144" r="2.6" class="fl-muted"/>
+<circle cx="138" cy="144" r="2.6" class="fl-muted"/>
+<circle cx="182" cy="144" r="2.6" class="fl-muted"/>
+<circle cx="226" cy="144" r="2.6" class="fl-muted"/>
+<circle cx="270" cy="144" r="2.6" class="fl-muted"/>
+<circle cx="314" cy="144" r="2.6" class="fl-muted"/>
+<circle cx="358" cy="144" r="2.6" class="fl-muted"/>
+<circle cx="402" cy="144" r="2.6" class="fl-muted"/>
+<circle cx="446" cy="144" r="2.6" class="fl-muted"/>
+<circle cx="50" cy="188" r="2.6" class="fl-muted"/>
+<circle cx="94" cy="188" r="2.6" class="fl-muted"/>
+<circle cx="138" cy="188" r="2.6" class="fl-muted"/>
+<circle cx="182" cy="188" r="2.6" class="fl-muted"/>
+<circle cx="226" cy="188" r="2.6" class="fl-muted"/>
+<circle cx="270" cy="188" r="2.6" class="fl-muted"/>
+<circle cx="314" cy="188" r="2.6" class="fl-muted"/>
+<circle cx="358" cy="188" r="2.6" class="fl-muted"/>
+<circle cx="402" cy="188" r="2.6" class="fl-muted"/>
+<circle cx="446" cy="188" r="2.6" class="fl-muted"/>
+<circle cx="50" cy="232" r="2.6" class="fl-muted"/>
+<circle cx="94" cy="232" r="2.6" class="fl-muted"/>
+<circle cx="138" cy="232" r="2.6" class="fl-muted"/>
+<circle cx="182" cy="232" r="2.6" class="fl-muted"/>
+<circle cx="226" cy="232" r="2.6" class="fl-muted"/>
+<circle cx="270" cy="232" r="2.6" class="fl-muted"/>
+<circle cx="314" cy="232" r="2.6" class="fl-muted"/>
+<circle cx="358" cy="232" r="2.6" class="fl-muted"/>
+<circle cx="402" cy="232" r="2.6" class="fl-muted"/>
+<circle cx="446" cy="232" r="2.6" class="fl-muted"/>
+<circle cx="50" cy="276" r="2.6" class="fl-muted"/>
+<circle cx="94" cy="276" r="2.6" class="fl-muted"/>
+<circle cx="138" cy="276" r="2.6" class="fl-muted"/>
+<circle cx="182" cy="276" r="2.6" class="fl-muted"/>
+<circle cx="226" cy="276" r="2.6" class="fl-muted"/>
+<circle cx="270" cy="276" r="2.6" class="fl-muted"/>
+<circle cx="314" cy="276" r="2.6" class="fl-muted"/>
+<circle cx="358" cy="276" r="2.6" class="fl-muted"/>
+<circle cx="402" cy="276" r="2.6" class="fl-muted"/>
+<circle cx="446" cy="276" r="2.6" class="fl-muted"/>
+<circle cx="50" cy="320" r="2.6" class="fl-muted"/>
+<circle cx="94" cy="320" r="2.6" class="fl-muted"/>
+<circle cx="138" cy="320" r="2.6" class="fl-muted"/>
+<circle cx="182" cy="320" r="2.6" class="fl-muted"/>
+<circle cx="226" cy="320" r="2.6" class="fl-muted"/>
+<circle cx="270" cy="320" r="2.6" class="fl-muted"/>
+<circle cx="314" cy="320" r="2.6" class="fl-muted"/>
+<circle cx="358" cy="320" r="2.6" class="fl-muted"/>
+<circle cx="402" cy="320" r="2.6" class="fl-muted"/>
+<circle cx="446" cy="320" r="2.6" class="fl-muted"/>
+<circle cx="50" cy="364" r="2.6" class="fl-muted"/>
+<circle cx="94" cy="364" r="2.6" class="fl-muted"/>
+<circle cx="138" cy="364" r="2.6" class="fl-muted"/>
+<circle cx="182" cy="364" r="2.6" class="fl-muted"/>
+<circle cx="226" cy="364" r="2.6" class="fl-muted"/>
+<circle cx="270" cy="364" r="2.6" class="fl-muted"/>
+<circle cx="314" cy="364" r="2.6" class="fl-muted"/>
+<circle cx="358" cy="364" r="2.6" class="fl-muted"/>
+<circle cx="402" cy="364" r="2.6" class="fl-muted"/>
+<circle cx="446" cy="364" r="2.6" class="fl-muted"/>
+<circle cx="50" cy="408" r="2.6" class="fl-muted"/>
+<circle cx="94" cy="408" r="2.6" class="fl-muted"/>
+<circle cx="138" cy="408" r="2.6" class="fl-muted"/>
+<circle cx="182" cy="408" r="2.6" class="fl-muted"/>
+<circle cx="226" cy="408" r="2.6" class="fl-muted"/>
+<circle cx="270" cy="408" r="2.6" class="fl-muted"/>
+<circle cx="314" cy="408" r="2.6" class="fl-muted"/>
+<circle cx="358" cy="408" r="2.6" class="fl-muted"/>
+<circle cx="402" cy="408" r="2.6" class="fl-muted"/>
+<circle cx="446" cy="408" r="2.6" class="fl-muted"/>
+<circle cx="50" cy="452" r="2.6" class="fl-muted"/>
+<circle cx="94" cy="452" r="2.6" class="fl-muted"/>
+<circle cx="138" cy="452" r="2.6" class="fl-muted"/>
+<circle cx="182" cy="452" r="2.6" class="fl-muted"/>
+<circle cx="226" cy="452" r="2.6" class="fl-muted"/>
+<circle cx="270" cy="452" r="2.6" class="fl-muted"/>
+<circle cx="314" cy="452" r="2.6" class="fl-muted"/>
+<circle cx="358" cy="452" r="2.6" class="fl-muted"/>
+<circle cx="402" cy="452" r="2.6" class="fl-muted"/>
+<circle cx="446" cy="452" r="2.6" class="fl-muted"/>
+<polygon points="50.0,44.0 62.0,54.8 59.6,66.2 40.4,66.2 38.0,54.8" class="d-casa" style="stroke-width:1.8"/><rect x="47.4" y="59.0" width="5.3" height="7.2" class="d-casa" style="stroke-width:1.2"/>
+<rect x="435" y="265" width="22" height="22" rx="3" class="c-enl" style="stroke-width:1.6"/>
+<text x="446" y="280" class="t t-s t-b k-enl" text-anchor="middle">R</text>
+<circle cx="182" cy="100" r="11" class="c-red" style="stroke-width:1.6"/>
+<text x="182" y="104" class="t t-s t-b k-red" text-anchor="middle">A</text>
+<circle cx="402" cy="100" r="11" class="c-red" style="stroke-width:1.6"/>
+<text x="402" y="104" class="t t-s t-b k-red" text-anchor="middle">B</text>
+<circle cx="270" cy="232" r="11" class="c-red" style="stroke-width:1.6"/>
+<text x="270" y="236" class="t t-s t-b k-red" text-anchor="middle">C</text>
+<circle cx="94" cy="320" r="11" class="c-red" style="stroke-width:1.6"/>
+<text x="94" y="324" class="t t-s t-b k-red" text-anchor="middle">D</text>
+<circle cx="358" cy="364" r="11" class="c-red" style="stroke-width:1.6"/>
+<text x="358" y="368" class="t t-s t-b k-red" text-anchor="middle">E</text>
+<circle cx="226" cy="452" r="11" class="c-red" style="stroke-width:1.6"/>
+<text x="226" y="456" class="t t-s t-b k-red" text-anchor="middle">F</text>
+<polygon points="503.0,60.0 513.0,69.0 511.0,78.5 495.0,78.5 493.0,69.0" class="d-casa" style="stroke-width:1.8"/><rect x="500.8" y="72.5" width="4.4" height="6.0" class="d-casa" style="stroke-width:1.2"/>
+<text x="526" y="74" class="t t-s">depósito de Reparto Ejemplo (0, 0)</text>
+<rect x="494" y="85" width="18" height="18" rx="3" class="c-enl" style="stroke-width:1.6"/>
+<text x="526" y="98" class="t t-s">R · recarga (9, 5)</text>
+<circle cx="503" cy="118" r="9" class="c-red" style="stroke-width:1.6"/>
+<text x="526" y="122" class="t t-s">A a F · puntos de entrega</text>
+<line x1="490" y1="142" x2="516" y2="142" class="ln s-enl" style="stroke-width:4"/>
+<text x="526" y="146" class="t t-s">calle de 1 minuto (borde)</text>
+<line x1="490" y1="166" x2="516" y2="166" class="ln s-fis" style="stroke-width:4"/>
+<text x="526" y="170" class="t t-s">calle de 2 minutos</text>
+<line x1="490" y1="190" x2="516" y2="190" class="ln s-apl" style="stroke-width:4"/>
+<text x="526" y="194" class="t t-s">calle de 3 minutos (centro)</text>
+<line x1="490" y1="214" x2="516" y2="214" class="ln ln-d" style="stroke-width:1.2"/>
+<path d="M498 209L508 219M508 209L498 219" class="ln s-warm" style="stroke-width:2.4"/>
+<text x="526" y="218" class="t t-s">calle cerrada (8 en total)</text>
+<text x="490" y="260" class="t t-s t-m">Cada punto es un cruce (x, y):</text>
+<text x="490" y="277" class="t t-s t-m">x crece hacia el este, y hacia el sur.</text>
+<text x="490" y="294" class="t t-s t-m">180 calles de doble sentido; el</text>
+<text x="490" y="311" class="t t-s t-m">número es su costo en minutos.</text>
+<text x="490" y="328" class="t t-s t-m"></text>
+<text x="490" y="345" class="t t-s t-b">Entregas</text>
+<text x="490" y="362" class="t t-s t-m">A (3, 1)   B (8, 1)   C (5, 4)</text>
+<text x="490" y="379" class="t t-s t-m">D (1, 6)   E (7, 7)   F (4, 9)</text>
+<text x="490" y="396" class="t t-s t-m"></text>
+<text x="490" y="413" class="t t-s t-m">Una obra corta las calles entre</text>
+<text x="490" y="430" class="t t-s t-m">las columnas 2 y 3 en las filas</text>
+<text x="490" y="447" class="t t-s t-m">0 a 2: para llegar a A desde el</text>
+<text x="490" y="464" class="t t-s t-m">depósito hay que bajar a la fila 3.</text>
+</svg></div><figcaption><b>La ciudad de R-1: el mundo que recorre el curso.</b> Cada punto es un cruce, con coordenadas (x, y): x crece hacia el este y y hacia el sur, así que el depósito de Reparto Ejemplo, dibujado como una casita, está en la esquina noroeste, (0, 0); en la terminal, el código de ejemplo lo marca con @. Las líneas son calles de doble sentido y su color y su número dicen cuántos minutos tarda el robot en recorrerlas: 1 en las avenidas del borde (verde), 2 en el anillo del medio (ámbar) y 3 en el centro, donde hay más tráfico (rosa). Las seis entregas del día van con letra, de A a F, y la estación de recarga (R) está en el borde este. Las X son calles cerradas: tres de ellas, por una obra, separan el depósito de la entrega A. Es el mapa que usan todas las figuras, los laboratorios y el código de ejemplo del curso.</figcaption></figure><div class="lab" id="01-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Cambia la medida de desempeño de R-1</h3></div><p class="hint">Elige un punto de entrega y mueve los pesos de la medida de desempeño: minutos de viaje, cuadras recorridas (la batería) y cuadras por el centro (el riesgo). El robot calcula la ruta que mejor califica con esa medida y la lectura muestra cuánto cuesta en cada criterio. La ruta «racional» cambia aunque el mapa y el robot sean los mismos.</p><style>
+[id="01-lab-2"] .i1l2-rot{font:700 .7rem var(--f-display);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:4px}
+[id="01-lab-2"] canvas{width:100%;display:block;border-radius:8px}
+[id="01-lab-2"] .i1l2-dos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;align-items:start}
+[id="01-lab-2"] .i1l2-tab{width:100%;border-collapse:collapse;font:500 .86rem var(--f-display);font-variant-numeric:tabular-nums}
+[id="01-lab-2"] .i1l2-tab td,[id="01-lab-2"] .i1l2-tab th{padding:4px 6px;border-bottom:1px solid var(--line);text-align:left}
+[id="01-lab-2"] .i1l2-tab td.n,[id="01-lab-2"] .i1l2-tab th.n{text-align:right;font-family:var(--f-mono)}
+[id="01-lab-2"] .i1l2-tab tr.tot td{font-weight:700;color:var(--accent)}
+[id="01-lab-2"] .i1l2-ley{display:flex;flex-wrap:wrap;gap:6px 14px;font:500 .8rem var(--f-display);color:var(--muted);margin-top:6px}
+[id="01-lab-2"] .i1l2-ley i{display:inline-block;width:18px;height:4px;border-radius:2px;margin-right:5px;vertical-align:middle}
+</style>
+<div class="opciones">
+  <label>Destino del paquete
+    <select id="i1l2-dest" aria-label="Destino del paquete">
+      <option value="A">Entrega A (3, 1)</option><option value="B">Entrega B (8, 1)</option><option value="C">Entrega C (5, 4)</option>
+      <option value="D">Entrega D (1, 6)</option><option value="E" selected>Entrega E (7, 7)</option><option value="F">Entrega F (4, 9)</option>
+      <option value="recarga">Recarga (9, 5)</option>
+    </select></label>
+</div>
+<div class="ctls">
+  <label class="ctl">Peso de los minutos de viaje <output id="i1l2-ot">1</output><input type="range" id="i1l2-wt" min="0" max="5" step="0.5" value="1"></label>
+  <label class="ctl">Peso de las cuadras (batería) <output id="i1l2-oe">0</output><input type="range" id="i1l2-we" min="0" max="5" step="0.5" value="0"></label>
+  <label class="ctl">Peso de cada cuadra por el centro (riesgo) <output id="i1l2-or">0</output><input type="range" id="i1l2-wr" min="0" max="10" step="0.5" value="0"></label>
+</div>
+<div class="btns" role="group" aria-label="Medidas de desempeño listas" id="i1l2-pre">
+  <button type="button" data-p="1,0,0" aria-pressed="true">Solo rapidez</button>
+  <button type="button" data-p="0,1,0" aria-pressed="false">Solo batería</button>
+  <button type="button" data-p="0,1,10" aria-pressed="false">Batería sin riesgo</button>
+  <button type="button" data-p="1,1,2" aria-pressed="false">Equilibrio</button>
+</div>
+<div class="i1l2-dos">
+  <div><span class="i1l2-rot">La ruta que maximiza esta medida</span>
+    <canvas id="i1l2-c" role="img" aria-label="Mapa de la ciudad de R-1 con la ruta elegida desde el depósito hasta el destino y, punteada, la ruta anterior"></canvas>
+    <div class="i1l2-ley"><span><i style="background:var(--accent)"></i>ruta elegida</span><span><i style="background:var(--c-tra)"></i>ruta anterior</span><span><i style="background:var(--good)"></i>calle de 1 min</span><span><i style="background:var(--c-fis)"></i>2 min</span><span><i style="background:var(--c-apl)"></i>3 min (centro)</span></div></div>
+  <div><span class="i1l2-rot">Cómo califica la medida a esta ruta</span>
+    <table class="i1l2-tab"><thead><tr><th>Criterio</th><th class="n">Valor</th><th class="n">Peso</th><th class="n">Aporta</th></tr></thead><tbody id="i1l2-tb"></tbody></table>
+    <p class="hint" style="margin:6px 0 0">La medida suma cada criterio por su peso: cuanto más baja la suma, mejor. El robot busca la ruta de suma mínima con búsqueda de costo uniforme (capítulo 3).</p></div>
+</div>
+<div class="readout texto" id="i1l2-out" aria-live="polite"></div></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Descarga el código de ejemplo y compara cuatro medidas de desempeño</h3></div><p>Vas a bajar el código de ejemplo del curso, dibujar la ciudad en la terminal y buscar la mejor ruta del depósito a la entrega E con cuatro medidas distintas. Necesitas Python 3.11 o más reciente; el código usa solo la biblioteca estándar, así que el entorno virtual queda listo para las prácticas que más adelante instalen algo.</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><p class="cmd-nota">Windows (PowerShell)</p><div class="cmd-l"><code>cd $HOME</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>curl.exe -L -o iacl-ejemplo.zip https://aaramirez.github.io/inteligencia-artificial/iacl-ejemplo.zip</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>Expand-Archive iacl-ejemplo.zip -DestinationPath .</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>cd iacl-ejemplo</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>py -3 -m venv .venv</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>.venv\Scripts\Activate.ps1</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python -m mundo.ciudad --resumen</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>cd ~</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>curl -L -o iacl-ejemplo.zip https://aaramirez.github.io/inteligencia-artificial/iacl-ejemplo.zip</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>unzip iacl-ejemplo.zip</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>cd iacl-ejemplo</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python3 -m venv .venv</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>source .venv/bin/activate</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python3 -m mundo.ciudad --resumen</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Mira el dibujo: <code>@</code> es el depósito, <code>R</code> la recarga, las letras son las entregas, el número entre dos cruces es el costo de la calle en minutos y <code>X</code> es una calle cerrada.</span></li><li><span>Guarda este programa como <code>medida.py</code> dentro de la carpeta <code>iacl-ejemplo</code>:</span></li></ol><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">"""¿Qué ruta es «racional»? Depende de la medida de desempeño (capítulo 01).</span>
+<span class="ln"></span>
+<span class="ln">Busca la mejor ruta del depósito a la entrega E con cuatro medidas distintas y las compara.</span>
+<span class="ln">Uso (en la carpeta iacl-ejemplo): python medida.py</span>
+<span class="ln">"""</span>
+<span class="ln">from mundo.ciudad import Ciudad, preparar_terminal</span>
+<span class="ln">from busqueda import ProblemaRuta, costo_uniforme</span>
+<span class="ln"></span>
+<span class="ln">preparar_terminal()</span>
+<span class="ln">c = Ciudad.cargar()</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">class RutaConMedida(ProblemaRuta):</span>
+<span class="ln">    """Cada calle cuesta: peso_min·minutos + peso_cuadras·1 + peso_centro·(1 si es del centro)."""</span>
+<span class="ln"></span>
+<span class="ln">    def __init__(self, ciudad, origen, destino, peso_min, peso_cuadras, peso_centro):</span>
+<span class="ln">        super().__init__(ciudad, origen, destino, heuristica="cero")</span>
+<span class="ln">        self.pesos = (peso_min, peso_cuadras, peso_centro)</span>
+<span class="ln"></span>
+<span class="ln">    def sucesores(self, estado):</span>
+<span class="ln">        p_min, p_cuadras, p_centro = self.pesos</span>
+<span class="ln">        return [(d, s, p_min * k + p_cuadras + p_centro * (k == 3))</span>
+<span class="ln">                for d, s, k in self.ciudad.sucesores(estado)]</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def medir(camino):</span>
+<span class="ln">    tramos = list(zip(camino, camino[1:]))</span>
+<span class="ln">    minutos = sum(c.costo(a, b) for a, b in tramos)</span>
+<span class="ln">    centro = sum(c.costo(a, b) == 3 for a, b in tramos)</span>
+<span class="ln">    return minutos, len(tramos), centro</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">MEDIDAS = {"solo rapidez": (1, 0, 0), "solo batería": (0, 1, 0),</span>
+<span class="ln">           "batería sin riesgo": (0, 1, 10), "equilibrio": (1, 1, 2)}</span>
+<span class="ln">rutas = {}</span>
+<span class="ln">for nombre, pesos in MEDIDAS.items():</span>
+<span class="ln">    r = costo_uniforme(RutaConMedida(c, c.deposito, c.punto("E"), *pesos))</span>
+<span class="ln">    rutas[nombre] = r.camino</span>
+<span class="ln">    minutos, cuadras, centro = medir(r.camino)</span>
+<span class="ln">    print(f"{nombre:&lt;20} {minutos:&gt;3} min  {cuadras:&gt;3} cuadras  {centro:&gt;2} por el centro")</span>
+<span class="ln"></span>
+<span class="ln">print("\nLa ruta más rápida (#):")</span>
+<span class="ln">print(c.dibujar(ruta=rutas["solo rapidez"]))</span>
+<span class="ln">print("\nLa ruta que gasta menos batería (#):")</span>
+<span class="ln">print(c.dibujar(ruta=rutas["solo batería"]))</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 45 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps" start="3" style="counter-reset:st 2"><li><span>Córrelo con <code>python medida.py</code> (en macOS y Linux, <code>python3 medida.py</code>).</span></li><li><span>Cambia los pesos de <code>"equilibrio"</code> y vuelve a correrlo.</span></li><li><span>Corre la solución que trae el código de ejemplo, <code>python -m cap01</code> (en macOS y Linux, <code>python3 -m cap01</code>): compara tres medidas (cuadras, minutos y seguridad, que suma 10 por cada calle del centro) para las seis entregas.</span></li></ol><p>Si PowerShell no te deja activar el entorno, corre una vez <code>Set-ExecutionPolicy -Scope CurrentUser RemoteSigned</code>.</p><p><b>Qué observar:</b> con «solo rapidez» el robot tarda 19 minutos pero recorre 18 cuadras: baja por la avenida del oeste y vuelve por la del sur, donde las calles cuestan 1 minuto. Con «solo batería» recorre 14 cuadras, el mínimo posible, pero tarda 30 minutos porque cruza 5 calles del centro. «Batería sin riesgo» también hace 14 cuadras, sin pisar el centro, en 25 minutos, y «equilibrio» encuentra una ruta de 14 cuadras y 20 minutos que casi no pierde en nada. Son las mismas cifras que el laboratorio de arriba. El robot y el mapa son los mismos en las cuatro corridas: lo único que cambió es la medida de desempeño.</p></div></section>
+<section><h2>Lo que la IA clásica resolvió y lo que nunca logró</h2><div class="prose"><p>Con setenta años de distancia se puede hacer un balance honesto.</p><p><b>Lo que resolvió, y sigue funcionando todos los días:</b></p><ul><li><b>Buscar rutas y secuencias.</b> A* y sus parientes (capítulos 3 y 4) calculan las rutas de los navegadores, mueven a los personajes de los videojuegos y guían a los robots de almacén.</li><li><b>Jugar juegos de información completa.</b> La búsqueda adversaria (capítulo 6) venció al campeón mundial de ajedrez en 1997, y en 2007 el programa Chinook demostró que las damas inglesas terminan en empate si los dos juegan perfecto.</li><li><b>Asignar recursos con restricciones.</b> Los resolutores de restricciones (capítulo 7) arman horarios de hospitales, turnos de tripulaciones y la asignación de puertas de embarque en aeropuertos.</li><li><b>Razonar con reglas.</b> Los motores de reglas de negocio (capítulo 10) deciden créditos, precios de seguros y validaciones en sistemas de empresas, y la verificación formal con lógica (capítulo 8 y <a href="https://aaramirez.github.io/logica-simbolica/temario.html" target="_blank" rel="noopener">Lógica simbólica</a>) comprueba circuitos y programas críticos.</li><li><b>Planificar.</b> Los planificadores automáticos (capítulo 13) programaron observaciones de telescopios espaciales y operaciones de sondas de la NASA.</li></ul><p><b>Lo que nunca logró:</b></p><ul><li><b>El sentido común.</b> El proyecto Cyc, iniciado en 1984 por Douglas Lenat, intentó escribir a mano millones de reglas del conocimiento cotidiano («el agua moja», «un objeto soltado cae»). Avanzó mucho y nunca llegó a cubrir lo suficiente. El conocimiento cotidiano resultó inmenso, lleno de excepciones e implícito.</li><li><b>La percepción.</b> Reconocer una cara o entender una frase hablada nunca se pudo escribir en reglas. Es la paradoja que formuló Hans Moravec en los años ochenta: lo que a una persona le cuesta (el ajedrez, el cálculo) resultó fácil para una computadora, y lo que hace sin esfuerzo un niño de dos años (ver, caminar, agarrar) resultó dificilísimo.</li><li><b>Aprender sola su conocimiento.</b> Todo sistema simbólico depende de que alguien escriba el mapa, las reglas o las acciones: es el <b>cuello de botella de la adquisición de conocimiento</b> (<i>knowledge acquisition bottleneck</i>). El aprendizaje automático nació en buena parte para saltarlo.</li></ul><p>Lo que la IA clásica sí dejó es una manera de pensar los problemas: formularlos con precisión, separar el conocimiento del algoritmo que lo usa y pedir garantías (¿encuentra siempre la solución? ¿es la mejor? ¿cuánto cuesta?). Esa manera de pensar es justamente lo que les falta a muchos sistemas modernos, y por eso vuelve, como muestra el capítulo 14.</p></div><div class="caso"><b>Un caso real</b><p>Los navegadores de calles que llevan los teléfonos son, por dentro, buscadores de rutas sobre un grafo enorme: cada cruce es un nodo y cada tramo de calle una arista con un costo (tiempo estimado según el tráfico). Con millones de nodos, ni siquiera A* alcanza para responder en milisegundos, así que los servicios preprocesan el mapa con técnicas como las jerarquías de contracción (<i>contraction hierarchies</i>), publicadas en 2008, que agregan «atajos» precalculados entre cruces importantes. El motor de rutas abierto OSRM, que usa datos de OpenStreetMap, es un ejemplo público de esa técnica. La lección es la del capítulo: la búsqueda clásica no desapareció; se volvió infraestructura.</p></div><div class="ml"><b>En la práctica</b><p><b>La primera reunión.</b> Inés le explicó al jefe de operaciones que R-1 no va a «tener inteligencia» en abstracto: va a elegir acciones para maximizar una medida de desempeño, y esa medida la tienen que escribir ellos. La pregunta que le devolvió fue concreta: «¿qué es para ti un buen día de R-1?». Salieron tres respuestas que no siempre se llevan bien: todos los paquetes dentro de su ventana horaria, la menor distancia posible (la batería es cara) y ningún riesgo en las avenidas del centro. Acordaron empezar por lo más simple, que R-1 encuentre una ruta entre dos puntos del mapa, y dejar anotado que la medida de desempeño tiene que pesar las tres cosas. Formular ese problema con precisión es el tema del capítulo 2.</p></div></section>
+<section><h2>La idea clave</h2><div class="prose"><p>Hay cuatro maneras de definir la inteligencia artificial, según se mire cómo piensa o cómo actúa la máquina y se la compare con las personas o con un ideal de racionalidad. La prueba de Turing mide la conducta humana y sus críticas (ELIZA, la habitación china) muestran que engañar no es entender. La historia del campo, desde Dartmouth en 1956, alterna primaveras de promesas y dos inviernos de decepción, y dos tradiciones, la simbólica y la estadística, que hoy trabajan juntas. El curso adopta el enfoque del <b>agente racional</b>: un sistema que percibe y actúa, y que en cada momento <b>elige la acción que se espera que maximice una medida de desempeño con lo que sabe</b>. Como esa medida la define el diseñador, cambiarla cambia lo que significa actuar bien.</p></div></section>
+<section><h2>Pruébate</h2><div class="quiz"><h3>Pruébate</h3><details><summary>¿Qué dos ejes ordenan las cuatro definiciones de IA?</summary><p>Si importa el proceso interno (pensar) o la conducta (actuar), y si se compara con las personas o con un ideal de racionalidad. Sus combinaciones dan pensar como humano, actuar como humano, pensar racionalmente y actuar racionalmente.</p></details><details><summary>¿Qué tiene que lograr una máquina para pasar la prueba de Turing?</summary><p>Que un interrogador que conversa por escrito con ella y con una persona, sin verlas, no logre distinguir cuál es la máquina con más acierto que al azar.</p></details><details><summary>¿Por qué ELIZA es un argumento contra la prueba de Turing?</summary><p>Porque conseguía que algunas personas creyeran que las comprendía usando solo palabras clave y plantillas, sin ningún modelo de lo que se hablaba: muestra que parecer humano en una conversación corta no exige entender.</p></details><details><summary>¿Qué dos causas principales llevaron al primer invierno de la IA?</summary><p>Los programas que funcionaban con problemas pequeños no escalaban por la explosión combinatoria, y les faltaba conocimiento del mundo (como mostró el fracaso de la traducción automática). El informe Lighthill de 1973 llevó a recortar los fondos.</p></details><details><summary>Si R-1 elige la mejor ruta según lo que sabe y un accidente la bloquea justo después, ¿actuó de forma irracional?</summary><p>No. Racional significa maximizar el desempeño esperado con la evidencia disponible, no acertar siempre; acertar siempre exigiría conocer el futuro (omnisciencia).</p></details><details><summary>¿Por qué cambiar la medida de desempeño cambia la conducta racional del robot?</summary><p>Porque la racionalidad se define respecto de esa medida: si se premia la rapidez, lo racional es la ruta más corta aunque gaste más; si se premia la energía o la seguridad, la mejor acción es otra. El robot y el mapa no cambian; cambia qué significa «mejor».</p></details></div></section>
+<section><h2>Para investigar</h2><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es la prueba de Turing total y qué capacidades le agrega a la original?<small>Pista: busca «total Turing test Harnad».</small></li><li>¿Qué es un CAPTCHA y por qué se lo llama una prueba de Turing invertida?<small>Pista: busca «CAPTCHA reverse Turing test von Ahn 2003».</small></li><li>¿Qué fue la conferencia de 1958 «Mechanisation of Thought Processes» en Teddington y qué presentó allí Oliver Selfridge?<small>Pista: busca «Pandemonium Selfridge 1958».</small></li><li>¿Qué es el «efecto IA», por el cual lo que ya se resolvió deja de considerarse inteligencia artificial?<small>Pista: busca «AI effect Larry Tesler theorem».</small></li><li>¿Cuántos parámetros tenía la red que ganó ImageNet en 2012 y en qué hardware se entrenó?<small>Pista: busca «AlexNet 2012 GPU parameters».</small></li></ol></div></section>
+<section><h2>Para saber más</h2><div class="vids"><span>Para saber más</span><a class="vid" href="https://www-formal.stanford.edu/jmc/history/dartmouth/dartmouth.html" target="_blank" rel="noopener">A Proposal for the Dartmouth Summer Research Project on Artificial Intelligence <small>el texto completo de la propuesta de 1955, en inglés</small></a><a class="vid" href="https://redirect.cs.umbc.edu/courses/471/papers/turing.pdf" target="_blank" rel="noopener">Computing Machinery and Intelligence <small>el artículo de Turing de 1950, en inglés</small></a><a class="vid" href="https://aima.cs.berkeley.edu/" target="_blank" rel="noopener">Artificial Intelligence: A Modern Approach <small>el sitio del libro de Russell y Norvig (4.ª ed.), con material y código; los capítulos 1 y 2 tratan este tema, en inglés</small></a><a class="vid" href="https://ai.stanford.edu/~nilsson/QAI/qai.pdf" target="_blank" rel="noopener">The Quest for Artificial Intelligence <small>la historia del campo contada por Nils Nilsson, que trabajó en Shakey y en A*, libro gratuito en inglés</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const raiz=document.querySelector('[id="01-lab-1"]'),$=s=>raiz.querySelector(s);
+  const ENF={sim:['Simbólica','--c-red'],est:['Estadística','--c-apl'],mix:['Mezcla','--c-tra'],ctx:['Contexto','--muted']};
+  const FILAS=['sim','mix','est','ctx'];
+  const H=[
+    [1943,'est','La neurona artificial','Warren McCulloch y Walter Pitts proponen un modelo matemático de la neurona: una unidad que suma entradas y se activa si pasan un umbral. Es el antepasado de las redes neuronales.'],
+    [1950,'ctx','Turing y el juego de la imitación','Alan Turing publica «Computing Machinery and Intelligence» en la revista Mind: cambia «¿pueden pensar las máquinas?» por una prueba de conducta.'],
+    [1956,'ctx','El taller de Dartmouth','McCarthy, Minsky, Rochester y Shannon reúnen durante el verano a los fundadores del campo. La propuesta de 1955 es el primer documento que dice «inteligencia artificial».'],
+    [1956,'sim','Logic Theorist','Newell, Simon y Shaw muestran un programa que demuestra teoremas de los Principia Mathematica buscando entre transformaciones lógicas.'],
+    [1958,'est','El perceptrón','Frank Rosenblatt presenta el perceptrón, una neurona artificial que ajusta sus pesos con ejemplos. La prensa anuncia máquinas que pronto caminarán y hablarán.'],
+    [1958,'sim','Lisp','John McCarthy crea Lisp, el lenguaje de la IA simbólica durante tres décadas: programas que manipulan listas de símbolos, incluso otros programas.'],
+    [1959,'mix','Las damas de Samuel','Arthur Samuel, en IBM, publica su programa de damas: busca jugadas con un árbol y aprende a evaluar posiciones jugando contra sí mismo. Búsqueda y aprendizaje juntos.'],
+    [1959,'sim','GPS','Newell, Shaw y Simon describen el General Problem Solver: resuelve acertijos con análisis de medios y fines, comparando el estado con la meta.'],
+    [1966,'sim','ELIZA','Joseph Weizenbaum publica ELIZA: conversa con plantillas y palabras clave, sin entender nada, y aun así engaña a algunas personas.'],
+    [1966,'ctx','Informe ALPAC','Un comité del gobierno de Estados Unidos concluye que la traducción automática no tiene perspectivas cercanas. Se cortan los fondos: falta conocimiento del mundo.'],
+    [1968,'sim','A* y el robot Shakey','Hart, Nilsson y Raphael, del SRI, publican A* para guiar a Shakey: búsqueda con una heurística que garantiza la ruta óptima (capítulo 4).'],
+    [1969,'ctx','El libro Perceptrons','Minsky y Papert analizan lo que no puede aprender un perceptrón de una capa. Las redes neuronales pierden casi todo el financiamiento por quince años.'],
+    [1971,'sim','STRIPS','Fikes y Nilsson describen acciones con precondiciones y efectos para que Shakey planifique: la base de la planificación automática (capítulo 13).'],
+    [1972,'sim','Prolog','Alain Colmerauer y Philippe Roussel crean Prolog en Marsella: programar escribiendo hechos y reglas en lógica.'],
+    [1973,'ctx','Informe Lighthill','James Lighthill concluye para el gobierno británico que la IA no salió de los problemas de juguete. Empieza el primer invierno.'],
+    [1975,'sim','MYCIN','En Stanford, MYCIN recomienda antibióticos con reglas sacadas de médicos y factores de certeza. Es el sistema experto modelo (capítulo 10).'],
+    [1980,'sim','XCON en Digital','XCON (R1) configura pedidos de computadoras VAX con cientos de reglas, que con los años llegan a miles. Los sistemas expertos llegan a la industria y vuelve el dinero.'],
+    [1982,'ctx','La Quinta Generación','Japón lanza un proyecto de diez años de computadoras para programación lógica. Estados Unidos y Europa responden con programas propios.'],
+    [1986,'est','Retropropagación','Rumelhart, Hinton y Williams popularizan la retropropagación para entrenar redes de varias capas. Las redes neuronales vuelven.'],
+    [1987,'ctx','Cae el mercado de las máquinas Lisp','Las estaciones de trabajo baratas superan a las máquinas especializadas en Lisp. Los sistemas expertos resultan caros y frágiles: segundo invierno.'],
+    [1988,'mix','Redes bayesianas','Judea Pearl publica «Probabilistic Reasoning in Intelligent Systems»: estructura simbólica (un grafo) con probabilidades. Razonar con incertidumbre (capítulo 11).'],
+    [1992,'est','TD-Gammon','Gerald Tesauro entrena un programa de backgammon que aprende jugando contra sí mismo y llega al nivel de los mejores humanos.'],
+    [1997,'sim','Deep Blue','La computadora de IBM vence al campeón mundial de ajedrez Garry Kasparov con búsqueda alfa-beta masiva y una función de evaluación escrita a mano (capítulo 6).'],
+    [2005,'mix','Stanley gana el desafío de DARPA','El vehículo de Stanford recorre 212 km de desierto sin conductor: aprendizaje para percibir, búsqueda y planificación para decidir.'],
+    [2011,'mix','Watson en Jeopardy!','El sistema de IBM gana un concurso de preguntas combinando cientos de métodos estadísticos y simbólicos.'],
+    [2012,'est','La red de ImageNet','Una red neuronal profunda entrenada con GPU gana por amplio margen la competencia de reconocimiento de imágenes. Empieza la primavera del aprendizaje profundo.'],
+    [2016,'mix','AlphaGo','DeepMind vence 4 a 1 a Lee Sedol en go combinando redes neuronales con búsqueda de árbol Monte Carlo (capítulos 6 y 14).'],
+    [2017,'est','El transformer','Un equipo de Google publica la arquitectura transformer («Attention Is All You Need»), base de los modelos de lenguaje actuales.'],
+    [2022,'est','ChatGPT','Un modelo de lenguaje conversacional llega a millones de personas en semanas y reabre la pregunta de la prueba de Turing.'],
+    [2023,'mix','Agentes con herramientas','Los agentes con modelos de lenguaje usan planificadores, verificadores, búsqueda y bases de conocimiento como herramientas: las dos tradiciones, juntas (capítulo 14).']
+  ];
+  const EPOCAS=[[1956,1974,'p','la primera primavera, la de los programas simbólicos'],[1974,1980,'i','el primer invierno de la IA'],[1980,1987,'p','la primavera de los sistemas expertos'],[1987,1993,'i','el segundo invierno de la IA'],[2012,2026,'p','la primavera del aprendizaje profundo y de los modelos de lenguaje']];
+  const A0=1940,A1=2026;let filtro='todos',sel=2,geo=null;
+  const C=n=>getComputedStyle(raiz).getPropertyValue(n).trim();
+  const visibles=()=>H.map((h,i)=>i).filter(i=>filtro==='todos'||H[i][1]===filtro);
+  function epoca(a){for(const e of EPOCAS)if(a>=e[0]&&a<e[1])return e;return null;}
+  function pintar(){const cv=$('#i1l1-c'),w=Math.max(280,cv.clientWidth||300),fh=Math.max(40,Math.min(52,w*.07)),h=Math.round(fh*4+46),k=window.devicePixelRatio||1;
+    cv.style.height=h+'px';cv.width=Math.round(w*k);cv.height=Math.round(h*k);const g=cv.getContext('2d');g.setTransform(k,0,0,k,0,0);
+    const iz=w<480?8:84,de=10,X=a=>iz+(a-A0)/(A1-A0)*(w-iz-de),Y=f=>14+fh*(f+.5);
+    g.fillStyle=C('--card');g.fillRect(0,0,w,h);
+    for(const e of EPOCAS){g.fillStyle=e[2]==='p'?C('--good'):C('--muted');g.globalAlpha=e[2]==='p'?.13:.2;g.fillRect(X(e[0]),6,X(e[1])-X(e[0]),fh*4+16);g.globalAlpha=1;}
+    g.strokeStyle=C('--line');g.lineWidth=1;FILAS.forEach((f,j)=>{g.beginPath();g.moveTo(iz,Y(j));g.lineTo(w-de,Y(j));g.stroke();
+      if(iz>40){g.fillStyle=C(ENF[f][1]);g.font='600 11px '+C('--f-display');g.textAlign='right';g.textBaseline='middle';g.fillText(ENF[f][0],iz-6,Y(j));}});
+    g.fillStyle=C('--muted');g.font='500 10px '+C('--f-mono');g.textAlign='center';g.textBaseline='top';
+    for(let a=1950;a<=2020;a+=w<480?20:10){g.fillText(String(a),X(a),fh*4+26);g.strokeStyle=C('--grid');g.beginPath();g.moveTo(X(a),6);g.lineTo(X(a),fh*4+22);g.stroke();}
+    const vis=new Set(visibles()),pos=[];const usados={};
+    H.forEach((hh,i)=>{const j=FILAS.indexOf(hh[1]);const kk=j+'-'+hh[0];const off=usados[kk]=(usados[kk]||0)+1;
+      const x=X(hh[0]),y=Y(j)+(off>1?-fh*.28:0)+((i%2)?fh*.12:-fh*.12);pos.push([x,y]);
+      const on=vis.has(i),r=i===sel?8:5.5;g.globalAlpha=on?1:.18;g.fillStyle=C(ENF[hh[1]][1]);g.beginPath();g.arc(x,y,r,0,7);g.fill();
+      if(i===sel){g.strokeStyle=C('--ink');g.lineWidth=2.2;g.stroke();}g.globalAlpha=1;});
+    geo={pos};
+    const hh=H[sel];if(hh){const x=pos[sel][0];g.fillStyle=C('--ink');g.font='700 11px '+C('--f-mono');g.textAlign=x>w-50?'right':x<50?'left':'center';g.textBaseline='bottom';g.fillText(String(hh[0]),x,Math.max(12,pos[sel][1]-10));}
+    ficha();}
+  function ficha(){const hh=H[sel],ep=epoca(hh[0]),v=visibles();
+    $('#i1l1-ficha').innerHTML='<div><span class="tag" style="background:var('+ENF[hh[1]][1]+')">'+ENF[hh[1]][0]+'</span><b class="t">'+hh[0]+' · '+hh[2]+'</b></div><div>'+hh[3]+'</div>';
+    $('#i1l1-cuenta').textContent=(v.indexOf(sel)+1)+' de '+v.length+' hitos visibles';
+    const cuenta={sim:0,est:0,mix:0,ctx:0};H.forEach(x=>{if(ep&&x[0]>=ep[0]&&x[0]<ep[1])cuenta[x[1]]++;});
+    let t='<span class="big">'+(ep?'Época: '+ep[3]+' ('+ep[0]+'–'+(ep[1]>2025?'hoy':ep[1])+').':'Antes del nombre: la prehistoria de la IA.')+'</span>';
+    const pl=(n,a,b)=>n+' '+(n===1?a:b);
+    if(ep)t+='<span>Hitos de esa época en la línea: '+pl(cuenta.sim,'simbólico','simbólicos')+', '+pl(cuenta.est,'estadístico','estadísticos')+', '+pl(cuenta.mix,'que mezcla','que mezclan')+' las dos tradiciones y '+pl(cuenta.ctx,'de contexto','de contexto')+'.</span>';
+    const ant=H.filter(x=>x[0]<1990&&x[1]==='mix').length,des=H.filter(x=>x[0]>=1990&&x[1]==='mix').length;
+    if(filtro==='mix')t+='<span>Antes de 1990, '+pl(ant,'hito mezcla','hitos mezclan')+' las dos tradiciones; desde 1990, '+des+'. Las dos maneras de construir IA dejaron de competir y empezaron a combinarse.</span>';
+    else if(filtro==='sim')t+='<span>La tradición simbólica domina hasta los años noventa: búsqueda, lógica, planificación y reglas.</span>';
+    else if(filtro==='est')t+='<span>La tradición estadística aparece temprano (1943, 1958), se apaga tras 1969 y vuelve dos veces: en 1986 y, con fuerza, desde 2012.</span>';
+    else if(filtro==='ctx')t+='<span>Los inviernos llegan después de informes que comparan las promesas con los resultados (ALPAC, Lighthill) o de un mercado que se derrumba (1987).</span>';
+    $('#i1l1-out').innerHTML=t;}
+  function mover(d){const v=visibles();if(!v.length)return;let k=v.indexOf(sel);k=k<0?0:(k+d+v.length)%v.length;sel=v[k];pintar();}
+  $('#i1l1-fil').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;filtro=b.dataset.f;$('#i1l1-fil').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+    const v=visibles();if(!v.includes(sel))sel=v[0];pintar();});
+  $('#i1l1-ant').addEventListener('click',()=>mover(-1));$('#i1l1-sig').addEventListener('click',()=>mover(1));
+  $('#i1l1-c').addEventListener('click',e=>{if(!geo)return;const r=e.currentTarget.getBoundingClientRect(),px=e.clientX-r.left,py=e.clientY-r.top;
+    let best=-1,bd=18;visibles().forEach(i=>{const d=Math.hypot(geo.pos[i][0]-px,geo.pos[i][1]-py);if(d<bd){bd=d;best=i;}});if(best>=0){sel=best;pintar();}});
+  let t;const re=()=>{clearTimeout(t);t=setTimeout(pintar,60);};if(window.ResizeObserver)new ResizeObserver(re).observe(raiz);
+  new MutationObserver(re).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme','class']});
+  if(window.matchMedia)matchMedia('(prefers-color-scheme: dark)').addEventListener('change',re);
+  pintar();
+})();
+</script>
+<script>
+(function(){
+  const raiz=document.querySelector('[id="01-lab-2"]');
+/* MundoIA: biblioteca mínima común de los labs del curso «Inteligencia artificial clásica» (sin dependencias).
+   No se edita dentro de los labs: herramientas/armar_labs.py la copia DENTRO de la IIFE de cada lab que la pide
+   (el motor solo admite <script> en línea) junto con una copia de codigo/iacl-ejemplo/mundo/ciudad.json.
+   Uso típico:
+     const M=MundoIA, c=M.ciudad();                       // el mapa canónico (10 x 10 cruces)
+     const p=M.problemaRuta(c,c.punto('deposito'),c.punto('C'));
+     const r=M.aEstrella(p,{traza:true});                 // r.costo, r.expandidos, r.camino, r.traza[k]
+     M.dibujar(canvas,c,{raiz,ruta:r.camino});
+   Estados de la ciudad: s = y*ancho + x (x columna desde el oeste, y fila desde el norte), como [x, y] en ciudad.json.
+   Los sucesores salen en orden norte, este, sur, oeste y los empates de la cola de prioridad se rompen por orden de
+   llegada: las cifras coinciden con busqueda/algoritmos.py del código de ejemplo. */
+const MundoIA=(function(){
+  const DATOS={"nombre":"Ciudad de R-1 (mapa canónico)","ancho":10,"alto":10,"deposito":[0,0],"recarga":[9,5],"entregas":{"A":[3,1],"B":[8,1],"C":[5,4],"D":[1,6],"E":[7,7],"F":[4,9]},"calles":[{"de":[0,0],"a":[0,1],"costo":1,"cerrada":false},{"de":[0,0],"a":[1,0],"costo":1,"cerrada":false},{"de":[0,1],"a":[0,2],"costo":1,"cerrada":false},{"de":[0,1],"a":[1,1],"costo":1,"cerrada":false},{"de":[0,2],"a":[0,3],"costo":1,"cerrada":false},{"de":[0,2],"a":[1,2],"costo":1,"cerrada":false},{"de":[0,3],"a":[0,4],"costo":1,"cerrada":false},{"de":[0,3],"a":[1,3],"costo":1,"cerrada":false},{"de":[0,4],"a":[0,5],"costo":1,"cerrada":false},{"de":[0,4],"a":[1,4],"costo":1,"cerrada":false},{"de":[0,5],"a":[0,6],"costo":1,"cerrada":false},{"de":[0,5],"a":[1,5],"costo":1,"cerrada":false},{"de":[0,6],"a":[0,7],"costo":1,"cerrada":false},{"de":[0,6],"a":[1,6],"costo":1,"cerrada":false},{"de":[0,7],"a":[0,8],"costo":1,"cerrada":false},{"de":[0,7],"a":[1,7],"costo":1,"cerrada":false},{"de":[0,8],"a":[0,9],"costo":1,"cerrada":false},{"de":[0,8],"a":[1,8],"costo":1,"cerrada":false},{"de":[0,9],"a":[1,9],"costo":1,"cerrada":false},{"de":[1,0],"a":[1,1],"costo":1,"cerrada":false},{"de":[1,0],"a":[2,0],"costo":1,"cerrada":false},{"de":[1,1],"a":[1,2],"costo":2,"cerrada":false},{"de":[1,1],"a":[2,1],"costo":2,"cerrada":false},{"de":[1,2],"a":[1,3],"costo":2,"cerrada":false},{"de":[1,2],"a":[2,2],"costo":2,"cerrada":false},{"de":[1,3],"a":[1,4],"costo":2,"cerrada":false},{"de":[1,3],"a":[2,3],"costo":2,"cerrada":false},{"de":[1,4],"a":[1,5],"costo":2,"cerrada":false},{"de":[1,4],"a":[2,4],"costo":2,"cerrada":false},{"de":[1,5],"a":[1,6],"costo":2,"cerrada":false},{"de":[1,5],"a":[2,5],"costo":2,"cerrada":false},{"de":[1,6],"a":[1,7],"costo":2,"cerrada":false},{"de":[1,6],"a":[2,6],"costo":2,"cerrada":false},{"de":[1,7],"a":[1,8],"costo":2,"cerrada":false},{"de":[1,7],"a":[2,7],"costo":2,"cerrada":false},{"de":[1,8],"a":[1,9],"costo":1,"cerrada":false},{"de":[1,8],"a":[2,8],"costo":2,"cerrada":false},{"de":[1,9],"a":[2,9],"costo":1,"cerrada":false},{"de":[2,0],"a":[2,1],"costo":1,"cerrada":false},{"de":[2,0],"a":[3,0],"costo":1,"cerrada":true},{"de":[2,1],"a":[2,2],"costo":2,"cerrada":false},{"de":[2,1],"a":[3,1],"costo":2,"cerrada":true},{"de":[2,2],"a":[2,3],"costo":2,"cerrada":false},{"de":[2,2],"a":[3,2],"costo":2,"cerrada":true},{"de":[2,3],"a":[2,4],"costo":2,"cerrada":false},{"de":[2,3],"a":[3,3],"costo":2,"cerrada":false},{"de":[2,4],"a":[2,5],"costo":2,"cerrada":false},{"de":[2,4],"a":[3,4],"costo":2,"cerrada":false},{"de":[2,5],"a":[2,6],"costo":2,"cerrada":false},{"de":[2,5],"a":[3,5],"costo":2,"cerrada":false},{"de":[2,6],"a":[2,7],"costo":2,"cerrada":false},{"de":[2,6],"a":[3,6],"costo":2,"cerrada":false},{"de":[2,7],"a":[2,8],"costo":2,"cerrada":false},{"de":[2,7],"a":[3,7],"costo":2,"cerrada":false},{"de":[2,8],"a":[2,9],"costo":1,"cerrada":false},{"de":[2,8],"a":[3,8],"costo":2,"cerrada":false},{"de":[2,9],"a":[3,9],"costo":1,"cerrada":false},{"de":[3,0],"a":[3,1],"costo":1,"cerrada":false},{"de":[3,0],"a":[4,0],"costo":1,"cerrada":false},{"de":[3,1],"a":[3,2],"costo":2,"cerrada":false},{"de":[3,1],"a":[4,1],"costo":2,"cerrada":false},{"de":[3,2],"a":[3,3],"costo":2,"cerrada":false},{"de":[3,2],"a":[4,2],"costo":2,"cerrada":false},{"de":[3,3],"a":[3,4],"costo":3,"cerrada":false},{"de":[3,3],"a":[4,3],"costo":3,"cerrada":false},{"de":[3,4],"a":[3,5],"costo":3,"cerrada":false},{"de":[3,4],"a":[4,4],"costo":3,"cerrada":false},{"de":[3,5],"a":[3,6],"costo":3,"cerrada":false},{"de":[3,5],"a":[4,5],"costo":3,"cerrada":false},{"de":[3,6],"a":[3,7],"costo":2,"cerrada":false},{"de":[3,6],"a":[4,6],"costo":3,"cerrada":false},{"de":[3,7],"a":[3,8],"costo":2,"cerrada":false},{"de":[3,7],"a":[4,7],"costo":2,"cerrada":false},{"de":[3,8],"a":[3,9],"costo":1,"cerrada":false},{"de":[3,8],"a":[4,8],"costo":2,"cerrada":false},{"de":[3,9],"a":[4,9],"costo":1,"cerrada":false},{"de":[4,0],"a":[4,1],"costo":1,"cerrada":false},{"de":[4,0],"a":[5,0],"costo":1,"cerrada":false},{"de":[4,1],"a":[4,2],"costo":2,"cerrada":false},{"de":[4,1],"a":[5,1],"costo":2,"cerrada":false},{"de":[4,2],"a":[4,3],"costo":2,"cerrada":false},{"de":[4,2],"a":[5,2],"costo":2,"cerrada":false},{"de":[4,3],"a":[4,4],"costo":3,"cerrada":false},{"de":[4,3],"a":[5,3],"costo":3,"cerrada":false},{"de":[4,4],"a":[4,5],"costo":3,"cerrada":false},{"de":[4,4],"a":[5,4],"costo":3,"cerrada":false},{"de":[4,5],"a":[4,6],"costo":3,"cerrada":false},{"de":[4,5],"a":[5,5],"costo":3,"cerrada":false},{"de":[4,6],"a":[4,7],"costo":2,"cerrada":false},{"de":[4,6],"a":[5,6],"costo":3,"cerrada":false},{"de":[4,7],"a":[4,8],"costo":2,"cerrada":false},{"de":[4,7],"a":[5,7],"costo":2,"cerrada":false},{"de":[4,8],"a":[4,9],"costo":1,"cerrada":true},{"de":[4,8],"a":[5,8],"costo":2,"cerrada":false},{"de":[4,9],"a":[5,9],"costo":1,"cerrada":false},{"de":[5,0],"a":[5,1],"costo":1,"cerrada":false},{"de":[5,0],"a":[6,0],"costo":1,"cerrada":false},{"de":[5,1],"a":[5,2],"costo":2,"cerrada":false},{"de":[5,1],"a":[6,1],"costo":2,"cerrada":false},{"de":[5,2],"a":[5,3],"costo":2,"cerrada":false},{"de":[5,2],"a":[6,2],"costo":2,"cerrada":false},{"de":[5,3],"a":[5,4],"costo":3,"cerrada":false},{"de":[5,3],"a":[6,3],"costo":3,"cerrada":false},{"de":[5,4],"a":[5,5],"costo":3,"cerrada":false},{"de":[5,4],"a":[6,4],"costo":3,"cerrada":false},{"de":[5,5],"a":[5,6],"costo":3,"cerrada":false},{"de":[5,5],"a":[6,5],"costo":3,"cerrada":false},{"de":[5,6],"a":[5,7],"costo":2,"cerrada":false},{"de":[5,6],"a":[6,6],"costo":3,"cerrada":false},{"de":[5,7],"a":[5,8],"costo":2,"cerrada":true},{"de":[5,7],"a":[6,7],"costo":2,"cerrada":false},{"de":[5,8],"a":[5,9],"costo":1,"cerrada":false},{"de":[5,8],"a":[6,8],"costo":2,"cerrada":false},{"de":[5,9],"a":[6,9],"costo":1,"cerrada":false},{"de":[6,0],"a":[6,1],"costo":1,"cerrada":false},{"de":[6,0],"a":[7,0],"costo":1,"cerrada":false},{"de":[6,1],"a":[6,2],"costo":2,"cerrada":false},{"de":[6,1],"a":[7,1],"costo":2,"cerrada":false},{"de":[6,2],"a":[6,3],"costo":2,"cerrada":false},{"de":[6,2],"a":[7,2],"costo":2,"cerrada":false},{"de":[6,3],"a":[6,4],"costo":3,"cerrada":false},{"de":[6,3],"a":[7,3],"costo":2,"cerrada":false},{"de":[6,4],"a":[6,5],"costo":3,"cerrada":true},{"de":[6,4],"a":[7,4],"costo":2,"cerrada":false},{"de":[6,5],"a":[6,6],"costo":3,"cerrada":false},{"de":[6,5],"a":[7,5],"costo":2,"cerrada":false},{"de":[6,6],"a":[6,7],"costo":2,"cerrada":false},{"de":[6,6],"a":[7,6],"costo":2,"cerrada":false},{"de":[6,7],"a":[6,8],"costo":2,"cerrada":false},{"de":[6,7],"a":[7,7],"costo":2,"cerrada":false},{"de":[6,8],"a":[6,9],"costo":1,"cerrada":false},{"de":[6,8],"a":[7,8],"costo":2,"cerrada":false},{"de":[6,9],"a":[7,9],"costo":1,"cerrada":false},{"de":[7,0],"a":[7,1],"costo":1,"cerrada":false},{"de":[7,0],"a":[8,0],"costo":1,"cerrada":false},{"de":[7,1],"a":[7,2],"costo":2,"cerrada":false},{"de":[7,1],"a":[8,1],"costo":2,"cerrada":false},{"de":[7,2],"a":[7,3],"costo":2,"cerrada":false},{"de":[7,2],"a":[8,2],"costo":2,"cerrada":false},{"de":[7,3],"a":[7,4],"costo":2,"cerrada":false},{"de":[7,3],"a":[8,3],"costo":2,"cerrada":false},{"de":[7,4],"a":[7,5],"costo":2,"cerrada":true},{"de":[7,4],"a":[8,4],"costo":2,"cerrada":false},{"de":[7,5],"a":[7,6],"costo":2,"cerrada":false},{"de":[7,5],"a":[8,5],"costo":2,"cerrada":false},{"de":[7,6],"a":[7,7],"costo":2,"cerrada":false},{"de":[7,6],"a":[8,6],"costo":2,"cerrada":false},{"de":[7,7],"a":[7,8],"costo":2,"cerrada":false},{"de":[7,7],"a":[8,7],"costo":2,"cerrada":false},{"de":[7,8],"a":[7,9],"costo":1,"cerrada":false},{"de":[7,8],"a":[8,8],"costo":2,"cerrada":false},{"de":[7,9],"a":[8,9],"costo":1,"cerrada":false},{"de":[8,0],"a":[8,1],"costo":1,"cerrada":false},{"de":[8,0],"a":[9,0],"costo":1,"cerrada":false},{"de":[8,1],"a":[8,2],"costo":2,"cerrada":false},{"de":[8,1],"a":[9,1],"costo":1,"cerrada":false},{"de":[8,2],"a":[8,3],"costo":2,"cerrada":false},{"de":[8,2],"a":[9,2],"costo":1,"cerrada":false},{"de":[8,3],"a":[8,4],"costo":2,"cerrada":false},{"de":[8,3],"a":[9,3],"costo":1,"cerrada":false},{"de":[8,4],"a":[8,5],"costo":2,"cerrada":false},{"de":[8,4],"a":[9,4],"costo":1,"cerrada":false},{"de":[8,5],"a":[8,6],"costo":2,"cerrada":false},{"de":[8,5],"a":[9,5],"costo":1,"cerrada":false},{"de":[8,6],"a":[8,7],"costo":2,"cerrada":false},{"de":[8,6],"a":[9,6],"costo":1,"cerrada":true},{"de":[8,7],"a":[8,8],"costo":2,"cerrada":false},{"de":[8,7],"a":[9,7],"costo":1,"cerrada":false},{"de":[8,8],"a":[8,9],"costo":1,"cerrada":false},{"de":[8,8],"a":[9,8],"costo":1,"cerrada":false},{"de":[8,9],"a":[9,9],"costo":1,"cerrada":false},{"de":[9,0],"a":[9,1],"costo":1,"cerrada":false},{"de":[9,1],"a":[9,2],"costo":1,"cerrada":false},{"de":[9,2],"a":[9,3],"costo":1,"cerrada":false},{"de":[9,3],"a":[9,4],"costo":1,"cerrada":false},{"de":[9,4],"a":[9,5],"costo":1,"cerrada":false},{"de":[9,5],"a":[9,6],"costo":1,"cerrada":false},{"de":[9,6],"a":[9,7],"costo":1,"cerrada":false},{"de":[9,7],"a":[9,8],"costo":1,"cerrada":false},{"de":[9,8],"a":[9,9],"costo":1,"cerrada":false}]};
+  const DIRS=[['norte',0,-1],['este',1,0],['sur',0,1],['oeste',-1,0]];
+
+  /* ---------- Números en español ---------- */
+  const nf=(n,d=0)=>{if(n===Infinity)return '∞';if(!isFinite(n))return '—';const s=Math.abs(n).toFixed(d).split('.');s[0]=s[0].replace(/\B(?=(\d{3})+(?!\d))/g,'.');return (n<0&&Number(Math.abs(n).toFixed(d))!==0?'−':'')+s.join(',');};
+
+  /* ---------- La ciudad ---------- */
+  function redondeoPar(v){const f=Math.floor(v),d=v-f;if(Math.abs(d-0.5)<1e-9)return f%2===0?f:f+1;return Math.round(v);}
+  function costoPorZona(a,b,ancho,alto){const mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2,cx=(ancho-1)/2,cy=(alto-1)/2;
+    const d=Math.max(Math.abs(mx-cx),Math.abs(my-cy)),esc=(Math.max(ancho,alto)-1)/9;
+    if(d<=1.5*esc)return 3;if(d<=3.5*esc)return 2;return 1;}
+  function ciudad(datos){
+    datos=datos||DATOS;
+    const W=datos.ancho,H=datos.alto,id=(x,y)=>y*W+x;
+    const c={W,H,n:W*H,datos,id,x:s=>s%W,y:s=>Math.floor(s/W),
+      deposito:id(...datos.deposito),recarga:datos.recarga?id(...datos.recarga):-1,entregas:{}};
+    for(const k in datos.entregas)c.entregas[k]=id(...datos.entregas[k]);
+    const clave=(a,b)=>a<b?a+'-'+b:b+'-'+a;
+    c.clave=clave;
+    c.calles=datos.calles.map(k=>({a:id(...k.de),b:id(...k.a),costo:k.costo,cerrada:!!k.cerrada}));
+    const idx=new Map();c.calles.forEach(k=>idx.set(clave(k.a,k.b),k));
+    c.calle=(a,b)=>idx.get(clave(a,b));
+    c.abierta=(a,b)=>{const k=idx.get(clave(a,b));return !!k&&!k.cerrada;};
+    c.costo=(a,b)=>idx.get(clave(a,b)).costo;
+    c.cerrar=(a,b,v)=>{const k=idx.get(clave(a,b));if(k)k.cerrada=(v===undefined?!k.cerrada:!!v);return k;};
+    c.sucesores=s=>{const x=s%W,y=Math.floor(s/W),out=[];
+      for(const [nom,dx,dy] of DIRS){const x2=x+dx,y2=y+dy;if(x2<0||y2<0||x2>=W||y2>=H)continue;const s2=id(x2,y2);
+        if(c.abierta(s,s2))out.push([nom,s2,c.costo(s,s2)]);}
+      return out;};
+    c.costoMinimo=()=>Math.min(...c.calles.filter(k=>!k.cerrada).map(k=>k.costo));
+    c.punto=nom=>{const n=String(nom).toLowerCase();if(n==='deposito'||n==='depósito')return c.deposito;if(n==='recarga')return c.recarga;
+      if(c.entregas[String(nom).toUpperCase()]!==undefined)return c.entregas[String(nom).toUpperCase()];const [x,y]=String(nom).split(',').map(Number);return id(x,y);};
+    c.nombre=s=>{if(s===c.deposito)return 'depósito';if(s===c.recarga)return 'recarga';for(const k in c.entregas)if(c.entregas[k]===s)return k;return '('+(s%W)+', '+Math.floor(s/W)+')';};
+    c.xy=s=>'('+(s%W)+', '+Math.floor(s/W)+')';
+    c.copia=()=>{const d=JSON.parse(JSON.stringify(datos));d.calles=c.calles.map(k=>({de:[k.a%W,Math.floor(k.a/W)],a:[k.b%W,Math.floor(k.b/W)],costo:k.costo,cerrada:k.cerrada}));return ciudad(d);};
+    return c;}
+  /* Variante n x n con la misma regla de costos y sin calles cerradas (ciudad_ampliada de mundo/ciudad.py). */
+  function ampliada(n){const b=DATOS,esc=p=>[redondeoPar(p[0]*(n-1)/(b.ancho-1)),redondeoPar(p[1]*(n-1)/(b.alto-1))];
+    const calles=[];for(let y=0;y<n;y++)for(let x=0;x<n;x++)for(const q of [[x+1,y],[x,y+1]])if(q[0]<n&&q[1]<n)calles.push({de:[x,y],a:q,costo:costoPorZona([x,y],q,n,n),cerrada:false});
+    const ent={};for(const k in b.entregas)ent[k]=esc(b.entregas[k]);
+    return ciudad({nombre:'variante ampliada '+n+' x '+n,ancho:n,alto:n,deposito:[0,0],recarga:esc(b.recarga),entregas:ent,calles});}
+
+  /* ---------- Problemas ---------- */
+  /* Un problema: {inicial, meta, esMeta(s), sucesores(s) -> [[accion, s2, costo]], h(s)}. Estados: números o cadenas. */
+  function problemaRuta(c,origen,destino,o={}){
+    const pasos=o.costos==='pasos',minimo=pasos?1:c.costoMinimo(),W=c.W;
+    const man=(a,b)=>Math.abs(a%W-b%W)+Math.abs(Math.floor(a/W)-Math.floor(b/W));
+    const h=o.h||(o.heuristica==='cero'?()=>0:s=>minimo*man(s,destino));
+    return {inicial:origen,meta:destino,esMeta:s=>s===destino,h,
+      sucesores:o.costoCalle?s=>c.sucesores(s).map(([a,s2])=>[a,s2,o.costoCalle(s,s2)]):pasos?s=>c.sucesores(s).map(([a,s2])=>[a,s2,1]):c.sucesores};}
+
+  /* ---------- Cola de prioridad: montículo binario por (f, orden de llegada) ---------- */
+  function Monticulo(){const a=[];const menor=(i,j)=>a[i][0]<a[j][0]||(a[i][0]===a[j][0]&&a[i][1]<a[j][1]);
+    const sw=(i,j)=>{const t=a[i];a[i]=a[j];a[j]=t;};
+    return {a,get length(){return a.length;},
+      push(e){a.push(e);let i=a.length-1;while(i>0){const p=(i-1)>>1;if(menor(i,p)){sw(i,p);i=p;}else break;}},
+      pop(){const top=a[0],last=a.pop();if(a.length){a[0]=last;let i=0;for(;;){const l=2*i+1,r=l+1;let m=i;if(l<a.length&&menor(l,m))m=l;if(r<a.length&&menor(r,m))m=r;if(m===i)break;sw(i,m);i=m;}}return top;},
+      peek(){return a[0];}};}
+
+  /* ---------- Resultado y nodos ---------- */
+  function resultado(nombre){return {algoritmo:nombre,exito:false,camino:[],costo:0,expandidos:0,generados:1,maxFrontera:1,memoria:1,orden:[],traza:[],notas:{}};}
+  const nodo=(s,padre,g,prof)=>({s,padre,g,prof});
+  function conSolucion(r,n){if(n){const L=[];let m=n;while(m){L.push(m.s);m=m.padre;}r.camino=L.reverse();r.costo=n.g;r.exito=true;}return r;}
+  function enCamino(n,s){for(let m=n;m;m=m.padre)if(m.s===s)return true;return false;}
+
+  /* Primero el mejor (costo uniforme, voraz, A*). o.traza: guarda la frontera después de cada expansión. o.max: tope de expansiones. */
+  function primeroElMejor(p,f,nombre,o={}){
+    const r=resultado(nombre);let cnt=0;const raiz=nodo(p.inicial,null,0,0);const fr=Monticulo();fr.push([f(raiz),cnt++,raiz]);
+    const alc=new Map([[p.inicial,raiz]]);
+    while(fr.length){const [,,n]=fr.pop();if(alc.get(n.s)!==n)continue;
+      if(p.esMeta(n.s)){if(o.traza)r.traza.push({meta:n.s,g:n.g});return conSolucion(r,n);}
+      r.expandidos++;r.orden.push(n.s);
+      for(const [,s2,cost] of p.sucesores(n.s)){r.generados++;const h=nodo(s2,n,n.g+cost,n.prof+1);const v=alc.get(s2);
+        if(!v||h.g<v.g){alc.set(s2,h);fr.push([f(h),cnt++,h]);}}
+      r.maxFrontera=Math.max(r.maxFrontera,fr.length);r.memoria=Math.max(r.memoria,alc.size);
+      if(o.traza)r.traza.push({s:n.s,g:n.g,frontera:fr.a.filter(e=>alc.get(e[2].s)===e[2]).map(e=>[e[2].s,e[2].g,e[0]]),alcanzados:new Map([...alc].map(([k,v])=>[k,v.g]))});
+      if(o.max&&r.expandidos>=o.max){r.notas.cortado=true;return r;}}
+    return r;}
+  const costoUniforme=(p,o)=>primeroElMejor(p,n=>n.g,'costo uniforme',o);
+  const voraz=(p,o)=>primeroElMejor(p,n=>p.h(n.s),'voraz',o);
+  const aEstrella=(p,o={})=>{const w=o.peso===undefined?1:o.peso;return primeroElMejor(p,n=>n.g+w*p.h(n.s),w===1?'A*':'A* (peso '+nf(w,1)+')',o);};
+
+  function anchura(p,o={}){const r=resultado('anchura');const raiz=nodo(p.inicial,null,0,0);if(p.esMeta(raiz.s))return conSolucion(r,raiz);
+    const fr=[raiz];let cab=0;const alc=new Set([p.inicial]);
+    while(cab<fr.length){const n=fr[cab++];r.expandidos++;r.orden.push(n.s);
+      for(const [,s2,cost] of p.sucesores(n.s)){r.generados++;const h=nodo(s2,n,n.g+cost,n.prof+1);
+        if(p.esMeta(s2)){if(o.traza)r.traza.push({s:n.s,g:n.g,frontera:fr.slice(cab).map(m=>[m.s,m.g,m.prof]),meta:s2});return conSolucion(r,h);}
+        if(!alc.has(s2)){alc.add(s2);fr.push(h);}}
+      r.maxFrontera=Math.max(r.maxFrontera,fr.length-cab);r.memoria=Math.max(r.memoria,alc.size);
+      if(o.traza)r.traza.push({s:n.s,g:n.g,frontera:fr.slice(cab).map(m=>[m.s,m.g,m.prof])});
+      if(o.max&&r.expandidos>=o.max){r.notas.cortado=true;return r;}}
+    return r;}
+
+  function profundidad(p,o={}){const r=resultado('profundidad');const fr=[nodo(p.inicial,null,0,0)];const exp=new Set();
+    while(fr.length){const n=fr.pop();if(exp.has(n.s))continue;
+      if(p.esMeta(n.s)){if(o.traza)r.traza.push({meta:n.s,g:n.g});return conSolucion(r,n);}
+      exp.add(n.s);r.expandidos++;r.orden.push(n.s);
+      const hijos=p.sucesores(n.s).filter(([,s2])=>!exp.has(s2)).map(([,s2,cost])=>nodo(s2,n,n.g+cost,n.prof+1));
+      r.generados+=hijos.length;for(let i=hijos.length-1;i>=0;i--)fr.push(hijos[i]);
+      r.maxFrontera=Math.max(r.maxFrontera,fr.length);r.memoria=Math.max(r.memoria,fr.length+exp.size);
+      if(o.traza)r.traza.push({s:n.s,g:n.g,frontera:fr.filter(m=>!exp.has(m.s)).map(m=>[m.s,m.g,m.prof]).reverse()});
+      if(o.max&&r.expandidos>=o.max){r.notas.cortado=true;return r;}}
+    return r;}
+
+  /* Profundidad limitada en árbol (sin explorados, evita ciclos en el camino). Devuelve [r, seCorto]. */
+  function profundidadLimitada(p,limite,r,o={}){r=r||resultado('profundidad limitada ('+limite+')');const fr=[nodo(p.inicial,null,0,0)];let corto=false;
+    while(fr.length){const n=fr.pop();if(p.esMeta(n.s)){conSolucion(r,n);return [r,false];}
+      if(n.prof>=limite){corto=true;continue;}
+      r.expandidos++;if(o.orden!==false)r.orden.push(n.s);
+      const hijos=p.sucesores(n.s).filter(([,s2])=>!enCamino(n,s2)).map(([,s2,cost])=>nodo(s2,n,n.g+cost,n.prof+1));
+      r.generados+=hijos.length;for(let i=hijos.length-1;i>=0;i--)fr.push(hijos[i]);
+      r.maxFrontera=Math.max(r.maxFrontera,fr.length);r.memoria=Math.max(r.memoria,fr.length);
+      if(o.max&&r.expandidos>=o.max){r.notas.cortado=true;return [r,false];}}
+    return [r,corto];}
+  function profundizacionIterativa(p,o={}){let r=resultado('profundización iterativa');const tope=o.limiteMaximo||200;
+    for(let lim=0;lim<=tope;lim++){r.orden=[];let corto;[r,corto]=profundidadLimitada(p,lim,r,{max:o.max,orden:o.orden});r.notas.limite=lim;
+      if(r.exito||!corto||r.notas.cortado)return r;}
+    return r;}
+
+  function bidireccional(p,o={}){const r=resultado('bidireccional');let cnt=0;const ini=nodo(p.inicial,null,0,0),fin=nodo(p.meta,null,0,0);
+    if(p.esMeta(ini.s))return conSolucion(r,ini);
+    const L={ida:{fr:Monticulo(),alc:new Map([[ini.s,ini]])},vuelta:{fr:Monticulo(),alc:new Map([[fin.s,fin]])}};
+    L.ida.fr.push([0,cnt++,ini]);L.vuelta.fr.push([0,cnt++,fin]);let mejor=null;
+    const limpiar=l=>{while(l.fr.length&&l.alc.get(l.fr.peek()[2].s)!==l.fr.peek()[2])l.fr.pop();};
+    for(;;){limpiar(L.ida);limpiar(L.vuelta);const fi=L.ida.fr,fv=L.vuelta.fr;if(!fi.length||!fv.length)break;
+      if(mejor&&fi.peek()[0]+fv.peek()[0]>=mejor[0])break;
+      const nom=fi.peek()[0]<=fv.peek()[0]?'ida':'vuelta',lado=L[nom],otro=L[nom==='ida'?'vuelta':'ida'];
+      const [,,n]=lado.fr.pop();r.expandidos++;r.orden.push(n.s);(r.lados=r.lados||[]).push(nom);
+      for(const [,s2,cost] of p.sucesores(n.s)){r.generados++;const h=nodo(s2,n,n.g+cost,n.prof+1);const v=lado.alc.get(s2);
+        if(!v||h.g<v.g){lado.alc.set(s2,h);lado.fr.push([h.g,cnt++,h]);
+          if(otro.alc.has(s2)){const tot=h.g+otro.alc.get(s2).g;if(!mejor||tot<mejor[0])mejor=nom==='ida'?[tot,h,otro.alc.get(s2)]:[tot,otro.alc.get(s2),h];}}}
+      r.maxFrontera=Math.max(r.maxFrontera,fi.length+fv.length);r.memoria=Math.max(r.memoria,L.ida.alc.size+L.vuelta.alc.size);
+      if(o.max&&r.expandidos>=o.max){r.notas.cortado=true;return r;}}
+    if(!mejor)return r;const est=[];for(let m=mejor[1];m;m=m.padre)est.push(m.s);est.reverse();for(let m=mejor[2].padre;m;m=m.padre)est.push(m.s);
+    r.exito=true;r.camino=est;r.costo=mejor[0];return r;}
+
+  /* ---------- Dibujo ---------- */
+  function color(raiz,n){return getComputedStyle(raiz).getPropertyValue(n).trim();}
+  function rgb(c){if(!c)return [128,128,128];if(c[0]==='#'){if(c.length===4)c='#'+c[1]+c[1]+c[2]+c[2]+c[3]+c[3];return [1,3,5].map(i=>parseInt(c.substr(i,2),16));}
+    const m=c.match(/[\d.]+/g);return m?m.slice(0,3).map(Number):[128,128,128];}
+  function mezcla(a,b,t){const A=rgb(a),B=rgb(b);return 'rgb('+A.map((x,i)=>Math.round(x+(B[i]-x)*t)).join(',')+')';}
+  function lienzo(cv,prop){const w=Math.max(160,cv.clientWidth||cv.parentNode.clientWidth||300),h=Math.round(w*prop),k=window.devicePixelRatio||1;
+    cv.style.height=h+'px';cv.width=Math.round(w*k);cv.height=Math.round(h*k);const g=cv.getContext('2d');g.setTransform(k,0,0,k,0,0);return {g,w,h};}
+  /* Dibuja la ciudad. o: {raiz, ruta:[estados], ruta2:[estados] (otra ruta, punteada), explorados:[estados en orden],
+     frontera:[estados], actual, etiquetas:{s:texto}, costos:true (número en cada calle), resaltarCalle:[a,b],
+     prop (alto/ancho, 1 por defecto), apagarCostos}. Devuelve {cruce(px,py)->s o -1, calle(px,py)->[a,b] o null, paso, m}. */
+  function dibujar(cv,c,o={}){const raiz=o.raiz||cv,C=n=>color(raiz,n);const {g,w,h}=lienzo(cv,o.prop||1);
+    const m=Math.max(14,Math.min(26,w*.045)),ma=o.ejes===false?0:14,paso=Math.min((w-2*m-ma)/(c.W-1),(h-2*m-ma)/(c.H-1)),x0=ma+(w-ma-paso*(c.W-1))/2,y0=ma+(h-ma-paso*(c.H-1))/2;
+    const X=s=>x0+(s%c.W)*paso,Y=s=>y0+Math.floor(s/c.W)*paso;
+    const card=C('--card'),ink=C('--ink'),muted=C('--muted'),line=C('--line'),warm=C('--warm');
+    const colCosto={1:C('--good'),2:C('--c-fis'),3:C('--c-apl')};
+    g.clearRect(0,0,w,h);g.fillStyle=card;g.fillRect(0,0,w,h);
+    const R=Math.max(3,Math.min(9,paso*.17)),f=Math.max(9,Math.min(13,paso*.3));
+    g.lineCap='round';
+    for(const k of c.calles){const xa=X(k.a),ya=Y(k.a),xb=X(k.b),yb=Y(k.b);
+      if(k.cerrada){g.strokeStyle=mezcla(card,muted,.5);g.lineWidth=1.2;g.setLineDash([3,3]);g.beginPath();g.moveTo(xa,ya);g.lineTo(xb,yb);g.stroke();g.setLineDash([]);
+        const mx=(xa+xb)/2,my=(ya+yb)/2,d=Math.max(3.5,paso*.13);g.strokeStyle=warm;g.lineWidth=2.2;g.beginPath();g.moveTo(mx-d,my-d);g.lineTo(mx+d,my+d);g.moveTo(mx+d,my-d);g.lineTo(mx-d,my+d);g.stroke();continue;}
+      g.strokeStyle=o.apagarCostos?mezcla(card,muted,.45):mezcla(card,colCosto[k.costo]||muted,.75);g.lineWidth=o.apagarCostos?1.6:1+k.costo*.9;g.beginPath();g.moveTo(xa,ya);g.lineTo(xb,yb);g.stroke();
+      if(o.costos&&paso>30){g.fillStyle=muted;g.font='600 '+Math.round(f*.8)+'px '+C('--f-mono');g.textAlign='center';g.textBaseline='middle';
+        const mx=(xa+xb)/2,my=(ya+yb)/2;g.fillStyle=card;g.fillRect(mx-f*.35,my-f*.45,f*.7,f*.9);g.fillStyle=muted;g.fillText(String(k.costo),mx,my+.5);}}
+    if(o.resaltarCalle){const [a,b]=o.resaltarCalle;g.strokeStyle=C('--c-tra');g.lineWidth=5;g.globalAlpha=.6;g.beginPath();g.moveTo(X(a),Y(a));g.lineTo(X(b),Y(b));g.stroke();g.globalAlpha=1;}
+    const traza=(ruta,col,anch,punt)=>{if(!ruta||ruta.length<2)return;g.strokeStyle=col;g.lineWidth=anch;g.lineJoin='round';g.setLineDash(punt?[7,5]:[]);g.beginPath();ruta.forEach((s,i)=>i?g.lineTo(X(s),Y(s)):g.moveTo(X(s),Y(s)));g.stroke();g.setLineDash([]);};
+    traza(o.ruta2,C(o.color2||'--c-tra'),Math.max(3,paso*.1),true);
+    traza(o.ruta,C(o.colorRuta||'--accent'),Math.max(3.5,paso*.12),false);
+    const exp=new Map();(o.explorados||[]).forEach((s,i)=>exp.set(s,i));const fr=new Set(o.frontera||[]);
+    const nExp=Math.max(1,(o.explorados||[]).length);
+    for(let s=0;s<c.n;s++){const x=X(s),y=Y(s);let r=R*.55,fill=mezcla(card,muted,.55),st=null;
+      if(exp.has(s)){r=R;fill=mezcla(card,C('--c-tra'),.35+.5*(o.gradiente===false?1:(exp.get(s)+1)/nExp));st=C('--c-tra');}
+      if(fr.has(s)){r=R;fill=card;st=C('--c-fis');}
+      g.fillStyle=fill;g.beginPath();g.arc(x,y,r,0,7);g.fill();if(st){g.strokeStyle=st;g.lineWidth=fr.has(s)?2.4:1.2;g.stroke();}}
+    /* Puntos con nombre */
+    const marca=(s,txt,col,cuadrado)=>{const x=X(s),y=Y(s),r=Math.max(7,Math.min(12,paso*.27));g.fillStyle=col;g.strokeStyle=card;g.lineWidth=2;
+      g.beginPath();if(cuadrado)g.rect(x-r,y-r,2*r,2*r);else g.arc(x,y,r,0,7);g.fill();g.stroke();
+      g.fillStyle=card;g.font='700 '+Math.round(r*1.15)+'px '+C('--f-display');g.textAlign='center';g.textBaseline='middle';g.fillText(txt,x,y+.5);};
+    {const x=X(c.deposito),y=Y(c.deposito),r=Math.max(8,Math.min(13,paso*.3));g.fillStyle=C('--d-casa');g.strokeStyle=card;g.lineWidth=2;g.beginPath();g.moveTo(x,y-r);g.lineTo(x+r,y-r*.1);g.lineTo(x+r*.8,y+r*.85);g.lineTo(x-r*.8,y+r*.85);g.lineTo(x-r,y-r*.1);g.closePath();g.fill();g.stroke();g.fillStyle=card;g.fillRect(x-r*.22,y+r*.25,r*.44,r*.6);}if(c.recarga>=0)marca(c.recarga,'R',C('--good'),true);
+    for(const k in c.entregas)marca(c.entregas[k],k,C('--c-red'),false);
+    if(o.actual!==undefined&&o.actual>=0){const x=X(o.actual),y=Y(o.actual),r=Math.max(9,Math.min(15,paso*.34));g.strokeStyle=C('--warm');g.lineWidth=3;g.beginPath();g.arc(x,y,r,0,7);g.stroke();}
+    if(o.etiquetas&&paso>27){g.font='600 '+Math.max(8,Math.round(f*.78))+'px '+C('--f-mono');g.textAlign='left';g.textBaseline='top';
+      for(const s in o.etiquetas){const x=X(+s)+R*.7,y=Y(+s)+R*.5,t=o.etiquetas[s];const tw=g.measureText(t).width;g.fillStyle=mezcla(card,card,0);g.globalAlpha=.85;g.fillRect(x-1,y-1,tw+2,f*.8+2);g.globalAlpha=1;g.fillStyle=ink;g.fillText(t,x,y);}}
+    if(o.ejes!==false&&paso>22){g.fillStyle=muted;g.font='500 '+Math.round(f*.8)+'px '+C('--f-mono');g.textAlign='center';g.textBaseline='bottom';
+      const mk=Math.max(7,Math.min(12,paso*.27));for(let x=0;x<c.W;x++)g.fillText(String(x),x0+x*paso,y0-mk-2);g.textAlign='right';g.textBaseline='middle';for(let y=0;y<c.H;y++)g.fillText(String(y),x0-mk-3,y0+y*paso);}
+    return {paso,x0,y0,X,Y,
+      cruce(px,py){const x=Math.round((px-x0)/paso),y=Math.round((py-y0)/paso);if(x<0||y<0||x>=c.W||y>=c.H)return -1;
+        const s=y*c.W+x;return Math.hypot(px-X(s),py-Y(s))<=paso*.4?s:-1;},
+      calle(px,py){const fx=(px-x0)/paso,fy=(py-y0)/paso,x=Math.floor(fx),y=Math.floor(fy),dx=fx-x,dy=fy-y;
+        let a=-1,b=-1;const tol=.22;
+        if(Math.abs(dy)<tol||Math.abs(dy-1)<tol){const yy=Math.abs(dy)<tol?y:y+1;if(x>=0&&x<c.W-1&&yy>=0&&yy<c.H&&dx>.2&&dx<.8){a=yy*c.W+x;b=a+1;}}
+        if(a<0&&(Math.abs(dx)<tol||Math.abs(dx-1)<tol)){const xx=Math.abs(dx)<tol?x:x+1;if(y>=0&&y<c.H-1&&xx>=0&&xx<c.W&&dy>.2&&dy<.8){a=y*c.W+xx;b=a+c.W;}}
+        return a>=0&&c.calle(a,b)?[a,b]:null;}};}
+  function tema(raiz,fn){let t;const re=()=>{clearTimeout(t);t=setTimeout(fn,60);};
+    if(window.ResizeObserver)new ResizeObserver(re).observe(raiz);
+    new MutationObserver(re).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme','class']});
+    if(window.matchMedia)matchMedia('(prefers-color-scheme: dark)').addEventListener('change',re);}
+  const quieto=()=>!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+  return {DATOS,DIRS,nf,ciudad,ampliada,costoPorZona,problemaRuta,Monticulo,primeroElMejor,costoUniforme,voraz,aEstrella,anchura,profundidad,
+    profundidadLimitada,profundizacionIterativa,bidireccional,color,rgb,mezcla,lienzo,dibujar,tema,quieto};
+})();
+
+  const M=MundoIA,nf=M.nf,$=s=>raiz.querySelector(s),c=M.ciudad();
+  let antes=null,ruta=null,clave='';
+  function pesos(){return [+$('#i1l2-wt').value,+$('#i1l2-we').value,+$('#i1l2-wr').value];}
+  function medir(r){let min=0,cu=0,ce=0;for(let i=1;i<r.length;i++){const k=c.costo(r[i-1],r[i]);min+=k;cu++;if(k===3)ce++;}return {min,cu,ce};}
+  function calcular(){const [wt,we,wr]=pesos(),dest=c.punto($('#i1l2-dest').value);
+    const nula=wt===0&&we===0&&wr===0;
+    const costo=(a,b)=>{const k=c.costo(a,b);return nula?1e-9:wt*k+we+wr*(k===3?1:0);};
+    const r=M.costoUniforme(M.problemaRuta(c,c.deposito,dest,{costoCalle:costo}));
+    return {r,nula,wt,we,wr};}
+  function pintar(){const x=calcular(),k=$('#i1l2-dest').value+'|'+pesos().join(',');
+    if(k!==clave){if(ruta&&clave.split('|')[0]===$('#i1l2-dest').value)antes=ruta;else if(clave.split('|')[0]!==$('#i1l2-dest').value)antes=null;ruta=x.r.camino;clave=k;}
+    const igual=antes&&antes.join()===ruta.join();
+    M.dibujar($('#i1l2-c'),c,{raiz,ruta,ruta2:igual?null:antes,prop:1});
+    const m=medir(ruta);
+    $('#i1l2-ot').textContent=nf(x.wt,1);$('#i1l2-oe').textContent=nf(x.we,1);$('#i1l2-or').textContent=nf(x.wr,1);
+    const fil=[['Minutos de viaje',m.min,x.wt],['Cuadras recorridas',m.cu,x.we],['Cuadras por el centro',m.ce,x.wr]];
+    $('#i1l2-tb').innerHTML=fil.map(([n,v,w])=>'<tr><td>'+n+'</td><td class="n">'+nf(v)+'</td><td class="n">× '+nf(w,1)+'</td><td class="n">'+nf(v*w,1)+'</td></tr>').join('')+
+      '<tr class="tot"><td>Calificación (menos es mejor)</td><td></td><td></td><td class="n">'+nf(x.nula?0:x.wt*m.min+x.we*m.cu+x.wr*m.ce,1)+'</td></tr>';
+    let t='<span class="big">Ruta del depósito a '+c.nombre(c.punto($('#i1l2-dest').value))+': '+nf(m.min)+' minutos, '+nf(m.cu)+' cuadras, '+nf(m.ce)+' por el centro.</span>';
+    if(x.nula)t+='<span class="warn">Con todos los pesos en cero, todas las rutas valen lo mismo: la medida no distingue una buena conducta de una mala y el robot no tiene criterio para elegir.</span>';
+    else{const dom=fil.map(([n,v,w])=>[n,v*w]).sort((a,b)=>b[1]-a[1])[0];
+      if(x.wt>0&&x.we===0&&x.wr===0)t+='<span>Solo importan los minutos: el robot acepta más cuadras si así evita las calles lentas del centro (3 min cada una).</span>';
+      else if(x.we>0&&x.wt===0&&x.wr===0)t+='<span>Solo importan las cuadras: el robot va lo más derecho posible, aunque cruce el centro y tarde más.</span>';
+      else if(x.wr>=5)t+='<span>El riesgo pesa tanto que el robot evita el centro casi a cualquier precio.</span>';
+      else t+='<span>El criterio que más pesa en la calificación de esta ruta es «'+dom[0].toLowerCase()+'».</span>';}
+    if(antes&&!igual){const a=medir(antes);t+='<span>La ruta anterior (punteada): '+nf(a.min)+' min, '+nf(a.cu)+' cuadras, '+nf(a.ce)+' por el centro. El mapa y el robot no cambiaron: cambió qué significa «lo mejor».</span>';}
+    else if(antes&&igual)t+='<span>Con estos pesos la ruta no cambió: la medida nueva sigue prefiriendo el mismo recorrido.</span>';
+    $('#i1l2-out').innerHTML=t;}
+  ['#i1l2-wt','#i1l2-we','#i1l2-wr'].forEach(s=>$(s).addEventListener('input',()=>{$('#i1l2-pre').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed','false'));pintar();}));
+  $('#i1l2-dest').addEventListener('change',pintar);
+  $('#i1l2-pre').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const [t,en,r]=b.dataset.p.split(',');
+    $('#i1l2-wt').value=t;$('#i1l2-we').value=en;$('#i1l2-wr').value=r;$('#i1l2-pre').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));pintar();});
+  M.tema(raiz,pintar);pintar();
+})();
+</script>
+</body>
+</html>

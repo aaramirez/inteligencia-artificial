@@ -1,0 +1,578 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>La IA clásica hoy · Inteligencia artificial clásica · Inteligencia artificial clásica</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Agentes racionales, búsqueda informada y adversaria, restricciones, lógica, razonamiento con incertidumbre, planificación y sistemas expertos: las ideas de la IA simbólica, con laboratorios donde ves a los algoritmos pensar paso a paso.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="ia-clasica-hoy">
+<header class="topbar"><a class="brand" href="index.html">Inteligencia artificial <b>clásica</b></a><span class="eyebrow">Curso visual e interactivo · Datos e inteligencia artificial</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 14 DE 14</span><h1>La IA clásica dentro de la IA moderna</h1><p class="lede">La gerencia de Reparto Ejemplo pregunta si no sería más fácil pedirle el plan del día a un modelo de lenguaje. Inés Calderón responde con un experimento: el modelo propone y un verificador clásico decide. Este capítulo cierra el curso mostrando dónde siguen trabajando la búsqueda, la lógica y la planificación, ahora al lado de las redes.</p></header>
+<section><h2>Del símbolo al dato: qué cambió con el aprendizaje automático</h2><div class="prose"><p>Un lunes, la gerencia de Reparto Ejemplo le reenvió a Inés Calderón un video: alguien le pedía a un asistente de chat «organiza las entregas de hoy» y en segundos recibía una lista ordenada y bien redactada. La pregunta venía debajo: «¿para qué mantenemos un planificador, si esto lo hace solo?». Inés no contestó con una opinión. Preparó un experimento con R-1, el robot de reparto que recorre este curso, y lo presentó el viernes. Este capítulo cuenta ese experimento y, de paso, dónde viven hoy las ideas de los trece capítulos anteriores.</p><p>Primero, qué cambió. Durante sus primeras décadas, la inteligencia artificial fue sobre todo <b>simbólica</b> (<i>symbolic AI</i>): el conocimiento se escribía a mano en reglas, lógica o descripciones de acciones, y la inteligencia salía de buscar y deducir sobre esos símbolos. Desde los años noventa, y con fuerza desde 2012, ganó la tradición <b>estadística</b> o <b>conexionista</b> (<i>connectionist</i>): en lugar de escribir el conocimiento, se lo <b>aprende de datos</b>, ajustando millones o miles de millones de parámetros de una red neuronal. El capítulo 1 contó esa historia; los métodos están en <a href="https://aaramirez.github.io/aprendizaje-estadistico/temario.html" target="_blank" rel="noopener">Aprendizaje automático</a> y <a href="https://aaramirez.github.io/aprendizaje-profundo/temario.html" target="_blank" rel="noopener">Aprendizaje profundo</a>.</p></div><div class="analogia"><b>Imagínalo así</b><p>Piensa en dos maneras de aprender a cocinar. Una es leer un recetario: cada paso está escrito, puedes señalar por qué se agrega la sal antes que el agua y cambiar una receta tachando una línea. La otra es haber comido en mil casas: no sabrías escribir la receta, pero reconoces al instante si algo está bien sazonado. El recetario es la IA simbólica; el paladar es la estadística. Un buen cocinero usa los dos.</p></div><div class="prose"><p>El cambio no fue una moda. Hay tareas en las que nadie sabe escribir las reglas: reconocer una cara, transcribir una voz, traducir un párrafo con todos sus matices. Ahí el dato le ganó al símbolo de manera aplastante. Y el <b>modelo de lenguaje</b> (<i>language model</i>), una red entrenada para predecir la palabra siguiente sobre enormes cantidades de texto, terminó siendo una especie de sentido común aproximado: sabe que un paquete se recoge antes de entregarse y que una calle en obras no se puede cruzar, sin que nadie lo haya escrito como regla. Cómo se construyen está en <a href="https://aaramirez.github.io/modelos-de-ia/temario.html" target="_blank" rel="noopener">Modelos de IA</a>.</p><p>Pero el dato no le ganó al símbolo en todo. Una red no garantiza que su respuesta cumpla una restricción, no explica de forma fiable por qué decidió algo y necesita muchos ejemplos de lo que tiene que aprender. Eso es justo lo que la búsqueda, la lógica y la planificación sí dan. La tendencia de los últimos años no es que una tradición reemplace a la otra, sino que trabajen juntas, cada una en lo que hace mejor.</p></div><figure class="fig fig-comparacion" id="14-diagrama-1"><div class="lienzo"><svg viewBox="0 0 800 400" style="min-width:660px" role="img" aria-label="Comparación de la IA simbólica y la IA estadística: qué entra, qué sale y quién gana en garantías, explicación, datos necesarios, lenguaje y percepción y casos imprevistos; abajo, el punto de encuentro donde una parte aprende y propone y la otra busca, deduce o verifica">
+<defs></defs>
+<rect x="40" y="30" width="300" height="60" rx="8" class="caja" style="stroke:var(--c-tra);stroke-width:2"/>
+<text x="190.0" y="56.5" class="t t-b" text-anchor="middle">IA simbólica (clásica)</text>
+<text x="190.0" y="71.5" class="t t-xs t-m" text-anchor="middle">entra: reglas, acciones y restricciones escritas</text>
+<rect x="460" y="30" width="300" height="60" rx="8" class="caja" style="stroke:var(--accent);stroke-width:2"/>
+<text x="610.0" y="56.5" class="t t-b" text-anchor="middle">IA estadística (aprendida)</text>
+<text x="610.0" y="71.5" class="t t-xs t-m" text-anchor="middle">entra: datos y ejemplos para aprender</text>
+<rect x="40" y="102" width="720" height="32" rx="6" class="caja" style="fill:var(--paper)"/>
+<text x="400" y="122" class="t t-s t-b" text-anchor="middle">Garantías (óptimo, válido, seguro)</text>
+<text x="60" y="122" class="t t-s" text-anchor="start" style="fill:var(--c-tra)">sí, demostradas</text>
+<text x="740" y="122" class="t t-s" text-anchor="end" style="fill:var(--muted)">no, tasas medidas</text>
+<circle cx="48" cy="118" r="4" style="fill:var(--c-tra)"/>
+<rect x="40" y="142" width="720" height="32" rx="6" class="caja" style="fill:var(--paper)"/>
+<text x="400" y="162" class="t t-s t-b" text-anchor="middle">Explicación de la respuesta</text>
+<text x="60" y="162" class="t t-s" text-anchor="start" style="fill:var(--c-tra)">la cadena de reglas o el plan</text>
+<text x="740" y="162" class="t t-s" text-anchor="end" style="fill:var(--muted)">aproximada, no fiable</text>
+<circle cx="48" cy="158" r="4" style="fill:var(--c-tra)"/>
+<rect x="40" y="182" width="720" height="32" rx="6" class="caja" style="fill:var(--paper)"/>
+<text x="400" y="202" class="t t-s t-b" text-anchor="middle">Datos necesarios</text>
+<text x="60" y="202" class="t t-s" text-anchor="start" style="fill:var(--c-tra)">la descripción del problema</text>
+<text x="740" y="202" class="t t-s" text-anchor="end" style="fill:var(--muted)">muchos ejemplos</text>
+<circle cx="48" cy="198" r="4" style="fill:var(--c-tra)"/>
+<rect x="40" y="222" width="720" height="32" rx="6" class="caja" style="fill:var(--paper)"/>
+<text x="400" y="242" class="t t-s t-b" text-anchor="middle">Lenguaje, imágenes, voz</text>
+<text x="60" y="242" class="t t-s" text-anchor="start" style="fill:var(--muted)">muy difícil de escribir</text>
+<text x="740" y="242" class="t t-s" text-anchor="end" style="fill:var(--accent)">su fuerte</text>
+<circle cx="752" cy="238" r="4" style="fill:var(--accent)"/>
+<rect x="40" y="262" width="720" height="32" rx="6" class="caja" style="fill:var(--paper)"/>
+<text x="400" y="282" class="t t-s t-b" text-anchor="middle">Casos que nadie previó</text>
+<text x="60" y="282" class="t t-s" text-anchor="start" style="fill:var(--muted)">frágil</text>
+<text x="740" y="282" class="t t-s" text-anchor="end" style="fill:var(--accent)">generaliza</text>
+<circle cx="752" cy="278" r="4" style="fill:var(--accent)"/>
+<rect x="160" y="330" width="480" height="54" rx="10" class="caja" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.6"/>
+<text x="400" y="352" class="t t-s t-b" text-anchor="middle">Punto de encuentro: la red aprende y propone;</text>
+<text x="400" y="370" class="t t-s t-b" text-anchor="middle">la búsqueda, la lógica o el verificador deciden</text>
+</svg></div><figcaption><b>Dos tradiciones y lo que trae cada una.</b> A la izquierda, la IA simbólica: el conocimiento entra escrito (reglas, acciones con precondiciones, restricciones) y sale una respuesta con garantías y con su explicación. A la derecha, la IA estadística: el conocimiento entra como datos y sale un modelo que generaliza a casos nuevos y entiende lenguaje e imágenes, pero sin garantías. En cada fila, quién gana: garantías y explicación para la simbólica; percepción, lenguaje y cobertura para la estadística. Abajo, el punto de encuentro de este capítulo: sistemas donde una parte aprende y propone y la otra busca, deduce o verifica.</figcaption></figure></section>
+<section><h2>La búsqueda que sobrevivió: AlphaGo, AlphaZero y MCTS guiado por redes</h2><div class="prose"><p>El primer lugar donde se ve esa colaboración es en los juegos, el terreno del capítulo 6. Deep Blue, que venció a Kasparov en 1997, era IA clásica pura: búsqueda alfa-beta muy profunda, hardware especializado y una función de evaluación escrita por expertos en ajedrez. Durante veinte años el go resistió ese enfoque: su tablero de 19 × 19 tiene unas 250 jugadas posibles por turno, frente a unas 35 del ajedrez, y nadie sabía escribir una buena función de evaluación para una posición de go.</p><p>AlphaGo, de DeepMind, lo resolvió en 2016 sin abandonar la búsqueda. Usó la <b>búsqueda de árbol Monte Carlo</b> (<i>Monte Carlo tree search</i>, MCTS) del capítulo 6 y le agregó dos redes neuronales: una <b>red de política</b> (<i>policy network</i>), que dice qué jugadas parecen prometedoras en una posición, y una <b>red de valor</b> (<i>value network</i>), que estima quién va ganando sin jugar la partida hasta el final. En marzo de 2016 venció 4 a 1 a Lee Sedol. En 2017, AlphaGo Zero aprendió desde cero, sin partidas humanas, jugando contra sí mismo.</p><p>En diciembre de 2017, AlphaZero generalizó la idea a tres juegos con un solo algoritmo. Partiendo de jugadas al azar y sin más conocimiento que las reglas, en menos de 24 horas de entrenamiento alcanzó un nivel sobrehumano en ajedrez, shogi y go, y venció a los campeones de software de cada uno: Stockfish en ajedrez y Elmo en shogi. El dato más revelador del artículo es otro: AlphaZero examinaba unas 80.000 posiciones por segundo en ajedrez, frente a unos 70 millones de Stockfish. Buscaba casi mil veces menos, pero mucho mejor guiado.</p></div><figure class="fig fig-esquema" id="14-diagrama-2"><div class="lienzo"><svg viewBox="0 0 800 380" style="min-width:660px" role="img" aria-label="MCTS guiado por una red como en AlphaZero: arriba, un árbol con las cuatro etapas de una simulación, seleccionar con valor promedio más un bono pesado por la política, expandir la hoja, evaluar con la red de valor en lugar de jugar al azar, y propagar el valor hacia la raíz; abajo, qué aporta la red y qué aporta la búsqueda">
+<defs><marker id="c14d2-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker></defs>
+<text x="20" y="24" class="t t-xs t-b t-m" text-anchor="start">UNA SIMULACIÓN DE MCTS CON RED (SE REPITE CIENTOS DE VECES POR JUGADA)</text>
+<circle cx="150" cy="70" r="15" style="fill:var(--card);stroke:var(--accent);stroke-width:1.6;"/>
+<text x="150" y="74" class="t t-xs t-b" text-anchor="middle">R</text>
+<path d="M150 85L80 121" class="ln" style="stroke:var(--muted);stroke-width:1.2"/>
+<path d="M150 85L150 121" class="ln" style="stroke:var(--muted);stroke-width:1.2"/>
+<path d="M150 85L220 121" class="ln" style="stroke:var(--muted);stroke-width:1.2"/>
+<circle cx="80" cy="135" r="15" style="fill:var(--card);stroke:var(--accent);stroke-width:1.6;"/>
+<text x="80" y="139" class="t t-xs t-b" text-anchor="middle">a</text>
+<circle cx="150" cy="135" r="15" style="fill:var(--card);stroke:var(--accent);stroke-width:1.6;stroke-width:3"/>
+<text x="150" y="139" class="t t-xs t-b" text-anchor="middle">b</text>
+<circle cx="220" cy="135" r="15" style="fill:var(--card);stroke:var(--accent);stroke-width:1.6;"/>
+<text x="220" y="139" class="t t-xs t-b" text-anchor="middle">c</text>
+<path d="M150 150L120 186" class="ln" style="stroke:var(--accent);stroke-width:3"/>
+<path d="M150 150L190 186" class="ln" style="stroke:var(--muted);stroke-width:1.2"/>
+<circle cx="120" cy="200" r="15" style="fill:var(--card);stroke:var(--accent);stroke-width:1.6;stroke-width:3"/>
+<text x="120" y="204" class="t t-xs t-b" text-anchor="middle">d</text>
+<circle cx="190" cy="200" r="15" style="fill:var(--card);stroke:var(--accent);stroke-width:1.6;"/>
+<text x="190" y="204" class="t t-xs t-b" text-anchor="middle">e</text>
+<path d="M120 215L120 247" class="ln" style="stroke:var(--good);stroke-width:2.4;stroke-dasharray:4 3"/>
+<circle cx="120" cy="270" r="21" style="fill:var(--good-soft);stroke:var(--good);stroke-width:2"/>
+<text x="120" y="274" class="t t-xs t-b" text-anchor="middle">nueva</text>
+<path d="M245 255Q300 200 248 80" style="fill:none;stroke:var(--warm);stroke-width:1.8" marker-end="url(#c14d2-warm)"/>
+<text x="276" y="175" class="t t-b" text-anchor="start" style="fill:var(--warm)">④</text>
+<text x="330" y="95" class="t t-b" text-anchor="start" style="fill:var(--accent)">①</text>
+<text x="354" y="95" class="t t-b" text-anchor="start">Seleccionar</text>
+<text x="470" y="95" class="t t-s" text-anchor="start">baja eligiendo Q + bono; el bono pesa la</text>
+<text x="470" y="111" class="t t-s" text-anchor="start">probabilidad que da la red de política</text>
+<text x="330" y="165" class="t t-b" text-anchor="start" style="fill:var(--accent)">②</text>
+<text x="354" y="165" class="t t-b" text-anchor="start">Expandir</text>
+<text x="470" y="165" class="t t-s" text-anchor="start">agrega la posición nueva al árbol</text>
+<text x="330" y="225" class="t t-b" text-anchor="start" style="fill:var(--accent)">③</text>
+<text x="354" y="225" class="t t-b" text-anchor="start">Evaluar</text>
+<text x="470" y="225" class="t t-s" text-anchor="start">la red de valor estima quién gana,</text>
+<text x="470" y="241" class="t t-s" text-anchor="start">sin jugar al azar hasta el final</text>
+<text x="330" y="285" class="t t-b" text-anchor="start" style="fill:var(--warm)">④</text>
+<text x="354" y="285" class="t t-b" text-anchor="start">Propagar</text>
+<text x="470" y="285" class="t t-s" text-anchor="start">el valor sube y actualiza Q y las</text>
+<text x="470" y="301" class="t t-s" text-anchor="start">visitas de cada nodo del camino</text>
+<text x="50" y="120" class="t t-b" text-anchor="start" style="fill:var(--accent)">①</text>
+<text x="90" y="262" class="t t-b" text-anchor="start" style="fill:var(--good)">③</text>
+<text x="132" y="240" class="t t-b" text-anchor="start" style="fill:var(--good)">②</text>
+<rect x="40" y="318" width="340" height="48" rx="8" class="caja" style="fill:var(--accent-soft)"/>
+<text x="210" y="338" class="t t-s t-b" text-anchor="middle">La red aporta intuición:</text>
+<text x="210" y="355" class="t t-s" text-anchor="middle">qué mirar y cuánto vale una posición</text>
+<rect x="420" y="318" width="340" height="48" rx="8" class="caja" style="fill:var(--good-soft)"/>
+<text x="590" y="338" class="t t-s t-b" text-anchor="middle">La búsqueda aporta verificación:</text>
+<text x="590" y="355" class="t t-s" text-anchor="middle">mira adelante y elige la más visitada</text>
+</svg></div><figcaption><b>MCTS guiado por una red, como en AlphaZero.</b> Arriba, el ciclo de una simulación en cuatro pasos: ① seleccionar, bajando por el árbol con una regla que suma el valor promedio de cada jugada y un bono que pesa la probabilidad que le da la red de política; ② expandir la hoja; ③ evaluar la posición nueva con la red de valor, en lugar de jugar al azar hasta el final como el MCTS del capítulo 6; ④ propagar ese valor hacia la raíz. Abajo, lo que aporta cada parte: la red dice qué mirar y cuánto vale; la búsqueda verifica mirando hacia adelante. La jugada elegida es la más visitada.</figcaption></figure><div class="prose"><p>Mira con cuidado qué hace cada parte. La red aporta <b>intuición</b>: qué jugadas vale la pena mirar y cuánto vale una posición a simple vista. La búsqueda aporta <b>verificación</b>: antes de jugar, mira hacia adelante cientos de variantes y descubre si la intuición se equivoca. Durante el entrenamiento, cada jugada de AlphaZero salía de 800 simulaciones de MCTS. Sin la búsqueda, la red sola juega bastante peor; sin la red, la búsqueda no sabría por dónde empezar en un juego tan grande.</p><p>El patrón se repite en el ajedrez de hoy, pero al revés: desde 2020, Stockfish combina su búsqueda alfa-beta de siempre con una red neuronal pequeña y rápida que evalúa las posiciones, llamada <b>NNUE</b> (<i>efficiently updatable neural network</i>, red neuronal actualizable de forma eficiente). Y MuZero, de 2019, fue un paso más allá: aprende también el modelo del juego, es decir, las reglas, y planifica con MCTS sobre ese modelo aprendido. La diferencia entre aprender y planificar, que el curso <a href="https://aaramirez.github.io/aprendizaje-por-refuerzo/temario.html" target="_blank" rel="noopener">Aprendizaje por refuerzo</a> trata a fondo, se vuelve aquí una alianza: el aprendizaje entrena las redes y la búsqueda las usa en cada jugada.</p></div></section>
+<section><h2>Agentes con modelos de lenguaje: el bucle percibir-pensar-actuar y la búsqueda sobre razonamientos</h2><div class="prose"><p>El capítulo 2 definió un <b>agente</b> (<i>agent</i>) como algo que percibe su entorno y actúa sobre él. Un agente con modelo de lenguaje es exactamente eso, con un modelo en el lugar de la función que decide. Un programa, al que los cursos vecinos llaman <b>arnés</b> (<i>harness</i>), repite un ciclo: le pasa al modelo el objetivo y lo que ha pasado hasta ahora (<b>percibir</b>), el modelo responde con un razonamiento corto y la herramienta que quiere usar (<b>pensar</b>), el arnés ejecuta esa herramienta y le devuelve el resultado (<b>actuar</b>). A esa forma de trabajar se la conoce como <b>ReAct</b> (<i>Reason + Act</i>, razonar y actuar), por el artículo de 2022 que la popularizó. El bucle en código está en <a href="https://aaramirez.github.io/arneses/02-el-bucle.html" target="_blank" rel="noopener">El bucle del agente</a>, del curso «Cómo construir un arnés», y lo que el modelo ve en cada vuelta, explicado sin código, en <a href="https://aaramirez.github.io/agentes-personales/02-como-trabaja.html" target="_blank" rel="noopener">Cómo trabaja un agente</a>, de «Agentes personales».</p></div><figure class="fig fig-flujo" id="14-diagrama-3"><div class="lienzo"><svg viewBox="0 0 800 380" style="min-width:660px" role="img" aria-label="Diagrama de secuencia del bucle de un agente con modelo de lenguaje: el arnés le pasa al modelo el objetivo y la historia, el modelo responde con un pensamiento y una llamada a herramienta, el arnés ejecuta la herramienta, recibe el resultado y lo devuelve al modelo como observación; se repite hasta la respuesta final o el límite de pasos">
+<defs><marker id="c14d3-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker><marker id="c14d3-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker><marker id="c14d3-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker><marker id="c14d3-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-tra)"/></marker></defs>
+<rect x="60" y="28" width="160" height="40" rx="8" class="caja"/>
+<text x="140.0" y="52.0" class="t t-b" text-anchor="middle">Modelo</text>
+<path d="M140 68L140 340" class="vida" style="stroke:var(--line);stroke-width:1.4;stroke-dasharray:4 4"/>
+<rect x="280" y="28" width="160" height="40" rx="8" class="caja" style="stroke:var(--accent);stroke-width:1.6"/>
+<text x="360.0" y="52.0" class="t t-b" text-anchor="middle">Arnés</text>
+<path d="M360 68L360 340" class="vida" style="stroke:var(--line);stroke-width:1.4;stroke-dasharray:4 4"/>
+<rect x="500" y="28" width="160" height="40" rx="8" class="caja"/>
+<text x="580.0" y="52.0" class="t t-b" text-anchor="middle">Herramientas</text>
+<path d="M580 68L580 340" class="vida" style="stroke:var(--line);stroke-width:1.4;stroke-dasharray:4 4"/>
+<text x="580" y="84" class="t t-xs t-m" text-anchor="middle">rutas, verificador, datos</text>
+<path d="M360 110L146 110" class="ln" style="stroke:var(--accent);stroke-width:2" marker-end="url(#c14d3-accent)"/>
+<circle cx="156" cy="98" r="9" style="fill:var(--accent)"/>
+<text x="156" y="102" class="t t-s t-b" text-anchor="middle" style="fill:var(--card)">1</text>
+<text x="260.0" y="104" class="t t-s" text-anchor="middle">objetivo + historia</text>
+<path d="M140 160L354 160" class="ln" style="stroke:var(--c-tra);stroke-width:2" marker-end="url(#c14d3-tra)"/>
+<circle cx="156" cy="148" r="9" style="fill:var(--c-tra)"/>
+<text x="156" y="152" class="t t-s t-b" text-anchor="middle" style="fill:var(--card)">2</text>
+<text x="260.0" y="154" class="t t-s" text-anchor="middle">pensamiento + llamar «buscar_ruta»</text>
+<path d="M360 210L574 210" class="ln" style="stroke:var(--accent);stroke-width:2" marker-end="url(#c14d3-accent)"/>
+<circle cx="376" cy="198" r="9" style="fill:var(--accent)"/>
+<text x="376" y="202" class="t t-s t-b" text-anchor="middle" style="fill:var(--card)">3</text>
+<text x="480.0" y="204" class="t t-s" text-anchor="middle">ejecutar la herramienta</text>
+<path d="M580 250L366 250" class="ln" style="stroke:var(--good);stroke-width:2" marker-end="url(#c14d3-good)"/>
+<circle cx="376" cy="238" r="9" style="fill:var(--good)"/>
+<text x="376" y="242" class="t t-s t-b" text-anchor="middle" style="fill:var(--card)">4</text>
+<text x="480.0" y="244" class="t t-s" text-anchor="middle">resultado: 23 minutos por la fila 1</text>
+<path d="M360 290L146 290" class="ln" style="stroke:var(--accent);stroke-width:2" marker-end="url(#c14d3-accent)"/>
+<circle cx="156" cy="278" r="9" style="fill:var(--accent)"/>
+<text x="156" y="282" class="t t-s t-b" text-anchor="middle" style="fill:var(--card)">5</text>
+<text x="260.0" y="284" class="t t-s" text-anchor="middle">observación nueva</text>
+<path d="M130 300C90 300 90 120 130 112" style="fill:none;stroke:var(--muted);stroke-width:1.4;stroke-dasharray:4 3" marker-end="url(#c14d3-muted)"/>
+<text x="60" y="214" class="t t-xs t-m" text-anchor="middle">se repite</text>
+<text x="60" y="228" class="t t-xs t-m" text-anchor="middle">hasta el final</text>
+<text x="360" y="326" class="t t-s t-b" text-anchor="middle">respuesta final o presupuesto de pasos agotado</text>
+<rect x="690" y="110" width="96" height="40" rx="6" class="caja" style="fill:var(--accent-soft)"/>
+<text x="738" y="135" class="t t-s t-b" text-anchor="middle">percibir</text>
+<rect x="690" y="170" width="96" height="40" rx="6" class="caja" style="fill:var(--accent-soft)"/>
+<text x="738" y="195" class="t t-s t-b" text-anchor="middle">decidir</text>
+<rect x="690" y="230" width="96" height="40" rx="6" class="caja" style="fill:var(--accent-soft)"/>
+<text x="738" y="255" class="t t-s t-b" text-anchor="middle">actuar</text>
+<path d="M738 150L738 166" class="ln" style="stroke:var(--muted);stroke-width:1.2" marker-end="url(#c14d3-muted)"/>
+<path d="M738 210L738 226" class="ln" style="stroke:var(--muted);stroke-width:1.2" marker-end="url(#c14d3-muted)"/>
+<text x="738" y="96" class="t t-xs t-m" text-anchor="middle">capítulo 2</text>
+</svg></div><figcaption><b>El bucle de un agente con modelo de lenguaje.</b> Tres participantes: el arnés en el centro, el modelo a la izquierda y las herramientas a la derecha (un buscador de rutas, un verificador de planes, una base de datos). ① El arnés le pasa al modelo el objetivo y la historia. ② El modelo responde con un pensamiento corto y una llamada a herramienta. ③ El arnés ejecuta la herramienta y ④ recibe el resultado, que ⑤ vuelve al modelo como una observación nueva. El ciclo se repite hasta que el modelo da una respuesta final o se agota el presupuesto de pasos. A la derecha, el mismo ciclo con los nombres del capítulo 2: percibir, decidir, actuar.</figcaption></figure><div class="prose"><p>Si lo miras con los ojos del curso, este bucle es un agente que elige una acción por turno sin mirar hacia adelante: un agente <b>reactivo</b> con un modelo muy capaz. Y ahí reaparece la idea del capítulo 3: si una sola cadena de decisiones puede equivocarse temprano y no recuperarse, ¿por qué no <b>buscar</b> entre varias?</p><p>Un modelo de lenguaje que razona «paso a paso» escribe una <b>cadena de pensamiento</b> (<i>chain of thought</i>): una sola secuencia de pasos intermedios antes de la respuesta, como se explica en <a href="https://aaramirez.github.io/modelos-de-ia/08-razonamiento.html" target="_blank" rel="noopener">Razonamiento</a>, del curso «Modelos de IA». Es una búsqueda en profundidad que nunca retrocede. En 2023, Shunyu Yao y sus coautores propusieron el <b>árbol de pensamientos</b> (<i>tree of thoughts</i>, ToT): tratar cada paso de razonamiento como un nodo de un árbol de búsqueda. El modelo cumple dos papeles. Como <b>proponente</b> genera varios pasos siguientes posibles desde cada nodo, que son los sucesores del capítulo 2. Como <b>evaluador</b> califica cada nodo nuevo, por ejemplo con «seguro» (ya llegó), «quizá» o «imposible», que funciona como la heurística del capítulo 4. Encima corre un algoritmo de búsqueda de los de siempre: en anchura conservando los <i>b</i> mejores nodos de cada nivel (en el fondo, la búsqueda de haz local del capítulo 5) o en profundidad con vuelta atrás.</p></div><figure class="fig fig-esquema" id="14-diagrama-4"><div class="lienzo"><svg viewBox="0 0 800 400" style="min-width:680px" role="img" aria-label="Cadena de pensamiento frente a árbol de pensamientos con los números 4, 9, 10 y 13: la cadena da un solo paso por nivel y termina sin llegar a 24; el árbol con anchura 2 recibe cinco propuestas, el evaluador marca quizá o imposible, conserva dos y llega a 6 por 4 igual a 24">
+<defs><marker id="c14d4-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<text x="20" y="24" class="t t-xs t-b t-m" text-anchor="start">CADENA DE PENSAMIENTO</text>
+<text x="270" y="24" class="t t-xs t-b t-m" text-anchor="start">ÁRBOL DE PENSAMIENTOS (ANCHURA b = 2)</text>
+<path d="M245 34L245 390" style="stroke:var(--line);stroke-width:1.2"/>
+<rect x="30" y="50" width="190" height="46" rx="8" class="caja"/>
+<text x="125.0" y="77.0" class="t t-s t-b t-mono" text-anchor="middle">4 9 10 13</text>
+<path d="M125 96L125 126" class="ln" style="stroke:var(--muted);stroke-width:1.4" marker-end="url(#c14d4-muted)"/>
+<rect x="30" y="130" width="190" height="46" rx="8" class="caja"/>
+<text x="125.0" y="150.0" class="t t-s t-b t-mono" text-anchor="middle">13 − 10 = 3</text>
+<text x="125.0" y="166.0" class="t t-s t-mono" text-anchor="middle">3 4 9</text>
+<path d="M125 176L125 206" class="ln" style="stroke:var(--muted);stroke-width:1.4" marker-end="url(#c14d4-muted)"/>
+<rect x="30" y="210" width="190" height="46" rx="8" class="caja"/>
+<text x="125.0" y="230.0" class="t t-s t-b t-mono" text-anchor="middle">9 + 3 = 12</text>
+<text x="125.0" y="246.0" class="t t-s t-mono" text-anchor="middle">4 12</text>
+<path d="M125 256L125 286" class="ln" style="stroke:var(--muted);stroke-width:1.4" marker-end="url(#c14d4-muted)"/>
+<rect x="30" y="290" width="190" height="46" rx="8" class="caja" style="fill:var(--warm-soft);stroke:var(--warm)"/>
+<text x="125.0" y="310.0" class="t t-s t-b t-mono" text-anchor="middle">12 + 4 = 16</text>
+<text x="125.0" y="326.0" class="t t-s t-mono" text-anchor="middle">16 ✗</text>
+<text x="125" y="384" class="t t-xs t-m" text-anchor="middle">un mal paso arrastra todo lo que sigue</text>
+<rect x="440" y="40" width="140" height="34" rx="8" class="caja"/>
+<text x="510.0" y="61.0" class="t t-s t-b t-mono" text-anchor="middle">4 9 10 13</text>
+<path d="M510 74L310 116" class="ln" style="stroke:var(--muted);stroke-width:1.1"/>
+<rect x="262" y="118" width="96" height="62" rx="6" class="caja" style="fill:var(--paper);stroke:var(--line)"/>
+<text x="310" y="136" class="t t-xs t-b t-mono" text-anchor="middle">13−10=3</text>
+<text x="310" y="152" class="t t-xs t-mono" text-anchor="middle">3 4 9</text>
+<text x="310" y="170" class="t t-xs t-b" text-anchor="middle" style="fill:var(--muted)">quizá</text>
+<path d="M268 124L352 174" style="stroke:var(--muted);stroke-width:1;opacity:.6"/>
+<path d="M510 74L416 116" class="ln" style="stroke:var(--accent);stroke-width:2.4"/>
+<rect x="368" y="118" width="96" height="62" rx="6" class="caja" style="stroke:var(--accent);stroke-width:2"/>
+<text x="416" y="136" class="t t-xs t-b t-mono" text-anchor="middle">10−4=6</text>
+<text x="416" y="152" class="t t-xs t-mono" text-anchor="middle">6 9 13</text>
+<text x="416" y="170" class="t t-xs t-b" text-anchor="middle" style="fill:var(--muted)">quizá</text>
+<path d="M510 74L522 116" class="ln" style="stroke:var(--accent);stroke-width:2.4"/>
+<rect x="474" y="118" width="96" height="62" rx="6" class="caja" style="stroke:var(--accent);stroke-width:2"/>
+<text x="522" y="136" class="t t-xs t-b t-mono" text-anchor="middle">13−9=4</text>
+<text x="522" y="152" class="t t-xs t-mono" text-anchor="middle">4 4 10</text>
+<text x="522" y="170" class="t t-xs t-b" text-anchor="middle" style="fill:var(--muted)">quizá</text>
+<path d="M510 74L628 116" class="ln" style="stroke:var(--muted);stroke-width:1.1"/>
+<rect x="580" y="118" width="96" height="62" rx="6" class="caja" style="fill:var(--paper);stroke:var(--line)"/>
+<text x="628" y="136" class="t t-xs t-b t-mono" text-anchor="middle">9+4=13</text>
+<text x="628" y="152" class="t t-xs t-mono" text-anchor="middle">10 13 13</text>
+<text x="628" y="170" class="t t-xs t-b" text-anchor="middle" style="fill:var(--warm)">imposible</text>
+<path d="M586 124L670 174" style="stroke:var(--muted);stroke-width:1;opacity:.6"/>
+<path d="M510 74L734 116" class="ln" style="stroke:var(--muted);stroke-width:1.1"/>
+<rect x="686" y="118" width="96" height="62" rx="6" class="caja" style="fill:var(--paper);stroke:var(--line)"/>
+<text x="734" y="136" class="t t-xs t-b t-mono" text-anchor="middle">13+10=23</text>
+<text x="734" y="152" class="t t-xs t-mono" text-anchor="middle">4 9 23</text>
+<text x="734" y="170" class="t t-xs t-b" text-anchor="middle" style="fill:var(--warm)">imposible</text>
+<path d="M692 124L776 174" style="stroke:var(--muted);stroke-width:1;opacity:.6"/>
+<text x="590" y="204" class="t t-xs t-m" text-anchor="start">el primero también es «quizá»,</text>
+<text x="590" y="218" class="t t-xs t-m" text-anchor="start">pero solo sobreviven 2</text>
+<path d="M416 180L416 226" class="ln" style="stroke:var(--accent);stroke-width:2.4"/>
+<rect x="368" y="228" width="96" height="62" rx="6" class="caja" style="stroke:var(--accent);stroke-width:2"/>
+<text x="416" y="246" class="t t-xs t-b t-mono" text-anchor="middle">13−9=4</text>
+<text x="416" y="262" class="t t-xs t-mono" text-anchor="middle">4 6</text>
+<text x="416" y="280" class="t t-xs t-b" text-anchor="middle" style="fill:var(--muted)">quizá</text>
+<path d="M522 180L522 226" class="ln" style="stroke:var(--accent);stroke-width:2.4"/>
+<rect x="474" y="228" width="96" height="62" rx="6" class="caja" style="stroke:var(--accent);stroke-width:2"/>
+<text x="522" y="246" class="t t-xs t-b t-mono" text-anchor="middle">10−4=6</text>
+<text x="522" y="262" class="t t-xs t-mono" text-anchor="middle">4 6</text>
+<text x="522" y="280" class="t t-xs t-b" text-anchor="middle" style="fill:var(--muted)">quizá</text>
+<path d="M416 290L470 330" class="ln" style="stroke:var(--good);stroke-width:2.4"/>
+<path d="M522 290L476 330" class="ln" style="stroke:var(--good);stroke-width:2.4"/>
+<rect x="420" y="332" width="112" height="46" rx="6" class="caja" style="fill:var(--good-soft);stroke:var(--good);stroke-width:2"/>
+<text x="476" y="352" class="t t-s t-b t-mono" text-anchor="middle">6 × 4 = 24</text>
+<text x="476" y="369" class="t t-xs t-b" text-anchor="middle" style="fill:var(--good)">seguro</text>
+<text x="600" y="272" class="t t-s t-mono" text-anchor="start">(10 − 4) × (13 − 9)</text>
+<text x="600" y="290" class="t t-s t-b t-mono" text-anchor="start">= 24</text>
+</svg></div><figcaption><b>Cadena de pensamiento frente a árbol de pensamientos.</b> A la izquierda, la cadena: desde el problema (los números 4, 9, 10 y 13, que hay que combinar para llegar a 24) sale un solo paso por nivel; si el primero es malo, todo lo que sigue también. A la derecha, el árbol con anchura b = 2: el proponente ofrece cinco pasos por nodo, el evaluador marca cada uno (quizá o imposible) y solo los dos mejores siguen. Las ramas tachadas son las descartadas. En el nivel 3, la rama 10 − 4 = 6 seguida de 13 − 9 = 4 llega a 6 × 4 = 24.</figcaption></figure><div class="prose"><p>El problema con que lo probaron es el <b>juego del 24</b> (<i>Game of 24</i>): dados cuatro números, combinarlos con suma, resta, multiplicación y división para obtener 24. Con 4, 9, 10 y 13, una solución es (10 − 4) × (13 − 9). Parece un pasatiempo, pero es un buen banco de pruebas porque un paso equivocado al principio arruina todo lo demás. En el artículo, GPT-4 con cadena de pensamiento resolvió el 4 % de los problemas; con árbol de pensamientos y búsqueda en anchura, el 74 %. El precio fue pagar muchas más llamadas al modelo por problema.</p></div><div class="lab" id="14-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Árbol de pensamientos: respuesta directa contra búsqueda en anchura</h3></div><p class="hint">Elige los cuatro números y compara las dos formas de responder. En la respuesta directa, el proponente simulado da un solo paso por nivel. En el árbol, propone cinco pasos por nodo, el evaluador los califica y solo sobreviven los b mejores. Mueve la anchura y la fiabilidad del evaluador, y pide otra corrida del proponente para ver otra versión de sus preferencias.</p><style>
+[id="14-lab-1"] .c14a-rot{font:700 .7rem var(--f-display);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:block;margin:10px 0 6px}
+[id="14-lab-1"] .c14a-niveles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px;align-items:start}
+[id="14-lab-1"] .c14a-col{border:1px solid var(--line);border-radius:10px;padding:8px;background:var(--card);min-width:0}
+[id="14-lab-1"] .c14a-col h4{margin:0 0 6px;font:700 .72rem var(--f-display);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+[id="14-lab-1"] .c14a-n{font:500 .78rem var(--f-mono);padding:4px 6px;margin:0 0 4px;border-radius:6px;border-left:4px solid var(--line);background:var(--paper);overflow-wrap:anywhere}
+[id="14-lab-1"] .c14a-n b{font-family:var(--f-display)}
+[id="14-lab-1"] .c14a-n small{display:block;font:500 .7rem var(--f-display);color:var(--muted)}
+[id="14-lab-1"] .c14a-n.sigue{border-left-color:var(--accent);background:var(--accent-soft)}
+[id="14-lab-1"] .c14a-n.fuera{opacity:.55;text-decoration:line-through;text-decoration-color:var(--muted)}
+[id="14-lab-1"] .c14a-n.fuera small{text-decoration:none}
+[id="14-lab-1"] .c14a-n.gana{border-left-color:var(--good);background:var(--good-soft)}
+[id="14-lab-1"] .c14a-n.pierde{border-left-color:var(--warm);background:var(--warm-soft)}
+[id="14-lab-1"] .c14a-n.camino{outline:2px solid var(--good);outline-offset:-1px}
+[id="14-lab-1"] .c14a-cifras{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 2px}
+[id="14-lab-1"] .c14a-cifras span{font:700 1.1rem var(--f-mono);border:2px solid var(--accent);color:var(--accent);border-radius:8px;padding:2px 10px}
+</style>
+<div class="btns" role="group" aria-label="Elige los cuatro números">
+  <button type="button" class="c14a-p" data-p="4,9,10,13" aria-pressed="true">4 9 10 13</button>
+  <button type="button" class="c14a-p" data-p="3,4,7,9" aria-pressed="false">3 4 7 9</button>
+  <button type="button" class="c14a-p" data-p="1,2,7,7" aria-pressed="false">1 2 7 7</button>
+  <button type="button" class="c14a-p" data-p="1,6,11,13" aria-pressed="false">1 6 11 13</button>
+</div>
+<div class="btns" role="group" aria-label="Forma de responder">
+  <button type="button" class="c14a-m" data-m="directa" aria-pressed="false">Respuesta directa (una cadena)</button>
+  <button type="button" class="c14a-m" data-m="arbol" aria-pressed="true">Árbol de pensamientos</button>
+</div>
+<div class="ctls">
+  <div class="ctl"><label for="c14a-b">Anchura b: ramas que sobreviven por nivel</label><input type="range" id="c14a-b" min="1" max="5" step="1" value="3"><output id="c14a-bv">3</output></div>
+  <div class="ctl"><label for="c14a-f">Fiabilidad del evaluador</label><input type="range" id="c14a-f" min="0.5" max="1" step="0.05" value="0.9"><output id="c14a-fv">90 %</output></div>
+</div>
+<div class="btns"><button type="button" id="c14a-sem">Otra corrida del proponente</button></div>
+<span class="c14a-rot">El problema: combina los cuatro números con + − × ÷ para llegar a 24</span>
+<div class="c14a-cifras" id="c14a-cif"></div>
+<span class="c14a-rot">Los pasos de razonamiento, nivel por nivel</span>
+<div class="c14a-niveles" id="c14a-niv"></div>
+<div class="legend" style="margin-top:8px"><span><i style="background:var(--accent)"></i>sigue en el árbol</span><span><i style="background:var(--muted)"></i>descartada por el evaluador o por la anchura</span><span><i style="background:var(--good)"></i>llega a 24</span><span><i style="background:var(--warm)"></i>termina sin 24</span></div>
+<div class="readout texto" id="c14a-out" aria-live="polite"></div></div><div class="prose"><p>En el laboratorio hay dos perillas, y cada una enseña algo. La anchura <i>b</i> es el viejo trueque entre memoria y completitud de los capítulos 3 y 5: con <i>b</i> = 1 el árbol es casi una cadena, con <i>b</i> = 5 rara vez se pierde la solución, pero las llamadas al modelo se multiplican. La fiabilidad del evaluador es más interesante: con un evaluador malo, el árbol descarta ramas buenas y conserva malas, igual que A* con una heurística engañosa. Un árbol de pensamientos vale lo que vale su evaluador. Por eso, cuando existe un verificador exacto, como comprobar si el resultado es 24, conviene usarlo en lugar de preguntarle al modelo.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>El árbol de pensamientos en el código de ejemplo</h3></div><p>Vas a correr la búsqueda sobre pasos de razonamiento del proyecto del curso, con un proponente simulado que no necesita modelos de lenguaje ni claves de API, sobre 20 problemas del juego del 24. Si todavía no lo tienes, descarga y descomprime el proyecto <code>iacl-ejemplo</code> (Python 3.11 o más reciente, sin bibliotecas extra; las instrucciones completas están en su <code>README.md</code>).</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>cd $HOME\Downloads</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>Invoke-WebRequest https://aaramirez.github.io/inteligencia-artificial/iacl-ejemplo.zip -OutFile iacl-ejemplo.zip</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>Expand-Archive iacl-ejemplo.zip -DestinationPath . -Force</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>cd iacl-ejemplo</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python -m cap14 --detalle 4,9,10,13</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>cd ~/Downloads</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>curl -LO https://aaramirez.github.io/inteligencia-artificial/iacl-ejemplo.zip</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>unzip -o iacl-ejemplo.zip</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>cd iacl-ejemplo</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python3 -m cap14 --detalle 4,9,10,13</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>En la primera tabla, compara cuántos de los 20 problemas resuelve la respuesta directa, el árbol con haz 1 y el árbol con haz 5, y cuántas llamadas al modelo hace cada uno.</span></li><li><span>En el detalle de 4, 9, 10 y 13, sigue los pasos de la respuesta directa y los estados que el árbol conserva en cada nivel.</span></li><li><span>Mira la columna «cuenta mal»: el proponente simulado, como un modelo real, a veces se equivoca en una cuenta.</span></li></ol><p><b>Qué observar:</b> la respuesta directa no resuelve ninguno de los 20 problemas con 60 llamadas; el árbol con haz 1 resuelve 6 y con haz 5, 10, a cambio de más de 700 llamadas. Con 4, 9, 10 y 13, la respuesta directa empieza bien (10 − 4 = 6) pero sigue con 6 + 9 = 15 y termina en 195; el árbol conserva varias ramas y llega a 6 × 4 = 24. Un verificador aritmético, que no es un modelo, descarta los pasos con la cuenta mal antes de evaluarlos. Las cifras se repiten en cada corrida porque el proponente usa una semilla fija.</p></div></section>
+<section><h2>Planificar con modelos de lenguaje: el modelo propone, el planificador o el verificador comprueba</h2><div class="prose"><p>Volvamos al experimento de Inés. Le pidió a un modelo de lenguaje, con el mapa y las reglas en el pedido, el plan del día de R-1: recoger los paquetes en el depósito, entregarlos en los puntos A a F, no pasar por calles cerradas y recargar antes de quedarse sin batería. Los planes que volvían eran convincentes, ordenados y casi siempre tenían algún error: una entrega de un paquete que el robot todavía no había recogido, un tramo por una calle en obras, una batería que no alcanzaba para el último trayecto.</p><p>No es mala suerte. En 2023, Karthik Valmeekam, Subbarao Kambhampati y sus colegas midieron a los modelos de lenguaje en problemas de planificación parecidos a los de las competencias internacionales de planificación, como el mundo de bloques del capítulo 13. El mejor modelo de entonces, GPT-4, generaba planes ejecutables solo en un 12 % de los casos en promedio. Los modelos han mejorado desde entonces, sobre todo los entrenados para razonar, pero el problema de fondo sigue: un modelo de lenguaje produce texto <b>plausible</b>, no texto <b>comprobado</b>. Un plan de veinte pasos con un error en el paso siete se ve igual de bien que uno correcto.</p><p>Hay dos maneras de combinar al modelo con la planificación clásica, y las dos dejan la última palabra a un programa que sí comprueba:</p><ol class="steps"><li><span><b>El modelo traduce y el planificador resuelve.</b> En LLM+P (2023), el modelo convierte la descripción en lenguaje natural del problema en un archivo <b>PDDL</b> (<i>Planning Domain Definition Language</i>, el lenguaje de definición de dominios de planificación del capítulo 13), un planificador clásico encuentra el plan, correcto y a veces óptimo, y el modelo lo traduce de vuelta. El modelo hace lo que sabe hacer, entender lenguaje; el planificador, lo que sabe hacer, buscar.</span></li><li><span><b>El modelo propone y el verificador decide.</b> En lo que Kambhampati llamó en 2024 <b>marcos LLM-Modulo</b> (<i>LLM-Modulo frameworks</i>), el modelo genera un plan candidato y un conjunto de <b>verificadores</b> (<i>verifiers</i>) lo revisan: uno comprueba las precondiciones de cada acción, otro el costo, otro las preferencias del cliente. Si algo falla, el verificador le devuelve al modelo el error concreto («el paso 8, entregar PE, necesita que la carga sea 1 y es 2») y el modelo propone otra versión. El ciclo sigue hasta que el plan pasa o se agota el número de rondas.</span></li></ol></div><figure class="fig fig-flujo" id="14-diagrama-5"><div class="lienzo"><svg viewBox="0 0 800 400" style="min-width:660px" role="img" aria-label="Diagrama de secuencia: el modelo de lenguaje propone el plan del día, el verificador lo simula paso a paso y devuelve el primer error con el número de paso y la precondición que falta, el modelo corrige y vuelve a proponer hasta la ronda 4, el verificador acepta y solo entonces el plan llega al robot">
+<defs><marker id="c14d5-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker><marker id="c14d5-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-tra)"/></marker><marker id="c14d5-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker></defs>
+<rect x="45" y="28" width="170" height="40" rx="8" class="caja"/>
+<text x="130.0" y="52.0" class="t t-b" text-anchor="middle">Modelo de lenguaje</text>
+<path d="M130 68L130 360" style="stroke:var(--line);stroke-width:1.4;stroke-dasharray:4 4"/>
+<rect x="305" y="28" width="170" height="40" rx="8" class="caja" style="stroke:var(--accent);stroke-width:1.6"/>
+<text x="390.0" y="52.0" class="t t-b" text-anchor="middle">Verificador</text>
+<path d="M390 68L390 360" style="stroke:var(--line);stroke-width:1.4;stroke-dasharray:4 4"/>
+<rect x="555" y="28" width="170" height="40" rx="8" class="caja"/>
+<text x="640.0" y="52.0" class="t t-b" text-anchor="middle">Robot R-1</text>
+<path d="M640 68L640 360" style="stroke:var(--line);stroke-width:1.4;stroke-dasharray:4 4"/>
+<path d="M130 110L384 110" class="ln" style="stroke:var(--c-tra);stroke-width:2" marker-end="url(#c14d5-tra)"/>
+<circle cx="148" cy="98" r="9" style="fill:var(--c-tra)"/>
+<text x="148" y="102" class="t t-s t-b" text-anchor="middle" style="fill:var(--card)">1</text>
+<text x="270.0" y="103" class="t t-s" text-anchor="middle">plan propuesto (23 pasos)</text>
+<path d="M390 170L136 170" class="ln" style="stroke:var(--warm);stroke-width:2" marker-end="url(#c14d5-warm)"/>
+<circle cx="148" cy="158" r="9" style="fill:var(--warm)"/>
+<text x="148" y="162" class="t t-s t-b" text-anchor="middle" style="fill:var(--card)">3</text>
+<text x="270.0" y="163" class="t t-s" text-anchor="middle">«paso 8: Entregar(PE,1), falta Carga(1)»</text>
+<path d="M130 220L384 220" class="ln" style="stroke:var(--c-tra);stroke-width:2" marker-end="url(#c14d5-tra)"/>
+<circle cx="148" cy="208" r="9" style="fill:var(--c-tra)"/>
+<text x="148" y="212" class="t t-s t-b" text-anchor="middle" style="fill:var(--card)">4</text>
+<text x="270.0" y="213" class="t t-s" text-anchor="middle">plan corregido</text>
+<path d="M390 250L136 250" class="ln" style="stroke:var(--warm);stroke-width:2" marker-end="url(#c14d5-warm)"/>
+<text x="270.0" y="243" class="t t-s" text-anchor="middle">rondas 2 y 3: otro error, otra corrección</text>
+<path d="M390 320L634 320" class="ln" style="stroke:var(--good);stroke-width:2" marker-end="url(#c14d5-good)"/>
+<circle cx="408" cy="308" r="9" style="fill:var(--good)"/>
+<text x="408" y="312" class="t t-s t-b" text-anchor="middle" style="fill:var(--card)">6</text>
+<text x="525.0" y="313" class="t t-s" text-anchor="middle">plan válido: ejecutar</text>
+<rect x="398" y="124" width="180" height="30" rx="6" class="caja" style="fill:var(--accent-soft)"/>
+<circle cx="412" cy="139" r="9" style="fill:var(--accent)"/>
+<text x="412" y="143" class="t t-s t-b" text-anchor="middle" style="fill:var(--card)">2</text>
+<text x="500" y="143" class="t t-xs t-b" text-anchor="middle">simula precondiciones</text>
+<rect x="398" y="270" width="180" height="30" rx="6" class="caja" style="fill:var(--good-soft)"/>
+<circle cx="412" cy="285" r="9" style="fill:var(--good)"/>
+<text x="412" y="289" class="t t-s t-b" text-anchor="middle" style="fill:var(--card)">5</text>
+<text x="500" y="289" class="t t-xs t-b" text-anchor="middle">ronda 4: plan válido</text>
+<text x="700" y="110" class="t t-xs t-b t-m" text-anchor="start">FASES</text>
+<rect x="700" y="124" width="88" height="34" rx="6" class="caja" style="stroke:var(--c-tra);stroke-width:1.6"/>
+<text x="744" y="145" class="t t-s t-b" text-anchor="middle">proponer</text>
+<rect x="700" y="170" width="88" height="34" rx="6" class="caja" style="stroke:var(--accent);stroke-width:1.6"/>
+<text x="744" y="191" class="t t-s t-b" text-anchor="middle">verificar</text>
+<rect x="700" y="216" width="88" height="34" rx="6" class="caja" style="stroke:var(--warm);stroke-width:1.6"/>
+<text x="744" y="237" class="t t-s t-b" text-anchor="middle">corregir</text>
+<rect x="700" y="262" width="88" height="34" rx="6" class="caja" style="stroke:var(--good);stroke-width:1.6"/>
+<text x="744" y="283" class="t t-s t-b" text-anchor="middle">ejecutar</text>
+<text x="744" y="316" class="t t-xs t-m" text-anchor="middle">las tres primeras</text>
+<text x="744" y="330" class="t t-xs t-m" text-anchor="middle">se repiten</text>
+<text x="390" y="384" class="t t-s t-b" text-anchor="middle">Ningún plan llega al robot sin pasar por el verificador.</text>
+</svg></div><figcaption><b>El modelo propone, el verificador decide.</b> Tres participantes: el modelo de lenguaje, el verificador de planes y el robot, con el tiempo corriendo hacia abajo. ① El modelo recibe el pedido y propone el plan del día. ② El verificador lo simula paso a paso desde el estado inicial: comprueba las precondiciones de cada acción y aplica sus efectos. ③ Devuelve el primer error como texto concreto, con el número de paso y la precondición que falta. ④ El modelo corrige y vuelve a proponer; el ciclo se repite, en el ejemplo del proyecto, hasta la ronda 4. ⑤ El verificador acepta el plan y ⑥ solo entonces el plan llega al robot. A la derecha, las fases: proponer, verificar y corregir, que se repiten, y ejecutar, que ocurre una sola vez.</figcaption></figure><div class="prose"><p>El verificador de un plan clásico es sorprendentemente simple, y es la idea central del capítulo 13: si cada acción está descrita por sus <b>precondiciones</b> (<i>preconditions</i>), lo que debe ser cierto para ejecutarla, y sus <b>efectos</b> (<i>effects</i>), lo que cambia después, comprobar un plan es recorrerlo paso a paso desde el estado inicial. En cada paso se pregunta si las precondiciones se cumplen en el estado actual y, si se cumplen, se aplican los efectos. Al final, se pregunta si el estado cumple la meta. No hace falta buscar nada: verificar un plan dado cuesta un recorrido lineal, aunque encontrarlo pueda costar una búsqueda enorme. Para PDDL existe un validador público, <b>VAL</b>, que hace exactamente esto y que las competencias de planificación usan desde hace dos décadas.</p></div><div class="lab" id="14-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>El modelo propone y el verificador decide</h3></div><p class="hint">Elige uno de los planes que «propuso el modelo» para el día de R-1 y mira cómo el verificador lo recorre paso a paso: en verde las acciones cuyas precondiciones se cumplen y en rojo las que fallan, con la precondición que les falta; el primer paso inválido queda recuadrado. Puedes subir, bajar o quitar pasos para arreglarlo a mano, o pedir una ronda de corrección: el proponente simulado recibe el primer error y devuelve otra versión.</p><style>
+[id="14-lab-2"] .c14b-rot{font:700 .7rem var(--f-display);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:block;margin:10px 0 6px}
+[id="14-lab-2"] .c14b-plan{list-style:none;margin:0;padding:0;counter-reset:c14b}
+[id="14-lab-2"] .c14b-plan li{counter-increment:c14b;display:grid;grid-template-columns:2.2em 1fr auto;gap:6px;align-items:center;padding:4px 6px;margin:0 0 3px;border-radius:6px;border-left:4px solid var(--good);background:var(--good-soft);font:500 .8rem var(--f-mono)}
+[id="14-lab-2"] .c14b-plan li::before{content:counter(c14b) ".";font-weight:700;color:var(--muted)}
+[id="14-lab-2"] .c14b-plan li.mal{border-left-color:var(--warm);background:var(--warm-soft)}
+[id="14-lab-2"] .c14b-plan li.primero{outline:2px solid var(--warm);outline-offset:-1px}
+[id="14-lab-2"] .c14b-plan li small{grid-column:2 / 4;font:600 .74rem var(--f-display);color:var(--warm)}
+[id="14-lab-2"] .c14b-plan .c14b-nom{overflow-wrap:anywhere}
+[id="14-lab-2"] .c14b-plan .c14b-b{display:flex;gap:2px}
+[id="14-lab-2"] .c14b-plan button{font:700 .72rem var(--f-display);padding:2px 7px;min-width:28px;border-radius:5px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+[id="14-lab-2"] .c14b-plan button:focus-visible{outline:2px solid var(--accent)}
+[id="14-lab-2"] .c14b-metas{font:600 .8rem var(--f-display);color:var(--warm);margin:6px 0}
+[id="14-lab-2"] .c14b-ok{font:700 1rem var(--f-display);color:var(--good);margin:6px 0}
+[id="14-lab-2"] .c14b-err{font:500 .8rem var(--f-display);color:var(--muted);margin:4px 0 0;padding-left:1.1em}
+</style>
+<div class="btns" role="group" aria-label="Plan propuesto">
+  <button type="button" class="c14b-s" data-s="0" aria-pressed="true">Propuesta 1</button>
+  <button type="button" class="c14b-s" data-s="2" aria-pressed="false">Propuesta 2</button>
+  <button type="button" class="c14b-s" data-s="3" aria-pressed="false">Propuesta 3</button>
+</div>
+<div class="btns">
+  <button type="button" id="c14b-corr" class="primary">Pedir una ronda de corrección</button>
+  <button type="button" id="c14b-rei">Volver a la propuesta</button>
+  <button type="button" id="c14b-ver">Mostrar los errores que metió el proponente</button>
+</div>
+<p class="hint">Estado inicial: R-1 en el depósito con la batería llena (10 niveles) y los seis paquetes por cargar. Meta: los seis entregados y R-1 de vuelta en el depósito. <code>Cargar(PC,2)</code> significa «cargar PC cuando ya lleva 2»; <code>Mover(F,E,6)</code>, «ir de F a E con batería 6».</p>
+<ul class="c14b-err" id="c14b-errs" hidden></ul>
+<div id="c14b-veredicto" aria-live="polite"></div>
+<span class="c14b-rot">El plan, revisado por el verificador (▲ ▼ mueven un paso, ✕ lo quita)</span>
+<ol class="c14b-plan" id="c14b-plan"></ol>
+<div class="c14b-metas" id="c14b-metas"></div>
+<div class="readout texto" id="c14b-out" aria-live="polite"></div></div><div class="prose"><p>Inés presentó el experimento con una tabla: de veinte planes pedidos al modelo, los que pasaban el verificador a la primera eran una minoría; con el ciclo de corrección y unas pocas rondas, casi todos terminaban bien, y ninguno llegaba al robot sin pasar por el verificador. La gerencia entendió el punto: el modelo es útil para escribir el plan a partir de un correo de un cliente o para proponer un orden razonable, pero la garantía la da el programa que comprueba. Es la misma separación entre planificar y ejecutar del capítulo <a href="https://aaramirez.github.io/arneses/12-planificador-y-ejecutor.html" target="_blank" rel="noopener">Planificador y ejecutor</a> del curso de arneses, donde el plan es un dato que se valida antes de tocar nada, y de los <a href="https://aaramirez.github.io/arneses/08-validadores.html" target="_blank" rel="noopener">validadores</a> que revisan cada acción antes y después de ejecutarla.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>El verificador de planes del código de ejemplo</h3></div><p>La misma corrida de la práctica anterior termina con la segunda mitad del capítulo: el proponente simulado escribe el plan del día de R-1 con tres errores típicos y el verificador lo revisa. Si cerraste la terminal, entra a la carpeta <code>iacl-ejemplo</code> y vuelve a correrlo.</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>python -m cap14</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 -m cap14</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Busca la lista de errores que metió el proponente y la primera propuesta revisada: ¿qué pasos marca el verificador con <code>[MAL]</code> y qué les falta?</span></li><li><span>Sigue las rondas: ¿cuántas necesitó el proponente para que el plan fuera válido?</span></li></ol><p><b>Qué observar:</b> la primera propuesta tiene 8 pasos inválidos, pero solo tres errores de verdad: los demás fallan como consecuencia, porque el estado ya no es el que el plan suponía. El verificador no adivina ni puntúa estilos: dice qué paso falla y qué precondición le falta, por ejemplo <code>Carga(1)</code> o «acción desconocida» para un movimiento con una batería que no existe. Con esa crítica concreta, el plan queda válido en la ronda 4.</p></div></section>
+<section><h2>Sistemas neurosimbólicos: aprender con redes, razonar con lógica</h2><div class="prose"><p>El nombre que se usa para todo este territorio es <b>IA neurosimbólica</b> (<i>neuro-symbolic AI</i>): sistemas que combinan una parte neuronal, que aprende de datos, con una parte simbólica, que representa conocimiento y razona con él. No es un método único, sino una familia de arquitecturas, y conviene ordenarlas según quién manda a quién.</p><p>En la primera, <b>la red percibe y la lógica razona</b>. Una red convierte una imagen o un texto en símbolos (este objeto es un cubo rojo, este correo pide una entrega para el jueves) y un motor lógico razona sobre esos símbolos con reglas escritas. Así funcionan muchos sistemas de visión con reglas encima y, en pequeño, la idea de que un modelo de lenguaje llene los campos de un formulario que luego revisa un motor de reglas.</p><p>En la segunda, <b>la lógica entra en el aprendizaje</b>. Lenguajes como DeepProbLog (2018) extienden la programación lógica probabilística de modo que algunos hechos los decide una red neuronal, y la red se entrena a través de las reglas: aprende a reconocer dígitos sabiendo solo que la suma de dos imágenes es 8. El conocimiento escrito reemplaza a muchos ejemplos etiquetados.</p><p>En la tercera, la que más creció, <b>la red propone y el sistema simbólico comprueba</b>. Es el patrón del juego del 24 y del verificador de planes, llevado a la matemática. AlphaGeometry, publicado en la revista Nature en enero de 2024, resuelve problemas de geometría de olimpiada con dos piezas: un motor de deducción simbólica que encadena reglas geométricas, como el encadenamiento hacia adelante del capítulo 8, y un modelo de lenguaje que, cuando el motor se atasca, propone una construcción auxiliar (un punto nuevo, una recta) que abre el camino. Resolvió 25 de 30 problemas de olimpiada, cerca del promedio de un medallista de oro humano. Cada demostración que entrega fue comprobada por el motor simbólico.</p></div><figure class="fig fig-esquema" id="14-diagrama-6"><div class="lienzo"><svg viewBox="0 0 800 380" style="min-width:680px" role="img" aria-label="Tres maneras de juntar redes y símbolos: la red percibe y la lógica razona; la lógica guía el aprendizaje; la red propone y el sistema simbólico comprueba en un ciclo, como AlphaGeometry; debajo de cada una, un ejemplo y lo que aporta cada parte">
+<defs><marker id="c14d6-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker><marker id="c14d6-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker><marker id="c14d6-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker><marker id="c14d6-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker></defs>
+<rect x="30" y="30" width="220" height="330" rx="10" class="caja" style="fill:var(--paper)"/>
+<text x="140" y="54" class="t t-b" text-anchor="middle">1. La red percibe,</text>
+<text x="140" y="72" class="t t-b" text-anchor="middle">la lógica razona</text>
+<rect x="290" y="30" width="220" height="330" rx="10" class="caja" style="fill:var(--paper)"/>
+<text x="400" y="54" class="t t-b" text-anchor="middle">2. La lógica guía</text>
+<text x="400" y="72" class="t t-b" text-anchor="middle">el aprendizaje</text>
+<rect x="550" y="30" width="220" height="330" rx="10" class="caja" style="fill:var(--paper)"/>
+<text x="660" y="54" class="t t-b" text-anchor="middle">3. La red propone,</text>
+<text x="660" y="72" class="t t-b" text-anchor="middle">el símbolo comprueba</text>
+<rect x="60" y="96" width="160" height="36" rx="8" class="caja"/>
+<text x="140.0" y="118.0" class="t t-s" text-anchor="middle">foto o correo</text>
+<rect x="60" y="156" width="160" height="36" rx="8" class="caja" style="stroke:var(--accent);stroke-width:2"/>
+<text x="140.0" y="178.0" class="t t-s t-b" text-anchor="middle">red neuronal</text>
+<rect x="60" y="216" width="160" height="36" rx="8" class="caja"/>
+<text x="140.0" y="238.0" class="t t-xs t-mono" text-anchor="middle">Cubo(o1), Rojo(o1)</text>
+<rect x="60" y="276" width="160" height="36" rx="8" class="caja" style="stroke:var(--c-tra);stroke-width:2"/>
+<text x="140.0" y="298.0" class="t t-s t-b" text-anchor="middle">motor de reglas</text>
+<path d="M140 132L140 152" class="ln" style="stroke:var(--muted);stroke-width:1.4" marker-end="url(#c14d6-muted)"/>
+<path d="M140 192L140 212" class="ln" style="stroke:var(--muted);stroke-width:1.4" marker-end="url(#c14d6-muted)"/>
+<path d="M140 252L140 272" class="ln" style="stroke:var(--muted);stroke-width:1.4" marker-end="url(#c14d6-muted)"/>
+<text x="140" y="340" class="t t-xs t-m" text-anchor="middle">visión con reglas encima</text>
+<rect x="320" y="96" width="160" height="36" rx="8" class="caja" style="stroke:var(--c-tra);stroke-width:2"/>
+<text x="400.0" y="118.0" class="t t-s t-b" text-anchor="middle">reglas escritas</text>
+<rect x="320" y="176" width="160" height="50" rx="8" class="caja"/>
+<text x="400.0" y="197.5" class="t t-s t-b" text-anchor="middle">entrenamiento</text>
+<text x="400.0" y="212.5" class="t t-xs t-m" text-anchor="middle">las reglas dan la señal</text>
+<rect x="320" y="256" width="160" height="36" rx="8" class="caja" style="stroke:var(--accent);stroke-width:2"/>
+<text x="400.0" y="278.0" class="t t-s t-b" text-anchor="middle">red neuronal</text>
+<path d="M400 132L400 172" class="ln" style="stroke:var(--muted);stroke-width:1.4" marker-end="url(#c14d6-muted)"/>
+<path d="M400 226L400 252" class="ln" style="stroke:var(--muted);stroke-width:1.4" marker-end="url(#c14d6-muted)"/>
+<text x="400" y="322" class="t t-xs t-m" text-anchor="middle">DeepProbLog (2018):</text>
+<text x="400" y="338" class="t t-xs t-m" text-anchor="middle">aprende dígitos sabiendo su suma</text>
+<rect x="580" y="100" width="160" height="44" rx="8" class="caja" style="stroke:var(--accent);stroke-width:2"/>
+<text x="660.0" y="118.5" class="t t-s t-b" text-anchor="middle">modelo de lenguaje</text>
+<text x="660.0" y="133.5" class="t t-xs t-m" text-anchor="middle">propone un punto auxiliar</text>
+<rect x="580" y="210" width="160" height="44" rx="8" class="caja" style="stroke:var(--c-tra);stroke-width:2"/>
+<text x="660.0" y="228.5" class="t t-s t-b" text-anchor="middle">motor simbólico</text>
+<text x="660.0" y="243.5" class="t t-xs t-m" text-anchor="middle">deduce con reglas</text>
+<path d="M620 146L620 206" style="fill:none;stroke:var(--accent);stroke-width:1.6" marker-end="url(#c14d6-accent)"/>
+<path d="M700 208L700 148" style="fill:none;stroke:var(--warm);stroke-width:1.6" marker-end="url(#c14d6-warm)"/>
+<text x="570" y="180" class="t t-xs t-m" text-anchor="start">sugiere</text>
+<text x="706" y="180" class="t t-xs" text-anchor="start" style="fill:var(--warm)">se atascó</text>
+<rect x="580" y="282" width="160" height="30" rx="8" class="caja" style="fill:var(--good-soft);stroke:var(--good)"/>
+<text x="660.0" y="301.0" class="t t-xs t-b" text-anchor="middle">demostración comprobada</text>
+<path d="M660 254L660 278" class="ln" style="stroke:var(--good);stroke-width:1.6" marker-end="url(#c14d6-good)"/>
+<text x="660" y="340" class="t t-xs t-m" text-anchor="middle">AlphaGeometry (2024): 25 de 30</text>
+</svg></div><figcaption><b>Tres maneras de juntar redes y símbolos.</b> Tres columnas. Primera: la red percibe y la lógica razona (una foto o un correo entra a la red, salen hechos simbólicos y un motor de reglas deduce la respuesta). Segunda: la lógica guía el aprendizaje (las reglas forman parte del entrenamiento y la red aprende con menos ejemplos). Tercera: la red propone y el sistema simbólico comprueba, en un ciclo (AlphaGeometry: el modelo sugiere una construcción, el motor deduce y, si no llega, pide otra). Debajo de cada columna, un ejemplo público y lo que aporta cada parte.</figcaption></figure><div class="prose"><p>La lección se repite en cada ejemplo: la parte simbólica no compite con la red, le da algo que la red no tiene. Una demostración comprobada, un plan que cumple todas las precondiciones, una restricción que se respeta siempre. Y la red le da a la parte simbólica algo que le faltó durante décadas: una manera de salir de la formalización a mano, de leer lenguaje natural y de proponer ideas en espacios demasiado grandes para buscar a ciegas.</p></div></section>
+<section><h2>Grafos de conocimiento y reglas al lado de los modelos</h2><div class="prose"><p>El capítulo 10 contó la historia de las redes semánticas y los marcos, y cómo sobrevivieron como <b>ontologías</b> y <b>grafos de conocimiento</b> (<i>knowledge graphs</i>). Hoy esos grafos están en todas partes, aunque no se vean. Un grafo de conocimiento guarda hechos como tripletas sujeto-relación-objeto («R-1 — pertenece a — Reparto Ejemplo», «la entrega C — está en — el cruce (5, 4)»). En 2012, Google presentó su Knowledge Graph con el lema «cosas, no cadenas» (<i>things, not strings</i>): las búsquedas empezaron a responder con entidades conectadas y no solo con páginas. Ese mismo año nació Wikidata, el grafo libre que alimenta las fichas de Wikipedia y que cualquiera puede consultar.</p><p>Al lado de los modelos de lenguaje, los grafos cumplen un papel muy concreto: dar hechos verificables. Un modelo puede inventar con toda seguridad la fecha de un evento o el dueño de una empresa; un grafo responde con el hecho registrado y su fuente. Las técnicas de <b>generación aumentada con recuperación</b> (<i>retrieval-augmented generation</i>, RAG) le pasan al modelo, antes de responder, los documentos o las tripletas que hacen falta; cuando lo que se recupera es un subgrafo, el modelo puede seguir relaciones de varios saltos que en un texto suelto estarían dispersas.</p></div><div class="practica"><div class="practica-title"><span class="tag">En el navegador</span><h3>Consulta un grafo de conocimiento público</h3></div><p>Vas a hacerle una consulta a Wikidata, el grafo de conocimiento libre, en su servicio público de consultas. No necesitas registrarte.</p><ol class="steps"><li><span>Abre <a href="https://query.wikidata.org/" target="_blank" rel="noopener">query.wikidata.org</a>.</span></li><li><span>Borra el ejemplo y pega esta consulta, que pide las personas que recibieron el premio Turing y el año:</span></li></ol><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">SELECT ?persona ?personaLabel ?anio WHERE {</span>
+<span class="ln">  ?persona p:P166 ?premio .</span>
+<span class="ln">  ?premio ps:P166 wd:Q185667 .</span>
+<span class="ln">  OPTIONAL { ?premio pq:P585 ?fecha . BIND(YEAR(?fecha) AS ?anio) }</span>
+<span class="ln">  SERVICE wikibase:label { bd:serviceParam wikibase:language "es,en". }</span>
+<span class="ln">}</span>
+<span class="ln">ORDER BY ?anio</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps" start="3" style="counter-reset:st 2"><li><span>Pulsa el botón azul de ejecutar (el triángulo) y mira la tabla. Busca a Marvin Minsky (1969) y John McCarthy (1971), organizadores del encuentro de Dartmouth del capítulo 1; a Allen Newell y Herbert Simon (1975); a Edward Feigenbaum (1994), padre de los sistemas expertos; a Judea Pearl (2011), el de las redes bayesianas, y a Geoffrey Hinton (2018), uno de los pioneros de las redes neuronales.</span></li><li><span>Haz clic en cualquier nombre: se abre la ficha de la entidad, con todas sus tripletas.</span></li></ol><p><b>Qué observar:</b> cada fila sale de seguir dos tripletas del grafo: la persona recibió un premio (<code>P166</code>), ese premio es el Turing (<code>Q185667</code>) y la declaración tiene una fecha. La respuesta es exacta y cada dato tiene su fuente en la ficha, algo que un modelo de lenguaje no garantiza. El idioma de los nombres depende de lo que esté cargado en Wikidata; algunos aparecerán en inglés.</p></div><div class="prose"><p>Las reglas también siguieron su camino. Los motores de reglas de negocio del capítulo 10 son hoy una pieza estándar al lado de los agentes: un <b>motor de políticas</b> (<i>policy engine</i>) decide, con reglas escritas y auditables, si una acción propuesta por el modelo está permitida. «No se aprueban reembolsos de más de cierto monto sin una persona», «no se envía un correo a un cliente fuera de horario». La regla no se negocia con el modelo ni depende de que lo haya entendido: se aplica siempre. El curso de arneses lo desarrolla en <a href="https://aaramirez.github.io/arneses/07-reglas-y-politicas.html" target="_blank" rel="noopener">Reglas y el motor de políticas</a>. Y lo mismo pasa con los resolutores de restricciones del capítulo 7 y los resolutores SAT del capítulo 8: cada vez más, un agente con modelo de lenguaje no intenta armar el horario él mismo, sino que escribe el problema y llama a un resolutor como herramienta.</p></div></section>
+<section><h2>Lo que la IA clásica sigue haciendo mejor: garantías, explicaciones y pocos datos</h2><div class="prose"><p>Al final de su presentación, Inés mostró una lista de tres cosas que el planificador de R-1 hacía y que ningún modelo de lenguaje garantizaba. Es una buena manera de cerrar el curso, porque las tres atraviesan todos los capítulos.</p><p>La primera son las <b>garantías</b>. A* con una heurística admisible encuentra la ruta óptima, siempre (capítulo 4). Alfa-beta devuelve el mismo valor que minimax, siempre (capítulo 6). AC-3 nunca tacha un valor que forme parte de una solución (capítulo 7). Un plan que pasó el verificador cumple todas las precondiciones (capítulo 13). Son propiedades demostradas, no tasas de acierto medidas en un banco de pruebas. Cuando un error cuesta caro, como una dosis, un avión o un frenado, esa diferencia lo es todo.</p><p>La segunda son las <b>explicaciones</b>. El sistema experto del capítulo 10 responde «¿por qué?» con la cadena de reglas que usó; la red bayesiana del capítulo 11 muestra qué evidencia movió cada probabilidad; el plan muestra qué acción produjo cada condición que la siguiente necesitaba. Un modelo de lenguaje puede escribir una explicación, pero nada garantiza que sea la causa real de su respuesta, como advierte el capítulo de razonamiento de «Modelos de IA».</p><p>La tercera son los <b>pocos datos</b>. Para planificar el día de R-1 no hicieron falta millones de días de ejemplo: bastó describir el mapa y las acciones. Cuando cambió el mapa, bastó cambiar el archivo. Un sistema que aprende de datos necesita volver a ver ejemplos del mundo nuevo; un sistema que razona sobre una descripción solo necesita la descripción nueva.</p><p>La IA clásica también tiene límites, y el curso los mostró: la explosión combinatoria que obliga a buscar con heurísticas, el cuello de botella de escribir el conocimiento a mano que hundió a los sistemas expertos, la fragilidad ante lo que nadie previó en las reglas. Los modelos aprendidos son, en buena medida, la respuesta a esos límites. Por eso la pregunta útil no es cuál de las dos gana, sino qué parte de un problema necesita garantías y qué parte necesita flexibilidad.</p></div><div class="caso"><b>Un caso real</b><p>Las herramientas de planificación clásica siguen vivas y son públicas. Fast Downward, un planificador de código abierto que lee PDDL, es la base de muchos planificadores de investigación, y varios construidos sobre él ganaron ediciones de la Competencia Internacional de Planificación. Unified Planning, una biblioteca de Python del proyecto europeo AIPlan4EU, ofrece una sola interfaz para describir problemas y llamar a distintos planificadores, y se usa en logística, robótica y manufactura. Y el sitio Planning.Domains tiene un editor de PDDL en el navegador que resuelve problemas en línea. Cuando un equipo conecta un modelo de lenguaje a un planificador, casi siempre es a herramientas como estas.</p></div><div class="ml"><b>En la práctica</b><p><b>La decisión del viernes.</b> Después del experimento, la gerencia de Reparto Ejemplo no eligió entre el modelo y el planificador: armó un flujo con los dos. Los clientes escriben sus pedidos como quieran, por correo o por chat, y un modelo de lenguaje los convierte en hechos para el planificador: qué paquete, qué punto de entrega, qué franja horaria. El planificador de Inés arma el día, el verificador lo comprueba contra el mapa del día, con sus calles cerradas, y un motor de reglas revisa las políticas de la empresa. Si a media ruta se cierra una calle, R-1 replanifica con el planificador, no con el modelo. El modelo vuelve a aparecer al final, para escribirle a cada cliente un aviso claro de a qué hora llega su paquete. Cada pieza hace lo que sabe hacer, y lo que llega a la calle siempre pasó por algo que lo comprobó.</p></div></section>
+<section><h2>La idea clave</h2><div class="prose"><p>Los modelos de lenguaje no reemplazaron a la búsqueda ni a la lógica: las usan como herramientas. Los sistemas que mejor funcionan reparten el trabajo. La red aporta intuición, lenguaje y percepción: qué jugada mirar, qué paso de razonamiento probar, cómo leer el pedido de un cliente. La parte clásica aporta búsqueda, garantías y explicaciones: mira hacia adelante, comprueba las precondiciones de cada acción, respeta las restricciones y dice por qué. AlphaZero guía MCTS con redes; el árbol de pensamientos pone una búsqueda en anchura sobre los pasos de un modelo; LLM+P y LLM-Modulo dejan que el modelo proponga y que un planificador o un verificador decida; AlphaGeometry combina un modelo que sugiere con un motor que deduce. Las ideas de este curso siguen trabajando, ahora dentro de los sistemas modernos.</p></div></section>
+<section><h2>Pruébate</h2><div class="quiz"><h3>Pruébate</h3><details><summary>¿Qué aportaba la red y qué aportaba la búsqueda en AlphaZero?</summary><p>La red aportaba intuición: qué jugadas parecen prometedoras (política) y cuánto vale una posición (valor). La búsqueda MCTS aportaba verificación: miraba hacia adelante cientos de variantes antes de jugar y corregía a la red cuando se equivocaba.</p></details><details><summary>¿Por qué AlphaZero podía jugar mejor que Stockfish examinando casi mil veces menos posiciones?</summary><p>Porque su red guiaba la búsqueda hacia las pocas jugadas prometedoras y evaluaba bien cada posición; Stockfish, en ese momento, buscaba mucho más con una evaluación escrita a mano.</p></details><details><summary>¿En qué se diferencia el árbol de pensamientos de una cadena de pensamiento?</summary><p>La cadena es una sola secuencia de pasos, una búsqueda en profundidad que nunca retrocede. El árbol genera varios pasos posibles por nodo, los califica con un evaluador y conserva los mejores (en anchura) o retrocede (en profundidad), como cualquier búsqueda del curso.</p></details><details><summary>¿Por qué verificar un plan es mucho más fácil que encontrarlo?</summary><p>Porque verificar es recorrer el plan una vez: en cada paso se comprueban las precondiciones en el estado actual y se aplican los efectos. Encontrarlo exige buscar entre todas las secuencias posibles de acciones.</p></details><details><summary>¿Qué diferencia hay entre LLM+P y un marco LLM-Modulo?</summary><p>En LLM+P el modelo solo traduce el problema a PDDL y un planificador clásico lo resuelve. En LLM-Modulo el modelo propone planes y unos verificadores los revisan y le devuelven los errores, en un ciclo, hasta que un plan pasa.</p></details><details><summary>Nombra las tres cosas que la IA clásica sigue haciendo mejor, con un ejemplo de cada una.</summary><p>Garantías (A* con heurística admisible encuentra la ruta óptima), explicaciones (un sistema experto muestra la cadena de reglas que usó) y pocos datos (un planificador solo necesita la descripción de las acciones, no millones de ejemplos).</p></details></div></section>
+<section><h2>Para investigar</h2><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es Leela Chess Zero y cómo reprodujo una comunidad de voluntarios el método de AlphaZero sin los recursos de DeepMind?<small>Pista: busca «Leela Chess Zero distributed training».</small></li><li>¿Qué es el lenguaje Lean y por qué se usa para comprobar demostraciones generadas por modelos?<small>Pista: busca «Lean theorem prover AlphaProof».</small></li><li>¿Qué es SPARQL y en qué se parece y se diferencia de SQL?<small>Pista: busca «SPARQL vs SQL grafos RDF».</small></li><li>¿Qué es GraphRAG y qué problema intenta resolver frente a la recuperación con fragmentos de texto?<small>Pista: busca «GraphRAG Microsoft 2024».</small></li><li>¿Por qué se dice que los modelos entrenados con refuerzo sobre recompensas verificables cambiaron los resultados de los modelos en planificación?<small>Pista: busca «PlanBench o1 reasoning models planning».</small></li></ol></div></section>
+<section><h2>Para saber más</h2><div class="vids"><span>Para saber más</span><a class="vid" href="https://arxiv.org/abs/2305.10601" target="_blank" rel="noopener">Tree of Thoughts: Deliberate Problem Solving with Large Language Models <small>el artículo de Yao y otros (2023), con el juego del 24, en inglés</small></a><a class="vid" href="https://arxiv.org/abs/2402.01817" target="_blank" rel="noopener">LLMs Can't Plan, But Can Help Planning in LLM-Modulo Frameworks <small>la propuesta de Kambhampati y otros (2024) de combinar modelos y verificadores, en inglés</small></a><a class="vid" href="https://arxiv.org/abs/2304.11477" target="_blank" rel="noopener">LLM+P: Empowering Large Language Models with Optimal Planning Proficiency <small>el modelo traduce a PDDL y un planificador clásico resuelve (2023), en inglés</small></a><a class="vid" href="https://arxiv.org/abs/1712.01815" target="_blank" rel="noopener">Mastering Chess and Shogi by Self-Play with a General Reinforcement Learning Algorithm <small>el artículo de AlphaZero (2017), en inglés</small></a><a class="vid" href="https://www.nature.com/articles/s41586-023-06747-5" target="_blank" rel="noopener">Solving olympiad geometry without human demonstrations <small>AlphaGeometry en Nature (2024), en inglés</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const raiz=document.querySelector('[id="14-lab-1"]');
+  const $=s=>raiz.querySelector(s), $$=s=>[...raiz.querySelectorAll(s)];
+  const K=5; // el proponente siempre ofrece 5 pasos por estado
+  let nums=[4,9,10,13], modo='arbol', semilla=7;
+  /* Azar determinista a partir de un texto (el «gusto» del modelo simulado). */
+  function h(str){let x=2166136261;for(let i=0;i<str.length;i++){x^=str.charCodeAt(i);x=Math.imul(x,16777619);}x^=x>>>13;x=Math.imul(x,0x5bd1e995);x^=x>>>15;return (x>>>0)/4294967296;}
+  /* Todos los pasos posibles: tomar dos números y combinarlos (solo resultados enteros y no negativos). */
+  function pasos(ns){const out=[];
+    for(let i=0;i<ns.length;i++)for(let j=i+1;j<ns.length;j++){
+      const a=Math.max(ns[i],ns[j]),b=Math.min(ns[i],ns[j]),resto=ns.filter((_,k)=>k!==i&&k!==j);
+      const c=[[a+b,a+'+'+b],[a-b,a+'−'+b],[a*b,a+'×'+b]];if(b&&a%b===0)c.push([a/b,a+'÷'+b]);
+      for(const [v,t] of c){const s=resto.concat([v]).sort((x,y)=>x-y);const op=t+'='+v;
+        if(!out.some(o=>o.op===op&&o.s.join()===s.join()))out.push({s,op});}}
+    return out;}
+  const memo={};
+  function resoluble(ns){const k=ns.join(',');if(k in memo)return memo[k];
+    const r=ns.length===1?ns[0]===24:pasos(ns).some(p=>resoluble(p.s));return memo[k]=r;}
+  /* El proponente simulado: ordena los pasos por un «gusto» pseudoaleatorio, con preferencia por resultados chicos y redondos,
+     como haría un modelo que imita lo que suele verse. No sabe si el paso lleva a 24. */
+  function proponer(ns){
+    return pasos(ns).map(p=>{const v=p.s.length===1?p.s[0]:Number(p.op.split('=')[1]);
+      let g=h(semilla+'|'+ns.join(',')+'|'+p.op);if(v%2===0)g+=0.15;if(v<=24)g+=0.1;if(p.s.length===1&&v===24)g+=0.2;
+      return Object.assign({g},p);}).sort((a,b)=>b.g-a.g).slice(0,K);}
+  /* El evaluador simulado, como el de hoy/arbol_pensamientos.py: «seguro» si ya es 24, «quizá» si cree que se puede
+     llegar e «imposible» si cree que no. En los estados intermedios acierta con probabilidad = fiabilidad. */
+  function evaluar(s,fiab){
+    if(s.length===1)return s[0]===24?'seguro':'imposible';
+    const ok=resoluble(s),u=h('ev'+semilla+'|'+s.join(','));
+    if(ok)return u<fiab?'quizá':'imposible';
+    return u<fiab?'imposible':'quizá';}
+  const PUNT={'seguro':9,'quizá':2,'imposible':0};
+  function directa(){const cad=[];let s=nums.slice(),llam=0;
+    while(s.length>1){const p=proponer(s)[0];llam++;cad.push({s:p.s,op:p.op,padre:cad.length?cad.length-1:null});s=p.s;}
+    return {niveles:cad.map(n=>[Object.assign({est:'sigue',ver:''},n)]),llam,gana:s[0]===24,final:s[0]};}
+  function arbol(b,fiab){
+    let frontera=[{s:nums.slice(),id:'raíz'}],niveles=[],llam=0,descartes=0,gana=null;
+    for(let nivel=1;nivel<=3&&frontera.length;nivel++){
+      const hijos=[];let n=0;
+      frontera.forEach(f=>{const props=proponer(f.s);llam++;
+        props.forEach(p=>{n++;const ver=evaluar(p.s,fiab);llam++;hijos.push({s:p.s,op:p.op,padre:f.id,id:nivel+'.'+n,ver,punt:PUNT[ver],g:p.g,from:f});});});
+      const vivos=hijos.filter(x=>x.punt>0).sort((a,b)=>b.punt-a.punt||b.g-a.g);
+      const quedan=nivel<3?vivos.slice(0,b):vivos;
+      hijos.forEach(x=>{if(nivel===3){x.est=x.s[0]===24?'gana':'pierde';}
+        else x.est=quedan.includes(x)?'sigue':'fuera';
+        if(x.est==='fuera')descartes++;
+        if(x.est==='gana'&&!gana)gana=x;});
+      niveles.push(hijos);frontera=nivel<3?quedan:[];}
+    // marca el camino ganador
+    const camino=new Set();let g=gana;while(g&&g.from){camino.add(g);g=g.from;}
+    return {niveles,llam,descartes,gana,camino};}
+  function pinta(){
+    $('#c14a-cif').innerHTML=nums.map(n=>'<span>'+n+'</span>').join('');
+    const b=+$('#c14a-b').value,fiab=+$('#c14a-f').value;
+    $('#c14a-bv').textContent=b;$('#c14a-fv').textContent=Math.round(fiab*100)+' %';
+    $('#c14a-b').disabled=modo==='directa';
+    const D=directa(),A=arbol(b,fiab);
+    const R=modo==='directa'?D:A;
+    const tit=['Nivel 1: primer paso (quedan 3 números)','Nivel 2: segundo paso (quedan 2)','Nivel 3: último paso (queda 1)'];
+    let html='';
+    for(let i=0;i<3;i++){const L=R.niveles[i]||[];
+      html+='<div class="c14a-col"><h4>'+tit[i]+'</h4>';
+      if(!L.length)html+='<div class="c14a-n fuera">sin ramas vivas</div>';
+      L.forEach(x=>{let cls=x.est;if(modo==='directa'&&i===2)cls=x.s[0]===24?'gana':'pierde';
+        if(A.camino&&modo==='arbol'&&A.camino.has(x))cls+=' camino';
+        const ver=modo==='directa'?(i===2?(x.s[0]===24?'llega a 24':'no es 24'):'sin evaluar'):(x.est==='fuera'&&x.punt>0?x.ver+' · fuera por la anchura':x.ver);
+        html+='<div class="c14a-n '+cls+'"><b>'+x.op+'</b> → '+x.s.join(' ')+'<small>'+(modo==='arbol'?'#'+x.id+' de '+(x.padre)+' · ':'')+ver+'</small></div>';});
+      html+='</div>';}
+    $('#c14a-niv').innerHTML=html;
+    const sd=D.gana?'acertó ('+D.niveles.map(l=>l[0].op).join(', ')+')':'terminó en '+D.final+', no en 24';
+    let sa;
+    if(A.gana){const pasos=[];let g=A.gana;while(g&&g.from){pasos.unshift(g.op);g=g.from;}sa='encontró 24 con '+pasos.join(', ');}
+    else sa='no encontró 24';
+    const cuidado=resoluble(nums.slice().sort((x,y)=>x-y))?'':' (este problema no tiene solución con enteros)';
+    $('#c14a-out').innerHTML='<span><b>Respuesta directa:</b> '+sd+', con '+D.llam+' llamadas al modelo. '+
+      '<b>Árbol con b = '+b+':</b> '+sa+cuidado+', con '+A.llam+' llamadas (propuestas más evaluaciones) y '+A.descartes+' ramas descartadas antes del último nivel. '+
+      (fiab<0.75?'Con un evaluador tan poco fiable, el árbol tira ramas buenas y conserva malas: la búsqueda vale lo que vale su evaluador.':
+       b===1?'Con b = 1 el árbol es una sola cadena con evaluador: puede corregir un paso «imposible», pero no tiene alternativas guardadas.':
+       'Más anchura cuesta más llamadas, pero guarda alternativas cuando la rama favorita del proponente no lleva a 24.')+'</span>';
+  }
+  $$('.c14a-p').forEach(bt=>bt.addEventListener('click',()=>{$$('.c14a-p').forEach(x=>x.setAttribute('aria-pressed',x===bt));nums=bt.dataset.p.split(',').map(Number);pinta();}));
+  $$('.c14a-m').forEach(bt=>bt.addEventListener('click',()=>{$$('.c14a-m').forEach(x=>x.setAttribute('aria-pressed',x===bt));modo=bt.dataset.m;pinta();}));
+  $('#c14a-b').addEventListener('input',pinta);$('#c14a-f').addEventListener('input',pinta);
+  $('#c14a-sem').addEventListener('click',()=>{semilla=(semilla*48271+11)%2147483647;pinta();});
+  pinta();
+})();
+</script>
+<script>
+(function(){
+  const raiz=document.querySelector('[id="14-lab-2"]');
+  const $=s=>raiz.querySelector(s), $$=s=>[...raiz.querySelectorAll(s)];
+  /* Datos de hoy/verificador.py y planificacion/entregas.py del proyecto: el plan correcto del día, los borradores
+     del proponente simulado (semillas 0, 2 y 3) y los minutos de la ruta más barata entre lugares. */
+  const CORRECTO=["Cargar(PD,0)","Cargar(PE,1)","Cargar(PF,2)","Mover(Deposito,D,10)","Entregar(PD,3)","Mover(D,F,8)","Entregar(PF,2)","Mover(F,E,6)","Entregar(PE,1)","Mover(E,Recarga,4)","Recargar(3)","Mover(Recarga,Deposito,10)","Cargar(PA,0)","Cargar(PB,1)","Cargar(PC,2)","Mover(Deposito,C,5)","Entregar(PC,3)","Mover(C,Recarga,2)","Recargar(0)","Mover(Recarga,B,10)","Entregar(PB,2)","Mover(B,A,9)","Entregar(PA,1)","Mover(A,Deposito,7)"];
+  const PROP={0:{b:["Cargar(PD,0)","Cargar(PE,1)","Cargar(PF,2)","Mover(Deposito,D,10)","Entregar(PD,3)","Mover(D,F,8)","Mover(F,E,6)","Entregar(PE,1)","Mover(E,Recarga,4)","Recargar(3)","Mover(Recarga,Deposito,10)","Cargar(PA,0)","Cargar(PC,2)","Cargar(PB,1)","Mover(Deposito,C,5)","Entregar(PC,3)","Mover(C,Recarga,2)","Recargar(0)","Mover(Recarga,B,12)","Entregar(PB,2)","Mover(B,A,9)","Entregar(PA,1)","Mover(A,Deposito,7)"],
+      e:["invierte «Cargar(PB,1)» y «Cargar(PC,2)»","olvida «Entregar(PF,2)»","escribe «Mover(Recarga,B,12)» en vez de «Mover(Recarga,B,10)»"]},
+    2:{b:["Cargar(PD,0)","Cargar(PF,2)","Mover(Deposito,D,10)","Entregar(PD,3)","Mover(D,F,8)","Entregar(PF,2)","Mover(F,E,6)","Entregar(PE,1)","Mover(E,Recarga,4)","Mover(Recarga,Deposito,10)","Cargar(PA,0)","Cargar(PB,1)","Cargar(PC,2)","Mover(Deposito,C,5)","Entregar(PC,3)","Mover(C,Recarga,2)","Recargar(0)","Mover(Recarga,B,10)","Entregar(PB,2)","Mover(B,A,9)","Mover(A,Deposito,7)"],
+      e:["olvida «Cargar(PE,1)»","olvida «Recargar(3)»","olvida «Entregar(PA,1)»"]},
+    3:{b:["Cargar(PD,0)","Cargar(PE,1)","Cargar(PF,2)","Mover(Deposito,D,10)","Entregar(PD,3)","Mover(D,F,8)","Entregar(PF,2)","Mover(F,E,8)","Entregar(PE,1)","Mover(E,Recarga,4)","Recargar(3)","Mover(Recarga,Deposito,10)","Cargar(PA,0)","Cargar(PB,1)","Mover(Deposito,C,5)","Entregar(PC,3)","Mover(C,Recarga,2)","Recargar(0)","Mover(Recarga,B,10)","Mover(B,A,9)","Entregar(PB,2)","Entregar(PA,1)","Mover(A,Deposito,7)"],
+      e:["olvida «Cargar(PC,2)»","escribe «Mover(F,E,8)» en vez de «Mover(F,E,6)»","invierte «Entregar(PB,2)» y «Mover(B,A,9)»"]}};
+  const DIST={"Deposito>A":12,"Deposito>B":19,"Deposito>C":15,"Deposito>D":7,"Deposito>E":19,"Deposito>F":13,"Deposito>Recarga":22,"A>Deposito":12,"A>B":7,"A>C":11,"A>D":13,"A>E":17,"A>F":19,"A>Recarga":12,"B>Deposito":19,"B>A":7,"B>C":12,"B>D":20,"B>E":10,"B>F":14,"B>Recarga":5,"C>Deposito":15,"C>A":11,"C>B":12,"C>D":14,"C>E":12,"C>F":15,"C>Recarga":9,"D>Deposito":7,"D>A":13,"D>B":20,"D>C":14,"D>E":14,"D>F":8,"D>Recarga":17,"E>Deposito":19,"E>A":17,"E>B":10,"E>C":12,"E>D":14,"E>F":6,"E>Recarga":5,"F>Deposito":13,"F>A":19,"F>B":14,"F>C":15,"F>D":8,"F>E":6,"F>Recarga":9,"Recarga>Deposito":22,"Recarga>A":12,"Recarga>B":5,"Recarga>C":9,"Recarga>D":17,"Recarga>E":5,"Recarga>F":9};
+  const PKG=['PA','PB','PC','PD','PE','PF'];
+  const INI=['En(Deposito)','Bateria(10)','Carga(0)'].concat(PKG.map(p=>'EnDeposito('+p+')'));
+  const METAS=PKG.map(p=>'Entregado('+p+')').concat(['En(Deposito)']);
+  /* Una acción del dominio a partir de su nombre, o null si no existe (como el verificador del proyecto). */
+  function accion(n){let m;
+    if((m=n.match(/^Mover\((\w+),(\w+),(\d+)\)$/))){const [,x,y,bs]=m,b=+bs,d=DIST[x+'>'+y];if(d===undefined)return null;const c=Math.ceil(d/5);if(b<c||b>10)return null;
+      return {pre:['En('+x+')','Bateria('+b+')'],ag:['En('+y+')','Bateria('+(b-c)+')'],bo:['En('+x+')','Bateria('+b+')']};}
+    if((m=n.match(/^Cargar\((P[A-F]),(\d)\)$/))){const [,p,k]=m;if(+k>2)return null;return {pre:['En(Deposito)','EnDeposito('+p+')','Carga('+k+')'],ag:['EnRobot('+p+')','Carga('+(+k+1)+')'],bo:['EnDeposito('+p+')','Carga('+k+')']};}
+    if((m=n.match(/^Entregar\(P([A-F]),(\d)\)$/))){const [,l,k]=m;if(+k<1||+k>3)return null;return {pre:['En('+l+')','EnRobot(P'+l+')','Carga('+k+')'],ag:['Entregado(P'+l+')','Carga('+(k-1)+')'],bo:['EnRobot(P'+l+')','Carga('+k+')']};}
+    if((m=n.match(/^Recargar\((\d+)\)$/))){const b=+m[1];if(b>9)return null;return {pre:['En(Recarga)','Bateria('+b+')'],ag:['Bateria(10)'],bo:['Bateria('+b+')']};}
+    return null;}
+  /* verificar: recorre el plan; un paso inválido se marca y no se aplica, para seguir revisando el resto. */
+  function verificar(plan){let s=new Set(INI);const pasos=[];
+    for(const n of plan){const a=accion(n);
+      if(!a){pasos.push({n,ok:false,falta:['(acción desconocida)']});continue;}
+      const falta=a.pre.filter(p=>!s.has(p));
+      if(falta.length){pasos.push({n,ok:false,falta});continue;}
+      a.bo.forEach(x=>s.delete(x));a.ag.forEach(x=>s.add(x));pasos.push({n,ok:true,falta:[]});}
+    const metas=METAS.filter(m=>!s.has(m));
+    return {pasos,metas,valido:pasos.every(p=>p.ok)&&!metas.length};}
+  /* corregir: como ProponenteSimulado.corregir, arregla el error más temprano de su borrador. */
+  function corregir(b){const c=CORRECTO;let d=0;const lim=Math.min(b.length,c.length);while(d<lim&&b[d]===c[d])d++;
+    if(d>=b.length){b.push(c[d]);return;}
+    if(d+1<b.length&&d+1<c.length&&b[d]===c[d+1]&&b[d+1]===c[d]){[b[d],b[d+1]]=[b[d+1],b[d]];return;}
+    if(d<c.length&&b[d]===(d+1<c.length?c[d+1]:null)){b.splice(d,0,c[d]);return;}
+    if(d<c.length){b[d]=c[d];return;}
+    b.splice(d);}
+  let semilla=0,plan,rondas,manual;
+  function cargar(s){semilla=s;plan=PROP[s].b.slice();rondas=1;manual=false;
+    $('#c14b-errs').innerHTML=PROP[s].e.map(x=>'<li>'+x+'</li>').join('');pinta();}
+  function pinta(){
+    const V=verificar(plan);const prim=V.pasos.findIndex(p=>!p.ok);
+    $('#c14b-plan').innerHTML=V.pasos.map((p,i)=>'<li class="'+(p.ok?'':'mal')+(i===prim?' primero':'')+'"><span class="c14b-nom">'+p.n+'</span><span class="c14b-b"><button type="button" data-i="'+i+'" data-o="up" aria-label="Subir el paso '+(i+1)+'">▲</button><button type="button" data-i="'+i+'" data-o="down" aria-label="Bajar el paso '+(i+1)+'">▼</button><button type="button" data-i="'+i+'" data-o="del" aria-label="Quitar el paso '+(i+1)+'">✕</button></span>'+(p.ok?'':'<small>falta: '+p.falta.join(', ')+'</small>')+'</li>').join('');
+    $('#c14b-metas').textContent=V.metas.length?'Metas sin cumplir al final: '+V.metas.join(', '):'';
+    const malos=V.pasos.filter(p=>!p.ok).length;
+    $('#c14b-veredicto').innerHTML=V.valido?'<p class="c14b-ok">Plan válido: puede ir a la calle</p>':'';
+    let t;
+    if(V.valido)t='Ronda '+rondas+': el verificador aceptó el plan de '+plan.length+' pasos. '+(manual?'Lo arreglaste a mano: el verificador no distingue quién corrigió, solo comprueba precondiciones.':'Hicieron falta '+rondas+' rondas de proponer, verificar y corregir.');
+    else t='Ronda '+rondas+': '+malos+' pasos inválidos de '+plan.length+'. El primero es el paso '+(prim+1)+', '+V.pasos[prim].n+', y le falta '+V.pasos[prim].falta.join(', ')+'. Ese mensaje es lo que recibe el proponente para corregir. '+(malos>1?'Algunos de los pasos siguientes pueden fallar solo como consecuencia de uno anterior: el estado ya no es el que el plan suponía.':'');
+    $('#c14b-out').innerHTML='<span>'+t+'</span>';
+    $('#c14b-corr').disabled=V.valido;}
+  $('#c14b-plan').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;const i=+b.dataset.i,o=b.dataset.o;
+    if(o==='up'&&i>0)[plan[i-1],plan[i]]=[plan[i],plan[i-1]];
+    else if(o==='down'&&i<plan.length-1)[plan[i+1],plan[i]]=[plan[i],plan[i+1]];
+    else if(o==='del')plan.splice(i,1);
+    manual=true;pinta();});
+  $('#c14b-corr').addEventListener('click',()=>{const V=verificar(plan);if(V.valido)return;
+    if(V.pasos.some(p=>!p.ok))corregir(plan);else plan=CORRECTO.slice();rondas++;pinta();});
+  $('#c14b-rei').addEventListener('click',()=>cargar(semilla));
+  $('#c14b-ver').addEventListener('click',()=>{const u=$('#c14b-errs');u.hidden=!u.hidden;$('#c14b-ver').textContent=u.hidden?'Mostrar los errores que metió el proponente':'Ocultar los errores';});
+  $$('.c14b-s').forEach(b=>b.addEventListener('click',()=>{$$('.c14b-s').forEach(x=>x.setAttribute('aria-pressed',x===b));cargar(+b.dataset.s);}));
+  cargar(0);
+})();
+</script>
+</body>
+</html>

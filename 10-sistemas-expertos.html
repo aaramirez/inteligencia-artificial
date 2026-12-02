@@ -1,0 +1,538 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sistemas expertos · Inteligencia artificial clásica · Inteligencia artificial clásica</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Agentes racionales, búsqueda informada y adversaria, restricciones, lógica, razonamiento con incertidumbre, planificación y sistemas expertos: las ideas de la IA simbólica, con laboratorios donde ves a los algoritmos pensar paso a paso.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="sistemas-expertos">
+<header class="topbar"><a class="brand" href="index.html">Inteligencia artificial <b>clásica</b></a><span class="eyebrow">Curso visual e interactivo · Datos e inteligencia artificial</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 10 DE 14</span><h1>Redes semánticas, marcos y sistemas expertos</h1><p class="lede">Antes de que existieran los datos masivos, la IA intentó copiar a los expertos: escribir en reglas lo que sabe un médico o un configurador de computadoras y dejar que un motor las encadene. Este capítulo recorre las representaciones con herencia y valores por defecto, arma el sistema experto que diagnostica por qué R-1 no entregó un paquete y explica por qué esos sistemas cayeron, y por qué siguen funcionando en bancos, aseguradoras y talleres.</p></header>
+<section><h2>Categorías y herencia: redes semánticas y marcos (<i>frames</i>) con valores por defecto</h2><div class="prose"><p>Reparto Ejemplo no tiene solo a R-1. Tiene furgones para los paquetes grandes, bicicletas de carga para el centro y un dron de prueba. Cuando Inés Calderón quiso escribir lo que sabe la empresa sobre sus vehículos, se encontró escribiendo lo mismo una y otra vez: que los furgones tienen ruedas, que las bicicletas tienen ruedas, que R-1 tiene ruedas. El capítulo anterior terminó con esa incomodidad: la lógica de primer orden puede decirlo todo, pero no tiene una manera natural de decir «lo normal es esto, salvo excepciones».</p></div><div class="analogia"><b>Imagínalo así</b><p>Piensa en cómo le explicas a un niño qué es un pingüino. No le enumeras todo desde cero: le dices «es un ave», y con eso ya sabe que tiene plumas, pico y pone huevos. Después agregas lo raro: «pero no vuela, y nada muy bien». Guardas lo común en la categoría y en el individuo solo lo distinto. Las redes semánticas y los marcos son esa costumbre escrita para una computadora.</p></div><div class="prose"><p>Una <b>red semántica</b> (<i>semantic network</i>) es un grafo cuyos nodos son categorías o individuos y cuyas aristas son relaciones con nombre. La relación más importante es <b>es-un</b> (<i>is-a</i>): «un robot de reparto es un vehículo autónomo», «un vehículo autónomo es un vehículo de reparto». Ross Quillian la propuso en su tesis de 1966, publicada en 1968, como modelo de la memoria humana: el significado de una palabra estaría en sus conexiones con otras. Al año siguiente, Allan Collins y Quillian midieron que las personas tardan un poco más en confirmar «un canario tiene piel» que «un canario puede cantar», como si tuvieran que subir más eslabones en la red para encontrar el dato.</p><p>La red ahorra escritura gracias a la <b>herencia</b> (<i>inheritance</i>): una propiedad escrita en una categoría vale para todo lo que está debajo. «Tiene ruedas» se escribe una vez, en «vehículo de reparto», y lo heredan los furgones, las bicicletas y R-1. Y la red admite <b>excepciones</b> (<i>exceptions</i>): si en «dron» se escribe «no tiene ruedas», ese valor más específico <b>bloquea</b> el heredado. Esa es la regla de oro de la herencia con excepciones: gana el valor del nodo más específico que diga algo.</p></div><figure class="fig fig-esquema" id="10-diagrama-1"><div class="lienzo"><svg viewBox="0 0 740 380" style="min-width:640px" role="img" aria-label="A la izquierda, una red semántica: vehículo de reparto arriba, con tiene ruedas sí; debajo vehículo autónomo y furgoneta; debajo de vehículo autónomo, robot de reparto y dron; el dron dice sin ruedas y bloquea el valor heredado; R-1 es un robot de reparto. A la derecha, el marco de R-1 con casillas propias, heredadas y por defecto, y una casilla de autonomía con un procedimiento si se necesita">
+<defs><marker id="c10d1-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl-muted"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b t-m">RED SEMÁNTICA</text><text x="440" y="26" class="t t-xs t-b t-m">MARCO (FRAME) DE R-1</text>
+<rect x="110" y="40" width="190" height="50" rx="8" class="c-red"/><text x="205" y="60" class="t t-b k-red" text-anchor="middle">Vehículo de reparto</text><text x="205" y="78" class="t t-s" text-anchor="middle">ruedas: sí · conductor: persona</text>
+<rect x="20" y="130" width="170" height="44" rx="8" class="caja"/><text x="105" y="149" class="t t-b" text-anchor="middle">Vehículo autónomo</text><text x="105" y="165" class="t t-s" text-anchor="middle">conductor: ninguno</text>
+<rect x="230" y="130" width="160" height="44" rx="8" class="caja"/><text x="310" y="149" class="t t-b" text-anchor="middle">Furgoneta</text><text x="310" y="165" class="t t-s" text-anchor="middle">carga: 1.000 kg</text>
+<rect x="20" y="214" width="150" height="44" rx="8" class="caja"/><text x="95" y="233" class="t t-b" text-anchor="middle">Robot de reparto</text><text x="95" y="249" class="t t-s" text-anchor="middle">velocidad: 12 km/h</text>
+<rect x="200" y="214" width="150" height="44" rx="8" class="c-apl"/><text x="275" y="233" class="t t-b k-apl" text-anchor="middle">Dron</text><text x="275" y="249" class="t t-s" text-anchor="middle">ruedas: no (excepción)</text>
+<rect x="45" y="300" width="100" height="34" rx="17" class="c-enl"/><text x="95" y="322" class="t t-b k-enl" text-anchor="middle">R-1</text>
+<path d="M105 130L180 92" class="ln" marker-end="url(#c10d1-m)"/><path d="M310 130L240 92" class="ln" marker-end="url(#c10d1-m)"/>
+<path d="M95 214V176" class="ln" marker-end="url(#c10d1-m)"/><path d="M265 214L140 176" class="ln" marker-end="url(#c10d1-m)"/>
+<path d="M95 300V260" class="ln" marker-end="url(#c10d1-m)"/>
+<text x="150" y="112" class="t t-s t-m">es un</text>
+<path d="M350 236C420 236 420 66 302 66" class="ln ln-d s-apl"/><text x="200" y="278" class="t t-s k-apl t-b">↑ bloquea «ruedas: sí»</text>
+<text x="20" y="364" class="t t-s t-m">Flechas «es un»: de lo concreto a lo general. Se hereda hacia abajo.</text>
+<rect x="430" y="40" width="290" height="306" rx="10" class="caja"/>
+<text x="446" y="64" class="t t-b">R-1</text><text x="490" y="64" class="t t-s t-m">es un: Robot de reparto</text>
+<path d="M430 76H720" class="ln"/>
+<text x="446" y="98" class="t t-s t-b">casilla</text><text x="560" y="98" class="t t-s t-b">valor</text><text x="650" y="98" class="t t-s t-b">origen</text>
+<text x="446" y="124" class="t t-s">número de serie</text><text x="560" y="124" class="t t-s t-mono">R1-0001</text><text x="650" y="124" class="t t-s k-enl t-b">propio</text>
+<text x="446" y="150" class="t t-s">velocidad</text><text x="560" y="150" class="t t-s t-mono">12 km/h</text><text x="650" y="150" class="t t-s k-red">heredado</text>
+<text x="446" y="176" class="t t-s">carga máxima</text><text x="560" y="176" class="t t-s t-mono">40 kg</text><text x="650" y="176" class="t t-s k-red">heredado</text>
+<text x="446" y="202" class="t t-s">ruedas</text><text x="560" y="202" class="t t-s t-mono">sí</text><text x="650" y="202" class="t t-s k-red">heredado</text>
+<text x="446" y="228" class="t t-s">luces</text><text x="560" y="228" class="t t-s t-mono">apagadas</text><text x="650" y="228" class="t t-s k-fis">por defecto</text>
+<rect x="440" y="246" width="270" height="88" rx="8" class="c-tra"/>
+<text x="452" y="268" class="t t-s t-b k-tra">autonomía: procedimiento «si se necesita»</text>
+<text x="452" y="288" class="t t-s t-mono">km = batería_actual × 0,4</text>
+<text x="452" y="308" class="t t-s t-m">se calcula cuando alguien la pide,</text>
+<text x="452" y="322" class="t t-s t-m">no se guarda</text>
+</svg></div><figcaption><b>Una red semántica y un marco de la misma flota.</b> A la izquierda, la red: categorías unidas por flechas «es un», de lo general (arriba) a lo concreto (abajo), con algunas propiedades escritas en cada nodo; la excepción del dron («sin ruedas») bloquea, en rosa, el valor heredado. A la derecha, el marco de R-1: una ficha con casillas (<i>slots</i>), donde cada valor dice si es propio, heredado o por defecto, y una casilla con un procedimiento que calcula la autonomía cuando alguien la pide.</figcaption></figure><div class="prose"><p>Marvin Minsky propuso en 1974, en «A Framework for Representing Knowledge», una organización parecida pero centrada en fichas. Un <b>marco</b> (<i>frame</i>) es una estructura con <b>casillas</b> (<i>slots</i>) que se llenan con valores. Cada casilla puede tener un <b>valor por defecto</b> (<i>default value</i>), que se usa mientras no se sepa otra cosa, y <b>procedimientos adosados</b> (<i>attached procedures</i>): un «si se necesita» (<i>if-needed</i>) que calcula el valor cuando alguien lo pide y un «si se agrega» (<i>if-added</i>) que reacciona cuando el valor cambia. El marco de R-1 hereda del marco «robot de reparto», que hereda de «vehículo autónomo», y su casilla «autonomía» tiene un procedimiento que la calcula con la batería actual. Minsky pensaba en los marcos como estereotipos que se activan al reconocer una situación: al entrar a una habitación ya se espera paredes, techo y una puerta, antes de verlas.</p><p>Hay un caso que la herencia simple no resuelve. Si R-1 es a la vez un «robot de reparto» (que, por defecto, no circula de noche, porque va por aceras mal iluminadas) y un «vehículo con luces» (que, por defecto, sí puede), ¿circula de noche? Ninguno de los dos padres es más específico que el otro. Es la versión de reparto del <b>diamante de Nixon</b> (<i>Nixon diamond</i>), el ejemplo que Raymond Reiter y Giovanni Criscuolo usaron en 1981: Nixon era cuáquero (por defecto, pacifista) y republicano (por defecto, no pacifista). Con herencia múltiple, los valores por defecto pueden chocar, y la red no tiene cómo decidir sin una regla extra de prioridad.</p></div><div class="lab" id="10-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Red semántica de vehículos de reparto: agrega excepciones y mira cómo se heredan o se bloquean las propiedades</h3></div><p class="hint">Toca R-1 y lee la tabla: de dónde viene cada valor y a quién bloquea. Apaga la excepción «un robot de reparto no usa calles» y mira qué hereda R-1 en su lugar. Toca el dron D-2 con y sin la excepción de las ruedas, y el furgón F-7 con y sin su carga propia. Por último, enciende «R-1 también es un vehículo con luces»: ¿qué pasa con «circula de noche» y por qué la red no puede resolverlo sola?</p><style>
+[id="10-lab-1"] .c10l1-red{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px;overflow-x:auto}
+[id="10-lab-1"] .c10l1-red svg{display:block;width:100%;min-width:560px;height:auto;font-family:var(--f-display)}
+[id="10-lab-1"] .c10l1-red g.c10l1-n{cursor:pointer}
+[id="10-lab-1"] .c10l1-red g.c10l1-n:focus{outline:none}
+[id="10-lab-1"] .c10l1-red g.c10l1-n:focus rect{stroke-width:3}
+[id="10-lab-1"] .c10l1-chk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:6px 16px;font:500 .86rem var(--f-display)}
+[id="10-lab-1"] .c10l1-chk label{display:flex;gap:8px;align-items:flex-start}
+[id="10-lab-1"] .c10l1-chk input{margin-top:3px}
+[id="10-lab-1"] table{width:100%;border-collapse:collapse;font-size:.88rem}
+[id="10-lab-1"] td,[id="10-lab-1"] th{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+[id="10-lab-1"] td.c10l1-v{font-family:var(--f-mono);font-weight:600}
+[id="10-lab-1"] td.c10l1-o{color:var(--muted);font-size:.84rem}
+[id="10-lab-1"] tr.c10l1-conf td{background:var(--warm-soft)}
+[id="10-lab-1"] .c10l1-tbl{overflow-x:auto}
+</style>
+<div class="c10l1-chk" role="group" aria-label="Excepciones y relaciones">
+  <label><input type="checkbox" id="c10l1-e1" checked> <span>Excepción: un robot de reparto <b>no</b> usa calles (va por la acera)</span></label>
+  <label><input type="checkbox" id="c10l1-e2" checked> <span>Excepción: un dron <b>no</b> tiene ruedas</span></label>
+  <label><input type="checkbox" id="c10l1-e3" checked> <span>El furgón F-7 tiene su propia carga máxima (800 kg, es un furgón chico)</span></label>
+  <label><input type="checkbox" id="c10l1-e4"> <span>R-1 también es un «vehículo con luces» (segundo padre)</span></label>
+</div>
+<div class="c10l1-red"><svg id="c10l1-svg" viewBox="0 0 720 360" role="img" aria-label="Red semántica de vehículos de reparto: clases unidas por flechas es-un, y tres vehículos concretos abajo. Toca un nodo para ver sus propiedades heredadas."></svg></div>
+<div class="opciones"><label for="c10l1-sel">Nodo elegido (también puedes tocarlo en la red)
+  <select id="c10l1-sel"></select></label></div>
+<div class="c10l1-tbl"><table aria-live="polite"><thead><tr><th>Propiedad</th><th>Valor</th><th>De dónde viene</th></tr></thead><tbody id="c10l1-tb"></tbody></table></div>
+<div class="readout texto" id="c10l1-out" aria-live="polite"></div></div></section>
+<section><h2>Ontologías y grafos de conocimiento: lo que quedó de esas ideas</h2><div class="prose"><p>Las redes semánticas de los años 70 tenían un problema que señaló William Woods en 1975, en un artículo titulado «What's in a Link?»: nadie sabía con precisión qué significaba cada flecha. «Es-un» a veces quería decir «es un ejemplar de» (R-1 es un robot de reparto) y a veces «es una subcategoría de» (robot de reparto es un tipo de vehículo), y los programas mezclaban las dos. La respuesta fue darles a las redes una semántica lógica. KL-ONE, de Ronald Brachman y James Schmolze (1985), separó con cuidado las categorías de los individuos, y de esa línea nacieron las <b>lógicas de descripción</b> (<i>description logics</i>) que el capítulo anterior ubicó en la escalera de la expresividad: un subconjunto decidible de la lógica de primer orden, pensado justamente para hablar de categorías y relaciones.</p><p>Sobre esas lógicas se construyeron las <b>ontologías</b> (<i>ontologies</i>). Tom Gruber las definió en 1993 como «una especificación explícita de una conceptualización»: un vocabulario compartido de clases, relaciones y restricciones sobre un dominio, escrito para que lo entiendan las máquinas. El W3C publicó en 2004 el lenguaje OWL (<i>Web Ontology Language</i>), y en 2009 su segunda versión, OWL 2, apoyado en RDF (<i>Resource Description Framework</i>, marco de descripción de recursos), que escribe todo como <b>tripletas</b> (<i>triples</i>) sujeto-predicado-objeto: <code>R-1 es-un RobotDeAcera</code>. Para preguntar a esas tripletas existe SPARQL, el lenguaje de consulta de RDF. Las ontologías más grandes viven en medicina y biología: SNOMED CT ordena la terminología clínica y la Gene Ontology describe las funciones de los genes.</p><p>Una idea más relajada ganó la industria: el <b>grafo de conocimiento</b> (<i>knowledge graph</i>). Google lo popularizó en 2012 con el lema «cosas, no cadenas de texto» (<i>things, not strings</i>): en lugar de buscar palabras, el buscador reconoce entidades (una persona, una ciudad, una película) y sus relaciones. Ese mismo año nació Wikidata, una base libre de entidades y relaciones que cualquiera puede consultar. Un grafo de conocimiento suele tener menos lógica que una ontología OWL y muchos más datos: miles de millones de tripletas, con herencia por la relación «subclase de» y casi sin razonamiento automático. Es la red semántica de Quillian, con escala de internet. Las bases de datos orientadas a grafos que los guardan, como Neo4j, son parte del curso <a href="https://aaramirez.github.io/bases-de-datos/temario.html" target="_blank" rel="noopener">Bases de datos</a>.</p></div><div class="practica"><div class="practica-title"><span class="tag">En el navegador</span><h3>La herencia en Wikidata: subclases y herencia múltiple</h3></div><p>Vas a consultar la jerarquía de categorías de Wikidata con SPARQL, en su servicio público de consultas, que no pide registro. Mirarás los padres de una categoría y cuántos ancestros acumula.</p><ol class="steps"><li><span>Abre https://query.wikidata.org/ y borra la consulta de ejemplo.</span></li><li><span>Pega esta consulta, que pide los padres directos de «bicicleta» (Q11442) por la relación «subclase de» (P279), y pulsa el botón de ejecutar (el triángulo):</span></li></ol><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">SELECT ?padre ?padreLabel WHERE {</span>
+<span class="ln">  wd:Q11442 wdt:P279 ?padre .</span>
+<span class="ln">  SERVICE wikibase:label { bd:serviceParam wikibase:language "es,en". }</span>
+<span class="ln">}</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps" start="3" style="counter-reset:st 2"><li><span>Cambia la segunda línea por <code>wd:Q11442 wdt:P279* ?padre .</code> (con un asterisco) y vuelve a ejecutarla: ahora pide todos los ancestros, subiendo cualquier número de eslabones.</span></li><li><span>Cambia el sentido para ver las subclases de «vehículo» (Q42889): <code>?padre wdt:P279 wd:Q42889 .</code></span></li></ol><p><b>Qué observar:</b> la bicicleta tiene varios padres directos a la vez (cuando se escribió este capítulo eran tres: vehículo de dos ruedas, velocípedo y equipamiento deportivo), es decir, herencia múltiple como la de R-1 en el laboratorio. Con el asterisco aparecen alrededor de un centenar de ancestros, algunos muy abstractos: un grafo armado por miles de voluntarios acumula categorías que nadie revisa juntas. Ese desorden es el precio de la escala, y es lo que una ontología con lógica de descripción intenta evitar. Las cifras cambian a medida que la comunidad edita Wikidata.</p></div></section>
+<section><h2>Comparar formalismos: qué gana y qué pierde cada uno frente a la lógica</h2><div class="prose"><p>Con tres maneras de representar lo mismo, la pregunta natural es cuál elegir. Inés armó la tabla para su equipo pensando en la flota de Reparto Ejemplo:</p></div><figure class="fig fig-comparacion" id="10-diagrama-2"><div class="lienzo"><svg viewBox="0 0 740 300" style="min-width:660px" role="img" aria-label="Tabla que compara cuatro formalismos: lógica de primer orden, redes semánticas y marcos, reglas de producción y ontologías OWL, según herencia con excepciones, significado preciso, razonamiento que siempre termina, legible para el experto y dónde vive hoy">
+<text x="20" y="26" class="t t-xs t-b t-m">CUATRO FORMALISMOS, CINCO PREGUNTAS</text>
+<text x="20" y="56" class="t t-xs t-b t-m">FORMALISMO</text>
+<text x="200" y="50" class="t t-xs t-b t-m">HERENCIA CON</text><text x="200" y="62" class="t t-xs t-b t-m">EXCEPCIONES</text>
+<text x="300" y="50" class="t t-xs t-b t-m">SIGNIFICADO</text><text x="300" y="62" class="t t-xs t-b t-m">PRECISO</text>
+<text x="400" y="50" class="t t-xs t-b t-m">SIEMPRE</text><text x="400" y="62" class="t t-xs t-b t-m">TERMINA</text>
+<text x="490" y="50" class="t t-xs t-b t-m">LO LEE</text><text x="490" y="62" class="t t-xs t-b t-m">EL EXPERTO</text>
+<text x="580" y="56" class="t t-xs t-b t-m">DÓNDE VIVE HOY</text>
+<path d="M20 72H720" class="ln"/>
+<g>
+<text x="20" y="102" class="t t-b">Primer orden</text>
+<rect x="200" y="86" width="80" height="24" rx="6" class="c-apl"/><text x="240" y="103" class="t t-s" text-anchor="middle">no</text>
+<rect x="300" y="86" width="80" height="24" rx="6" class="c-enl"/><text x="340" y="103" class="t t-s" text-anchor="middle">sí</text>
+<rect x="400" y="86" width="70" height="24" rx="6" class="c-apl"/><text x="435" y="103" class="t t-s" text-anchor="middle">no</text>
+<rect x="490" y="86" width="70" height="24" rx="6" class="c-fis"/><text x="525" y="103" class="t t-s" text-anchor="middle">poco</text>
+<text x="580" y="103" class="t t-s">demostradores, Prolog</text>
+</g>
+<path d="M20 120H720" class="ln ln-d"/>
+<g>
+<text x="20" y="150" class="t t-b">Redes y marcos</text>
+<rect x="200" y="134" width="80" height="24" rx="6" class="c-enl"/><text x="240" y="151" class="t t-s" text-anchor="middle">sí</text>
+<rect x="300" y="134" width="80" height="24" rx="6" class="c-apl"/><text x="340" y="151" class="t t-s" text-anchor="middle">no</text>
+<rect x="400" y="134" width="70" height="24" rx="6" class="c-enl"/><text x="435" y="151" class="t t-s" text-anchor="middle">sí</text>
+<rect x="490" y="134" width="70" height="24" rx="6" class="c-enl"/><text x="525" y="151" class="t t-s" text-anchor="middle">sí</text>
+<text x="580" y="151" class="t t-s">objetos con herencia,</text><text x="580" y="165" class="t t-s">grafos de conocimiento</text>
+</g>
+<path d="M20 176H720" class="ln ln-d"/>
+<g>
+<text x="20" y="206" class="t t-b">Reglas de producción</text>
+<rect x="200" y="190" width="80" height="24" rx="6" class="c-fis"/><text x="240" y="207" class="t t-s" text-anchor="middle">a medias</text>
+<rect x="300" y="190" width="80" height="24" rx="6" class="c-fis"/><text x="340" y="207" class="t t-s" text-anchor="middle">a medias</text>
+<rect x="400" y="190" width="70" height="24" rx="6" class="c-fis"/><text x="435" y="207" class="t t-s" text-anchor="middle">a medias</text>
+<rect x="490" y="190" width="70" height="24" rx="6" class="c-enl"/><text x="525" y="207" class="t t-s" text-anchor="middle">sí</text>
+<text x="580" y="207" class="t t-s">motores de reglas</text><text x="580" y="221" class="t t-s">de negocio, DMN</text>
+</g>
+<path d="M20 232H720" class="ln ln-d"/>
+<g>
+<text x="20" y="262" class="t t-b">Ontologías OWL</text>
+<rect x="200" y="246" width="80" height="24" rx="6" class="c-apl"/><text x="240" y="263" class="t t-s" text-anchor="middle">no</text>
+<rect x="300" y="246" width="80" height="24" rx="6" class="c-enl"/><text x="340" y="263" class="t t-s" text-anchor="middle">sí</text>
+<rect x="400" y="246" width="70" height="24" rx="6" class="c-enl"/><text x="435" y="263" class="t t-s" text-anchor="middle">sí</text>
+<rect x="490" y="246" width="70" height="24" rx="6" class="c-fis"/><text x="525" y="263" class="t t-s" text-anchor="middle">poco</text>
+<text x="580" y="263" class="t t-s">medicina, biología,</text><text x="580" y="277" class="t t-s">datos enlazados</text>
+</g>
+<text x="20" y="294" class="t t-s t-m">«A medias»: depende del motor y del orden de las reglas, no solo de lo que dicen.</text>
+</svg></div><figcaption><b>Cuatro formalismos, cinco preguntas.</b> Las filas son la lógica de primer orden, las redes semánticas y los marcos, las reglas de producción y las ontologías OWL. Las columnas preguntan si cada uno tiene herencia con excepciones, si su significado es preciso, si el razonamiento siempre termina, si una persona del dominio puede leerlo y dónde vive hoy. Verde es «sí», ámbar «a medias» y rosa «no».</figcaption></figure><div class="prose"><ul><li>La <b>lógica de primer orden</b> tiene un significado preciso y es la más expresiva, pero no tiene valores por defecto (es monótona) y su razonamiento puede no terminar.</li><li>Las <b>redes y los marcos</b> son fáciles de leer y de mantener, tienen herencia y excepciones de fábrica y son rápidos: buscar una propiedad es subir por un árbol. A cambio, su significado depende del programa que los interpreta, y con herencia múltiple aparecen conflictos sin respuesta.</li><li>Las <b>reglas de producción</b>, el tema del resto del capítulo, son la forma más natural de escribir «cuando pase esto, haz aquello», y por eso los expertos las entienden. Su significado depende del orden en que el motor las dispara, algo que la lógica no tiene.</li><li>Las <b>ontologías OWL</b> recuperan el significado preciso y garantizan que el razonamiento termine, pero renuncian a las excepciones: OWL es monótono, como la lógica de la que viene.</li></ul><p>La moraleja de la tabla es que no hay un ganador. Lo que se ganó con los años fue saber qué preguntar antes de elegir.</p></div></section>
+<section><h2>Qué es un sistema experto: base de conocimiento más motor de inferencia</h2><div class="prose"><p>En 1965, en Stanford, Edward Feigenbaum, Bruce Buchanan, el genetista Joshua Lederberg y el químico Carl Djerassi empezaron DENDRAL, un programa que deducía la estructura de una molécula a partir de su espectro de masas. Su descubrimiento fue más filosófico que químico: lo que hacía bueno al programa no era un método de búsqueda ingenioso, sino la cantidad de conocimiento químico específico que tenía escrito. Feigenbaum lo resumió como «en el conocimiento está el poder» y llamó <b>ingeniería del conocimiento</b> (<i>knowledge engineering</i>) al oficio de extraerlo de los expertos.</p><p>De ahí salió la arquitectura de los <b>sistemas expertos</b> (<i>expert systems</i>): programas que resuelven problemas de un dominio estrecho con el conocimiento de un especialista. Su idea central es separar dos cosas que un programa común mezcla:</p><ul><li>La <b>base de conocimiento</b> (<i>knowledge base</i>): las reglas del dominio, escritas por el ingeniero del conocimiento junto con el experto. Es el «qué se sabe».</li><li>El <b>motor de inferencia</b> (<i>inference engine</i>): el programa genérico que encadena las reglas. Es el «cómo se razona», y es el mismo para cualquier dominio.</li></ul></div><figure class="fig fig-arquitectura" id="10-diagrama-3"><div class="lienzo"><svg viewBox="0 0 740 340" style="min-width:640px" role="img" aria-label="Arquitectura de un sistema experto: el usuario habla con la interfaz y el módulo de explicación; en el centro el motor de inferencia lee la base de conocimiento con las reglas y escribe en la memoria de trabajo con los hechos del caso; a la derecha el experto y el ingeniero del conocimiento cargan las reglas con una herramienta de adquisición">
+<defs><marker id="c10d3-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl-muted"/></marker><symbol id="c10d3-persona" viewBox="0 0 34 34"><circle cx="17" cy="10" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 32C5 23 10 19 17 19S29 23 29 32" fill="none" stroke="currentColor" stroke-width="2"/></symbol></defs>
+<rect x="20" y="40" width="170" height="280" rx="12" class="d-casa"/><text x="34" y="62" class="t t-xs t-b k-casa">QUIEN CONSULTA</text>
+<rect x="210" y="40" width="320" height="280" rx="12" class="d-sis"/><text x="224" y="62" class="t t-xs t-b k-sis">EL SISTEMA EXPERTO</text>
+<rect x="550" y="40" width="170" height="280" rx="12" class="d-oper"/><text x="564" y="62" class="t t-xs t-b k-oper">QUIEN LO CONSTRUYE</text>
+<use href="#c10d3-persona" x="88" y="78" width="34" height="34" class="ico"/>
+<text x="105" y="128" class="t t-b" text-anchor="middle">Usuario</text><text x="105" y="144" class="t t-s" text-anchor="middle">operador de R-1</text>
+<rect x="30" y="190" width="150" height="50" rx="8" class="caja"/><text x="105" y="212" class="t t-b" text-anchor="middle">Interfaz</text><text x="105" y="228" class="t t-s" text-anchor="middle">preguntas y respuestas</text>
+<rect x="230" y="80" width="280" height="56" rx="8" class="c-tra"/><text x="370" y="102" class="t t-b k-tra" text-anchor="middle">Base de conocimiento</text><text x="370" y="120" class="t t-s" text-anchor="middle">reglas del dominio: SI … ENTONCES …</text>
+<rect x="230" y="166" width="170" height="56" rx="8" class="c-red"/><text x="315" y="188" class="t t-b k-red" text-anchor="middle">Motor de inferencia</text><text x="315" y="206" class="t t-s" text-anchor="middle">encadena las reglas</text>
+<rect x="420" y="166" width="90" height="56" rx="8" class="c-apl"/><text x="465" y="188" class="t t-b k-apl" text-anchor="middle">Explicación</text><text x="465" y="206" class="t t-s" text-anchor="middle">por qué · cómo</text>
+<rect x="230" y="252" width="280" height="50" rx="8" class="c-enl"/><text x="370" y="273" class="t t-b k-enl" text-anchor="middle">Memoria de trabajo</text><text x="370" y="290" class="t t-s" text-anchor="middle">hechos del caso de hoy</text>
+<use href="#c10d3-persona" x="568" y="78" width="30" height="30" class="ico"/><text x="604" y="98" class="t t-s t-b">Experto</text>
+<use href="#c10d3-persona" x="568" y="120" width="30" height="30" class="ico"/><text x="604" y="134" class="t t-s t-b">Ingeniero del</text><text x="604" y="148" class="t t-s t-b">conocimiento</text>
+<rect x="566" y="190" width="140" height="50" rx="8" class="caja"/><text x="636" y="212" class="t t-s t-b" text-anchor="middle">Adquisición del</text><text x="636" y="228" class="t t-s t-b" text-anchor="middle">conocimiento</text>
+<path d="M105 148V188" class="ln" marker-start="url(#c10d3-m)" marker-end="url(#c10d3-m)"/>
+<path d="M180 205H228" class="ln" marker-start="url(#c10d3-m)" marker-end="url(#c10d3-m)"/>
+<path d="M315 166V138" class="ln" marker-end="url(#c10d3-m)"/><text x="322" y="156" class="t t-s t-m">lee</text>
+<path d="M315 222V250" class="ln" marker-start="url(#c10d3-m)" marker-end="url(#c10d3-m)"/><text x="322" y="246" class="t t-s t-m">lee y escribe</text>
+<path d="M400 194H418" class="ln" marker-end="url(#c10d3-m)"/>
+<path d="M465 222V230H182" class="ln ln-d" marker-end="url(#c10d3-m)"/><text x="420" y="246" class="t t-s t-m">la traza</text>
+<path d="M636 190V156" class="ln" marker-start="url(#c10d3-m)"/>
+<path d="M566 215H540V108H512" class="ln" marker-end="url(#c10d3-m)"/>
+<text x="20" y="336" class="t t-s t-m">Sin la base de conocimiento, lo que queda (motor, memoria, interfaz, explicación) es un cascarón reutilizable.</text>
+</svg></div><figcaption><b>La arquitectura de un sistema experto.</b> A la izquierda, el usuario conversa con la interfaz: responde preguntas y pide explicaciones. En el centro, el motor de inferencia, que lee la base de conocimiento (reglas, arriba) y escribe en la memoria de trabajo (hechos del caso, abajo). A la derecha, el experto y el ingeniero del conocimiento alimentan la base de reglas con una herramienta de adquisición. El módulo de explicación, junto a la interfaz, lee la traza del motor para responder «¿por qué?» y «¿cómo?».</figcaption></figure><div class="prose"><p>La separación tiene una consecuencia práctica: si se borra la base de conocimiento, queda un <b>cascarón</b> (<i>shell</i>) que sirve para otro dominio. Así nació EMYCIN, el MYCIN vacío, y después una industria entera de cascarones comerciales. A la memoria de trabajo, el motor y la base de reglas se suman dos módulos más: la <b>interfaz de explicación</b>, que es lo que más impresionaba de estos sistemas, y la <b>adquisición del conocimiento</b> (<i>knowledge acquisition</i>), que resultó ser su punto débil.</p></div></section>
+<section><h2>Reglas de producción, la memoria de trabajo y el ciclo reconocer-actuar</h2><div class="prose"><p>Una <b>regla de producción</b> (<i>production rule</i>) tiene la forma «SI condiciones ENTONCES acciones». Las condiciones se comparan con la <b>memoria de trabajo</b> (<i>working memory</i>), una colección de hechos sobre el caso actual: «la batería está baja», «el paquete es urgente», «hay una calle cerrada en la ruta». Las acciones agregan, cambian o borran hechos de esa memoria, o hacen algo afuera, como mandar una orden al robot. El nombre viene de los sistemas de producción que Allen Newell y Herbert Simon usaron desde los años 60 para modelar cómo resuelven problemas las personas.</p><p>A diferencia de una regla lógica, una regla de producción <b>actúa</b>: cambia la memoria, y ese cambio puede habilitar o deshabilitar otras reglas. El motor las ejecuta en un bucle llamado <b>ciclo reconocer-actuar</b> (<i>recognize-act cycle</i>):</p><ol class="steps"><li><span><b>Reconocer</b> (<i>match</i>): buscar todas las reglas cuyas condiciones se cumplen con la memoria de trabajo actual. Cada combinación de regla y hechos que la cumplen es una <b>instanciación</b> (<i>instantiation</i>), y el conjunto de todas se llama <b>conjunto conflicto</b> (<i>conflict set</i>).</span></li><li><span><b>Resolver el conflicto</b> (<i>conflict resolution</i>): elegir una sola instanciación.</span></li><li><span><b>Actuar</b> (<i>act</i>): ejecutar sus acciones, que cambian la memoria, y volver al paso 1.</span></li></ol><p>El ciclo termina cuando el conjunto conflicto queda vacío o cuando una regla manda detenerse.</p></div><figure class="fig fig-flujo" id="10-diagrama-4"><div class="lienzo"><svg viewBox="0 0 740 380" style="min-width:640px" role="img" aria-label="El ciclo reconocer-actuar: reconocer compara las reglas con la memoria y arma el conjunto conflicto; resolver el conflicto elige una instanciación; actuar agrega o borra hechos y se vuelve a reconocer; si el conjunto conflicto queda vacío, el ciclo termina. Abajo la memoria de trabajo con la hora de cada hecho y a la derecha las cuatro estrategias: refracción, orden, especificidad y recencia">
+<defs><marker id="c10d4-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl-muted"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b t-m">EL CICLO RECONOCER-ACTUAR DE UN MOTOR DE REGLAS DE PRODUCCIÓN</text>
+<rect x="40" y="50" width="200" height="74" rx="10" class="c-red"/><text x="56" y="74" class="t t-b k-red">① Reconocer</text><text x="56" y="94" class="t t-s">compara todas las reglas con</text><text x="56" y="110" class="t t-s">la memoria → conjunto conflicto</text>
+<rect x="280" y="50" width="200" height="74" rx="10" class="c-fis"/><text x="296" y="74" class="t t-b k-fis">② Resolver el conflicto</text><text x="296" y="94" class="t t-s">elige UNA instanciación</text><text x="296" y="110" class="t t-s">con una estrategia</text>
+<rect x="160" y="170" width="200" height="74" rx="10" class="c-enl"/><text x="176" y="194" class="t t-b k-enl">③ Actuar</text><text x="176" y="214" class="t t-s">agrega o borra hechos;</text><text x="176" y="230" class="t t-s">puede habilitar otras reglas</text>
+<path d="M240 87H278" class="ln" marker-end="url(#c10d4-m)"/>
+<path d="M380 124L320 168" class="ln" marker-end="url(#c10d4-m)"/>
+<path d="M200 170L150 126" class="ln" marker-end="url(#c10d4-m)"/>
+<path d="M40 87H20V40H120" class="ln ln-d"/><text x="126" y="44" class="t t-s t-m">conjunto conflicto vacío: fin</text>
+<rect x="20" y="272" width="460" height="92" rx="10" class="caja"/>
+<text x="36" y="294" class="t t-xs t-b t-m">MEMORIA DE TRABAJO (HECHO Y HORA EN QUE ENTRÓ)</text>
+<rect x="36" y="306" width="128" height="24" rx="6" class="caja"/><text x="100" y="322" class="t t-s t-mono" text-anchor="middle">t1 batería_baja</text>
+<rect x="172" y="306" width="140" height="24" rx="6" class="caja"/><text x="242" y="322" class="t t-s t-mono" text-anchor="middle">t2 paquete_urgente</text>
+<rect x="320" y="306" width="140" height="24" rx="6" class="caja"/><text x="390" y="322" class="t t-s t-mono" text-anchor="middle">t3 calle_cerrada</text>
+<rect x="36" y="336" width="128" height="22" rx="6" class="c-enl"/><text x="100" y="351" class="t t-s t-mono" text-anchor="middle">t4 ruta_desvío</text>
+<text x="176" y="351" class="t t-s t-m">← lo agregó el ciclo anterior</text>
+<path d="M260 244V270" class="ln" marker-start="url(#c10d4-m)" marker-end="url(#c10d4-m)"/>
+<rect x="510" y="50" width="210" height="314" rx="10" class="c-tra"/>
+<text x="524" y="74" class="t t-xs t-b k-tra">ESTRATEGIAS DEL PASO ②</text>
+<text x="524" y="102" class="t t-s t-b">Refracción</text><text x="524" y="118" class="t t-s">no repetir una regla con</text><text x="524" y="132" class="t t-s">los mismos hechos</text>
+<text x="524" y="164" class="t t-s t-b">Orden</text><text x="524" y="180" class="t t-s">la primera de la lista</text>
+<text x="524" y="212" class="t t-s t-b">Especificidad</text><text x="524" y="228" class="t t-s">la de más condiciones:</text><text x="524" y="242" class="t t-s">así se escriben excepciones</text>
+<text x="524" y="274" class="t t-s t-b">Recencia</text><text x="524" y="290" class="t t-s">la que usa el hecho más</text><text x="524" y="304" class="t t-s">nuevo (t4 gana a t3):</text><text x="524" y="318" class="t t-s">sigue una línea de</text><text x="524" y="332" class="t t-s">razonamiento</text>
+</svg></div><figcaption><b>El ciclo reconocer-actuar.</b> Tres cajas en un círculo: reconocer (compara todas las reglas con la memoria y arma el conjunto conflicto), resolver el conflicto (elige una instanciación con una estrategia) y actuar (agrega o borra hechos). Abajo, la memoria de trabajo con cada hecho y la hora en que entró, que usa la estrategia de recencia. A la derecha, las cuatro estrategias más comunes: refracción, orden, especificidad y recencia. Una salida sale del primer paso cuando el conjunto conflicto queda vacío.</figcaption></figure><div class="prose"><p>El paso 2 es donde se esconde el comportamiento del sistema. Las estrategias clásicas son cuatro, y los motores reales las combinan:</p><ul><li><b>Refracción</b> (<i>refraction</i>): una regla no se vuelve a disparar con los mismos hechos. Sin ella, una regla que se cumple se dispararía para siempre.</li><li><b>Orden</b> (<i>rule order</i>): gana la regla que está primero en la lista. Es simple y predecible, pero vuelve frágil a la base: insertar una regla en otro lugar cambia las conclusiones.</li><li><b>Especificidad</b> (<i>specificity</i>): gana la regla con más condiciones, porque se supone que describe un caso más particular. Así se escriben excepciones: «si el paquete es urgente, entrégalo» y, más específica, «si es urgente y la batería está baja, entrégalo y recarga».</li><li><b>Recencia</b> (<i>recency</i>): gana la regla que usa el hecho que entró más recientemente a la memoria. Así el sistema sigue una línea de razonamiento en lugar de saltar de un tema a otro.</li></ul><p>Muchos motores agregan una quinta, la <b>prioridad</b> o <b>saliencia</b> (<i>salience</i>): un número que el autor le pone a cada regla para que unas ganen siempre sobre otras. CLIPS y Drools la usan, y es la forma más directa de imponer un orden sin depender de dónde está escrita cada regla.</p><p>El reconocer es la parte cara. Con miles de reglas y miles de hechos, comparar todo contra todo en cada ciclo es inviable. Charles Forgy resolvió el problema en su tesis de 1979 en Carnegie Mellon con el <b>algoritmo Rete</b> (<i>Rete algorithm</i>, de la palabra latina para «red»): compila las condiciones de todas las reglas en una red de nodos que guarda las coincidencias parciales, de modo que en cada ciclo solo se procesa lo que cambió en la memoria. Forgy lo usó en OPS5 (1981), el lenguaje en que se escribió XCON, y sus descendientes siguen dentro de los motores de reglas actuales.</p></div><div class="lab" id="10-lab-3"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Cambia el orden de las reglas y la estrategia de resolución de conflictos y mira cómo cambia la conclusión</h3></div><p class="hint">Con los tres hechos iniciales, pulsa «Hasta que no quede nada» con cada estrategia y anota la decisión de R-1: con «Orden», «Especificidad» y «Recencia» salen tres decisiones distintas con las mismas reglas y los mismos hechos. Vuelve a «Orden» y sube P3 al primer lugar: ¿qué cambia? Con «Recencia», sigue ciclo a ciclo cómo el hecho nuevo de cada disparo atrae al siguiente. Agrega la lluvia: ¿cambia la decisión o solo el camino?</p><style>
+[id="10-lab-3"] .c10l3-dos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;align-items:start}
+[id="10-lab-3"] .c10l3-rot{font:700 .7rem var(--f-display);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:6px}
+[id="10-lab-3"] ol.c10l3-reg{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+[id="10-lab-3"] ol.c10l3-reg li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 8px;font-size:.84rem}
+[id="10-lab-3"] ol.c10l3-reg li.c10l3-fue{border-color:var(--good);background:var(--good-soft)}
+[id="10-lab-3"] ol.c10l3-reg li.c10l3-gana{border-color:var(--warm);background:var(--warm-soft)}
+[id="10-lab-3"] ol.c10l3-reg .c10l3-id{font:700 .8rem var(--f-mono)}
+[id="10-lab-3"] ol.c10l3-reg code{font-size:.78rem}
+[id="10-lab-3"] ol.c10l3-reg .c10l3-mv{display:flex;gap:3px}
+[id="10-lab-3"] ol.c10l3-reg .c10l3-mv button{padding:3px 8px}
+[id="10-lab-3"] .c10l3-wm{display:flex;flex-wrap:wrap;gap:6px}
+[id="10-lab-3"] .c10l3-wm span{font:500 .8rem var(--f-mono);background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:3px 7px}
+[id="10-lab-3"] .c10l3-wm span.c10l3-nuevo{border-color:var(--good);color:var(--good)}
+[id="10-lab-3"] .c10l3-wm span.c10l3-dec{border-color:var(--warm);color:var(--warm);font-weight:700}
+[id="10-lab-3"] .c10l3-chk{display:flex;flex-wrap:wrap;gap:6px 16px;font:500 .86rem var(--f-display)}
+[id="10-lab-3"] table{width:100%;border-collapse:collapse;font-size:.82rem}
+[id="10-lab-3"] td,[id="10-lab-3"] th{padding:5px 7px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+[id="10-lab-3"] .c10l3-tbl{overflow-x:auto}
+</style>
+<div class="c10l3-chk" role="group" aria-label="Hechos iniciales de la memoria de trabajo">
+  <label><input type="checkbox" id="c10l3-f1" checked> batería baja</label>
+  <label><input type="checkbox" id="c10l3-f2" checked> paquete urgente</label>
+  <label><input type="checkbox" id="c10l3-f3" checked> calle cerrada en la ruta</label>
+  <label><input type="checkbox" id="c10l3-f4"> lluvia</label>
+</div>
+<div class="opciones"><label for="c10l3-est">Estrategia de resolución de conflictos
+  <select id="c10l3-est">
+    <option value="orden">Orden: la primera regla de la lista</option>
+    <option value="espec">Especificidad: la de más condiciones</option>
+    <option value="rec">Recencia: la que usa el hecho más nuevo</option>
+  </select></label></div>
+<div class="btns"><button type="button" class="primary" id="c10l3-paso">Un ciclo</button><button type="button" id="c10l3-todo">Hasta que no quede nada</button><button type="button" id="c10l3-ini">Volver al inicio</button></div>
+<div class="c10l3-dos">
+  <div><span class="c10l3-rot">Reglas (usa ↑ ↓ para cambiar el orden)</span><ol class="c10l3-reg" id="c10l3-reg"></ol></div>
+  <div><span class="c10l3-rot">Memoria de trabajo (con la hora en que entró cada hecho)</span><div class="c10l3-wm" id="c10l3-wm" aria-live="polite"></div>
+    <span class="c10l3-rot" style="margin-top:12px">Ciclos reconocer-actuar</span>
+    <div class="c10l3-tbl"><table><thead><tr><th>#</th><th>Conjunto conflicto</th><th>Se dispara</th></tr></thead><tbody id="c10l3-tb"></tbody></table></div></div>
+</div>
+<div class="readout texto" id="c10l3-out" aria-live="polite"></div></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>El sistema experto del curso: por qué, cómo y cuatro estrategias</h3></div><p>Vas a correr el mini sistema experto del proyecto <code>iacl-ejemplo</code>, que diagnostica por qué R-1 no entrega con reglas y factores de certeza, y a comparar las estrategias de resolución de conflictos. Usa la carpeta del proyecto con el entorno activado, como en la práctica del capítulo 9 (si no la tienes, los comandos de descarga están allí).</p><ol class="steps"><li><span>Corre la consulta de ejemplo, que ya trae las respuestas del operador:</span></li></ol><div class="cmds"><div class="cmd-panel" data-so="win mac linux"><div class="cmd-l"><code>python -m cap10</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps" start="2" style="counter-reset:st 1"><li><span>Lee la salida en orden: cada pregunta con su «por qué» (qué regla está probando y para qué meta), los diagnósticos con su factor de certeza, el árbol del «cómo» de cada uno y, al final, una tabla con el diagnóstico al que llega el encadenamiento hacia adelante con cada estrategia.</span></li><li><span>Ahora responde tú: el programa pregunta y acepta <code>s</code>, <code>n</code> o <code>por qué</code>. Abre también <code>expertos/reglas_r1.txt</code> para ver las reglas que usa.</span></li></ol><div class="cmds"><div class="cmd-panel" data-so="win mac linux"><div class="cmd-l"><code>python -m cap10 --interactivo</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps" start="4" style="counter-reset:st 3"><li><span>Para ver la herencia con marcos de la primera sección, pide la red de vehículos:</span></li></ol><div class="cmds"><div class="cmd-panel" data-so="win mac linux"><div class="cmd-l"><code>python -m cap10 --red</code><button type="button" class="copiar">Copiar</button></div></div></div><p><b>Qué observar:</b> el «por qué» encadena dos niveles, como el WHY repetido de MYCIN: la regla que necesita el dato y la regla de diagnóstico que necesita esa conclusión. El «cómo» baja por el mismo árbol hasta las respuestas del operador. Con los mismos cuatro hechos, las estrategias de orden y de prioridad mandan a R-1 a recargar, la de especificidad pide una grúa y la de recencia, recalibrar el GPS: cuatro estrategias, tres diagnósticos, igual que en el laboratorio. En la red de marcos, R-1 hereda sus valores del marco «robot de reparto», y el rival Veloz tiene su propia velocidad máxima, que bloquea la heredada.</p></div></section>
+<section><h2>MYCIN, XCON y los factores de certeza; el cuello de botella de adquirir el conocimiento</h2><div class="prose"><h3>MYCIN: diagnosticar con incertidumbre</h3><p>MYCIN fue la tesis doctoral de Edward Shortliffe en Stanford, dirigida por Bruce Buchanan y Stanley Cohen y desarrollada durante la primera mitad de los años 70. Ayudaba a elegir antibióticos para infecciones bacterianas de la sangre: preguntaba al médico por los síntomas y los resultados de laboratorio, deducía qué bacteria podía ser la causa y recomendaba un tratamiento. Tenía unas 600 reglas, escritas en Lisp, y razonaba <b>hacia atrás</b>: partía de cada hipótesis («¿es <i>Pseudomonas</i>?») y preguntaba solo lo necesario para confirmarla o descartarla.</p><p>Un médico rara vez está seguro, y MYCIN necesitaba decir «esto sugiere débilmente aquello». Shortliffe y Buchanan inventaron para eso los <b>factores de certeza</b> (<i>certainty factors</i>), números entre −1 (seguro que no) y +1 (seguro que sí), con 0 para «no sé». Cada regla tiene su factor, como esta, traducida de la regla 52 del libro de MYCIN: «si el cultivo es de sangre, la tinción de Gram es negativa, el organismo tiene forma de bastón y el paciente tiene quemaduras graves, hay evidencia débilmente sugestiva (0,4) de que el organismo es <i>Pseudomonas</i>». El cálculo tiene tres pasos:</p><ol class="steps"><li><span>El factor de una premisa con varias condiciones unidas por «y» es el <b>mínimo</b> de los factores de sus condiciones.</span></li><li><span>Si ese mínimo no supera un umbral (0,2 en MYCIN), la regla no se dispara. Si lo supera, la conclusión recibe el factor de la premisa multiplicado por el de la regla.</span></li><li><span>Si dos reglas concluyen lo mismo, sus factores se <b>combinan</b>. Con dos factores positivos, <code>a + b · (1 − a)</code>: cada evidencia nueva acerca a 1, sin llegar nunca. Con signos opuestos, <code>(a + b) / (1 − mín(|a|, |b|))</code>.</span></li></ol></div><figure class="fig fig-esquema" id="10-diagrama-5"><div class="lienzo"><svg viewBox="0 0 740 360" style="min-width:640px" role="img" aria-label="Combinación de factores de certeza: dos reglas concluyen calle bloqueada, una aporta 0,48 y otra 0,30; combinadas dan 0,64, una barra que se acerca a 1 sin llegar. Abajo, sensor sucio tiene 0,70 y una regla en contra aporta menos 0,24; con la fórmula de signos opuestos queda en 0,61">
+<text x="20" y="26" class="t t-xs t-b t-m">FACTORES DE CERTEZA: CADA REGLA APORTA Y LOS APORTES SE COMBINAN</text>
+<rect x="20" y="40" width="340" height="66" rx="10" class="caja"/>
+<text x="34" y="62" class="t t-s t-b">R5: SI detenido Y frente a una obra</text>
+<text x="34" y="78" class="t t-s">ENTONCES calle bloqueada (0,8)</text>
+<text x="34" y="96" class="t t-s t-mono">mín(1; 0,6) × 0,8 = <tspan class="k-enl t-b">0,48</tspan></text>
+<rect x="380" y="40" width="340" height="66" rx="10" class="caja"/>
+<text x="394" y="62" class="t t-s t-b">R6: SI obstáculos repetidos Y frente a una obra</text>
+<text x="394" y="78" class="t t-s">ENTONCES calle bloqueada (0,5)</text>
+<text x="394" y="96" class="t t-s t-mono">mín(1; 0,6) × 0,5 = <tspan class="k-enl t-b">0,30</tspan></text>
+<text x="20" y="136" class="t t-s t-b">Dos aportes a favor: a + b · (1 − a)</text>
+<text x="20" y="154" class="t t-s t-mono">0,48 + 0,30 · (1 − 0,48) = 0,48 + 0,156 = <tspan class="k-enl t-b">0,64</tspan></text>
+<text x="20" y="184" class="t t-xs t-m">−1</text><text x="368" y="184" class="t t-xs t-m" text-anchor="middle">0</text><text x="712" y="184" class="t t-xs t-m" text-anchor="end">+1</text>
+<rect x="20" y="190" width="700" height="18" rx="9" class="caja"/>
+<rect x="370" y="190" width="168" height="18" class="c-enl" style="stroke:none"/>
+<rect x="538" y="190" width="57" height="18" class="c-enl" style="opacity:.55;stroke:none"/>
+<path d="M370 186V212" class="ln ln-d"/>
+<text x="454" y="226" class="t t-s k-enl" text-anchor="middle">0,48</text><text x="600" y="226" class="t t-s k-enl t-b">→ 0,64</text>
+<text x="20" y="226" class="t t-s t-m">«calle bloqueada»</text>
+<path d="M20 246H720" class="ln ln-d"/>
+<text x="20" y="272" class="t t-s t-b">Un aporte en contra: (a + b) / (1 − mín(|a|, |b|))</text>
+<text x="20" y="290" class="t t-s">R4 da 0,70 a «sensor sucio»; R7 («frente a una obra», −0,4) aporta 0,6 × (−0,4) = −0,24</text>
+<text x="20" y="308" class="t t-s t-mono">(0,70 − 0,24) / (1 − 0,24) = 0,46 / 0,76 = <tspan class="k-apl t-b">0,61</tspan></text>
+<rect x="20" y="320" width="700" height="18" rx="9" class="caja"/>
+<rect x="370" y="320" width="211" height="18" class="c-apl" style="stroke:none"/>
+<rect x="581" y="320" width="34" height="18" class="c-apl" style="opacity:.35;stroke:none"/>
+<path d="M370 316V342" class="ln ln-d"/>
+<text x="20" y="354" class="t t-s t-m">«sensor sucio»: de 0,70 baja a 0,61, por debajo de «calle bloqueada»</text>
+</svg></div><figcaption><b>Cómo se combinan los factores de certeza.</b> Arriba, dos reglas del diagnóstico de R-1 que concluyen «calle bloqueada»: la primera aporta 0,6 × 0,8 = 0,48 y la segunda, 0,6 × 0,5 = 0,30. En el centro, la combinación: 0,48 + 0,30 · (1 − 0,48) = 0,64, dibujada como una barra que crece hacia 1 sin alcanzarlo. Abajo, una regla en contra (−0,24) que baja la sospecha de «sensor sucio» de 0,70 a 0,61 con la fórmula de signos opuestos.</figcaption></figure><div class="prose"><p>La combinación es conmutativa: no importa en qué orden lleguen las reglas. Eso la hacía práctica. Pero no es probabilidad. David Heckerman mostró a mediados de los 80 que los factores de certeza equivalen a suponer que todas las evidencias son independientes entre sí, una suposición que en medicina casi nunca se cumple, y que pueden dar resultados incoherentes cuando la misma evidencia llega por dos caminos. El propio grupo de Stanford reconoció el problema. La respuesta de fondo fueron las redes bayesianas del capítulo 11, que también sirven para diagnosticar pero llevan la cuenta de qué depende de qué.</p><p>¿Funcionaba? En una evaluación de 1979, publicada por Victor Yu y colaboradores, ocho especialistas en enfermedades infecciosas juzgaron a ciegas las recomendaciones para diez casos, sin saber cuál venía de MYCIN. Las de MYCIN fueron aceptables en el 65 % de los juicios; las de cinco médicos de la facultad, entre el 42,5 % y el 62,5 %. Aun así, MYCIN nunca se usó con pacientes: funcionaba solo, en una terminal donde el médico tenía que escribir decenas de respuestas, y no estaba claro quién sería responsable de un error.</p></div><div class="lab" id="10-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Mini sistema experto que diagnostica por qué el robot no entrega: responde preguntas y pide la explicación de cada conclusión</h3></div><p class="hint">Contesta como si operaras a R-1 y, antes de responder, pulsa «¿Por qué?» en alguna pregunta: el sistema dice qué hipótesis está probando y con qué regla. Al terminar, pide «¿Cómo?» en la causa ganadora. Después usa el caso de ejemplo y compara «calle bloqueada» con «sensor sucio»: ¿qué regla en contra decide el empate? Prueba también a responder «No sé» a la primera pregunta: ¿cuántas preguntas te ahorra?</p><style>
+[id="10-lab-2"] .c10l2-q{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:grid;gap:10px}
+[id="10-lab-2"] .c10l2-q p{margin:0;font:600 1rem var(--f-display)}
+[id="10-lab-2"] .c10l2-q .c10l2-n{font:700 .7rem var(--f-display);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+[id="10-lab-2"] .c10l2-por{border-left:3px solid var(--accent);background:var(--accent-soft);padding:8px 12px;border-radius:0 8px 8px 0;font-size:.9rem;display:grid;gap:4px}
+[id="10-lab-2"] .c10l2-por code{font-size:.82rem}
+[id="10-lab-2"] .c10l2-res{display:grid;gap:10px}
+[id="10-lab-2"] .c10l2-h{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr) auto;gap:6px 10px;align-items:center;font:500 .88rem var(--f-display)}
+[id="10-lab-2"] .c10l2-bar{height:14px;background:var(--paper);border:1px solid var(--line);border-radius:7px;position:relative;overflow:hidden}
+[id="10-lab-2"] .c10l2-bar i{position:absolute;top:0;bottom:0;left:50%;background:var(--good)}
+[id="10-lab-2"] .c10l2-bar i.c10l2-neg{background:var(--warm)}
+[id="10-lab-2"] .c10l2-bar::after{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:1px dashed var(--muted)}
+[id="10-lab-2"] .c10l2-h b{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+[id="10-lab-2"] .c10l2-como{grid-column:1/-1;font:500 .82rem/1.5 var(--f-mono);background:var(--paper);border-radius:8px;padding:8px 10px;margin:0;white-space:pre-wrap}
+[id="10-lab-2"] .c10l2-hist{font:500 .82rem var(--f-mono);color:var(--muted);margin:0;padding-left:1.4em}
+@media (max-width:520px){[id="10-lab-2"] .c10l2-h{grid-template-columns:1fr auto}[id="10-lab-2"] .c10l2-bar{grid-column:1/-1;grid-row:2}}
+</style>
+<div class="btns"><button type="button" id="c10l2-ini">Empezar de nuevo</button><button type="button" id="c10l2-ej">Caso de ejemplo: R-1 parado junto a una obra, bajo la lluvia</button></div>
+<div class="c10l2-q" id="c10l2-caja" aria-live="polite"></div>
+<ol class="c10l2-hist" id="c10l2-hist" aria-label="Respuestas dadas"></ol>
+<div class="c10l2-res" id="c10l2-res"></div>
+<div class="readout texto" id="c10l2-out" aria-live="polite"></div></div><div class="prose"><h3>XCON: el primer éxito comercial</h3><p>En 1978, John McDermott, de Carnegie Mellon, empezó a escribir para Digital Equipment Corporation (DEC) un sistema que configurara computadoras VAX. Un pedido de VAX-11/780 podía combinar cientos de piezas (gabinetes, tarjetas, cables, unidades de disco) con restricciones de espacio, consumo y compatibilidad, y los técnicos se equivocaban seguido. El sistema se llamó R1 en la universidad y XCON (<i>eXpert CONfigurer</i>) dentro de DEC, se escribió en OPS5 y empezó a usarse en 1980 en la planta de Salem, en New Hampshire. A diferencia de MYCIN, razonaba <b>hacia adelante</b>: partía del pedido y agregaba componentes hasta completar una configuración.</p><p>Para 1986 había procesado 80.000 pedidos con un 95 % a 98 % de configuraciones correctas, y DEC estimaba que le ahorraba decenas de millones de dólares al año. Fue el caso que convenció a la industria: a mediados de los 80 casi toda gran empresa tenía un grupo de IA, y en 1982 Japón lanzó su proyecto de computadoras de quinta generación, centrado en la programación lógica.</p><h3>El cuello de botella</h3><p>XCON también mostró el costo. Tenía 772 reglas en 1980, según el primer artículo de McDermott, 6.200 en 1987 y más de 10.000 en 1989, porque cada producto nuevo de DEC traía restricciones nuevas. Mantener esa base exigía un equipo permanente, y cada regla agregada podía interferir con otras de maneras difíciles de prever. El problema de fondo tenía nombre: el <b>cuello de botella de la adquisición del conocimiento</b> (<i>knowledge acquisition bottleneck</i>). Los expertos saben más de lo que pueden decir: un médico reconoce un cuadro sin poder enumerar las reglas que usa, y cuando las enuncia, aparecen excepciones a cada paso. Pasar ese saber a reglas tomaba meses de entrevistas, y nunca terminaba.</p></div></section>
+<section><h2>Explicar el razonamiento: el «por qué» y el «cómo»</h2><div class="prose"><p>Lo que más sorprendía a quien usaba MYCIN era que se podía discutir con él. En cualquier momento, el médico podía escribir:</p><ul><li><b>WHY</b> («¿por qué?») ante una pregunta: MYCIN respondía qué hipótesis estaba tratando de establecer y qué regla necesitaba ese dato. «Pregunto por la tinción porque intento saber si el organismo es <i>Pseudomonas</i>, y la regla 52 lo concluye si el cultivo es de sangre, la tinción es negativa y…». Un segundo WHY subía un nivel más en el árbol de metas.</li><li><b>HOW</b> («¿cómo?») ante una conclusión: MYCIN mostraba qué reglas la habían producido y con qué hechos, y se podía preguntar a su vez cómo se había llegado a cada uno de esos hechos.</li></ul></div><figure class="fig fig-flujo" id="10-diagrama-6"><div class="lienzo"><svg viewBox="0 0 740 360" style="min-width:640px" role="img" aria-label="Cómo se arma una explicación: un árbol de metas con la meta causa igual a calle bloqueada arriba, las reglas R5 y R6 debajo y sus condiciones con las respuestas del usuario abajo; la flecha por qué sube desde una pregunta pendiente hasta la meta; la flecha cómo baja desde la conclusión hasta los hechos">
+<defs><marker id="c10d6-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl-muted"/></marker><marker id="c10d6-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-apl)"/></marker><marker id="c10d6-e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-enl)"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b t-m">LA EXPLICACIÓN SALE DE LA TRAZA: EL ÁRBOL DE METAS QUE EL MOTOR RECORRIÓ</text>
+<rect x="250" y="42" width="240" height="44" rx="10" class="c-red"/><text x="370" y="62" class="t t-b k-red" text-anchor="middle">Meta: causa = calle bloqueada</text><text x="370" y="78" class="t t-s" text-anchor="middle">factor de certeza 0,64</text>
+<rect x="130" y="130" width="200" height="44" rx="10" class="c-tra"/><text x="230" y="150" class="t t-b k-tra" text-anchor="middle">Regla R5 (0,8)</text><text x="230" y="166" class="t t-s" text-anchor="middle">aporta 0,48</text>
+<rect x="410" y="130" width="200" height="44" rx="10" class="c-tra"/><text x="510" y="150" class="t t-b k-tra" text-anchor="middle">Regla R6 (0,5)</text><text x="510" y="166" class="t t-s" text-anchor="middle">aporta 0,30</text>
+<rect x="40" y="226" width="160" height="50" rx="8" class="c-enl"/><text x="120" y="246" class="t t-s t-b" text-anchor="middle">¿detenido?</text><text x="120" y="264" class="t t-s" text-anchor="middle">respondió: sí (1)</text>
+<rect x="220" y="226" width="160" height="50" rx="8" class="c-enl"/><text x="300" y="246" class="t t-s t-b" text-anchor="middle">¿frente a una obra?</text><text x="300" y="264" class="t t-s" text-anchor="middle">probablemente (0,6)</text>
+<rect x="400" y="226" width="160" height="50" rx="8" class="c-enl"/><text x="480" y="246" class="t t-s t-b" text-anchor="middle">¿obstáculos repetidos?</text><text x="480" y="264" class="t t-s" text-anchor="middle">respondió: sí (1)</text>
+<rect x="580" y="226" width="140" height="50" rx="8" class="caja"/><text x="650" y="246" class="t t-s t-b" text-anchor="middle">¿frente a una obra?</text><text x="650" y="264" class="t t-s t-m" text-anchor="middle">ya respondida</text>
+<path d="M330 86L250 128" class="ln"/><path d="M410 86L490 128" class="ln"/>
+<path d="M200 174L130 224" class="ln"/><path d="M250 174L295 224" class="ln"/><path d="M490 174L480 224" class="ln"/><path d="M540 174L640 224" class="ln"/>
+<path d="M20 310V64H246" class="ln s-apl" style="stroke-width:2" marker-end="url(#c10d6-a)"/>
+<text x="28" y="300" class="t t-s k-apl t-b">«¿por qué preguntas esto?»</text><text x="28" y="316" class="t t-s">sube: dato → regla → meta</text>
+<path d="M720 64V300" class="ln s-enl" style="stroke-width:2" marker-end="url(#c10d6-e)"/>
+<path d="M494 64H720" class="ln s-enl" style="stroke-width:2"/>
+<text x="712" y="324" class="t t-s k-enl t-b" text-anchor="end">«¿cómo lo concluiste?»</text><text x="712" y="340" class="t t-s" text-anchor="end">baja: meta → reglas → hechos</text>
+</svg></div><figcaption><b>Cómo se arma una explicación.</b> En el centro, el árbol de metas del diagnóstico de R-1: la meta «causa = calle bloqueada», debajo las reglas R5 y R6, y debajo de cada una sus condiciones con la respuesta del usuario. La flecha «¿por qué?» sube por el árbol desde una pregunta pendiente hasta la meta que la motiva. La flecha «¿cómo?» baja desde una conclusión hasta los hechos que la sostienen. Las dos recorren la misma estructura: la traza que el motor guardó mientras razonaba.</figcaption></figure><div class="prose"><p>La clave es que la explicación no se escribe aparte: sale de la traza del razonamiento. Como cada conclusión vino de una regla con nombre y cada condición de un hecho con origen, el motor puede recorrer ese árbol hacia arriba (por qué) o hacia abajo (cómo). Randall Davis llevó la idea más lejos en 1976 con TEIRESIAS, que usaba las explicaciones de MYCIN para que un experto encontrara la regla equivocada en un diagnóstico erróneo y la corrigiera conversando con el sistema.</p><p>Las explicaciones tienen límites. Muestran la cadena de reglas, pero no el porqué de cada regla: MYCIN podía decir que usó la regla 52, no por qué los pacientes quemados son propensos a <i>Pseudomonas</i>. William Clancey lo comprobó al intentar usar MYCIN para enseñar a estudiantes de medicina con GUIDON: las reglas guardaban el qué, pero el conocimiento causal que las justificaba se había quedado en la cabeza de los expertos. Aun así, esa transparencia es lo que hoy se busca en sistemas que deciden sobre personas, como un crédito o un seguro. Una regla que se disparó se puede mostrar y auditar.</p></div></section>
+<section><h2>Por qué cayeron y dónde siguen: motores de reglas de negocio y sistemas de diagnóstico</h2><div class="prose"><p>A fines de los 80, la burbuja se pinchó. Las razones fueron varias y se reforzaron entre sí:</p><ul><li><b>Fragilidad</b> (<i>brittleness</i>): un sistema experto sabía mucho de su dominio y nada fuera de él. Ante un caso un poco distinto de los previstos, no decía «no sé»: daba una respuesta equivocada con la misma seguridad.</li><li><b>Mantenimiento</b>: las bases crecían a miles de reglas que interactuaban de formas imprevistas, como mostró XCON.</li><li><b>Sin aprendizaje</b>: cada regla la escribía una persona. No mejoraban con la experiencia.</li><li><b>El mercado del hardware</b>: muchos sistemas corrían en máquinas Lisp especializadas, y en 1987 las estaciones de trabajo comunes las superaron en precio y rendimiento. Las empresas que las vendían quebraron en pocos años, y el proyecto japonés de quinta generación terminó en 1992 sin cumplir sus metas.</li></ul><p>Lo que siguió fue el segundo invierno de la IA, que el capítulo 1 describe. Pero las reglas no desaparecieron; cambiaron de nombre. Hoy se llaman <b>motores de reglas de negocio</b> (<i>business rules engines</i>) y deciden, en bancos y aseguradoras, si una solicitud de crédito pasa a análisis, cuánto cuesta una póliza o si una transacción se marca como sospechosa. Drools, un motor de código abierto basado en una variante de Rete, y CLIPS, el cascarón que la NASA desarrolló desde 1985 y sigue publicado como software libre, son dos ejemplos públicos. El estándar DMN (<i>Decision Model and Notation</i>, modelo y notación de decisiones) del OMG escribe las reglas como tablas de decisión que puede leer y cambiar alguien del área de negocio, sin programar. Los motores antifraude, que combinan reglas como estas con modelos estadísticos, tienen su propio curso en <a href="https://aaramirez.github.io/antifraude/temario.html" target="_blank" rel="noopener">Motores antifraude</a>.</p><p>En diagnóstico técnico pasa lo mismo: los sistemas que guían a un técnico de mantenimiento por un árbol de preguntas, o que revisan la configuración de una red contra un conjunto de buenas prácticas, son sistemas expertos con otra ropa. Sobreviven donde las reglas son estables, escritas en normas o contratos, y donde explicar la decisión importa tanto como acertarla.</p></div><div class="caso"><b>Un caso real</b><p>Una aseguradora mediana de la región usa un motor de reglas para la primera revisión de las solicitudes de seguro de auto. Las reglas vienen del manual de suscripción: edad del conductor, historial de siniestros, uso del vehículo, zona. Las escribe el área técnica en tablas de decisión DMN, sin pasar por programadores, y el motor las evalúa en milisegundos cuando entra la solicitud. Si una regla rechaza o deriva el caso a un analista humano, el sistema guarda qué regla fue y con qué datos, que es lo que pide el regulador cuando un cliente reclama. Cuando cambia el manual, se cambia una fila de la tabla, no el código. Lo que el motor no hace es aprender: un modelo estadístico aparte estima el riesgo, y las reglas deciden qué hacer con esa estimación.</p></div><div class="ml"><b>En la práctica</b><p><b>El diagnóstico de R-1, en reglas.</b> Cuando R-1 empezó a quedarse parado en la calle, el equipo de operaciones de Reparto Ejemplo llamaba a Inés para cada caso. Ella escribió con ellos ocho reglas, como las del laboratorio, y las puso en un sistema que le pregunta al operador lo que no puede leer del registro. Al mes, el operador ya no la llamaba: el sistema hacía las preguntas y, cuando alguien desconfiaba, mostraba con «¿cómo?» las reglas que lo llevaron a cada causa. El día que R-1 se paró frente a una obra bajo la lluvia, el sistema dudó entre «calle bloqueada» y «sensor sucio», con factores muy parecidos. Inés vio en esa duda la frontera de las reglas: la lluvia y la obra no son independientes, y los factores de certeza no lo saben. Para eso hacía falta otra herramienta.</p></div></section>
+<section><h2>La idea clave</h2><div class="prose"><p>Las redes semánticas y los marcos guardan lo común en las categorías y lo distinto en los individuos: una propiedad se hereda hacia abajo y una excepción más específica la bloquea, aunque con herencia múltiple los valores por defecto pueden chocar. De esas ideas, con semántica lógica, salieron las ontologías y los grafos de conocimiento de hoy. Un sistema experto separa la base de conocimiento del motor de inferencia, que repite el ciclo reconocer-actuar y elige en cada vuelta una regla del conjunto conflicto; esa elección cambia las conclusiones. MYCIN razonaba hacia atrás con factores de certeza y XCON configuraba computadoras hacia adelante; los dos tropezaron con el cuello de botella de adquirir el conocimiento y con la fragilidad fuera de su dominio. Lo que sobrevivió es su virtud principal, en los motores de reglas de negocio y de diagnóstico: un sistema de reglas es transparente, siempre puede explicar por qué concluyó lo que concluyó.</p></div></section>
+<section><h2>Pruébate</h2><div class="quiz"><h3>Pruébate</h3><details><summary>¿Qué hace un valor más específico en una red semántica con excepciones?</summary><p>Bloquea el valor heredado de una categoría más general: gana el valor del nodo más cercano al individuo que diga algo sobre esa propiedad.</p></details><details><summary>¿Qué es el diamante de Nixon y qué problema muestra?</summary><p>Un individuo con dos padres cuyos valores por defecto se contradicen (cuáquero, pacifista; republicano, no pacifista) sin que ninguno sea más específico. Muestra que la herencia múltiple con valores por defecto puede no tener una respuesta única.</p></details><details><summary>¿Qué separa la arquitectura de un sistema experto y para qué sirve esa separación?</summary><p>La base de conocimiento (las reglas del dominio) del motor de inferencia (el programa que las encadena). Sirve para cambiar el conocimiento sin reprogramar y para reutilizar el motor vacío (el cascarón) en otro dominio.</p></details><details><summary>Dos reglas concluyen la misma causa con factores 0,6 y 0,5. ¿Cuál es el factor combinado?</summary><p>0,6 + 0,5 · (1 − 0,6) = 0,6 + 0,2 = 0,8.</p></details><details><summary>¿Por qué el algoritmo Rete es más rápido que comparar todas las reglas con todos los hechos en cada ciclo?</summary><p>Porque guarda las coincidencias parciales en una red compilada de las condiciones y, en cada ciclo, solo procesa los hechos que cambiaron.</p></details><details><summary>¿Qué diferencia hay entre la explicación «¿por qué?» y la «¿cómo?» de MYCIN?</summary><p>«¿Por qué?» se pide ante una pregunta y sube por el árbol de metas: qué hipótesis y qué regla necesitan ese dato. «¿Cómo?» se pide ante una conclusión y baja: qué reglas y hechos la produjeron.</p></details></div></section>
+<section><h2>Para investigar</h2><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es el razonamiento basado en casos (<i>case-based reasoning</i>) y en qué se diferencia de un sistema de reglas?<small>Pista: busca «case-based reasoning CBR cycle retrieve reuse revise retain».</small></li><li>¿Qué es la teoría de Dempster-Shafer y cómo representa «no sé» de una manera distinta a un factor de certeza de 0?<small>Pista: busca «Dempster-Shafer belief plausibility».</small></li><li>¿Qué es la lógica difusa (<i>fuzzy logic</i>) y por qué se usó en controladores de lavadoras y trenes?<small>Pista: busca «fuzzy logic Zadeh 1965 Sendai subway».</small></li><li>¿Qué es el encadenamiento hacia atrás con «memoización» (<i>tabling</i>) y qué problema de Prolog resuelve?<small>Pista: busca «tabling Prolog SLG resolution XSB».</small></li><li>¿Qué son los marcos de lógica (<i>F-logic</i>) y cómo mezclan objetos con reglas?<small>Pista: busca «F-logic Kifer Lausen 1989».</small></li></ol></div></section>
+<section><h2>Para saber más</h2><div class="vids"><span>Para saber más</span><a class="vid" href="https://www.shortliffe.net/Buchanan-Shortliffe-1984/MYCIN%20Book.htm" target="_blank" rel="noopener">Rule-Based Expert Systems: The MYCIN Experiments <small>el libro de Buchanan y Shortliffe (1984), completo y gratuito, en inglés</small></a><a class="vid" href="https://dspace.mit.edu/handle/1721.1/6089" target="_blank" rel="noopener">A Framework for Representing Knowledge <small>el memorándum de Minsky (1974) que presentó los marcos, en inglés</small></a><a class="vid" href="https://www.clipsrules.net/" target="_blank" rel="noopener">CLIPS <small>el cascarón de sistemas expertos de la NASA, hoy software libre, en inglés</small></a><a class="vid" href="https://query.wikidata.org/" target="_blank" rel="noopener">Wikidata Query Service <small>consultas SPARQL sobre un grafo de conocimiento público</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const raiz=document.querySelector('[id="10-lab-1"]');
+  const $=s=>raiz.querySelector(s);
+  const NS='http://www.w3.org/2000/svg';
+  const PROPS=[['ruedas','tiene ruedas'],['calles','usa las calles'],['conductor','conductor'],['carga','carga máxima'],['vel','velocidad máxima'],['noche','circula de noche']];
+  const N={
+    veh:{n:'Vehículo de reparto',x:360,y:40,clase:true,p:{ruedas:'sí',calles:'sí',conductor:'una persona',carga:'500 kg',vel:'40 km/h'}},
+    luz:{n:'Vehículo con luces',x:90,y:130,clase:true,p:{noche:'sí'}},
+    aut:{n:'Vehículo autónomo',x:260,y:130,clase:true,p:{conductor:'ninguno (software)'}},
+    fur:{n:'Furgoneta',x:430,y:130,clase:true,p:{carga:'1.000 kg',vel:'50 km/h'}},
+    bic:{n:'Bicicleta de carga',x:590,y:130,clase:true,p:{carga:'30 kg',vel:'18 km/h'}},
+    rob:{n:'Robot de reparto',x:190,y:220,clase:true,p:{vel:'12 km/h',carga:'40 kg',noche:'no'}},
+    dro:{n:'Dron',x:340,y:220,clase:true,p:{calles:'no (vuela)',vel:'60 km/h',carga:'5 kg'}},
+    r1:{n:'R-1',x:110,y:310,clase:false,p:{}},
+    d2:{n:'Dron D-2',x:340,y:310,clase:false,p:{}},
+    f7:{n:'Furgón F-7',x:480,y:310,clase:false,p:{}},
+    b3:{n:'Bici B-3',x:620,y:310,clase:false,p:{}}
+  };
+  const BASE={aut:['veh'],fur:['veh'],bic:['veh'],rob:['aut'],dro:['aut'],r1:['rob'],d2:['dro'],f7:['fur'],b3:['bic'],veh:[],luz:[]};
+  let sel='r1';
+  function estado(){
+    const P=JSON.parse(JSON.stringify(BASE));
+    if($('#c10l1-e4').checked)P.r1=['rob','luz'];
+    const props={};for(const k in N)props[k]=Object.assign({},N[k].p);
+    if($('#c10l1-e1').checked)props.rob.calles='no (va por la acera)';
+    if($('#c10l1-e2').checked)props.dro.ruedas='no';
+    if($('#c10l1-e3').checked)props.f7.carga='800 kg';
+    return {P,props};
+  }
+  function ancestros(P,k){const out=[k];const pila=[k];while(pila.length){const x=pila.pop();for(const p of P[x])if(!out.includes(p)){out.push(p);pila.push(p);}}return out;}
+  const esUn=(P,a,b)=>ancestros(P,a).includes(b);
+  /* Herencia por distancia inferencial: un valor queda bloqueado si otro nodo que lo define está más abajo en la jerarquía. */
+  function heredar(k){const {P,props}=estado();const anc=ancestros(P,k);const res={};
+    for(const [pr] of PROPS){
+      const def=anc.filter(a=>props[a][pr]!==undefined);
+      const vivos=def.filter(a=>!def.some(b=>b!==a&&esUn(P,b,a)));
+      const bloq=def.filter(a=>!vivos.includes(a));
+      const valores=[...new Set(vivos.map(a=>props[a][pr]))];
+      res[pr]={vivos,bloq,valores,props};}
+    return {res,P,anc};}
+  function el(n,a,p){const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);(p||svgEl).appendChild(e);return e;}
+  const svgEl=$('#c10l1-svg');
+  svgEl.innerHTML='<defs><marker id="c10l1-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker><marker id="c10l1-ma" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--accent)"/></marker></defs>';
+  const W=124,H=34;
+  function dibujar(){
+    [...svgEl.querySelectorAll('g,line,text.c10l1-et')].forEach(e=>e.remove());
+    const {P}=estado();const anc=ancestros(P,sel);
+    for(const k in P)for(const p of P[k]){const a=N[k],b=N[p];const on=anc.includes(k)&&anc.includes(p);
+      const dx=b.x-a.x,dy=b.y-a.y,L=Math.hypot(dx,dy);
+      const x1=a.x+dx/L*(H/2+2)*Math.abs(L/dy||1)*0, y1=a.y-H/2;
+      const x2=b.x,y2=b.y+H/2+2;
+      el('line',{x1:a.x,y1,x2,y2,stroke:on?'var(--accent)':'var(--line)','stroke-width':on?2.6:1.6,'marker-end':on?'url(#c10l1-ma)':'url(#c10l1-m)','stroke-dasharray':(k==='r1'&&p==='luz')?'5 4':''});}
+    const t=el('text',{x:704,y:350,'text-anchor':'end','font-size':'10',fill:'var(--muted)',class:'c10l1-et'});t.textContent='flecha = «es un» · arriba lo general, abajo lo concreto';
+    for(const k in N){const n=N[k];const g=el('g',{class:'c10l1-n',tabindex:'0',role:'button','aria-label':n.n+(k===sel?' (elegido)':'')});
+      const on=anc.includes(k);
+      el('rect',{x:n.x-W/2,y:n.y-H/2,width:W,height:H,rx:n.clase?8:17,fill:k===sel?'var(--accent)':(on?'var(--accent-soft)':'var(--card)'),stroke:on?'var(--accent)':(n.clase?'var(--muted)':'var(--good)'),'stroke-width':n.clase?1.4:2},g);
+      const tx=el('text',{x:n.x,y:n.y+4.5,'text-anchor':'middle','font-size':'12','font-weight':n.clase?'600':'700',fill:k===sel?'var(--card)':'var(--ink)'},g);tx.textContent=n.n;
+      const ir=()=>{sel=k;$('#c10l1-sel').value=k;todo();};
+      g.addEventListener('click',ir);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();ir();}});}
+  }
+  function tabla(){
+    const {res}=heredar(sel);const tb=$('#c10l1-tb');tb.innerHTML='';let conflictos=[],bloqueos=[];
+    for(const [pr,nom] of PROPS){const r=res[pr];const tr=document.createElement('tr');
+      let v,o;
+      if(!r.vivos.length){v='—';o='nadie lo dice: no se sabe';}
+      else if(r.valores.length>1){v='¿'+r.valores.join(' o ')+'?';o='conflicto: '+r.vivos.map(a=>N[a].n+' dice «'+r.props[a][pr]+'»').join('; ');tr.className='c10l1-conf';conflictos.push(nom);}
+      else{v=r.valores[0];const de=r.vivos.map(a=>a===sel?'propio de '+N[a].n:'heredado de '+N[a].n).join(' y ');
+        o=de+(r.bloq.length?' · bloquea a '+r.bloq.map(a=>N[a].n+' («'+r.props[a][pr]+'»)').join(', '):'');if(r.bloq.length)bloqueos.push(nom);}
+      tr.innerHTML='<td>'+nom+'</td><td class="c10l1-v">'+v+'</td><td class="c10l1-o">'+o+'</td>';tb.appendChild(tr);}
+    let h='<span><b>'+N[sel].n+'</b>'+(N[sel].clase?' es una categoría.':' es un individuo.')+' Cada valor se busca primero en el propio nodo y después subiendo por las flechas: el valor más específico gana.</span>';
+    if(bloqueos.length)h+='<span class="ok">Excepciones en acción: '+bloqueos.join(', ')+'. Un valor más abajo en la jerarquía bloquea el valor por defecto de arriba.</span>';
+    if(conflictos.length)h+='<span class="warn">Conflicto en «'+conflictos.join(', ')+'»: dos padres dicen cosas distintas y ninguno es más específico que el otro. La red no puede decidir sola; hace falta una regla de prioridad o preguntarle a alguien.</span>';
+    $('#c10l1-out').innerHTML=h;
+  }
+  function todo(){dibujar();tabla();}
+  const s=$('#c10l1-sel');for(const k in N){const o=document.createElement('option');o.value=k;o.textContent=N[k].n;s.appendChild(o);}
+  s.value=sel;s.addEventListener('change',e=>{sel=e.target.value;todo();});
+  ['#c10l1-e1','#c10l1-e2','#c10l1-e3','#c10l1-e4'].forEach(id=>$(id).addEventListener('change',todo));
+  todo();
+})();
+</script>
+<script>
+(function(){
+  const raiz=document.querySelector('[id="10-lab-3"]');
+  const $=s=>raiz.querySelector(s);
+  /* Cada regla: condiciones (hechos que deben estar), sin (hechos que no deben estar) y el hecho que agrega. */
+  const REGLAS=[
+    {id:'P1',nom:'Recargar',si:['bateria_baja'],sin:['decision'],agrega:'decision: recargar'},
+    {id:'P2',nom:'Entregar lo urgente',si:['paquete_urgente'],sin:['decision'],agrega:'decision: entregar_ya'},
+    {id:'P3',nom:'Urgente con poca batería',si:['paquete_urgente','bateria_baja'],sin:['decision'],agrega:'decision: entregar_y_recargar'},
+    {id:'P4',nom:'Desvío',si:['calle_cerrada'],sin:[],agrega:'ruta_desvio'},
+    {id:'P5',nom:'Ir despacio',si:['lluvia'],sin:[],agrega:'velocidad_reducida'},
+    {id:'P6',nom:'Desvío gasta batería',si:['ruta_desvio','bateria_baja'],sin:[],agrega:'bateria_critica'},
+    {id:'P7',nom:'Batería crítica',si:['bateria_critica'],sin:['decision'],agrega:'decision: recargar_primero'}
+  ];
+  let orden=REGLAS.map(r=>r.id);
+  let wm,ciclos,disparadas,t,fin;
+  const R=id=>REGLAS.find(r=>r.id===id);
+  const tiene=h=>wm.some(f=>f.h===h||(h==='decision'&&f.h.startsWith('decision')));
+  function reiniciar(){wm=[];t=0;ciclos=[];disparadas=new Set();fin=false;
+    [['#c10l3-f1','bateria_baja'],['#c10l3-f2','paquete_urgente'],['#c10l3-f3','calle_cerrada'],['#c10l3-f4','lluvia']].forEach(([id,h])=>{if($(id).checked)wm.push({h,t:++t});});
+    pintar();}
+  function conjunto(){return orden.map(R).filter(r=>!disparadas.has(r.id)&&r.si.every(tiene)&&!r.sin.some(tiene));}
+  const tiempos=r=>r.si.map(h=>wm.find(f=>f.h===h).t).sort((a,b)=>b-a);
+  function elegir(cs){const est=$('#c10l3-est').value;const pos=r=>orden.indexOf(r.id);
+    const L=cs.slice();
+    if(est==='orden')L.sort((a,b)=>pos(a)-pos(b));
+    if(est==='espec')L.sort((a,b)=>(b.si.length+b.sin.length)-(a.si.length+a.sin.length)||pos(a)-pos(b));
+    if(est==='rec')L.sort((a,b)=>{const ta=tiempos(a),tb=tiempos(b);for(let i=0;i<Math.max(ta.length,tb.length);i++){const x=ta[i]||0,y=tb[i]||0;if(x!==y)return y-x;}return pos(a)-pos(b);});
+    return L[0];}
+  function ciclo(){if(fin)return;const cs=conjunto();if(!cs.length){fin=true;pintar();return;}
+    const r=elegir(cs);disparadas.add(r.id);wm.push({h:r.agrega,t:++t,nuevo:true});
+    ciclos.push({cs:cs.map(x=>x.id),r:r.id,agrega:r.agrega});pintar(r.id);}
+  function pintar(ultimo){
+    const ol=$('#c10l3-reg');ol.innerHTML='';const cs=fin?[]:conjunto().map(r=>r.id);
+    orden.forEach((id,i)=>{const r=R(id);const li=document.createElement('li');
+      if(disparadas.has(id))li.className='c10l3-fue';if(id===ultimo)li.className='c10l3-gana';
+      const cond=r.si.join(' Y ')+(r.sin.length?' Y no hay decisión':'');
+      li.innerHTML='<span class="c10l3-id">'+id+'</span><span><b>'+r.nom+'</b><br><code>SI '+cond+' → '+r.agrega+'</code>'+(cs.includes(id)?' <em style="color:var(--accent)">· lista</em>':'')+'</span><span class="c10l3-mv"><button type="button" aria-label="Subir '+id+'"'+(i===0?' disabled':'')+'>↑</button><button type="button" aria-label="Bajar '+id+'"'+(i===orden.length-1?' disabled':'')+'>↓</button></span>';
+      const [up,dn]=li.querySelectorAll('button');
+      up.addEventListener('click',()=>{if(i>0){[orden[i-1],orden[i]]=[orden[i],orden[i-1]];reiniciar();}});
+      dn.addEventListener('click',()=>{if(i<orden.length-1){[orden[i+1],orden[i]]=[orden[i],orden[i+1]];reiniciar();}});
+      ol.appendChild(li);});
+    $('#c10l3-wm').innerHTML=wm.map(f=>'<span class="'+(f.h.startsWith('decision')?'c10l3-dec':(f.nuevo?'c10l3-nuevo':''))+'">t'+f.t+' · '+f.h+'</span>').join('');
+    $('#c10l3-tb').innerHTML=ciclos.map((c,i)=>'<tr><td>'+(i+1)+'</td><td>'+c.cs.join(', ')+'</td><td><b>'+c.r+'</b> → '+c.agrega+'</td></tr>').join('')||'<tr><td colspan="3">Todavía no hay ciclos: pulsa «Un ciclo».</td></tr>';
+    const dec=wm.find(f=>f.h.startsWith('decision'));
+    const est={orden:'el orden de la lista',espec:'la especificidad',rec:'la recencia'}[$('#c10l3-est').value];
+    let h='';
+    if(!ciclos.length)h='<span>Conjunto conflicto inicial: '+(cs.join(', ')||'ninguna regla')+'. Con '+est+', se disparará '+(cs.length?elegir(conjunto()).id:'nada')+'.</span>';
+    else if(!fin)h='<span>Ciclo '+ciclos.length+': de '+ciclos[ciclos.length-1].cs.join(', ')+' se eligió '+ciclos[ciclos.length-1].r+' por '+est+'. Ahora están listas: '+(cs.join(', ')||'ninguna')+'.</span>';
+    else h='<span>Fin: ninguna regla nueva puede dispararse (la refracción impide repetir una regla con los mismos hechos).</span>';
+    if(dec)h+='<span class="ok">Decisión de R-1: '+dec.h.replace('decision: ','')+' (la tomó '+ciclos.find(c=>c.agrega===dec.h).r+' en el ciclo '+(ciclos.findIndex(c=>c.agrega===dec.h)+1)+'). Las demás reglas de decisión quedan bloqueadas.</span>';
+    $('#c10l3-out').innerHTML=h;
+  }
+  $('#c10l3-paso').addEventListener('click',ciclo);
+  $('#c10l3-todo').addEventListener('click',()=>{let k=0;while(!fin&&k++<30)ciclo();});
+  $('#c10l3-ini').addEventListener('click',reiniciar);
+  $('#c10l3-est').addEventListener('change',reiniciar);
+  ['#c10l3-f1','#c10l3-f2','#c10l3-f3','#c10l3-f4'].forEach(id=>$(id).addEventListener('change',reiniciar));
+  reiniciar();
+})();
+</script>
+<script>
+(function(){
+  const raiz=document.querySelector('[id="10-lab-2"]');
+  const $=s=>raiz.querySelector(s);
+  const fmt=x=>(x<0?'−':'')+Math.abs(x).toFixed(2).replace('.',',');
+  /* Preguntas: lo que el sistema no puede deducir y le pregunta a quien opera a R-1. */
+  const Q={
+    detenido:'¿R-1 se quedó detenido en medio del recorrido?',
+    bateria_baja:'¿La última lectura de batería estaba por debajo del 10 %?',
+    paso_recarga:'¿R-1 pasó hoy por el punto de recarga?',
+    corriente_alta:'¿Los motores de las ruedas reportan corriente muy alta?',
+    obstaculo_rep:'¿El registro muestra «obstáculo detectado» muchas veces seguidas?',
+    lluvia:'¿Llovió o hubo barro en el recorrido?',
+    frente_cierre:'¿R-1 se detuvo frente a una obra o una calle cerrada?',
+    llego:'¿R-1 llegó al punto de entrega?',
+    dir_ok:'¿La dirección del paquete coincide con la del pedido?'
+  };
+  const H={bateria:'Batería agotada',motor:'Rueda o motor trabado',sensor:'Sensor de obstáculos sucio',ruta:'Calle bloqueada que el mapa no tenía',direccion:'Dirección equivocada en el paquete'};
+  /* Reglas: si todas las condiciones (con su signo) se cumplen, la hipótesis gana certeza fc. */
+  const R=[
+    {id:'R1',h:'bateria',si:[['detenido',1],['bateria_baja',1]],fc:0.8},
+    {id:'R2',h:'bateria',si:[['detenido',1],['paso_recarga',-1]],fc:0.4},
+    {id:'R3',h:'motor',si:[['detenido',1],['corriente_alta',1]],fc:0.7},
+    {id:'R4',h:'sensor',si:[['detenido',1],['obstaculo_rep',1],['lluvia',1]],fc:0.7},
+    {id:'R5',h:'ruta',si:[['detenido',1],['frente_cierre',1]],fc:0.8},
+    {id:'R6',h:'ruta',si:[['obstaculo_rep',1],['frente_cierre',1]],fc:0.5},
+    {id:'R7',h:'sensor',si:[['frente_cierre',1]],fc:-0.4},
+    {id:'R8',h:'direccion',si:[['detenido',-1],['llego',1],['dir_ok',-1]],fc:0.9}
+  ];
+  const UMBRAL=0.2;
+  const OPC=[['Sí',1],['Probablemente sí',0.6],['No sé',0],['Probablemente no',-0.6],['No',-1]];
+  const EJEMPLO={detenido:1,bateria_baja:-1,paso_recarga:1,corriente_alta:-0.6,obstaculo_rep:1,lluvia:1,frente_cierre:0.6};
+  function combinar(a,b){if(a>=0&&b>=0)return a+b*(1-a);if(a<0&&b<0)return a+b*(1+a);return (a+b)/(1-Math.min(Math.abs(a),Math.abs(b)));}
+  const txtCond=([q,s])=>(s<0?'NO ':'')+q;
+  const regla=r=>'SI '+r.si.map(txtCond).join(' Y ')+' ENTONCES '+H[r.h].toLowerCase()+' ('+fmt(r.fc)+')';
+  let resp={},orden=[],pendiente=null,traza={};
+  /* Encadenamiento hacia atrás: recorre hipótesis y reglas en orden; pregunta solo lo que hace falta. */
+  function avanzar(){
+    pendiente=null;
+    for(const r of R){
+      if(traza[r.id])continue;
+      let prem=1,falta=null;
+      for(const c of r.si){const v=resp[c[0]];if(v===undefined){falta=c;break;}const val=c[1]*v;prem=Math.min(prem,val);if(prem<UMBRAL)break;}
+      if(falta&&prem>=UMBRAL){pendiente={q:falta[0],r};return;}
+      traza[r.id]={prem:Math.min(prem,1),dispara:prem>=UMBRAL};
+    }
+  }
+  function pintar(){
+    const caja=$('#c10l2-caja');
+    const hist=$('#c10l2-hist');hist.innerHTML='';orden.forEach(q=>{const li=document.createElement('li');li.textContent=Q[q]+' → '+OPC.find(o=>o[1]===resp[q])[0]+' ('+fmt(resp[q])+')';hist.appendChild(li);});
+    if(pendiente){
+      const r=pendiente.r;
+      caja.innerHTML='<span class="c10l2-n">Pregunta '+(orden.length+1)+'</span><p>'+Q[pendiente.q]+'</p><div class="btns" role="group" aria-label="Respuesta">'+OPC.map(o=>'<button type="button" data-v="'+o[1]+'">'+o[0]+'</button>').join('')+'<button type="button" class="c10l2-why">¿Por qué?</button></div><div class="c10l2-por" hidden></div>';
+      caja.querySelectorAll('button[data-v]').forEach(b=>b.addEventListener('click',()=>{resp[pendiente.q]=+b.dataset.v;orden.push(pendiente.q);avanzar();pintar();}));
+      caja.querySelector('.c10l2-why').addEventListener('click',()=>{const d=caja.querySelector('.c10l2-por');
+        const sab=r.si.filter(c=>resp[c[0]]!==undefined).map(c=>'<code>'+txtCond(c)+'</code> (respondiste '+fmt(resp[c[0]])+')');
+        const fal=r.si.filter(c=>resp[c[0]]===undefined).map(c=>'<code>'+txtCond(c)+'</code>');
+        d.innerHTML='<span>Estoy tratando de saber si la causa es <b>'+H[r.h].toLowerCase()+'</b>.</span><span>La regla '+r.id+' dice: <code>'+regla(r)+'</code>.</span>'+(sab.length?'<span>Ya sé: '+sab.join(', ')+'.</span>':'')+'<span>Me falta: '+fal.join(', ')+'.</span>';d.hidden=false;});
+      $('#c10l2-res').innerHTML='';
+      $('#c10l2-out').innerHTML='<span>Encadenamiento hacia atrás: probando la regla '+r.id+' para «'+H[r.h]+'». Preguntas hechas: '+orden.length+' de '+Object.keys(Q).length+' posibles.</span>';
+      return;}
+    caja.innerHTML='<span class="c10l2-n">Diagnóstico terminado</span><p>Estas son las causas posibles, de más a menos certeza. Pide «¿Cómo?» para ver de dónde sale cada número.</p>';
+    const fc={};const como={};
+    const n={};for(const h in H){fc[h]=0;como[h]=[];n[h]=0;}
+    for(const r of R){const t=traza[r.id];if(!t)continue;
+      if(t.dispara){const aporte=t.prem*r.fc;const antes=fc[r.h];fc[r.h]=combinar(antes,aporte);
+        como[r.h].push(r.id+': premisa = mín('+r.si.map(c=>fmt(c[1]*resp[c[0]])).join('; ')+') = '+fmt(t.prem)+'  →  '+fmt(t.prem)+' × '+fmt(r.fc)+' = '+fmt(aporte)+(n[r.h]++>0?'\n    se combina con '+fmt(antes)+'  →  '+fmt(fc[r.h]):''));}
+      else como[r.h].push(r.id+': no se dispara (la premisa '+fmt(t.prem)+' no llega al umbral 0,20)');}
+    const lista=Object.keys(H).sort((a,b)=>fc[b]-fc[a]);
+    const res=$('#c10l2-res');res.innerHTML='';
+    lista.forEach(h=>{const d=document.createElement('div');d.className='c10l2-h';const v=fc[h];
+      d.innerHTML='<span>'+H[h]+'</span><span class="c10l2-bar" aria-hidden="true"><i class="'+(v<0?'c10l2-neg':'')+'" style="'+(v<0?'left:'+(50+50*v)+'%;width:'+(-50*v)+'%':'width:'+(50*v)+'%')+'"></i></span><span><b>'+fmt(v)+'</b> <button type="button">¿Cómo?</button></span><pre class="c10l2-como" hidden></pre>';
+      d.querySelector('pre').textContent=como[h].length?como[h].join('\n'):'Ninguna regla habla de esta causa con lo que respondiste.';
+      d.querySelector('button').addEventListener('click',()=>{const p=d.querySelector('pre');p.hidden=!p.hidden;});
+      res.appendChild(d);});
+    const mejor=lista[0];
+    $('#c10l2-out').innerHTML=(fc[mejor]>=UMBRAL?'<span class="ok">Causa más probable: '+H[mejor].toLowerCase()+' (factor de certeza '+fmt(fc[mejor])+').</span>':'<span class="warn">Ninguna causa llega al umbral de 0,20: el sistema no sabe y lo dice.</span>')+'<span>Hizo '+orden.length+' preguntas de '+Object.keys(Q).length+' posibles: no pregunta lo que ya no puede cambiar el resultado. Las barras van de −1 (descartada) a +1 (segura).</span>';
+  }
+  function iniciar(pre){resp={};orden=[];traza={};
+    if(pre){avanzar();while(pendiente&&pre[pendiente.q]!==undefined){resp[pendiente.q]=pre[pendiente.q];orden.push(pendiente.q);avanzar();}}
+    else avanzar();
+    pintar();}
+  $('#c10l2-ini').addEventListener('click',()=>iniciar(null));
+  $('#c10l2-ej').addEventListener('click',()=>iniciar(EJEMPLO));
+  iniciar(null);
+})();
+</script>
+</body>
+</html>

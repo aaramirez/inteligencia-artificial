@@ -1,0 +1,637 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Juegos · Inteligencia artificial clásica · Inteligencia artificial clásica</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Agentes racionales, búsqueda informada y adversaria, restricciones, lógica, razonamiento con incertidumbre, planificación y sistemas expertos: las ideas de la IA simbólica, con laboratorios donde ves a los algoritmos pensar paso a paso.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous" referrerpolicy="no-referrer">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="juegos">
+<header class="topbar"><a class="brand" href="index.html">Inteligencia artificial <b>clásica</b></a><span class="eyebrow">Curso visual e interactivo · Datos e inteligencia artificial</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 06 DE 14</span><h1>Juegos y búsqueda adversaria</h1><p class="lede">Hasta ahora R-1 buscaba rutas en una ciudad que no le llevaba la contraria. Ahora aparece Veloz, el robot de otra empresa, que también quiere el pedido. Este capítulo enseña a buscar la mejor jugada cuando alguien más juega en contra: minimax, la poda alfa-beta, las funciones de evaluación, el azar y la búsqueda de árbol Monte Carlo, de Deep Blue a AlphaGo.</p></header>
+<section><h2>Juegos como búsqueda: jugadores, turnos, estados terminales y utilidad</h2><div class="prose"><p>La alcaldía de la ciudad de R-1 abrió un programa piloto: los pedidos de la plaza central se asignan al primer robot que llega al punto de retiro. Reparto Ejemplo no es la única empresa en el piloto. <b>Veloz</b>, el robot de otra empresa ficticia de reparto, recorre las mismas calles y quiere los mismos pedidos. Inés Calderón, la ingeniera que programa a R-1, se dio cuenta de que el A* del capítulo 4 ya no alcanza: elegir una calle sin pensar en lo que hará Veloz es como jugar ajedrez sin mirar las piezas del rival.</p></div><div class="analogia"><b>Imagínalo así</b><p>Cuando juegas ajedrez, no piensas solo «¿qué jugada me acerca a ganar?». Piensas «si muevo el caballo aquí, ¿qué me contesta el otro? y si me contesta eso, ¿qué hago yo?». Cada jugada tuya abre un abanico de respuestas suyas, y cada respuesta, un abanico de jugadas tuyas. Jugar bien es recorrer ese abanico con la cabeza antes de tocar una pieza.</p></div><div class="prose"><p>Ese abanico es un árbol de búsqueda, como los de los capítulos 3 y 4, con una diferencia: los niveles se alternan entre dos jugadores con intereses opuestos. Cada nivel es una <b>capa</b> (<i>ply</i>), la jugada de uno solo de los dos: una jugada completa de ajedrez son dos capas. A eso se le llama <b>búsqueda adversaria</b> (<i>adversarial search</i>). Para formular un juego hacen falta seis piezas, casi las mismas que para un problema de búsqueda:</p><ul><li>El <b>estado inicial</b> (<i>initial state</i>): el tablero vacío del gato, o la posición de los dos robots al aparecer el pedido.</li><li><b>Jugador</b> (<i>player</i>): de quién es el turno en cada estado.</li><li><b>Acciones</b> (<i>actions</i>): las jugadas legales en ese estado.</li><li><b>Resultado</b> (<i>result</i>): el estado que deja una jugada, el modelo de transición.</li><li><b>Prueba de terminal</b> (<i>terminal test</i>): si la partida terminó. Los estados donde termina son los <b>estados terminales</b> (<i>terminal states</i>).</li><li><b>Utilidad</b> (<i>utility</i>): un número para cada estado terminal, desde el punto de vista de un jugador. En el gato, +1 si gana X, −1 si gana O y 0 si empatan.</li></ul><p>Al jugador que quiere el número más alto se le llama MAX; al rival, que quiere el más bajo, MIN. Los juegos de este capítulo son de <b>suma cero</b> (<i>zero-sum</i>): lo que gana uno lo pierde el otro, así que basta un solo número de utilidad. También son de <b>información perfecta</b> (<i>perfect information</i>): los dos ven todo el tablero, como en el ajedrez y a diferencia del póker.</p><p>El gato (tres en raya, <i>tic-tac-toe</i>) es el banco de pruebas de Inés porque su árbol completo cabe en memoria. Desde el tablero vacío hay 255.168 partidas posibles y 5.478 posiciones distintas que pueden aparecer en una partida. El ajedrez, en cambio, tiene unas 35 jugadas legales por posición y partidas de unas 80 jugadas por bando, y Claude Shannon estimó en 1950 que su árbol tiene del orden de 10¹²⁰ partidas. Nadie puede recorrerlo entero: por eso este capítulo existe.</p></div></section>
+<section><h2>Minimax: suponer que el rival juega perfecto</h2><div class="prose"><p>Si el rival fuera un muro, R-1 elegiría la hoja con el número más alto y listo. Pero Veloz no va a dejarle esa hoja: en su turno elegirá la que más le convenga a él, es decir, la de menor utilidad para R-1. La respuesta clásica es suponer lo peor razonable: que el rival juega perfecto. Esa suposición da el <b>valor minimax</b> (<i>minimax value</i>) de cada estado:</p><ul><li>En un estado terminal, su utilidad.</li><li>En un estado donde juega MAX, el <b>máximo</b> de los valores minimax de sus hijos.</li><li>En un estado donde juega MIN, el <b>mínimo</b> de los valores minimax de sus hijos.</li></ul><p>El <b>algoritmo minimax</b> (<i>minimax algorithm</i>) calcula esos valores con una búsqueda en profundidad: baja hasta las hojas, y al volver sube los valores alternando máximos y mínimos. La jugada que conviene en la raíz es la del hijo con el valor más alto. La idea viene de la teoría de juegos de John von Neumann, que en 1928 demostró el teorema minimax para juegos de suma cero.</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">función valor_max(estado):</span>
+<span class="ln">    si es_terminal(estado): devolver utilidad(estado)</span>
+<span class="ln">    v = −∞</span>
+<span class="ln">    para cada acción en acciones(estado):</span>
+<span class="ln">        v = max(v, valor_min(resultado(estado, acción)))</span>
+<span class="ln">    devolver v</span>
+<span class="ln"></span>
+<span class="ln">función valor_min(estado):                 # igual, con min y +∞</span>
+<span class="ln">    si es_terminal(estado): devolver utilidad(estado)</span>
+<span class="ln">    v = +∞</span>
+<span class="ln">    para cada acción en acciones(estado):</span>
+<span class="ln">        v = min(v, valor_max(resultado(estado, acción)))</span>
+<span class="ln">    devolver v</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div><figure class="fig fig-esquema" id="06-diagrama-1"><div class="lienzo"><svg viewBox="0 0 760 360" style="min-width:620px" role="img" aria-label="Árbol minimax del pedido de la plaza: R-1, que maximiza, elige entre las calles norte, centro y sur; Veloz, que minimiza, contesta. Las hojas valen 4, 9 y 6 en la calle norte; 2, 7 y 5 en el centro; 8, 1 y 3 en el sur. Los nodos de Veloz valen 4, 2 y 1, y la raíz vale 4: la variante principal va por la calle norte.">
+<defs><marker id="c6d1-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl-muted"/></marker><marker id="c6d1-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker></defs>
+<text x="20" y="24" class="t t-xs t-b t-m">EL PEDIDO DE LA PLAZA COMO JUEGO DE DOS CAPAS</text>
+<text x="20" y="78" class="t t-b k-red">R-1</text>
+<text x="20" y="94" class="t t-s t-m">MAX: elige</text>
+<text x="20" y="108" class="t t-s t-m">el mayor</text>
+<text x="20" y="178" class="t t-b k-apl">Veloz</text>
+<text x="20" y="194" class="t t-s t-m">MIN: elige</text>
+<text x="20" y="208" class="t t-s t-m">el menor</text>
+<text x="20" y="272" class="t t-b">Hojas</text>
+<text x="20" y="288" class="t t-s t-m">minutos de</text>
+<text x="20" y="302" class="t t-s t-m">ventaja de R-1</text>
+<line x1="440" y1="94" x2="215" y2="166" class="ln s-warm" style="stroke-width:3.5"/>
+<text x="315.5" y="128.0" class="t t-s" text-anchor="end">calle norte</text>
+<line x1="215" y1="194" x2="149" y2="256" class="ln s-warm" style="stroke-width:3.5"/>
+<g><rect x="132" y="256" width="34" height="28" rx="5" class="caja"/><text x="149" y="275" class="t t-b" text-anchor="middle">4</text></g>
+<line x1="215" y1="194" x2="215" y2="256" class="ln" style="stroke-width:1.4"/>
+<g><rect x="198" y="256" width="34" height="28" rx="5" class="caja"/><text x="215" y="275" class="t t-b" text-anchor="middle">9</text></g>
+<line x1="215" y1="194" x2="281" y2="256" class="ln" style="stroke-width:1.4"/>
+<g><rect x="264" y="256" width="34" height="28" rx="5" class="caja"/><text x="281" y="275" class="t t-b" text-anchor="middle">6</text></g>
+<path d="M215 195L231.5 168.0L198.5 168.0Z" class="c-apl" style="stroke-width:1.5"/>
+<text x="239" y="185" class="t t-b k-apl">4</text>
+<line x1="440" y1="94" x2="440" y2="166" class="ln" style="stroke-width:1.4"/>
+<text x="448.0" y="128.0" class="t t-s" text-anchor="start">calle centro</text>
+<line x1="440" y1="194" x2="374" y2="256" class="ln" style="stroke-width:1.4"/>
+<g><rect x="357" y="256" width="34" height="28" rx="5" class="caja"/><text x="374" y="275" class="t t-b" text-anchor="middle">2</text></g>
+<line x1="440" y1="194" x2="440" y2="256" class="ln" style="stroke-width:1.4"/>
+<g><rect x="423" y="256" width="34" height="28" rx="5" class="caja"/><text x="440" y="275" class="t t-b" text-anchor="middle">7</text></g>
+<line x1="440" y1="194" x2="506" y2="256" class="ln" style="stroke-width:1.4"/>
+<g><rect x="489" y="256" width="34" height="28" rx="5" class="caja"/><text x="506" y="275" class="t t-b" text-anchor="middle">5</text></g>
+<path d="M440 195L456.5 168.0L423.5 168.0Z" class="c-apl" style="stroke-width:1.5"/>
+<text x="464" y="185" class="t t-b k-apl">2</text>
+<line x1="440" y1="94" x2="665" y2="166" class="ln" style="stroke-width:1.4"/>
+<text x="564.5" y="128.0" class="t t-s" text-anchor="start">calle sur</text>
+<line x1="665" y1="194" x2="599" y2="256" class="ln" style="stroke-width:1.4"/>
+<g><rect x="582" y="256" width="34" height="28" rx="5" class="caja"/><text x="599" y="275" class="t t-b" text-anchor="middle">8</text></g>
+<line x1="665" y1="194" x2="665" y2="256" class="ln" style="stroke-width:1.4"/>
+<g><rect x="648" y="256" width="34" height="28" rx="5" class="caja"/><text x="665" y="275" class="t t-b" text-anchor="middle">1</text></g>
+<line x1="665" y1="194" x2="731" y2="256" class="ln" style="stroke-width:1.4"/>
+<g><rect x="714" y="256" width="34" height="28" rx="5" class="caja"/><text x="731" y="275" class="t t-b" text-anchor="middle">3</text></g>
+<path d="M665 195L681.5 168.0L648.5 168.0Z" class="c-apl" style="stroke-width:1.5"/>
+<text x="689" y="185" class="t t-b k-apl">1</text>
+<path d="M440 65L456.5 92.0L423.5 92.0Z" class="c-red" style="stroke-width:1.5"/>
+<text x="464" y="85" class="t t-b k-red">4</text>
+<rect x="120" y="316" width="620" height="32" rx="8" class="caja"/>
+<text x="134" y="337" class="t t-s">Variante principal (línea gruesa): R-1 va por la norte, Veloz contesta con 4. Valor de la raíz: 4.</text>
+</svg></div><figcaption><b>Minimax sube los valores.</b> El pedido de la plaza como árbol de dos capas. En la raíz juega R-1 (MAX, triángulo hacia arriba) y elige una de tres calles; contesta Veloz (MIN, triángulo hacia abajo) con una de las suyas; en las nueve hojas, la utilidad para R-1 en minutos de ventaja al llegar. Cada nodo de Veloz (MIN) toma el menor de sus tres hijos: 4, 2 y 1. La raíz (R-1, MAX) toma el mayor de esos tres: 4. Las flechas gruesas marcan la <b>variante principal</b> (<i>principal variation</i>), la partida que ocurre si los dos juegan perfecto: R-1 va por la calle norte, Veloz contesta con su mejor respuesta y R-1 llega 4 minutos antes. La calle sur tiene una hoja de 8, pero no sirve si el rival puede contestar con un 1.</figcaption></figure><div class="prose"><p>Fíjate en lo que dice la figura: la calle del centro tiene una hoja que vale 7 y la del sur una que vale 8, mucho más que el 4 que garantiza la calle norte. Un agente ingenuo, que mirara solo la mejor hoja de cada calle, podría ir por ellas. Minimax no, porque Veloz no va a elegir esas hojas por cortesía. Y si el rival juega mal, a R-1 le irá todavía mejor que el valor minimax: ese número es un piso garantizado.</p><p>Minimax es <b>completo</b> si el árbol es finito y <b>óptimo</b> contra un rival óptimo. Su costo es el de una búsqueda en profundidad completa: tiempo <span class="math">O(b^m)</span>, con <span class="math">b</span> jugadas legales por posición y <span class="math">m</span> capas de profundidad, y memoria <span class="math">O(bm)</span>. En el gato, minimax recorre desde el tablero vacío 549.946 nodos y concluye que el valor es 0: si los dos juegan bien, siempre empatan. En ajedrez, <span class="math">35^{80}</span> es un número sin sentido físico.</p><p>Con más de dos jugadores la idea se generaliza: cada nodo guarda un vector de utilidades, una por jugador, y en su turno cada uno maximiza la suya. Aparecen alianzas que se forman y se rompen, y el análisis se complica; aquí basta con dos.</p></div></section>
+<section><h2>Poda alfa-beta y la importancia del orden de las jugadas</h2><div class="prose"><p>Mira de nuevo la figura anterior. Cuando minimax ya sabe que la calle norte garantiza 4, empieza la calle del centro y su primera hoja vale 2. En ese momento ya puede dejar de mirar esa calle: Veloz tiene ahí una respuesta que deja a R-1 en 2 o menos, y R-1 ya tiene 4 asegurado por otro lado. Las otras dos hojas del centro, sean lo que sean, no cambian la decisión. Saltárselas es la <b>poda alfa-beta</b> (<i>alpha-beta pruning</i>).</p></div><div class="analogia"><b>Imagínalo así</b><p>Estás eligiendo restaurante con un amigo que siempre escoge el plato más barato del menú para ti. Ya viste un restaurante donde lo peor que te puede tocar es un plato de 12. Abres el menú del segundo y el primer plato cuesta 5. No necesitas leer el resto de ese menú: tu amigo te dará 5 o algo peor, y ya tienes 12 asegurado en el otro.</p></div><div class="prose"><p>El algoritmo lleva dos números mientras baja por el árbol:</p><ul><li><b>α</b> (alfa): el mejor valor que MAX ya tiene garantizado en algún punto del camino desde la raíz. Empieza en −∞ y solo sube.</li><li><b>β</b> (beta): el mejor valor (el más bajo) que MIN ya tiene garantizado en el camino. Empieza en +∞ y solo baja.</li></ul><p>Cuando en algún nodo α ≥ β, los hermanos que faltan no pueden influir en la decisión de la raíz y se podan. El resultado es exactamente el mismo valor que daría minimax: la poda nunca cambia la respuesta, solo ahorra trabajo. Donald Knuth y Ronald Moore publicaron en 1975 el análisis que la hizo famosa, aunque la idea circulaba desde finales de los años 50 entre los primeros programas de ajedrez.</p></div><figure class="fig fig-esquema" id="06-diagrama-2"><div class="lienzo"><svg viewBox="0 0 760 360" style="min-width:620px" role="img" aria-label="El mismo árbol con poda alfa-beta: la calle norte se recorre entera y deja alfa igual a 4; en la calle del centro, la primera hoja vale 2 y poda las otras dos; en la calle sur, la segunda hoja vale 1 y poda la tercera. Se evalúan 6 hojas de 9 y la raíz sigue valiendo 4.">
+<defs><marker id="c6d2-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl-muted"/></marker><marker id="c6d2-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker></defs>
+<text x="20" y="24" class="t t-xs t-b t-m">LA MISMA BÚSQUEDA CON PODA ALFA-BETA</text>
+<text x="20" y="78" class="t t-b k-red">R-1</text>
+<text x="20" y="94" class="t t-s t-m">MAX: elige</text>
+<text x="20" y="108" class="t t-s t-m">el mayor</text>
+<text x="20" y="178" class="t t-b k-apl">Veloz</text>
+<text x="20" y="194" class="t t-s t-m">MIN: elige</text>
+<text x="20" y="208" class="t t-s t-m">el menor</text>
+<text x="20" y="272" class="t t-b">Hojas</text>
+<text x="20" y="288" class="t t-s t-m">minutos de</text>
+<text x="20" y="302" class="t t-s t-m">ventaja de R-1</text>
+<line x1="440" y1="94" x2="215" y2="166" class="ln s-warm" style="stroke-width:3.5"/>
+<text x="315.5" y="128.0" class="t t-s" text-anchor="end">calle norte</text>
+<line x1="215" y1="194" x2="149" y2="256" class="ln s-warm" style="stroke-width:3.5"/>
+<g><rect x="132" y="256" width="34" height="28" rx="5" class="caja"/><text x="149" y="275" class="t t-b" text-anchor="middle">4</text></g>
+<line x1="215" y1="194" x2="215" y2="256" class="ln" style="stroke-width:1.4"/>
+<g><rect x="198" y="256" width="34" height="28" rx="5" class="caja"/><text x="215" y="275" class="t t-b" text-anchor="middle">9</text></g>
+<line x1="215" y1="194" x2="281" y2="256" class="ln" style="stroke-width:1.4"/>
+<g><rect x="264" y="256" width="34" height="28" rx="5" class="caja"/><text x="281" y="275" class="t t-b" text-anchor="middle">6</text></g>
+<path d="M215 195L231.5 168.0L198.5 168.0Z" class="c-apl" style="stroke-width:1.5"/>
+<text x="239" y="185" class="t t-b k-apl">4</text>
+<rect x="137" y="209" width="156" height="19" rx="4" class="caja"/>
+<text x="215" y="223" class="t t-s t-mono" text-anchor="middle">[−∞, +∞] → α = 4</text>
+<line x1="440" y1="94" x2="440" y2="166" class="ln" style="stroke-width:1.4"/>
+<text x="448.0" y="128.0" class="t t-s" text-anchor="start">calle centro</text>
+<line x1="440" y1="194" x2="374" y2="256" class="ln" style="stroke-width:1.4"/>
+<g><rect x="357" y="256" width="34" height="28" rx="5" class="caja"/><text x="374" y="275" class="t t-b" text-anchor="middle">2</text></g>
+<line x1="440" y1="194" x2="440" y2="256" class="ln ln-d" style="stroke-width:1.4"/>
+<g class="apagado"><rect x="423" y="256" width="34" height="28" rx="5" class="caja"/><text x="440" y="275" class="t t-b" text-anchor="middle">7</text><line x1="423" y1="284" x2="457" y2="256" class="ln"/></g>
+<line x1="440" y1="194" x2="506" y2="256" class="ln ln-d" style="stroke-width:1.4"/>
+<g class="apagado"><rect x="489" y="256" width="34" height="28" rx="5" class="caja"/><text x="506" y="275" class="t t-b" text-anchor="middle">5</text><line x1="489" y1="284" x2="523" y2="256" class="ln"/></g>
+<path d="M440 195L456.5 168.0L423.5 168.0Z" class="c-apl" style="stroke-width:1.5"/>
+<text x="464" y="185" class="t t-b k-apl">2</text>
+<rect x="362" y="209" width="156" height="19" rx="4" class="caja"/>
+<text x="440" y="223" class="t t-s t-mono" text-anchor="middle">[4, +∞]: 2 ≤ 4, poda</text>
+<line x1="440" y1="94" x2="665" y2="166" class="ln" style="stroke-width:1.4"/>
+<text x="564.5" y="128.0" class="t t-s" text-anchor="start">calle sur</text>
+<line x1="665" y1="194" x2="599" y2="256" class="ln" style="stroke-width:1.4"/>
+<g><rect x="582" y="256" width="34" height="28" rx="5" class="caja"/><text x="599" y="275" class="t t-b" text-anchor="middle">8</text></g>
+<line x1="665" y1="194" x2="665" y2="256" class="ln" style="stroke-width:1.4"/>
+<g><rect x="648" y="256" width="34" height="28" rx="5" class="caja"/><text x="665" y="275" class="t t-b" text-anchor="middle">1</text></g>
+<line x1="665" y1="194" x2="731" y2="256" class="ln ln-d" style="stroke-width:1.4"/>
+<g class="apagado"><rect x="714" y="256" width="34" height="28" rx="5" class="caja"/><text x="731" y="275" class="t t-b" text-anchor="middle">3</text><line x1="714" y1="284" x2="748" y2="256" class="ln"/></g>
+<path d="M665 195L681.5 168.0L648.5 168.0Z" class="c-apl" style="stroke-width:1.5"/>
+<text x="689" y="185" class="t t-b k-apl">1</text>
+<rect x="587" y="209" width="156" height="19" rx="4" class="caja"/>
+<text x="665" y="223" class="t t-s t-mono" text-anchor="middle">[4, +∞]: 1 ≤ 4, poda</text>
+<path d="M440 65L456.5 92.0L423.5 92.0Z" class="c-red" style="stroke-width:1.5"/>
+<text x="464" y="85" class="t t-b k-red">4</text>
+<text x="484" y="85" class="t t-s t-m">α = 4 al terminar la calle norte</text>
+<rect x="120" y="316" width="620" height="32" rx="8" class="caja"/>
+<text x="134" y="337" class="t t-s">Hojas evaluadas: 6 de 9. Las grises no hacía falta mirarlas: la raíz vale 4 igual.</text>
+</svg></div><figcaption><b>Alfa-beta poda tres hojas.</b> El mismo árbol, con la ventana [α, β] anotada junto a cada nodo de Veloz. La calle norte se recorre entera y deja α = 4 en la raíz. En la calle del centro, la primera hoja vale 2: como 2 ≤ α, el nodo ya no puede valer más de 2 y sus otras dos hojas se podan (en gris, tachadas). En la calle sur, la primera hoja vale 8 (no alcanza para podar), pero la segunda vale 1 y poda la tercera. El valor de la raíz sigue siendo 4, con 6 hojas evaluadas en lugar de 9.</figcaption></figure><div class="prose"><p>Cuánto se poda depende del <b>orden de las jugadas</b> (<i>move ordering</i>). Si en cada nodo se mira primero la mejor jugada, la poda es máxima y alfa-beta examina unos <span class="math">O(b^{m/2})</span> nodos en lugar de <span class="math">O(b^m)</span>: con el mismo tiempo, mira el doble de profundo. Con un orden al azar, el número esperado baja a unos <span class="math">O(b^{3m/4})</span>. En el peor orden no poda nada. En el gato, recorriendo las casillas en orden fijo, de la 1 a la 9, alfa-beta visita 18.297 nodos desde el tablero vacío, contra los 549.946 de minimax: 30 veces menos. Si prueba primero el centro, después las esquinas y al final los bordes, visita solo 7.275: 75 veces menos.</p><p>Los programas reales ordenan las jugadas con heurísticas baratas: primero las capturas, después las jugadas que fueron buenas en búsquedas anteriores. Dos técnicas ayudan mucho:</p><ul><li>La <b>profundización iterativa</b> (<i>iterative deepening</i>) del capítulo 3: buscar a profundidad 1, después 2, después 3, y usar el mejor orden de cada vuelta para la siguiente. Además, si se acaba el tiempo, siempre hay una jugada lista.</li><li>La <b>tabla de transposiciones</b> (<i>transposition table</i>): una tabla hash que guarda el valor de las posiciones ya analizadas, porque en ajedrez se llega a la misma posición por órdenes distintos de jugadas.</li></ul></div><div class="lab" id="06-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Árbol minimax interactivo: cambia los valores de las hojas y mira subir los valores y encenderse las ramas podadas por alfa-beta</h3></div><p class="hint">Toca una hoja para subir su valor (o usa el deslizador de la hoja elegida) y mira cómo cambian los valores de los nodos MIN y de la raíz. Activa «Poda alfa-beta» para ver qué hojas no hace falta mirar. Después prueba «Mejor orden» y «Peor orden», que reordenan las ramas sin cambiar el valor de la raíz: ¿cuántas hojas evalúa alfa-beta en cada caso? Cambia la forma del árbol a cuatro capas para ver la poda en más niveles.</p><style>
+[id="06-lab-1"] .c6l1-lienzo{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:10px}
+[id="06-lab-1"] .c6l1-lienzo svg{display:block;width:100%;min-width:560px;height:auto;font-family:var(--f-display)}
+[id="06-lab-1"] .c6l1-hoja{cursor:pointer}
+[id="06-lab-1"] .c6l1-hoja:focus{outline:none}
+[id="06-lab-1"] .c6l1-hoja:focus rect{stroke:var(--accent);stroke-width:3}
+[id="06-lab-1"] .c6l1-fila{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+</style>
+<div class="c6l1-fila">
+  <label class="hint" for="c6l1-forma">Forma del árbol</label>
+  <select id="c6l1-forma" style="width:auto">
+    <option value="3,3">3 × 3: dos capas, 9 hojas</option>
+    <option value="2,2,2,2">2 × 2 × 2 × 2: cuatro capas, 16 hojas</option>
+  </select>
+</div>
+<div class="btns" style="margin-top:8px">
+  <button type="button" id="c6l1-ab" aria-pressed="false">Poda alfa-beta</button>
+  <button type="button" id="c6l1-mejor">Mejor orden</button>
+  <button type="button" id="c6l1-peor">Peor orden</button>
+  <button type="button" id="c6l1-azar">Valores al azar</button>
+  <button type="button" id="c6l1-ini">Volver al inicio</button>
+</div>
+<div class="c6l1-lienzo" style="margin-top:8px"><svg id="c6l1-svg" role="img" aria-label="Árbol de juego con nodos MAX, MIN y hojas; los valores suben desde las hojas y las ramas podadas aparecen en gris"></svg></div>
+<div class="ctls" style="margin-top:8px">
+  <div class="ctl"><label for="c6l1-v">Valor de la hoja elegida (<span id="c6l1-cual">1</span>)</label><input type="range" id="c6l1-v" min="0" max="9" step="1" value="4"><output id="c6l1-vo">4</output></div>
+</div>
+<div class="legend" style="margin-top:6px"><span><i style="background:var(--c-red)"></i>R-1, MAX (elige el mayor)</span><span><i style="background:var(--c-apl)"></i>Veloz, MIN (elige el menor)</span><span><i style="background:var(--warm)"></i>variante principal</span><span><i style="background:var(--line)"></i>podado</span></div>
+<div class="readout texto" id="c6l1-out" aria-live="polite"></div></div></section>
+<section><h2>Cortar la búsqueda: funciones de evaluación y profundidad limitada</h2><div class="prose"><p>Incluso con la mejor poda, un árbol de ajedrez de 80 capas no se recorre. La solución que propuso Shannon en 1950 es cortar la búsqueda a una profundidad fija y, en las posiciones donde se corta, reemplazar la utilidad verdadera, que no se conoce, por una estimación. Esa estimación es la <b>función de evaluación</b> (<i>evaluation function</i>): un número que dice qué tan buena parece una posición para MAX. La prueba de terminal se reemplaza por una <b>prueba de corte</b> (<i>cutoff test</i>), que dice dónde parar, normalmente al llegar a cierta profundidad.</p><p>La función de evaluación es al juego lo que la heurística fue al A* del capítulo 4: conocimiento del dominio en forma de número. La más común es una <b>suma ponderada de rasgos</b> (<i>weighted linear function</i>):</p><div class="math-display">\text{Eval}(s) = w_1 f_1(s) + w_2 f_2(s) + \dots + w_n f_n(s)</div><p>En ajedrez, el rasgo más famoso es el material, con los valores que aprende todo principiante: peón 1, caballo 3, alfil 3, torre 5, dama 9. Otros rasgos miden la seguridad del rey, la movilidad o la estructura de peones. En el gato, Inés usa una muy simple: el número de líneas (filas, columnas y diagonales) que X todavía puede completar menos las que puede completar O, dividido entre 10 para que nunca llegue a valer lo mismo que ganar (+1) o perder (−1).</p><p>Cortar tiene dos peligros conocidos:</p><ul><li><b>Posiciones agitadas.</b> Si se corta justo en medio de un cambio de piezas, la evaluación ve una dama de más que se pierde en la jugada siguiente. Los programas siguen buscando solo las capturas hasta llegar a una posición <b>quieta</b> (<i>quiescent</i>); eso se llama <b>búsqueda de quiescencia</b> (<i>quiescence search</i>).</li><li><b>El efecto horizonte</b> (<i>horizon effect</i>). Un desastre inevitable que el programa empuja más allá de la profundidad de corte, haciendo jugadas que lo demoran sin evitarlo. Como no lo ve, cree que lo evitó.</li></ul></div><figure class="fig fig-flujo" id="06-diagrama-3"><div class="lienzo"><svg viewBox="0 0 760 470" style="min-width:620px" role="img" aria-label="Diagrama de flujo de minimax con corte: si la posición es terminal se devuelve su utilidad; si se llegó a la profundidad de corte se devuelve la función de evaluación; si no, se generan y ordenan las jugadas y se busca cada hija con alfa-beta, de forma recursiva, y se devuelve el máximo o el mínimo. Todo va dentro de una profundización iterativa que repite la búsqueda con profundidad 1, 2, 3 mientras quede tiempo.">
+<defs><marker id="c6d3-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl-muted"/></marker><marker id="c6d3-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-fis)"/></marker><marker id="c6d3-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-red)"/></marker><marker id="c6d3-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-apl)"/></marker></defs>
+<text x="20" y="24" class="t t-xs t-b t-m">MINIMAX CON CORTE DENTRO DE LA PROFUNDIZACIÓN ITERATIVA</text>
+<rect x="16" y="40" width="728" height="420" rx="12" class="caja" style="stroke-dasharray:6 5"/>
+<text x="30" y="62" class="t t-b">Profundización iterativa: para d = 1, 2, 3… mientras quede tiempo</text>
+<rect x="270" y="80" width="220" height="40" rx="9" class="c-red"/><text x="380.0" y="99" class="t t-b k-red" text-anchor="middle">buscar(posición, profundidad d)</text>
+<rect x="270" y="150" width="220" height="44" rx="9" class="caja"/><text x="380.0" y="169" class="t t-b" text-anchor="middle">¿Es terminal?</text><text x="380.0" y="185" class="t t-s t-m" text-anchor="middle">(ganó, perdió o empate)</text>
+<rect x="560" y="150" width="170" height="44" rx="9" class="c-enl"/><text x="645.0" y="169" class="t t-b k-enl" text-anchor="middle">devolver utilidad</text><text x="645.0" y="185" class="t t-s" text-anchor="middle">+1, 0 o −1</text>
+<rect x="270" y="224" width="220" height="44" rx="9" class="caja"/><text x="380.0" y="243" class="t t-b" text-anchor="middle">¿Llegó a la profundidad d?</text><text x="380.0" y="259" class="t t-s t-m" text-anchor="middle">(prueba de corte)</text>
+<rect x="560" y="224" width="170" height="44" rx="9" class="c-fis"/><text x="645.0" y="243" class="t t-b k-fis" text-anchor="middle">devolver Eval(posición)</text><text x="645.0" y="259" class="t t-s" text-anchor="middle">la estimación</text>
+<rect x="270" y="298" width="220" height="44" rx="9" class="caja"/><text x="380.0" y="317" class="t t-b" text-anchor="middle">Generar y ordenar jugadas</text><text x="380.0" y="333" class="t t-s t-m" text-anchor="middle">capturas y mejor anterior primero</text>
+<rect x="270" y="372" width="220" height="44" rx="9" class="c-apl"/><text x="380.0" y="391" class="t t-b k-apl" text-anchor="middle">alfa-beta en cada hija</text><text x="380.0" y="407" class="t t-s" text-anchor="middle">buscar(hija, d − 1); podar si α ≥ β</text>
+<rect x="30" y="372" width="200" height="44" rx="9" class="caja"/><text x="130.0" y="391" class="t t-b" text-anchor="middle">devolver el máx o el mín</text><text x="130.0" y="407" class="t t-s t-m" text-anchor="middle">según de quién es el turno</text>
+<line x1="380" y1="120" x2="380" y2="148" class="ln" marker-end="url(#c6d3-muted)"/>
+<line x1="490" y1="172" x2="558" y2="172" class="ln" marker-end="url(#c6d3-muted)"/>
+<text x="524" y="166" class="t t-s" text-anchor="middle">sí</text>
+<line x1="380" y1="194" x2="380" y2="222" class="ln" marker-end="url(#c6d3-muted)"/>
+<text x="388" y="212" class="t t-s">no</text>
+<line x1="490" y1="246" x2="558" y2="246" class="ln" marker-end="url(#c6d3-muted)"/>
+<text x="524" y="240" class="t t-s" text-anchor="middle">sí</text>
+<line x1="380" y1="268" x2="380" y2="296" class="ln" marker-end="url(#c6d3-muted)"/>
+<text x="388" y="286" class="t t-s">no</text>
+<line x1="380" y1="342" x2="380" y2="370" class="ln" marker-end="url(#c6d3-muted)"/>
+<line x1="270" y1="394" x2="232" y2="394" class="ln" marker-end="url(#c6d3-muted)"/>
+<path d="M490 394H620V440H380V418" class="ln ln-d" marker-end="url(#c6d3-apl)"/>
+<text x="628" y="412" class="t t-s k-apl">recursión</text>
+<path d="M130 372V100H268" class="ln" marker-end="url(#c6d3-red)"/>
+<text x="138" y="250" class="t t-s t-m">si queda tiempo,</text>
+<text x="138" y="264" class="t t-s t-m">d = d + 1 y usar el</text>
+<text x="138" y="278" class="t t-s t-m">mejor orden hallado</text>
+</svg></div><figcaption><b>Minimax con corte, paso a paso.</b> El flujo de una búsqueda con profundidad limitada: si la posición es terminal, se devuelve su utilidad; si se alcanzó la profundidad de corte, se devuelve la función de evaluación (ámbar); si no, se generan las jugadas, se ordenan (las capturas y la mejor de la vuelta anterior primero) y se busca cada una con alfa-beta. La profundización iterativa envuelve todo: repite la búsqueda con profundidad 1, 2, 3… hasta que se acaba el tiempo y juega la mejor jugada de la última vuelta completa.</figcaption></figure><div class="prose"><p>En el laboratorio siguiente juegas contra minimax con alfa-beta y eliges hasta qué profundidad mira. Con 9 capas ve el gato completo y no pierde nunca. Con 1 o 2 capas depende de la función de evaluación de Inés y comete errores que una persona atenta aprovecha: con una sola capa ni siquiera ve que vas a completar una línea.</p></div><div class="lab" id="06-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Juega al gato (tres en raya) contra minimax y elige la profundidad del oponente</h3></div><p class="hint">Juegas con X y empiezas tú (o pulsa «Que empiece la máquina»). Con profundidad 1, prueba a armar una doble amenaza: dos líneas que se completan con una ficha cada una. Sube a 2, a 4 y a 9 y mira, en la lectura de abajo, cuántos nodos examina la máquina en cada jugada y qué valor cree que tiene la posición. ¿Desde qué profundidad ya no logras ganarle?</p><style>
+[id="06-lab-2"] .c6l2-cuerpo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px;align-items:start}
+[id="06-lab-2"] .c6l2-tab{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;max-width:300px;width:100%;aspect-ratio:1}
+[id="06-lab-2"] .c6l2-tab button{font:700 2.2rem var(--f-display);border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);cursor:pointer;min-height:0;padding:0;line-height:1}
+[id="06-lab-2"] .c6l2-tab button:disabled{cursor:default}
+[id="06-lab-2"] .c6l2-tab button.x{color:var(--c-red)}
+[id="06-lab-2"] .c6l2-tab button.o{color:var(--c-apl)}
+[id="06-lab-2"] .c6l2-tab button.ult{background:var(--c-apl-s)}
+[id="06-lab-2"] .c6l2-tab button.lin{background:var(--warm-soft);border-color:var(--warm)}
+[id="06-lab-2"] .c6l2-tab button small{display:block;font:500 .7rem var(--f-mono);color:var(--muted);margin-top:2px}
+[id="06-lab-2"] .c6l2-marc{font:600 .9rem var(--f-display);display:flex;gap:14px;flex-wrap:wrap;margin-top:6px}
+</style>
+<div class="ctls">
+  <div class="ctl"><label for="c6l2-p">Profundidad de la máquina (capas)</label><input type="range" id="c6l2-p" min="1" max="9" step="1" value="2"><output id="c6l2-po">2</output></div>
+</div>
+<div class="btns" style="margin-top:6px">
+  <button type="button" id="c6l2-nueva">Nueva partida</button>
+  <button type="button" id="c6l2-maq">Que empiece la máquina</button>
+  <button type="button" id="c6l2-val" aria-pressed="false">Mostrar lo que ve la máquina</button>
+</div>
+<div class="c6l2-cuerpo" style="margin-top:10px">
+  <div>
+    <div class="c6l2-tab" id="c6l2-tab" role="grid" aria-label="Tablero del gato"></div>
+    <div class="c6l2-marc"><span>Tú (X): <b id="c6l2-mx">0</b></span><span>Máquina (O): <b id="c6l2-mo">0</b></span><span>Empates: <b id="c6l2-me">0</b></span></div>
+  </div>
+  <div class="readout texto" id="c6l2-out" aria-live="polite"></div>
+</div></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Juega al gato contra minimax y cuenta los nodos</h3></div><p>Vas a usar el proyecto de ejemplo del curso, <code>iacl-ejemplo</code>, para jugar al gato en la terminal contra minimax y comparar cuántos nodos recorre con y sin poda. Si ya lo tienes del <a href="01-que-es-la-ia.html">capítulo 1</a>, entra a la carpeta <code>iacl-ejemplo</code> y activa su entorno virtual; si no, estos comandos lo descargan, lo descomprimen y crean el entorno (necesitas Python 3.11 o más nuevo; el proyecto solo usa la biblioteca estándar):</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>cd $HOME</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>curl.exe -L -o iacl-ejemplo.zip https://aaramirez.github.io/inteligencia-artificial/iacl-ejemplo.zip</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>Expand-Archive iacl-ejemplo.zip -DestinationPath .</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>cd iacl-ejemplo</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python -m venv .venv</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>.venv\Scripts\activate</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>cd ~</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>curl -L -o iacl-ejemplo.zip https://aaramirez.github.io/inteligencia-artificial/iacl-ejemplo.zip</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>unzip iacl-ejemplo.zip</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>cd iacl-ejemplo</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python3 -m venv .venv</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>source .venv/bin/activate</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Corre la práctica del capítulo, que cuenta los nodos de cada algoritmo en el árbol completo del gato y juega partidas automáticas entre R-1 y Veloz:</span></li></ol><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>python -m cap06</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 -m cap06</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps" start="2" style="counter-reset:st 1"><li><span>Juega contra Veloz, primero con profundidad 2 y después con búsqueda completa. Escribe el número de casilla, del 1 al 9, de izquierda a derecha y de arriba abajo:</span></li></ol><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>python -m cap06 --jugar --profundidad 2</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python -m cap06 --jugar</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 -m cap06 --jugar --profundidad 2</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python3 -m cap06 --jugar</code><button type="button" class="copiar">Copiar</button></div></div></div><p><b>Qué observar:</b> la primera tabla da 549 946 nodos para minimax, 18 297 para alfa-beta con las casillas en orden y 7 275 si prueba primero el centro, siempre con el mismo valor 0: con juego perfecto, el gato es empate (el programa separa los miles con un espacio). En las partidas automáticas, si R-1 mira una sola jugada y Veloz busca completo, gana Veloz. Contra Veloz con búsqueda completa no puedes ganar; con profundidad 2, una doble amenaza lo derrota.</p></div></section>
+<section><h2>Juegos con azar: expectiminimax</h2><div class="prose"><p>En el backgammon se tiran dos dados antes de cada jugada, y las jugadas posibles dependen de lo que salió. En la ciudad de R-1 pasa algo parecido: un semáforo puede estar en verde o en rojo, y eso cambia qué calle conviene. Minimax no tiene cómo representarlo, porque el semáforo no es un rival que elija lo peor: es azar, con probabilidades.</p><p>La solución es agregar al árbol un tercer tipo de nodo, el <b>nodo de azar</b> (<i>chance node</i>), cuyas ramas son los resultados posibles con su probabilidad. El valor de un nodo de azar es el <b>valor esperado</b> (<i>expected value</i>) de sus hijos: la suma de cada valor por su probabilidad. Con eso, el algoritmo se llama <b>expectiminimax</b> (<i>expectiminimax</i>), y lo describió Donald Michie en 1966:</p><ul><li>En un nodo MAX, el máximo de los hijos.</li><li>En un nodo MIN, el mínimo de los hijos.</li><li>En un nodo de azar, <span class="math">\sum_r P(r) \cdot \text{valor}(\text{hijo}_r)</span>.</li></ul></div><figure class="fig fig-esquema" id="06-diagrama-4"><div class="lienzo"><svg viewBox="0 0 760 410" style="min-width:620px" role="img" aria-label="Árbol de expectiminimax: R-1 elige entre la avenida y la lateral; en cada una, un nodo de azar, el semáforo, está en verde con probabilidad 0,7 y en rojo con 0,3; después Veloz minimiza. Por la avenida los nodos de Veloz valen 5 y 1, con valor esperado 3,8; por la lateral valen 4 y 3, con valor esperado 3,7. R-1 elige la avenida; un minimax que tratara al semáforo como rival elegiría la lateral.">
+<defs><marker id="c6d4-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl-muted"/></marker></defs>
+<text x="20" y="24" class="t t-xs t-b t-m">EXPECTIMINIMAX: UN SEMÁFORO ENTRE R-1 Y VELOZ</text>
+<text x="20" y="70" class="t t-b k-red">R-1 (MAX)</text>
+<text x="20" y="150" class="t t-b k-fis">Semáforo</text>
+<text x="20" y="165" class="t t-s t-m">(azar)</text>
+<text x="20" y="240" class="t t-b k-apl">Veloz (MIN)</text>
+<text x="20" y="320" class="t t-b">Hojas</text>
+<line x1="440" y1="80" x2="270" y2="132" class="ln s-warm" style="stroke-width:3"/>
+<text x="345.0" y="108.0" class="t t-s" text-anchor="end">avenida</text>
+<line x1="270" y1="168" x2="190" y2="226" class="ln"/>
+<text x="222.0" y="199.0" class="t t-s t-mono" text-anchor="end">0,7 verde</text>
+<line x1="190" y1="254" x2="162" y2="305" class="ln"/>
+<rect x="146" y="305" width="32" height="26" rx="5" class="caja"/><text x="162" y="323" class="t t-b" text-anchor="middle">5</text>
+<line x1="190" y1="254" x2="218" y2="305" class="ln"/>
+<rect x="202" y="305" width="32" height="26" rx="5" class="caja"/><text x="218" y="323" class="t t-b" text-anchor="middle">7</text>
+<path d="M190 253L204.3 229.6L175.7 229.6Z" class="c-apl" style="stroke-width:1.5"/>
+<text x="210" y="245" class="t t-b k-apl">5</text>
+<line x1="270" y1="168" x2="350" y2="226" class="ln"/>
+<text x="318.0" y="199.0" class="t t-s t-mono" text-anchor="start">0,3 rojo</text>
+<line x1="350" y1="254" x2="322" y2="305" class="ln"/>
+<rect x="306" y="305" width="32" height="26" rx="5" class="caja"/><text x="322" y="323" class="t t-b" text-anchor="middle">1</text>
+<line x1="350" y1="254" x2="378" y2="305" class="ln"/>
+<rect x="362" y="305" width="32" height="26" rx="5" class="caja"/><text x="378" y="323" class="t t-b" text-anchor="middle">3</text>
+<path d="M350 253L364.3 229.6L335.7 229.6Z" class="c-apl" style="stroke-width:1.5"/>
+<text x="370" y="245" class="t t-b k-apl">1</text>
+<circle cx="270" cy="150" r="18" class="c-fis"/>
+<text x="270" y="155" class="t t-b k-fis" text-anchor="middle">E</text>
+<text x="296" y="148" class="t t-s t-m">valor esperado</text>
+<text x="296" y="163" class="t t-b k-fis">3,8</text>
+<line x1="440" y1="80" x2="610" y2="132" class="ln" style="stroke-width:1.4"/>
+<text x="535.0" y="108.0" class="t t-s" text-anchor="start">lateral</text>
+<line x1="610" y1="168" x2="530" y2="226" class="ln"/>
+<text x="562.0" y="199.0" class="t t-s t-mono" text-anchor="end">0,7 verde</text>
+<line x1="530" y1="254" x2="502" y2="305" class="ln"/>
+<rect x="486" y="305" width="32" height="26" rx="5" class="caja"/><text x="502" y="323" class="t t-b" text-anchor="middle">4</text>
+<line x1="530" y1="254" x2="558" y2="305" class="ln"/>
+<rect x="542" y="305" width="32" height="26" rx="5" class="caja"/><text x="558" y="323" class="t t-b" text-anchor="middle">6</text>
+<path d="M530 253L544.3 229.6L515.7 229.6Z" class="c-apl" style="stroke-width:1.5"/>
+<text x="550" y="245" class="t t-b k-apl">4</text>
+<line x1="610" y1="168" x2="690" y2="226" class="ln"/>
+<text x="658.0" y="199.0" class="t t-s t-mono" text-anchor="start">0,3 rojo</text>
+<line x1="690" y1="254" x2="662" y2="305" class="ln"/>
+<rect x="646" y="305" width="32" height="26" rx="5" class="caja"/><text x="662" y="323" class="t t-b" text-anchor="middle">3</text>
+<line x1="690" y1="254" x2="718" y2="305" class="ln"/>
+<rect x="702" y="305" width="32" height="26" rx="5" class="caja"/><text x="718" y="323" class="t t-b" text-anchor="middle">8</text>
+<path d="M690 253L704.3 229.6L675.7 229.6Z" class="c-apl" style="stroke-width:1.5"/>
+<text x="710" y="245" class="t t-b k-apl">3</text>
+<circle cx="610" cy="150" r="18" class="c-fis"/>
+<text x="610" y="155" class="t t-b k-fis" text-anchor="middle">E</text>
+<text x="636" y="148" class="t t-s t-m">valor esperado</text>
+<text x="636" y="163" class="t t-b k-fis">3,7</text>
+<path d="M440 51L456.5 78.0L423.5 78.0Z" class="c-red" style="stroke-width:1.5"/>
+<text x="464" y="71" class="t t-b k-red">3,8 → avenida</text>
+<rect x="60" y="350" width="680" height="48" rx="8" class="caja"/>
+<text x="74" y="370" class="t t-s t-mono">Avenida: 0,7 · 5 + 0,3 · 1 = 3,8   ·   Lateral: 0,7 · 4 + 0,3 · 3 = 3,7</text>
+<text x="74" y="388" class="t t-s">Si el semáforo fuera un rival (minimax), R-1 compararía los peores casos, 1 y 3, y elegiría la lateral.</text>
+</svg></div><figcaption><b>Expectiminimax con un semáforo.</b> R-1 (MAX) elige entre la avenida y la calle lateral. En cada una hay un semáforo (círculo, nodo de azar) que está en verde con probabilidad 0,7 y en rojo con 0,3. Después contesta Veloz (MIN). Por la avenida, los valores de Veloz son 5 (verde) y 1 (rojo), y el valor esperado es 0,7 · 5 + 0,3 · 1 = 3,8; por la lateral, 4 y 3, con valor esperado 3,7. Expectiminimax elige la avenida por poco. Un minimax que tratara al semáforo como rival elegiría la lateral, que tiene el mejor peor caso (3 contra 1).</figcaption></figure><div class="prose"><p>La figura muestra algo que no pasa en minimax. Con minimax, solo importa el orden de las hojas: si se cambian sus valores por otros que conserven el orden (por ejemplo, elevando al cubo números positivos), la jugada elegida es la misma. Con nodos de azar ya no: el valor esperado depende de cuánto valen las hojas, no solo de cuál es mayor. Por eso, en juegos con azar, la función de evaluación debe ser proporcional a la probabilidad de ganar o a la utilidad esperada, no solo ordenar bien las posiciones.</p><p>El costo también crece. Si cada tirada tiene <span class="math">n</span> resultados distintos, el tiempo pasa a <span class="math">O(b^m n^m)</span>. En backgammon hay 21 tiradas distintas de dos dados, y buscar más allá de unas pocas capas es carísimo. Por eso el gran programa de backgammon de los años 90, TD-Gammon, de Gerald Tesauro, buscaba poco y confiaba en una función de evaluación aprendida por refuerzo; esa historia se cuenta en <a href="https://aaramirez.github.io/aprendizaje-por-refuerzo/06-diferencias-temporales.html" target="_blank" rel="noopener">Aprendizaje por refuerzo</a>.</p></div></section>
+<section><h2>Búsqueda de árbol Monte Carlo (MCTS)</h2><div class="prose"><p>En el go, el tablero de 19 × 19 tiene unas 250 jugadas legales por posición y las partidas duran unas 150 jugadas. Alfa-beta se ahoga, y peor aún: nadie lograba escribir una buena función de evaluación, porque en el go el valor de una piedra depende de toda la forma que la rodea. Hacía falta otra manera de estimar qué tan buena es una posición. La respuesta fue jugar.</p></div><div class="analogia"><b>Imagínalo así</b><p>Quieres saber si conviene abrir un local en una esquina, y no tienes un modelo económico. Haces otra cosa: imaginas cien días posibles del local, cada uno con clientes al azar, y cuentas en cuántos ganaste dinero. Las simulaciones son toscas, pero si en 80 de 100 ganas y en otra esquina solo en 40, ya sabes bastante. Y si una esquina promete, le dedicas más simulaciones para estar más seguro.</p></div><div class="prose"><p>La <b>búsqueda de árbol Monte Carlo</b> (<i>Monte Carlo tree search</i>, MCTS) estima el valor de una posición con el porcentaje de victorias de muchas partidas simuladas desde ella, llamadas <b>simulaciones</b> o <b><i>rollouts</b></i> (partidas de prueba), jugadas al azar o con una política rápida hasta el final. Rémi Coulom le dio el nombre en 2006, y ese mismo año Levente Kocsis y Csaba Szepesvári publicaron UCT, la regla de selección que se usa hoy. MCTS construye un árbol asimétrico que crece hacia las jugadas prometedoras repitiendo cuatro fases:</p><ol class="steps"><li><span><b>Selección</b> (<i>selection</i>): desde la raíz, bajar eligiendo en cada nodo un hijo con una regla que equilibra lo que ya rindió y lo poco explorado.</span></li><li><span><b>Expansión</b> (<i>expansion</i>): al llegar a un nodo con jugadas sin probar, agregar un hijo nuevo.</span></li><li><span><b>Simulación</b> (<i>simulation</i>): desde ese hijo, jugar una partida rápida hasta el final.</span></li><li><span><b>Retropropagación</b> (<i>backpropagation</i>): subir el resultado por el camino recorrido, sumando una visita y, si se ganó, una victoria a cada nodo.</span></li></ol></div><figure class="fig fig-flujo" id="06-diagrama-5"><div class="lienzo"><svg viewBox="0 0 760 452" style="min-width:620px" role="img" aria-label="Las cuatro fases de la búsqueda de árbol Monte Carlo en cuatro copias del mismo árbol: selección, que baja por los hijos de mayor UCB1; expansión, que agrega un nodo nuevo; simulación, que juega al azar desde ese nodo hasta el final, donde ganó; y retropropagación, que suma una visita y una victoria a cada nodo del camino, por ejemplo de 3 de 4 a 4 de 5. Abajo, la fórmula UCB1: tasa de victorias más un término de exploración.">
+<defs><marker id="c6d5-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl-muted"/></marker><marker id="c6d5-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker><marker id="c6d5-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-tra)"/></marker></defs>
+<text x="20" y="24" class="t t-xs t-b t-m">LAS CUATRO FASES DE MCTS, REPETIDAS EN CADA SIMULACIÓN</text>
+<rect x="20" y="40" width="172" height="330" rx="10" class="caja"/>
+<text x="30" y="62" class="t t-b k-red">① Selección</text>
+<line x1="107" y1="90" x2="67" y2="150" class="ln s-warm" style="stroke-width:3"/><line x1="107" y1="90" x2="147" y2="150" class="ln" style="stroke-width:1.4"/><line x1="67" y1="150" x2="42" y2="210" class="ln" style="stroke-width:1.4"/><line x1="67" y1="150" x2="92" y2="210" class="ln s-warm" style="stroke-width:3"/><circle cx="107" cy="90" r="18" class="caja"/><text x="107" y="94" class="t t-s t-b" text-anchor="middle">7/12</text><circle cx="67" cy="150" r="18" class="caja"/><text x="67" y="154" class="t t-s t-b" text-anchor="middle">5/8</text><circle cx="147" cy="150" r="18" class="caja"/><text x="147" y="154" class="t t-s t-b" text-anchor="middle">2/4</text><circle cx="42" cy="210" r="18" class="caja"/><text x="42" y="214" class="t t-s t-b" text-anchor="middle">1/3</text><circle cx="92" cy="210" r="18" class="caja"/><text x="92" y="214" class="t t-s t-b" text-anchor="middle">3/4</text>
+<text x="30" y="346" class="t t-s t-m">baja por el hijo</text>
+<text x="30" y="360" class="t t-s t-m">de mayor UCB1</text>
+<rect x="202" y="40" width="172" height="330" rx="10" class="caja"/>
+<text x="212" y="62" class="t t-b k-fis">② Expansión</text>
+<line x1="289" y1="90" x2="249" y2="150" class="ln" style="stroke-width:1.4"/><line x1="289" y1="90" x2="329" y2="150" class="ln" style="stroke-width:1.4"/><line x1="249" y1="150" x2="224" y2="210" class="ln" style="stroke-width:1.4"/><line x1="249" y1="150" x2="274" y2="210" class="ln" style="stroke-width:1.4"/><line x1="274" y1="210" x2="299" y2="262" class="ln" style="stroke-width:1.4"/><circle cx="289" cy="90" r="18" class="caja"/><text x="289" y="94" class="t t-s t-b" text-anchor="middle">7/12</text><circle cx="249" cy="150" r="18" class="caja"/><text x="249" y="154" class="t t-s t-b" text-anchor="middle">5/8</text><circle cx="329" cy="150" r="18" class="caja"/><text x="329" y="154" class="t t-s t-b" text-anchor="middle">2/4</text><circle cx="224" cy="210" r="18" class="caja"/><text x="224" y="214" class="t t-s t-b" text-anchor="middle">1/3</text><circle cx="274" cy="210" r="18" class="caja"/><text x="274" y="214" class="t t-s t-b" text-anchor="middle">3/4</text><circle cx="299" cy="262" r="18" class="c-fis"/><text x="299" y="266" class="t t-s t-b k-fis" text-anchor="middle">0/0</text>
+<text x="212" y="346" class="t t-s t-m">agrega un hijo</text>
+<text x="212" y="360" class="t t-s t-m">sin probar</text>
+<rect x="384" y="40" width="172" height="330" rx="10" class="caja"/>
+<text x="394" y="62" class="t t-b k-apl">③ Simulación</text>
+<line x1="471" y1="90" x2="431" y2="150" class="ln" style="stroke-width:1.4"/><line x1="471" y1="90" x2="511" y2="150" class="ln" style="stroke-width:1.4"/><line x1="431" y1="150" x2="406" y2="210" class="ln" style="stroke-width:1.4"/><line x1="431" y1="150" x2="456" y2="210" class="ln" style="stroke-width:1.4"/><line x1="456" y1="210" x2="481" y2="262" class="ln" style="stroke-width:1.4"/><circle cx="471" cy="90" r="18" class="caja"/><text x="471" y="94" class="t t-s t-b" text-anchor="middle">7/12</text><circle cx="431" cy="150" r="18" class="caja"/><text x="431" y="154" class="t t-s t-b" text-anchor="middle">5/8</text><circle cx="511" cy="150" r="18" class="caja"/><text x="511" y="154" class="t t-s t-b" text-anchor="middle">2/4</text><circle cx="406" cy="210" r="18" class="caja"/><text x="406" y="214" class="t t-s t-b" text-anchor="middle">1/3</text><circle cx="456" cy="210" r="18" class="caja"/><text x="456" y="214" class="t t-s t-b" text-anchor="middle">3/4</text><circle cx="481" cy="262" r="18" class="c-fis"/><text x="481" y="266" class="t t-s t-b k-fis" text-anchor="middle">0/0</text><path d="M495 274l14 10l-12 8l12 8l-10 8" class="ln ln-d" style="stroke:var(--c-apl);stroke-width:1.8"/><rect x="491" y="308" width="50" height="22" rx="5" class="c-apl"/><text x="516" y="323" class="t t-s t-b k-apl" text-anchor="middle">ganó</text>
+<text x="394" y="346" class="t t-s t-m">juega al azar</text>
+<text x="394" y="360" class="t t-s t-m">hasta el final</text>
+<rect x="566" y="40" width="172" height="330" rx="10" class="caja"/>
+<text x="576" y="62" class="t t-b k-tra">④ Retropropagación</text>
+<line x1="653" y1="90" x2="613" y2="150" class="ln s-warm" style="stroke-width:3"/><line x1="653" y1="90" x2="693" y2="150" class="ln" style="stroke-width:1.4"/><line x1="613" y1="150" x2="588" y2="210" class="ln" style="stroke-width:1.4"/><line x1="613" y1="150" x2="638" y2="210" class="ln s-warm" style="stroke-width:3"/><line x1="638" y1="210" x2="663" y2="262" class="ln s-warm" style="stroke-width:3"/><circle cx="653" cy="90" r="18" class="caja"/><text x="653" y="94" class="t t-s t-b" text-anchor="middle">8/13</text><circle cx="613" cy="150" r="18" class="caja"/><text x="613" y="154" class="t t-s t-b" text-anchor="middle">6/9</text><circle cx="693" cy="150" r="18" class="caja"/><text x="693" y="154" class="t t-s t-b" text-anchor="middle">2/4</text><circle cx="588" cy="210" r="18" class="caja"/><text x="588" y="214" class="t t-s t-b" text-anchor="middle">1/3</text><circle cx="638" cy="210" r="18" class="caja"/><text x="638" y="214" class="t t-s t-b" text-anchor="middle">4/5</text><circle cx="663" cy="262" r="18" class="c-fis"/><text x="663" y="266" class="t t-s t-b k-fis" text-anchor="middle">1/1</text><path d="M726 262V96" class="ln" style="stroke:var(--c-tra);stroke-width:2" marker-end="url(#c6d5-tra)"/><text x="720" y="182" class="t t-s t-b k-tra" text-anchor="end">+1</text>
+<text x="576" y="346" class="t t-s t-m">suma 1 visita y</text>
+<text x="576" y="360" class="t t-s t-m">1 victoria al camino</text>
+<rect x="20" y="384" width="720" height="56" rx="10" class="caja"/>
+<text x="36" y="407" class="t t-b t-mono">UCB1(i) = wᵢ / nᵢ  +  c · √( ln N / nᵢ )</text>
+<text x="36" y="428" class="t t-s t-m">victorias / visitas del hijo (explotar)  +  bono que crece si el hijo casi no se visitó (explorar)</text>
+</svg></div><figcaption><b>Las cuatro fases de MCTS.</b> Cuatro copias del mismo árbol, de izquierda a derecha. En la selección, el camino resaltado baja por los hijos con mayor valor UCB1. En la expansión aparece un nodo nuevo (ámbar). En la simulación, una línea en zigzag llega hasta un final de partida con un resultado (ganó). En la retropropagación, cada nodo del camino suma una visita y una victoria: las fracciones como 3/4 pasan a 4/5. Abajo, la fórmula UCB1 con sus dos términos: el que explota (tasa de victorias) y el que explora (crece para los hijos poco visitados).</figcaption></figure><div class="prose"><p>La regla de selección de UCT aplica a cada nodo del árbol la fórmula UCB1 del problema del bandido multibrazo (Auer, Cesa-Bianchi y Fischer, 2002): se elige el hijo <span class="math">i</span> que maximiza</p><div class="math-display">\text{UCB1}(i) = \frac{w_i}{n_i} + c\sqrt{\frac{\ln N}{n_i}}</div><p>donde <span class="math">w_i</span> son las victorias del hijo, <span class="math">n_i</span> sus visitas, <span class="math">N</span> las visitas del padre y <span class="math">c</span> una constante de exploración, muchas veces <span class="math">\sqrt{2}</span>. El primer término premia lo que ya funcionó; el segundo crece para los hijos que casi no se visitaron, para que ninguno quede descartado por mala suerte. El dilema de explorar o explotar se cuenta a fondo en <a href="https://aaramirez.github.io/aprendizaje-por-refuerzo/01-aprender-por-recompensa.html" target="_blank" rel="noopener">Aprendizaje por refuerzo</a>.</p><p>MCTS tiene tres virtudes que explican su éxito. No necesita función de evaluación: le basta con saber jugar al azar y reconocer el final. Es un <b>algoritmo en cualquier momento</b> (<i>anytime algorithm</i>): se puede detener cuando se quiera y devolver la jugada más visitada hasta ahí. Y su árbol se concentra solo: las ramas malas reciben pocas visitas y las buenas, muchas. Su debilidad es la contraria a la de alfa-beta: una trampa estrecha, una sola jugada del rival que gana, puede pasar inadvertida si las simulaciones al azar casi nunca la encuentran.</p></div><div class="lab" id="06-lab-3"><div class="lab-title"><span class="tag">Laboratorio</span><h3>MCTS en vivo: mira crecer el árbol con cada simulación y cómo se concentra en la mejor jugada</h3></div><p class="hint">La posición del gato tiene una sola jugada que no pierde. Pulsa «+1 simulación» varias veces para ver las cuatro fases una por una, y después «+100» para ver cómo las visitas se concentran. Mueve la constante de exploración <i>c</i>: con 0 el árbol se obsesiona con lo primero que le funcionó; con 3 reparte las visitas casi por igual. ¿Cuántas simulaciones hacen falta para que la jugada correcta sea la más visitada?</p><style>
+[id="06-lab-3"] .c6l3-cuerpo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;align-items:start;margin-top:10px}
+[id="06-lab-3"] .c6l3-tab{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;max-width:260px;aspect-ratio:1}
+[id="06-lab-3"] .c6l3-tab div{border:1px solid var(--line);border-radius:9px;background:var(--card);display:grid;place-items:center;text-align:center;font:700 1.8rem var(--f-display);line-height:1.05}
+[id="06-lab-3"] .c6l3-tab div.x{color:var(--c-red)}
+[id="06-lab-3"] .c6l3-tab div.o{color:var(--c-apl)}
+[id="06-lab-3"] .c6l3-tab div.libre{font:500 .72rem var(--f-mono);color:var(--muted)}
+[id="06-lab-3"] .c6l3-tab div.libre b{display:block;font:700 1rem var(--f-display);color:var(--ink)}
+[id="06-lab-3"] .c6l3-tab div.top{background:var(--c-apl-s);border-color:var(--c-apl)}
+[id="06-lab-3"] .c6l3-arbol{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:10px;margin-top:10px}
+[id="06-lab-3"] .c6l3-arbol svg{display:block;width:100%;min-width:520px;height:auto;font-family:var(--f-display)}
+[id="06-lab-3"] .c6l3-barras{display:grid;gap:5px;font:500 .82rem var(--f-display)}
+[id="06-lab-3"] .c6l3-barra{display:grid;grid-template-columns:78px 1fr 92px;gap:8px;align-items:center}
+[id="06-lab-3"] .c6l3-barra i{display:block;height:12px;border-radius:3px;background:var(--c-apl);min-width:1px}
+[id="06-lab-3"] .c6l3-barra span:last-child{font-family:var(--f-mono);font-size:.78rem;color:var(--muted);text-align:right}
+</style>
+<div class="ctls">
+  <div class="ctl"><label for="c6l3-c">Constante de exploración c</label><input type="range" id="c6l3-c" min="0" max="3" step="0.1" value="1.4"><output id="c6l3-co">1,4</output></div>
+</div>
+<div class="btns" style="margin-top:6px">
+  <button type="button" id="c6l3-1">+1 simulación</button>
+  <button type="button" id="c6l3-10">+10</button>
+  <button type="button" id="c6l3-100">+100</button>
+  <button type="button" id="c6l3-1000">+1.000</button>
+  <button type="button" id="c6l3-re">Reiniciar</button>
+  <button type="button" id="c6l3-sem">Otra semilla</button>
+</div>
+<div class="c6l3-cuerpo">
+  <div>
+    <span class="hint">Juega O (MCTS). En cada casilla libre: visitas y porcentaje de victorias de O.</span>
+    <div class="c6l3-tab" id="c6l3-tab" aria-label="Tablero con X en las casillas 1 y 6 y O en la casilla 7; juega O"></div>
+  </div>
+  <div class="c6l3-barras" id="c6l3-barras" aria-label="Visitas de cada jugada de la raíz"></div>
+</div>
+<div class="c6l3-arbol"><svg id="c6l3-svg" role="img" aria-label="El árbol de MCTS: la raíz, sus hijos y sus nietos, con círculos más grandes cuanto más visitados; el camino de la última simulación resaltado"></svg></div>
+<div class="readout texto" id="c6l3-out" aria-live="polite"></div></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Juega contra Veloz con MCTS</h3></div><p>Con el proyecto <code>iacl-ejemplo</code> de la práctica anterior, vas a mirar cómo reparte MCTS sus simulaciones y a jugar contra un Veloz que piensa con MCTS en lugar de alfa-beta.</p><ol class="steps"><li><span>En la salida de <code>python -m cap06</code> (práctica anterior), busca la última tabla: las visitas de cada casilla con 100, 1.000 y 10.000 simulaciones desde el tablero vacío.</span></li><li><span>Juega contra Veloz con 30 simulaciones por jugada y después con 3.000. Después de cada jugada, Veloz muestra cuántas visitas recibió cada casilla:</span></li></ol><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>python -m juegos --mcts 30</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python -m juegos --mcts 3000</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 -m juegos --mcts 30</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python3 -m juegos --mcts 3000</code><button type="button" class="copiar">Copiar</button></div></div></div><p><b>Qué observar:</b> con 100 simulaciones desde el tablero vacío, las visitas están casi parejas y MCTS elige una esquina; con 1.000 ya prefiere el centro, y con 10.000 el centro se lleva más de la mitad de las visitas (5 153). Con 30 simulaciones por jugada, Veloz no alcanza a ver tus amenazas y se le puede ganar; con 3.000 es muy difícil. MCTS no sabe nada del gato salvo sus reglas: la calidad sale solo de la cantidad de simulaciones.</p></div></section>
+<section><h2>De Deep Blue a AlphaGo: la búsqueda con y sin aprendizaje</h2><div class="prose"><p>En mayo de 1997, en Nueva York, la computadora <b>Deep Blue</b> de IBM le ganó a Garry Kasparov, campeón mundial de ajedrez, un encuentro de seis partidas por 3½ a 2½. Un año antes, Kasparov había ganado el primer encuentro por 4 a 2. Deep Blue era la idea de este capítulo llevada al extremo: alfa-beta con extensiones de búsqueda, una función de evaluación escrita a mano con miles de rasgos ajustados por expertos, libros de aperturas, bases de datos de finales y hardware construido a medida, capaz de evaluar unos 200 millones de posiciones por segundo.</p><p>En el go, eso no funcionó. Durante años, los mejores programas, ya basados en MCTS desde 2006, jugaban al nivel de un aficionado fuerte. En marzo de 2016, en Seúl, <b>AlphaGo</b>, de DeepMind, le ganó 4 a 1 a Lee Sedol, uno de los mejores jugadores del mundo. AlphaGo combinaba MCTS con dos redes neuronales: una <b>red de política</b> (<i>policy network</i>) que sugería qué jugadas probar, para que la selección no perdiera tiempo en las malas, y una <b>red de valor</b> (<i>value network</i>) que estimaba quién iba ganando, para no depender solo de simulaciones al azar. Las redes se entrenaron primero con partidas humanas y después jugando contra sí mismas. En 2017, AlphaZero hizo lo mismo sin partidas humanas y aprendió ajedrez, go y shogi.</p></div><figure class="fig fig-comparacion" id="06-diagrama-6"><div class="lienzo"><svg viewBox="0 0 760 416" style="min-width:620px" role="img" aria-label="Comparación en dos columnas. Deep Blue, de IBM, 1997, ajedrez: búsqueda alfa-beta muy profunda, unos 200 millones de posiciones por segundo con chips a medida, evaluación escrita a mano y resultado 3 y medio a 2 y medio contra Kasparov. AlphaGo, de DeepMind, 2016, go: MCTS selectiva, muchas menos posiciones, evaluación con una red de valor y simulaciones, orden de jugadas con una red de política y resultado 4 a 1 contra Lee Sedol. Abajo, lo que comparten y lo que cambia.">
+<text x="20" y="24" class="t t-xs t-b t-m">DOS MANERAS DE JUGAR BIEN</text>
+<rect x="20" y="40" width="350" height="300" rx="12" class="c-red"/><text x="36" y="66" class="t t-b k-red">Deep Blue (IBM, 1997) · ajedrez</text><text x="36" y="94" class="t t-s t-b">Búsqueda</text><text x="36" y="110" class="t t-s">alfa-beta, muy profunda y muy ancha</text><text x="36" y="144" class="t t-s t-b">Posiciones por segundo</text><text x="36" y="160" class="t t-s">unos 200 millones, con chips a medida</text><text x="36" y="194" class="t t-s t-b">Evaluación de las hojas</text><text x="36" y="210" class="t t-s">escrita a mano, miles de rasgos</text><text x="36" y="244" class="t t-s t-b">Orden de las jugadas</text><text x="36" y="260" class="t t-s">heurísticas de expertos y libros</text><text x="36" y="294" class="t t-s t-b">Resultado</text><text x="36" y="310" class="t t-s">3½ a 2½ contra Kasparov</text>
+<rect x="390" y="40" width="350" height="300" rx="12" class="c-tra"/><text x="406" y="66" class="t t-b k-tra">AlphaGo (DeepMind, 2016) · go</text><text x="406" y="94" class="t t-s t-b">Búsqueda</text><text x="406" y="110" class="t t-s">MCTS, mucho más selectiva</text><text x="406" y="144" class="t t-s t-b">Posiciones por segundo</text><text x="406" y="160" class="t t-s">muchas menos: elige cuáles mirar</text><text x="406" y="194" class="t t-s t-b">Evaluación de las hojas</text><text x="406" y="210" class="t t-s">red de valor + simulaciones</text><text x="406" y="244" class="t t-s t-b">Orden de las jugadas</text><text x="406" y="260" class="t t-s">red de política aprendida</text><text x="406" y="294" class="t t-s t-b">Resultado</text><text x="406" y="310" class="t t-s">4 a 1 contra Lee Sedol</text>
+<rect x="20" y="352" width="720" height="52" rx="10" class="caja"/>
+<text x="36" y="374" class="t t-s">Lo que comparten: un árbol de jugadas, un rival que se supone perfecto y una estimación del valor en las hojas.</text>
+<text x="36" y="392" class="t t-s t-b">Lo que cambia: de dónde sale esa estimación, escrita por expertos o aprendida de partidas.</text>
+</svg></div><figcaption><b>Dos maneras de jugar bien.</b> A la izquierda, Deep Blue (1997): búsqueda alfa-beta muy profunda y muy ancha (unos 200 millones de posiciones por segundo) guiada por una función de evaluación escrita por expertos. A la derecha, AlphaGo (2016): MCTS mucho más selectiva, que mira muchas menos posiciones, guiada por dos redes que aprendieron qué jugadas probar y quién va ganando. Abajo, lo que comparten: un árbol de jugadas, un rival que se supone perfecto y una estimación del valor en las hojas. Lo que cambia es de dónde sale esa estimación: escrita a mano o aprendida.</figcaption></figure><div class="prose"><p>La lección no es que el aprendizaje haya reemplazado a la búsqueda: AlphaGo sin búsqueda jugaba mucho peor que con ella. Lo que cambió fue de dónde salen el orden de las jugadas y la evaluación de las hojas. Hoy conviven las dos escuelas. Stockfish, el motor de ajedrez libre más fuerte, sigue usando alfa-beta, y desde 2020 evalúa las hojas con una red neuronal pequeña y eficiente llamada NNUE. Leela Chess Zero, en cambio, sigue el camino de AlphaZero, con MCTS y una red grande. Un caso extremo es el de las damas: en 2007, el equipo de Jonathan Schaeffer demostró con el programa Chinook que, con juego perfecto de los dos lados, una partida de damas termina en empate. El juego quedó <b>resuelto</b> (<i>solved</i>).</p><p>Más allá de los tableros, la búsqueda adversaria vive en los videojuegos (rivales que planifican con MCTS), en la seguridad (modelar a un atacante que elige su mejor jugada) y en cualquier problema donde haya alguien del otro lado. Cómo siguió la historia de AlphaGo y del MCTS guiado por redes, y su uso en los agentes con modelos de lenguaje, es el tema del <a href="14-ia-clasica-hoy.html">capítulo 14</a>.</p></div><div class="caso"><b>Un caso real</b><p>En los torneos de computadoras de ajedrez, los motores se enfrentan sin intervención humana y cada uno publica cómo busca. Stockfish, de código abierto, es el ejemplo más documentado: su búsqueda es alfa-beta con profundización iterativa, tablas de transposiciones, ordenamiento de jugadas y búsqueda de quiescencia, las mismas piezas de este capítulo, refinadas durante años por cientos de colaboradores que prueban cada cambio en millones de partidas automáticas. Su repositorio permite leer la función de búsqueda completa. Es el mejor lugar para ver que las ideas de Shannon de 1950 siguen ganando partidas.</p></div><div class="ml"><b>En la práctica</b><p><b>El pedido de la plaza.</b> Inés no le puso a R-1 un minimax de ajedrez: la ciudad no se juega por turnos. Pero sí tomó la idea central. Para cada pedido disputado, R-1 arma un árbol pequeño de dos o tres capas con las calles que puede tomar él y las que puede tomar Veloz, y evalúa las hojas con la diferencia de tiempos de llegada que calcula A*. Si en el peor caso Veloz llega antes, R-1 ni lo intenta y se va por otro pedido. Con eso dejó de hacer viajes en vano. Para los semáforos usó nodos de azar con las probabilidades medidas en una semana de recorridos, y aprendió lo que dice la figura del semáforo: el mejor peor caso no siempre es la mejor apuesta.</p></div></section>
+<section><h2>La idea clave</h2><div class="prose"><p>En un juego, el árbol de búsqueda alterna los turnos de dos jugadores. Minimax sube los valores de las hojas tomando máximos en los turnos propios y mínimos en los del rival, y así encuentra la jugada que garantiza el mejor resultado contra un rival perfecto. La poda alfa-beta da la misma respuesta mirando muchas menos hojas, sobre todo si las jugadas se ordenan bien. Como ningún árbol interesante se recorre entero, se corta a cierta profundidad y se estima el valor con una función de evaluación. Con azar, los nodos de azar promedian. MCTS reemplaza la evaluación por simulaciones y deja que el árbol crezca hacia lo prometedor. Deep Blue y AlphaGo son la misma idea con dos fuentes de evaluación distintas. En un juego se busca la mejor jugada suponiendo que el rival también busca la suya.</p></div></section>
+<section><h2>Pruébate</h2><div class="quiz"><h3>Pruébate</h3><details><summary>En un nodo MIN con hijos de valores 6, 3 y 9, ¿qué valor tiene el nodo? ¿Y si es un nodo MAX?</summary><p>Como nodo MIN vale 3, el menor; como nodo MAX vale 9, el mayor.</p></details><details><summary>¿Por qué la poda alfa-beta nunca cambia la jugada que elige minimax?</summary><p>Porque solo poda ramas que ya se sabe que no pueden influir en el valor de la raíz: cuando α ≥ β, el jugador de más arriba nunca elegiría llegar a ese nodo.</p></details><details><summary>Con el orden perfecto de jugadas, ¿cuántos nodos examina alfa-beta aproximadamente, y qué significa eso en profundidad?</summary><p>Unos O(b^(m/2)) en lugar de O(b^m): con el mismo tiempo puede buscar el doble de profundo.</p></details><details><summary>¿Qué es el efecto horizonte?</summary><p>Un problema de cortar la búsqueda a profundidad fija: el programa empuja un desastre inevitable más allá de la profundidad que mira, con jugadas que lo demoran, y cree que lo evitó.</p></details><details><summary>Un nodo de azar tiene dos hijos con valores 10 y 2, con probabilidades 0,25 y 0,75. ¿Cuánto vale?</summary><p>0,25 · 10 + 0,75 · 2 = 2,5 + 1,5 = 4.</p></details><details><summary>¿Cuáles son las cuatro fases de MCTS?</summary><p>Selección (bajar por el árbol con UCB1), expansión (agregar un nodo nuevo), simulación (jugar una partida rápida hasta el final) y retropropagación (subir el resultado sumando visitas y victorias).</p></details></div></section>
+<section><h2>Para investigar</h2><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es un equilibrio de Nash y qué relación tiene con el valor minimax en un juego de suma cero?<small>Pista: busca «teorema minimax von Neumann equilibrio de Nash suma cero».</small></li><li>¿Cómo funcionan los programas de póker como Libratus o Pluribus, si en el póker no se ven las cartas del rival?<small>Pista: busca «counterfactual regret minimization poker Libratus».</small></li><li>¿Qué es la búsqueda de ventana nula (<i>principal variation search</i>) y por qué acelera a alfa-beta?<small>Pista: busca «principal variation search null window».</small></li><li>¿Qué es el hashing de Zobrist y por qué se usa en las tablas de transposiciones?<small>Pista: busca «Zobrist hashing chess».</small></li><li>¿Qué es PUCT, la variante de UCB que usan AlphaZero y Leela Chess Zero?<small>Pista: busca «PUCT AlphaZero selection formula».</small></li></ol></div></section>
+<section><h2>Para saber más</h2><div class="vids"><span>Para saber más</span><a class="vid" href="https://www.ibm.com/history/deep-blue" target="_blank" rel="noopener">Deep Blue <small>la historia de Deep Blue contada por IBM, en inglés</small></a><a class="vid" href="https://www.nature.com/articles/nature16961" target="_blank" rel="noopener">Mastering the game of Go with deep neural networks and tree search <small>el artículo de AlphaGo en Nature (2016), en inglés</small></a><a class="vid" href="https://github.com/official-stockfish/Stockfish" target="_blank" rel="noopener">Stockfish <small>el código del motor de ajedrez libre, con su búsqueda alfa-beta y su evaluación NNUE, en inglés</small></a><a class="vid" href="https://aima.cs.berkeley.edu/" target="_blank" rel="noopener">Artificial Intelligence: A Modern Approach <small>el libro de referencia de Russell y Norvig, con el capítulo de búsqueda adversaria y código, en inglés</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const raiz=document.querySelector('[id="06-lab-1"]');
+  const q=s=>raiz.querySelector(s);
+  const svg=q('#c6l1-svg'),out=q('#c6l1-out'),sl=q('#c6l1-v'),slo=q('#c6l1-vo'),cual=q('#c6l1-cual');
+  const NS='http://www.w3.org/2000/svg';
+  const INICIO={'3,3':[4,9,6,2,7,5,8,1,3],'2,2,2,2':[3,7,2,5,6,1,8,4,2,9,3,6,7,1,5,4]};
+  let forma='3,3',arbol=null,podar=false,elegida=0,hojas=[];
+  let semilla=7;function azar(){semilla=(semilla*1103515245+12345)%2147483648;return semilla/2147483648;}
+
+  function construir(ramas,valores){
+    let k=0;
+    function nodo(nivel){
+      if(nivel===ramas.length){const h={hoja:true,v:valores[k],idx:k};k++;return h;}
+      const n={hoja:false,max:nivel%2===0,hijos:[]};
+      for(let i=0;i<ramas[nivel];i++)n.hijos.push(nodo(nivel+1));
+      return n;
+    }
+    return nodo(0);
+  }
+  function listarHojas(n,acc){if(n.hoja){acc.push(n);return acc;}n.hijos.forEach(h=>listarHojas(h,acc));return acc;}
+  function minimax(n){if(n.hoja)return n.mm=n.v;const vs=n.hijos.map(minimax);return n.mm=n.max?Math.max(...vs):Math.min(...vs);}
+  function limpiar(n){n.vis=false;n.pod=false;n.win=null;n.ab=null;if(!n.hoja)n.hijos.forEach(limpiar);}
+  let orden=[];
+  function alfabeta(n,a,b){
+    n.vis=true;n.win=[a,b];
+    if(n.hoja){orden.push(n);return n.ab=n.v;}
+    let v=n.max?-Infinity:Infinity;
+    for(let i=0;i<n.hijos.length;i++){
+      const h=n.hijos[i];
+      const x=alfabeta(h,a,b);
+      if(n.max){v=Math.max(v,x);a=Math.max(a,v);}else{v=Math.min(v,x);b=Math.min(b,v);}
+      if(a>=b){for(let j=i+1;j<n.hijos.length;j++)marcarPoda(n.hijos[j]);break;}
+    }
+    return n.ab=v;
+  }
+  function marcarPoda(n){n.pod=true;if(!n.hoja)n.hijos.forEach(marcarPoda);}
+  function reordenar(n,mejor){
+    if(n.hoja)return;
+    n.hijos.forEach(h=>reordenar(h,mejor));
+    n.hijos.sort((x,y)=>{const d=n.max?y.mm-x.mm:x.mm-y.mm;return mejor?d:-d;});
+  }
+  function inf(x){return x===Infinity?'+∞':x===-Infinity?'−∞':String(x);}
+
+  function el(tag,at,txt){const e=document.createElementNS(NS,tag);for(const k in at)e.setAttribute(k,at[k]);if(txt!==undefined)e.textContent=txt;return e;}
+  function dibujar(){
+    minimax(arbol);limpiar(arbol);orden=[];
+    if(podar)alfabeta(arbol,-Infinity,Infinity);
+    hojas=listarHojas(arbol,[]);
+    const prof=forma.split(',').length,W=760,margen=40,dy=prof===2?110:80,H=60+dy*prof+40;
+    svg.setAttribute('viewBox','0 0 '+W+' '+H);svg.textContent='';
+    const paso=(W-2*margen)/hojas.length;
+    hojas.forEach((h,i)=>{h.x=margen+paso*(i+.5);});
+    (function pos(n,nivel){n.y=40+dy*nivel;if(n.hoja){n.y=40+dy*prof;return;}n.hijos.forEach(h=>pos(h,nivel+1));n.x=n.hijos.reduce((s,h)=>s+h.x,0)/n.hijos.length;})(arbol,0);
+    // variante principal (con minimax)
+    (function pv(n){n.pv=true;if(n.hoja)return;const h=n.hijos.find(c=>c.mm===n.mm);pv(h);})(arbol);
+    const gL=el('g',{}),gN=el('g',{});svg.appendChild(gL);svg.appendChild(gN);
+    (function lineas(n){if(n.hoja)return;n.hijos.forEach(h=>{
+      const pod=podar&&h.pod,pv=h.pv&&n.pv;
+      gL.appendChild(el('line',{x1:n.x,y1:n.y+14,x2:h.x,y2:h.y-(h.hoja?14:14),style:'stroke:'+(pod?'var(--line)':pv?'var(--warm)':'var(--muted)')+';stroke-width:'+(pv&&!pod?3.5:1.4)+(pod?';stroke-dasharray:4 4':'')}));
+      lineas(h);});})(arbol);
+    (function nodos(n){
+      const pod=podar&&n.pod;
+      if(n.hoja){
+        const g=el('g',{class:'c6l1-hoja',tabindex:'0',role:'button','aria-label':'Hoja '+(n.idx+1)+', valor '+n.v+(pod?', podada':'')});
+        g.appendChild(el('rect',{x:n.x-15,y:n.y-14,width:30,height:28,rx:5,style:'fill:'+(n.idx===elegida?'var(--accent-soft)':'var(--card)')+';stroke:'+(n.idx===elegida?'var(--accent)':'var(--line)')+';stroke-width:'+(n.idx===elegida?2:1.2)+(pod?';opacity:.45':'')}));
+        g.appendChild(el('text',{x:n.x,y:n.y+5,'text-anchor':'middle',style:'font-size:14px;font-weight:700;fill:'+(pod?'var(--muted)':'var(--ink)')+(pod?';opacity:.6':'')},n.v));
+        if(pod)g.appendChild(el('line',{x1:n.x-15,y1:n.y+14,x2:n.x+15,y2:n.y-14,style:'stroke:var(--muted);stroke-width:1.2'}));
+        if(podar&&!pod){const k=orden.indexOf(n);if(k>=0)g.appendChild(el('text',{x:n.x,y:n.y+30,'text-anchor':'middle',style:'font-size:11px;fill:var(--muted)'},'#'+(k+1)));}
+        g.addEventListener('click',()=>{elegir(n.idx);n.v=(n.v+1)%10;sl.value=n.v;slo.textContent=n.v;dibujar();foco(n.idx);});
+        g.addEventListener('keydown',ev=>{
+          if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();elegir(n.idx);n.v=(n.v+1)%10;}
+          else if(ev.key==='ArrowUp'){ev.preventDefault();elegir(n.idx);n.v=Math.min(9,n.v+1);}
+          else if(ev.key==='ArrowDown'){ev.preventDefault();elegir(n.idx);n.v=Math.max(0,n.v-1);}
+          else return;
+          sl.value=n.v;slo.textContent=n.v;dibujar();foco(n.idx);});
+        gN.appendChild(g);return;
+      }
+      const s=15,col=n.max?'var(--c-red)':'var(--c-apl)',fondo=n.max?'var(--c-red-s)':'var(--c-apl-s)';
+      const d=n.max?`M${n.x} ${n.y-s}L${n.x+s*1.1} ${n.y+s*.8}L${n.x-s*1.1} ${n.y+s*.8}Z`:`M${n.x} ${n.y+s}L${n.x+s*1.1} ${n.y-s*.8}L${n.x-s*1.1} ${n.y-s*.8}Z`;
+      const g=el('g',{style:pod?'opacity:.35':''});
+      g.appendChild(el('path',{d,style:'fill:'+fondo+';stroke:'+col+';stroke-width:1.5'}));
+      const val=pod?'?':(podar?n.ab:n.mm);
+      g.appendChild(el('text',{x:n.x+20,y:n.y+5,style:'font-size:14px;font-weight:700;fill:'+col},val));
+      if(podar&&n.win&&n!==arbol&&!pod)g.appendChild(el('text',{x:n.x,y:n.y-20,'text-anchor':'middle',style:'font-size:11px;font-family:var(--f-mono);fill:var(--muted)'},'['+inf(n.win[0])+', '+inf(n.win[1])+']'));
+      gN.appendChild(g);
+      n.hijos.forEach(nodos);
+    })(arbol);
+    const total=hojas.length,ev=podar?orden.length:total;
+    const mejor=arbol.hijos.findIndex(h=>h.mm===arbol.mm)+1;
+    let txt=`<b>Valor de la raíz: ${arbol.mm}</b> · mejor jugada de R-1: rama ${mejor} de ${arbol.hijos.length} (contando desde la izquierda).<br>`;
+    if(podar){
+      txt+=`Alfa-beta evaluó <b>${ev} de ${total} hojas</b> (se podaron ${total-ev}) y llegó al mismo valor que minimax. Orden de evaluación: ${orden.map(h=>h.v).join(', ')}.`;
+    }else{
+      txt+=`Minimax evalúa las ${total} hojas. Activa «Poda alfa-beta» para ver cuáles no hace falta mirar.`;
+    }
+    out.innerHTML='<div>'+txt+'</div>';
+    cual.textContent=elegida+1;
+  }
+  function foco(i){const g=svg.querySelectorAll('.c6l1-hoja')[hojas.findIndex(h=>h.idx===i)];if(g)g.focus();}
+  function elegir(i){elegida=i;const h=listarHojas(arbol,[]).find(x=>x.idx===i);sl.value=h.v;slo.textContent=h.v;}
+  function nuevo(valores){arbol=construir(forma.split(',').map(Number),valores);elegida=0;elegir(0);dibujar();}
+  sl.addEventListener('input',()=>{const h=listarHojas(arbol,[]).find(x=>x.idx===elegida);h.v=+sl.value;slo.textContent=sl.value;dibujar();});
+  q('#c6l1-forma').addEventListener('change',e=>{forma=e.target.value;nuevo(INICIO[forma]);});
+  q('#c6l1-ab').addEventListener('click',e=>{podar=!podar;e.target.setAttribute('aria-pressed',String(podar));dibujar();});
+  q('#c6l1-mejor').addEventListener('click',()=>{minimax(arbol);reordenar(arbol,true);listarHojas(arbol,[]).forEach((h,i)=>h.idx=i);elegir(0);dibujar();});
+  q('#c6l1-peor').addEventListener('click',()=>{minimax(arbol);reordenar(arbol,false);listarHojas(arbol,[]).forEach((h,i)=>h.idx=i);elegir(0);dibujar();});
+  q('#c6l1-azar').addEventListener('click',()=>{nuevo(INICIO[forma].map(()=>Math.floor(azar()*10)));});
+  q('#c6l1-ini').addEventListener('click',()=>{nuevo(INICIO[forma]);});
+  nuevo(INICIO[forma]);
+})();
+</script>
+<script>
+(function(){
+  const raiz=document.querySelector('[id="06-lab-2"]');
+  const q=s=>raiz.querySelector(s);
+  const tab=q('#c6l2-tab'),out=q('#c6l2-out'),sp=q('#c6l2-p'),spo=q('#c6l2-po');
+  const L=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+  let b,fin,ultima,verValores=false,valores=null,marc={x:0,o:0,e:0},humanoX=true,yo='X',maq='O';
+  const celdas=[];
+  for(let i=0;i<9;i++){const c=document.createElement('button');c.type='button';c.setAttribute('aria-label','Casilla '+(i+1));c.addEventListener('click',()=>jugar(i));tab.appendChild(c);celdas.push(c);}
+  function ganador(t){for(const l of L){if(t[l[0]]&&t[l[0]]===t[l[1]]&&t[l[1]]===t[l[2]])return {j:t[l[0]],l};}return null;}
+  /* La función de evaluación del código del curso (juegos/gato.py): líneas abiertas para X menos líneas abiertas para O.
+     Aquí se mira desde la máquina (O), así que va con el signo cambiado; las utilidades son ±100 y la evaluación queda entre −8 y 8. */
+  function evalua(t){let s=0;for(const l of L){const v=l.map(i=>t[i]);if(!v.includes('O'))s--;if(!v.includes('X'))s++;}return s;}
+  let nodos=0;
+  function negamax(t,turno,prof,a,be){ // valor desde el punto de vista de O
+    nodos++;
+    const g=ganador(t);
+    if(g)return g.j==='O'?100-(9-libres(t).length):-(100-(9-libres(t).length));
+    const lib=libres(t);
+    if(!lib.length)return 0;
+    if(prof===0)return evalua(t);
+    if(turno==='O'){let v=-Infinity;for(const i of lib){t[i]='O';v=Math.max(v,negamax(t,'X',prof-1,a,be));t[i]='';a=Math.max(a,v);if(a>=be)break;}return v;}
+    let v=Infinity;for(const i of lib){t[i]='X';v=Math.min(v,negamax(t,'O',prof-1,a,be));t[i]='';be=Math.min(be,v);if(a>=be)break;}return v;
+  }
+  function libres(t){const r=[];for(let i=0;i<9;i++)if(!t[i])r.push(i);return r;}
+  function jugadaMaquina(){
+    const prof=+sp.value;nodos=0;valores={};let mejor=null,mv=-Infinity;
+    for(const i of libres(b)){b[i]='O';const v=negamax(b,'X',prof-1,-Infinity,Infinity);b[i]='';valores[i]=v;if(v>mv){mv=v;mejor=i;}}
+    return {i:mejor,v:mv};
+  }
+  function texto(v){if(v>=90)return 'cree que gana (ve el final)';if(v<=-90)return 'cree que pierde contra un rival perfecto (ve el final)';return 'evaluación '+(v>0?'+':'')+v+' (no ve el final: usa la función de evaluación)';}
+  function pintar(){
+    const g=ganador(b);
+    celdas.forEach((c,i)=>{c.innerHTML=b[i]?b[i]:'';c.className=b[i]==='X'?'x':b[i]==='O'?'o':'';
+      if(i===ultima)c.classList.add('ult');if(g&&g.l.includes(i))c.classList.add('lin');
+      c.disabled=fin||!!b[i];
+      if(verValores&&valores&&!b[i]&&valores[i]!==undefined&&!fin)c.innerHTML='<small>'+valores[i]+'</small>';
+      c.setAttribute('aria-label','Casilla '+(i+1)+(b[i]?': '+b[i]:': libre'));});
+    q('#c6l2-mx').textContent=marc.x;q('#c6l2-mo').textContent=marc.o;q('#c6l2-me').textContent=marc.e;
+  }
+  function revisarFin(){const g=ganador(b);if(g){fin=true;if(g.j==='X')marc.x++;else marc.o++;return g.j==='X'?'<b class="ok">¡Ganaste!</b> ':'<b class="warn">Ganó la máquina.</b> ';}
+    if(!libres(b).length){fin=true;marc.e++;return '<b>Empate.</b> ';}return '';}
+  function turnoMaquina(){
+    const r=jugadaMaquina();b[r.i]='O';ultima=r.i;
+    let msg=revisarFin();
+    msg+=`La máquina jugó en la casilla ${r.i+1} con profundidad ${sp.value}. Examinó <b>${nodos.toLocaleString('es')}</b> nodos con alfa-beta y ${texto(r.v)}.`;
+    if(+sp.value===1&&!fin)msg+='<br>Con una sola capa no ve tu jugada siguiente: ni siquiera bloquea una línea de dos.';else if(+sp.value===2&&!fin)msg+='<br>Con dos capas bloquea lo inmediato, pero no ve más allá: prueba una doble amenaza.';
+    if(+sp.value>=9&&!fin)msg+='<br>Con 9 capas ve el árbol completo: lo mejor que puedes lograr es empatar.';
+    if(verValores&&!fin)msg+='<br>Los números pequeños son el valor que la máquina le dio a cada casilla que no eligió (más alto, mejor para ella; ±100 o cerca: ve el final).';
+    out.innerHTML='<div>'+msg+'</div>';pintar();
+  }
+  function jugar(i){if(fin||b[i])return;b[i]='X';ultima=null;const m=revisarFin();if(m){out.innerHTML='<div>'+m+(m.includes('Ganaste')?'La máquina no vio venir tu jugada: su profundidad no alcanzó.':'')+'</div>';valores=null;pintar();return;}
+    pintar();setTimeout(turnoMaquina,120);}
+  function nueva(empiezaMaquina){b=Array(9).fill('');fin=false;ultima=null;valores=null;out.innerHTML='Juegas con X. Toca una casilla para empezar.';pintar();if(empiezaMaquina)setTimeout(turnoMaquina,80);}
+  sp.addEventListener('input',()=>{spo.textContent=sp.value;});
+  q('#c6l2-nueva').addEventListener('click',()=>nueva(false));
+  q('#c6l2-maq').addEventListener('click',()=>nueva(true));
+  q('#c6l2-val').addEventListener('click',e=>{verValores=!verValores;e.target.setAttribute('aria-pressed',String(verValores));pintar();});
+  nueva(false);
+})();
+</script>
+<script>
+(function(){
+  const raiz=document.querySelector('[id="06-lab-3"]');
+  const q=s=>raiz.querySelector(s);
+  const L=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+  const INI=['X','','','','','X','O','',''],CORRECTA=8;
+  const NS='http://www.w3.org/2000/svg';
+  let semilla=11,rnd,arbol,total,ultimo=null;
+  function mulberry(s){return function(){s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+  function ganador(t){for(const l of L)if(t[l[0]]&&t[l[0]]===t[l[1]]&&t[l[1]]===t[l[2]])return t[l[0]];return null;}
+  function libres(t){const r=[];for(let i=0;i<9;i++)if(!t[i])r.push(i);return r;}
+  function nodo(t,turno,padre,mv){return {t,turno,padre,mv,hijos:[],w:0,n:0,sin:ganador(t)?[]:libres(t)};}
+  const otro=j=>j==='X'?'O':'X';
+  function reiniciar(){rnd=mulberry(semilla);arbol=nodo(INI.slice(),'O',null,null);total=0;ultimo=null;}
+  function ucb(h,N,c){return h.w/h.n+c*Math.sqrt(Math.log(N)/h.n);}
+  function simular(c){
+    let n=arbol;const camino=[n],sel=[];
+    while(!n.sin.length&&n.hijos.length){let mejor=null,mv=-Infinity;for(const h of n.hijos){const u=ucb(h,n.n,c);if(u>mv){mv=u;mejor=h;}}sel.push({mv:mejor.mv,u:mv,j:n.turno});n=mejor;camino.push(n);}
+    let exp=null;
+    if(n.sin.length){const k=Math.floor(rnd()*n.sin.length),i=n.sin.splice(k,1)[0];const t=n.t.slice();t[i]=n.turno;const h=nodo(t,otro(n.turno),n,i);n.hijos.push(h);exp={mv:i,j:n.turno};n=h;camino.push(n);}
+    const t=n.t.slice();let j=n.turno;const jugadas=[];
+    while(!ganador(t)&&libres(t).length){const lib=libres(t),i=lib[Math.floor(rnd()*lib.length)];t[i]=j;jugadas.push(j+' en '+(i+1));j=otro(j);}
+    const g=ganador(t);
+    for(const m of camino){m.n++;const quienMovio=otro(m.turno);m.w+=g===quienMovio?1:(g?0:0.5);}
+    total++;
+    ultimo={sel,exp,jugadas,g,camino};
+  }
+  function fmt(n,d){return n.toLocaleString('es',{minimumFractionDigits:d||0,maximumFractionDigits:d||0});}
+  function pintar(){
+    const c=+q('#c6l3-c').value;
+    const hijos=arbol.hijos.slice().sort((a,b)=>a.mv-b.mv);
+    const top=hijos.length?hijos.reduce((a,b)=>b.n>a.n?b:a):null;
+    const tab=q('#c6l3-tab');tab.textContent='';
+    for(let i=0;i<9;i++){const d=document.createElement('div');
+      if(INI[i]){d.textContent=INI[i];d.className=INI[i]==='X'?'x':'o';}
+      else{const h=arbol.hijos.find(x=>x.mv===i);d.className='libre'+(top&&h===top?' top':'');d.innerHTML='<b>'+(i+1)+'</b>'+(h?fmt(h.n)+' vis.<br>'+fmt(100*h.w/h.n)+' %':'sin probar');}
+      tab.appendChild(d);}
+    const bar=q('#c6l3-barras');bar.innerHTML='<span class="hint">Visitas por jugada de O</span>';
+    const maxn=Math.max(1,...hijos.map(h=>h.n));
+    for(const i of libres(INI)){const h=arbol.hijos.find(x=>x.mv===i);const r=document.createElement('div');r.className='c6l3-barra';
+      r.innerHTML=`<span>Casilla ${i+1}</span><i style="width:${h?100*h.n/maxn:0}%"></i><span>${h?fmt(h.n)+' · '+fmt(100*h.w/h.n)+' %':'—'}</span>`;bar.appendChild(r);}
+    dibujarArbol();
+    let txt=`<b>${fmt(total)} simulaciones.</b> `;
+    if(top){txt+=`Jugada más visitada: <b>casilla ${top.mv+1}</b> `+(top.mv===CORRECTA?'<span class="ok">(la única que no pierde: impide la doble amenaza de X)</span>.':'<span class="warn">(pierde contra un rival perfecto)</span>.');}
+    if(ultimo&&total>0){
+      const u=ultimo;
+      txt+='<br><b>Última simulación.</b> ① Selección: '+(u.sel.length?u.sel.map(s=>s.j+' en '+(s.mv+1)+' (UCB1 '+fmt(s.u,2)+')').join(' → '):'nada que seleccionar, la raíz tiene jugadas sin probar')+'. ';
+      txt+='② Expansión: '+(u.exp?'agrega '+u.exp.j+' en '+(u.exp.mv+1):'ninguna (posición final)')+'. ';
+      txt+='③ Simulación: '+(u.jugadas.length?u.jugadas.join(', '):'no hace falta')+' → '+(u.g?'gana '+u.g:'empate')+'. ';
+      txt+='④ Retropropagación: +1 visita a '+u.camino.length+' nodos'+(u.g?' y +1 victoria a los nodos donde movió '+u.g:' y medio punto a cada uno')+'.';
+    }else txt+='Pulsa «+1 simulación» para ver las cuatro fases.';
+    if(c===0)txt+='<br>Con c = 0 no hay exploración: el árbol se queda con la primera jugada que tuvo suerte.';
+    q('#c6l3-out').innerHTML='<div>'+txt+'</div>';
+  }
+  function el(tag,at,txt){const e=document.createElementNS(NS,tag);for(const k in at)e.setAttribute(k,at[k]);if(txt!==undefined)e.textContent=txt;return e;}
+  function dibujarArbol(){
+    const s=q('#c6l3-svg'),W=760,H=250;s.setAttribute('viewBox','0 0 '+W+' '+H);s.textContent='';
+    const enCamino=new Set(ultimo?ultimo.camino:[]);
+    const hijos=arbol.hijos.slice().sort((a,b)=>a.mv-b.mv);
+    const rad=n=>4+14*Math.sqrt(n/Math.max(1,arbol.n));
+    const rx=W/2,ry=34;
+    const slots=libres(INI),ancho=(W-40)/slots.length;
+    const gl=el('g',{}),gn=el('g',{});s.appendChild(gl);s.appendChild(gn);
+    slots.forEach((mv,k)=>{
+      const x=20+ancho*(k+.5),y=120,h=hijos.find(z=>z.mv===mv);
+      if(!h){gn.appendChild(el('text',{x,y:y+4,'text-anchor':'middle',style:'font-size:11px;fill:var(--muted)'},'·'));return;}
+      const on=enCamino.has(h);
+      gl.appendChild(el('line',{x1:rx,y1:ry,x2:x,y2:y,style:'stroke:'+(on?'var(--warm)':'var(--line)')+';stroke-width:'+(on?3:1.2)}));
+      const nh=h.hijos.slice().sort((a,b)=>a.mv-b.mv);
+      nh.forEach((g,j)=>{const gx=x-ancho*.42+ancho*.84*(j+.5)/5,gy=200,on2=enCamino.has(g);
+        gl.appendChild(el('line',{x1:x,y1:y,x2:gx,y2:gy,style:'stroke:'+(on2?'var(--warm)':'var(--line)')+';stroke-width:'+(on2?2.5:1)}));
+        gn.appendChild(el('circle',{cx:gx,cy:gy,r:rad(g.n),style:'fill:var(--c-red-s);stroke:var(--c-red);stroke-width:1'}));});
+      gn.appendChild(el('circle',{cx:x,cy:y,r:rad(h.n),style:'fill:var(--c-apl-s);stroke:var(--c-apl);stroke-width:'+(on?2.5:1.2)}));
+      gn.appendChild(el('text',{x,y:y-rad(h.n)-6,'text-anchor':'middle',style:'font-size:12px;font-weight:700;fill:var(--ink)'},'O en '+(mv+1)));
+      gn.appendChild(el('text',{x:x+rad(h.n)+5,y:y+4,style:'font-size:11px;fill:var(--muted);font-family:var(--f-mono);paint-order:stroke;stroke:var(--card);stroke-width:3px'},fmt(h.n)));
+    });
+    gn.appendChild(el('circle',{cx:rx,cy:ry,r:16,style:'fill:var(--card);stroke:var(--ink);stroke-width:1.5'}));
+    gn.appendChild(el('text',{x:rx,y:ry+4,'text-anchor':'middle',style:'font-size:11px;font-weight:700;fill:var(--ink)'},fmt(arbol.n)));
+    gn.appendChild(el('text',{x:rx+24,y:ry+4,style:'font-size:11px;fill:var(--muted)'},'raíz (juega O)'));
+    gn.appendChild(el('text',{x:20,y:H-10,style:'font-size:11px;fill:var(--muted)'},'Fila de abajo: respuestas de X ya expandidas. El tamaño del círculo crece con las visitas.'));
+  }
+  function correr(k){const c=+q('#c6l3-c').value;for(let i=0;i<k;i++)simular(c);pintar();}
+  q('#c6l3-c').addEventListener('input',e=>{q('#c6l3-co').textContent=String(e.target.value).replace('.',',');pintar();});
+  q('#c6l3-1').addEventListener('click',()=>correr(1));
+  q('#c6l3-10').addEventListener('click',()=>correr(10));
+  q('#c6l3-100').addEventListener('click',()=>correr(100));
+  q('#c6l3-1000').addEventListener('click',()=>correr(1000));
+  q('#c6l3-re').addEventListener('click',()=>{reiniciar();pintar();});
+  q('#c6l3-sem').addEventListener('click',()=>{semilla=(semilla*7+3)%100003;reiniciar();pintar();});
+  reiniciar();pintar();
+})();
+</script>
+</body>
+</html>

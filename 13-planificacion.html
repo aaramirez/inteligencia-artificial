@@ -1,0 +1,1081 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Planificación · Inteligencia artificial clásica · Inteligencia artificial clásica</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Agentes racionales, búsqueda informada y adversaria, restricciones, lógica, razonamiento con incertidumbre, planificación y sistemas expertos: las ideas de la IA simbólica, con laboratorios donde ves a los algoritmos pensar paso a paso.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous" referrerpolicy="no-referrer">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="planificacion">
+<header class="topbar"><a class="brand" href="index.html">Inteligencia artificial <b>clásica</b></a><span class="eyebrow">Curso visual e interactivo · Datos e inteligencia artificial</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 13 DE 14</span><h1>Planificación automática</h1><p class="lede">Seis paquetes, una batería que dura 50 minutos, capacidad para tres y un punto de recarga en la otra punta de la ciudad. Encontrar una ruta ya no alcanza: R-1 necesita un plan, una secuencia de acciones que deje todo entregado. Este capítulo describe las acciones por sus precondiciones y efectos, deja que un planificador genérico arme el día y le enseña al robot a replanificar cuando una calle se cierra.</p></header>
+<section><h2>Qué es planificar: de la búsqueda de rutas a la secuencia de acciones</h2><div class="prose"><p>Hasta ahora, R-1 resolvió problemas de una sola pieza: ir de un cruce a otro (capítulos 3 y 4), elegir una ruta con riesgo de lluvia (capítulo 12). El lunes, Inés Calderón le dio el encargo completo. En el depósito hay seis paquetes, uno para cada punto de entrega, de A a F. R-1 puede llevar como mucho tres a la vez. Su batería dura 50 minutos de marcha y solo se recarga en la estación del borde este, la R del mapa, en 10 minutos. Al final del día tiene que volver al depósito. ¿Qué hace, y en qué orden?</p><p>La pregunta parece de rutas, pero no lo es. El estado ya no es solo el cruce donde está R-1: es también qué paquetes lleva, cuáles entregó, cuáles siguen en el depósito y cuánta batería le queda. Y las acciones ya no son solo «ir al norte»: son cargar, entregar, recargar e ir. <b>Planificar</b> (<i>planning</i>) es encontrar una secuencia de acciones que lleve de un estado inicial a uno que cumpla una meta, cuando el estado tiene muchas partes y cada acción cambia solo algunas.</p></div><div class="analogia"><b>Imagínalo así</b><p>Piensa en la lista de pendientes de un sábado: pasar por el banco antes de que cierre, comprar el regalo, ir a la fiesta con el regalo y volver con el auto antes de las ocho porque lo necesita tu hermana. Cada tarea exige que algo ya sea cierto (tener el dinero, tener el regalo) y deja otras cosas ciertas o falsas (ya no tienes el regalo, el auto está en la fiesta). Ordenar el día es encadenar tareas para que cada una encuentre lo que necesita. Eso es planificar.</p></div><div class="prose"><p>En principio, es otra búsqueda en un espacio de estados, como las de la parte 2. La diferencia es el tamaño y la forma de describirlo. El día de R-1 tiene 8 lugares (el depósito, las seis entregas y la recarga), 11 niveles de batería y, para cada paquete, tres situaciones (en el depósito, en el robot, entregado): unos 64.000 estados, con solo seis paquetes. Con veinte paquetes serían miles de millones. Nadie escribe a mano la función de sucesores de ese espacio. La idea central de la planificación automática es otra: describir <b>cada acción por separado</b>, con lo que necesita y lo que cambia, y dejar que un programa genérico, el <b>planificador</b> (<i>planner</i>), arme el espacio y lo recorra. El mismo planificador sirve para el día de R-1, para apilar bloques o para mover contenedores en un puerto: solo cambia la descripción.</p></div></section>
+<section><h2>STRIPS y PDDL: precondiciones, efectos y metas</h2><div class="prose"><p>Entre 1966 y 1972, en el Stanford Research Institute, un robot llamado Shakey se movía entre habitaciones empujando cajas. Fue el primer robot que razonaba sobre sus propias acciones, y para planificarlas Richard Fikes y Nils Nilsson publicaron en 1971 un lenguaje y un planificador que llamaron <b>STRIPS</b> (<i>Stanford Research Institute Problem Solver</i>). Su manera de describir acciones sigue siendo, medio siglo después, la base de la planificación clásica.</p><p>En STRIPS, un <b>estado</b> es un conjunto de hechos verdaderos, escritos como átomos de lógica (capítulo 8): <code>En(Deposito)</code>, <code>EnRobot(PA)</code>, <code>Bateria(7)</code>. Todo lo que no está en el conjunto es falso: es la <b>suposición del mundo cerrado</b> (<i>closed-world assumption</i>). Cada <b>acción</b> tiene tres listas:</p><ul><li><b>Precondiciones</b> (<i>preconditions</i>): los hechos que deben ser verdaderos para poder ejecutarla.</li><li><b>Lista de agregar</b> (<i>add list</i>): los hechos que pasan a ser verdaderos.</li><li><b>Lista de borrar</b> (<i>delete list</i>): los hechos que dejan de serlo.</li></ul><p>Una acción se puede aplicar en el estado <span class="math">s</span> si sus precondiciones están en <span class="math">s</span>, y el estado que resulta es</p><div class="math-display">s' = (s - \text{borrar}) \cup \text{agregar}</div><p>Lo que no aparece en las listas no cambia. Esa regla simple resuelve el <b>problema del marco</b> del capítulo 9, el de tener que decir explícitamente todo lo que una acción <b>no</b> cambia: en STRIPS, por omisión, todo sigue igual.</p></div><figure class="fig fig-esquema" id="13-diagrama-1"><div class="lienzo"><svg viewBox="0 0 780 330" style="min-width:640px" role="img" aria-label="Anatomía de la acción STRIPS Entregar(PC): a la izquierda el estado antes, con las precondiciones marcadas; en el centro las listas de precondiciones, agregar y borrar; a la derecha el estado después, con los hechos borrados tachados y los agregados nuevos">
+<defs><marker id="c13d1-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker></defs>
+<text x="20" y="24" class="t t-xs t-b t-m" text-anchor="start">UN ESTADO ES UN CONJUNTO DE HECHOS · LO QUE NO ESTÁ ES FALSO</text>
+<rect x="20" y="40" width="200" height="270" rx="8" class="caja"/>
+<text x="120" y="62" class="t t-b" text-anchor="middle">Estado antes</text>
+<rect x="34" y="72" width="172" height="20" rx="4" class="caja" style="fill:var(--accent-soft);stroke:var(--accent)"/>
+<text x="44" y="86" class="t t-s t-mono" text-anchor="start">En(C)</text>
+<text x="44" y="110" class="t t-s t-mono" text-anchor="start">Bateria(2)</text>
+<rect x="34" y="120" width="172" height="20" rx="4" class="caja" style="fill:var(--accent-soft);stroke:var(--accent)"/>
+<text x="44" y="134" class="t t-s t-mono" text-anchor="start">Carga(3)</text>
+<text x="44" y="158" class="t t-s t-mono" text-anchor="start">EnRobot(PA)</text>
+<text x="44" y="182" class="t t-s t-mono" text-anchor="start">EnRobot(PB)</text>
+<rect x="34" y="192" width="172" height="20" rx="4" class="caja" style="fill:var(--accent-soft);stroke:var(--accent)"/>
+<text x="44" y="206" class="t t-s t-mono" text-anchor="start">EnRobot(PC)</text>
+<text x="44" y="230" class="t t-s t-mono" text-anchor="start">Entregado(PD)</text>
+<text x="44" y="254" class="t t-s t-mono" text-anchor="start">Entregado(PE)</text>
+<text x="44" y="278" class="t t-s t-mono" text-anchor="start">Entregado(PF)</text>
+<text x="120" y="300" class="t t-xs t-m" text-anchor="middle">en azul: las precondiciones</text>
+<rect x="280" y="40" width="220" height="270" rx="8" class="caja" style="stroke:var(--accent);stroke-width:2"/>
+<text x="390" y="64" class="t t-b t-mono" text-anchor="middle">Entregar(PC)</text>
+<text x="296" y="96" class="t t-xs t-b" text-anchor="start" style="fill:var(--accent)">PRECONDICIONES</text>
+<text x="296" y="116" class="t t-s t-mono" text-anchor="start">En(C)</text>
+<text x="296" y="134" class="t t-s t-mono" text-anchor="start">EnRobot(PC)</text>
+<text x="296" y="152" class="t t-s t-mono" text-anchor="start">Carga(3)</text>
+<text x="296" y="184" class="t t-xs t-b" text-anchor="start" style="fill:var(--good)">AGREGAR</text>
+<text x="296" y="204" class="t t-s t-mono" text-anchor="start">Entregado(PC)</text>
+<text x="296" y="222" class="t t-s t-mono" text-anchor="start">Carga(2)</text>
+<text x="296" y="252" class="t t-xs t-b" text-anchor="start" style="fill:var(--warm)">BORRAR</text>
+<text x="296" y="272" class="t t-s t-mono" text-anchor="start">EnRobot(PC)</text>
+<text x="296" y="290" class="t t-s t-mono" text-anchor="start">Carga(3)</text>
+<path d="M222 175L276 175" class="ln" style="stroke:var(--accent);stroke-width:1.8" marker-end="url(#c13d1-accent)"/>
+<path d="M502 175L556 175" class="ln" style="stroke:var(--accent);stroke-width:1.8" marker-end="url(#c13d1-accent)"/>
+<text x="529" y="165" class="t t-s t-b" text-anchor="middle">s′</text>
+<rect x="560" y="40" width="200" height="270" rx="8" class="caja"/>
+<text x="660" y="62" class="t t-b" text-anchor="middle">Estado después</text>
+<text x="584" y="86" class="t t-s t-mono" text-anchor="start">En(C)</text>
+<text x="584" y="110" class="t t-s t-mono" text-anchor="start">Bateria(2)</text>
+<text x="584" y="134" class="t t-s t-mono" text-anchor="start" style="fill:var(--muted)">Carga(3)</text>
+<path d="M582 130L639.6 130" style="stroke:var(--warm);stroke-width:1.6"/>
+<rect x="574" y="144" width="172" height="20" rx="4" class="caja" style="fill:var(--good-soft);stroke:var(--good)"/>
+<text x="584" y="158" class="t t-s t-mono" text-anchor="start">Carga(2)</text>
+<text x="584" y="182" class="t t-s t-mono" text-anchor="start">EnRobot(PA)</text>
+<text x="584" y="206" class="t t-s t-mono" text-anchor="start">EnRobot(PB)</text>
+<text x="584" y="230" class="t t-s t-mono" text-anchor="start" style="fill:var(--muted)">EnRobot(PC)</text>
+<path d="M582 226L661.2 226" style="stroke:var(--warm);stroke-width:1.6"/>
+<rect x="574" y="240" width="172" height="20" rx="4" class="caja" style="fill:var(--good-soft);stroke:var(--good)"/>
+<text x="584" y="254" class="t t-s t-mono" text-anchor="start">Entregado(PC)</text>
+<text x="584" y="278" class="t t-s t-mono" text-anchor="start">Entregado(PD) … (PF)</text>
+<text x="660" y="300" class="t t-xs t-m" text-anchor="middle">s′ = (s − borrar) ∪ agregar</text>
+</svg></div><figcaption><b>Anatomía de una acción STRIPS.</b> En el centro, la acción <code>Entregar(PC)</code> de R-1 con sus tres listas: precondiciones (R-1 está en C, lleva el paquete PC y su contador de carga vale 3), agregar (PC entregado, carga 2) y borrar (ya no lleva PC, la carga ya no es 3). A la izquierda, el estado antes, como un conjunto de hechos: las precondiciones aparecen marcadas y se cumplen todas. A la derecha, el estado después: se tachan los hechos borrados, se agregan los nuevos y el resto, como la batería o el lugar, se copia igual.</figcaption></figure><div class="prose"><p>Las acciones se escriben como <b>esquemas</b> (<i>action schemas</i>) con variables, y el planificador las <b>aterriza</b> (<i>grounding</i>): genera una acción concreta por cada combinación de objetos. El proyecto del curso usa un <b>PDDL simplificado</b>, con la misma idea y menos paréntesis. Así se ve el esquema de entregar en el día corto del primer laboratorio, donde R-1 lleva cada paquete en un hueco <code>?h</code>:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">ACCION Entregar(?p:paquete, ?h:hueco, ?x:lugar)</span>
+<span class="ln">  PRE    En(?x), Destino(?p,?x), Lleva(?p,?h)</span>
+<span class="ln">  EFECTO Entregado(?p), Libre(?h), -Lleva(?p,?h)</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>El signo menos marca lo que se borra. La meta también es un conjunto de hechos: <code>Entregado(PA), …, Entregado(PF), En(Deposito)</code>. Un estado cumple la meta si contiene todos esos hechos, aunque tenga otros.</p><p><b>PDDL</b> (<i>Planning Domain Definition Language</i>, lenguaje de definición de dominios de planificación) es el estándar real. Lo propuso en 1998 un comité encabezado por Drew McDermott para la primera <b>Competencia Internacional de Planificación</b> (<i>International Planning Competition</i>, IPC), que desde entonces se repite cada pocos años y que obligó a todos los planificadores a leer el mismo idioma. PDDL separa el <b>dominio</b>, con los tipos, los predicados y los esquemas de acción, del <b>problema</b>, con los objetos, el estado inicial y la meta. Así, un mismo dominio de logística sirve para mil problemas distintos.</p></div><div class="lab" id="13-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Planifica el día del robot en PDDL simplificado</h3></div><p class="hint">Elige el día corto de R-1 o el mundo de bloques, cambia lo que quieras en el texto y pulsa «Planificar». El laboratorio lee el dominio, aterriza las acciones, busca con A* y muestra el plan y cuántos nodos expandió. Prueba a quitar una precondición o a cambiar la capacidad del robot y mira qué plan absurdo, o qué falta de plan, aparece.</p><style>
+[id="13-lab-1"] .c13a-rot{font:700 .7rem var(--f-display);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:block;margin:10px 0 6px}
+[id="13-lab-1"] textarea{width:100%;box-sizing:border-box;min-height:300px;font:500 .78rem/1.45 var(--f-mono);color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:10px;resize:vertical;white-space:pre;overflow-x:auto}
+[id="13-lab-1"] textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
+[id="13-lab-1"] .c13a-plan{margin:0;padding:0;list-style:none;counter-reset:c13a}
+[id="13-lab-1"] .c13a-plan li{counter-increment:c13a;font:500 .82rem var(--f-mono);padding:4px 8px;border-left:4px solid var(--accent);background:var(--accent-soft);border-radius:6px;margin:0 0 4px;overflow-wrap:anywhere}
+[id="13-lab-1"] .c13a-plan li::before{content:counter(c13a) ". ";font-weight:700;color:var(--muted)}
+[id="13-lab-1"] .c13a-plan li.ir{border-left-color:var(--muted);background:var(--paper)}
+[id="13-lab-1"] .c13a-plan li.rec{border-left-color:var(--good);background:var(--good-soft)}
+[id="13-lab-1"] .c13a-err{color:var(--warm);font:600 .85rem var(--f-display)}
+[id="13-lab-1"] .c13a-dos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px;align-items:start}
+</style>
+<div class="btns" role="group" aria-label="Dominio de ejemplo">
+  <button type="button" class="c13a-ej" data-ej="dia" aria-pressed="true">Día corto de R-1</button>
+  <button type="button" class="c13a-ej" data-ej="bloques" aria-pressed="false">Mundo de bloques (Sussman)</button>
+</div>
+<div class="btns" role="group" aria-label="Algoritmo">
+  <button type="button" class="c13a-al" data-al="astar" aria-pressed="true">A* con «metas que faltan»</button>
+  <button type="button" class="c13a-al" data-al="anchura" aria-pressed="false">Anchura</button>
+</div>
+<div class="c13a-dos">
+  <div>
+    <label class="c13a-rot" for="c13a-txt">Dominio y problema en PDDL simplificado (puedes editarlo)</label>
+    <textarea id="c13a-txt" spellcheck="false"></textarea>
+    <div class="btns"><button type="button" id="c13a-go" class="primary">Planificar</button><button type="button" id="c13a-reset">Volver al original</button></div>
+  </div>
+  <div>
+    <span class="c13a-rot">El plan</span>
+    <div id="c13a-res" aria-live="polite"></div>
+  </div>
+</div>
+<p class="hint">Prueba: en el día corto, borra <code>En(?x),</code> de las precondiciones de Entregar; agrega <code>H3</code> a los huecos; o quita <code>Tramo(C,Recarga), Tramo(Recarga,C),</code> del inicio.</p>
+<div class="readout texto" id="c13a-out" aria-live="polite"></div></div><div class="prose"><p>Lo que el laboratorio deja ver es la gran ventaja de describir acciones en lugar de programar la búsqueda: si borras la precondición <code>En(?x)</code> de entregar, el planificador encuentra planes en que R-1 entrega paquetes sin moverse del depósito, porque nada se lo impide. El planificador no sabe nada de robots: hace exactamente lo que la descripción permite. Escribir bien el dominio es la mitad del trabajo, igual que formular bien el problema en el capítulo 2.</p></div></section>
+<section><h2>Planificar hacia adelante y hacia atrás, con heurísticas independientes del dominio</h2><div class="prose"><p>Con un dominio en STRIPS hay dos maneras naturales de buscar un plan.</p><p>La <b>planificación hacia adelante</b> (<i>forward planning</i>, o <b>progresión</b>) parte del estado inicial, prueba cada acción aplicable, calcula el estado que resulta y sigue hasta encontrar uno que cumpla la meta. Es la búsqueda de siempre, con anchura o A*, en el espacio de estados. Su problema es el <b>factor de ramificación</b>: en un estado cualquiera del día de R-1 hay muchas acciones aplicables, y la mayoría no acerca a la meta.</p><p>La <b>planificación hacia atrás</b> (<i>backward planning</i>, o <b>regresión</b>) parte de la meta y pregunta qué acción podría haberla dejado cumplida. Una acción es <b>relevante</b> para la meta <span class="math">g</span> si agrega algún hecho de <span class="math">g</span> y no borra ninguno. Entonces la meta anterior, la que tendría que ser cierta antes de ejecutarla, es</p><div class="math-display">\text{regresión}(g, a) = (g - \text{agregar}(a)) \cup \text{pre}(a)</div><p>y se sigue hasta llegar a una meta que ya sea cierta en el estado inicial. Hacia atrás solo se consideran acciones que sirven para algo, pero cada nodo ya no es un estado completo sino un conjunto de condiciones, y muchos de esos conjuntos son imposibles: la regresión puede pedir que A esté sobre B y B sobre A a la vez, y sin conocimiento del dominio no se da cuenta.</p></div><figure class="fig fig-esquema" id="13-diagrama-2"><div class="lienzo"><svg viewBox="0 0 800 430" style="min-width:680px" role="img" aria-label="Planificación hacia adelante y hacia atrás en la anomalía de Sussman: a la izquierda, desde el estado inicial salen tres acciones aplicables y el camino resaltado llega a la meta en tres acciones; a la derecha, desde la meta salen las acciones relevantes y algunas metas regresadas son imposibles; hacia adelante se expanden 10 nodos y hacia atrás 16">
+<defs><marker id="c13d2-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker></defs>
+<text x="20" y="24" class="t t-xs t-b t-m" text-anchor="start">HACIA ADELANTE: CADA NODO ES UN ESTADO</text>
+<text x="420" y="24" class="t t-xs t-b t-m" text-anchor="start">HACIA ATRÁS: CADA NODO ES UNA META</text>
+<path d="M405 36L405 400" style="stroke:var(--line);stroke-width:1.2"/>
+<rect x="130" y="40" width="110" height="64" rx="6" class="caja" style="stroke:var(--accent);stroke-width:1.6"/>
+<path d="M146 96L210.0 96" style="stroke:var(--muted);stroke-width:1.4"/>
+<rect x="150.0" y="76.0" width="22.0" height="18.0" rx="3" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2"/>
+<text x="161.0" y="90.0" class="t t-xs t-b" text-anchor="middle">A</text>
+<rect x="150.0" y="56.0" width="22.0" height="18.0" rx="3" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2"/>
+<text x="161.0" y="70.0" class="t t-xs t-b" text-anchor="middle">C</text>
+<rect x="180.0" y="76.0" width="22.0" height="18.0" rx="3" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2"/>
+<text x="191.0" y="90.0" class="t t-xs t-b" text-anchor="middle">B</text>
+<text x="185" y="118" class="t t-xs t-m" text-anchor="middle">inicio</text>
+<path d="M185 124L90 172" class="ln" style="stroke:var(--muted);stroke-width:1.4"/>
+<rect x="40" y="176" width="100" height="64" rx="6" class="caja"/>
+<path d="M46 232L76.7 232" style="stroke:var(--muted);stroke-width:1.4"/>
+<rect x="50.0" y="214.7" width="18.7" height="15.299999999999999" rx="3" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2"/>
+<text x="59.35" y="226.0" class="t t-xs t-b" text-anchor="middle">A</text>
+<rect x="50.0" y="197.4" width="18.7" height="15.299999999999999" rx="3" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2"/>
+<text x="59.35" y="208.70000000000002" class="t t-xs t-b" text-anchor="middle">C</text>
+<rect x="50.0" y="180.10000000000002" width="18.7" height="15.299999999999999" rx="3" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2"/>
+<text x="59.35" y="191.40000000000003" class="t t-xs t-b" text-anchor="middle">B</text>
+<text x="90" y="256" class="t t-xs t-mono" text-anchor="middle">Mover(B,Mesa,C)</text>
+<path d="M185 124L210 172" class="ln" style="stroke:var(--muted);stroke-width:1.4"/>
+<rect x="160" y="176" width="100" height="64" rx="6" class="caja"/>
+<path d="M166 232L223.4 232" style="stroke:var(--muted);stroke-width:1.4"/>
+<rect x="170.0" y="214.7" width="18.7" height="15.299999999999999" rx="3" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2"/>
+<text x="179.35" y="226.0" class="t t-xs t-b" text-anchor="middle">A</text>
+<rect x="196.7" y="214.7" width="18.7" height="15.299999999999999" rx="3" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2"/>
+<text x="206.04999999999998" y="226.0" class="t t-xs t-b" text-anchor="middle">B</text>
+<rect x="196.7" y="197.4" width="18.7" height="15.299999999999999" rx="3" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2"/>
+<text x="206.04999999999998" y="208.70000000000002" class="t t-xs t-b" text-anchor="middle">C</text>
+<text x="210" y="256" class="t t-xs t-mono" text-anchor="middle">Mover(C,A,B)</text>
+<path d="M185 124L330 172" class="ln" style="stroke:var(--accent);stroke-width:3"/>
+<rect x="280" y="176" width="100" height="64" rx="6" class="caja" style="stroke:var(--accent);stroke-width:2"/>
+<path d="M286 232L370.1 232" style="stroke:var(--muted);stroke-width:1.4"/>
+<rect x="290.0" y="214.7" width="18.7" height="15.299999999999999" rx="3" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2"/>
+<text x="299.35" y="226.0" class="t t-xs t-b" text-anchor="middle">A</text>
+<rect x="316.7" y="214.7" width="18.7" height="15.299999999999999" rx="3" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2"/>
+<text x="326.05" y="226.0" class="t t-xs t-b" text-anchor="middle">B</text>
+<rect x="343.4" y="214.7" width="18.7" height="15.299999999999999" rx="3" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2"/>
+<text x="352.75" y="226.0" class="t t-xs t-b" text-anchor="middle">C</text>
+<text x="330" y="256" class="t t-xs t-mono" text-anchor="middle">BajarAMesa(C,A)</text>
+<path d="M330 262L330 300" class="ln" style="stroke:var(--accent);stroke-width:3"/>
+<rect x="280" y="300" width="100" height="58" rx="6" class="caja" style="stroke:var(--accent);stroke-width:2"/>
+<path d="M288 348L345.4 348" style="stroke:var(--muted);stroke-width:1.4"/>
+<rect x="292.0" y="330.7" width="18.7" height="15.299999999999999" rx="3" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2"/>
+<text x="301.35" y="342.0" class="t t-xs t-b" text-anchor="middle">A</text>
+<rect x="318.7" y="330.7" width="18.7" height="15.299999999999999" rx="3" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2"/>
+<text x="328.05" y="342.0" class="t t-xs t-b" text-anchor="middle">B</text>
+<rect x="318.7" y="313.4" width="18.7" height="15.299999999999999" rx="3" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2"/>
+<text x="328.05" y="324.7" class="t t-xs t-b" text-anchor="middle">C</text>
+<text x="330" y="372" class="t t-xs t-mono" text-anchor="middle">Mover(B,Mesa,C)</text>
+<path d="M280 330L226 330" class="ln" style="stroke:var(--accent);stroke-width:3" marker-end="url(#c13d2-accent)"/>
+<rect x="150" y="300" width="72" height="62" rx="6" class="caja" style="stroke:var(--good);stroke-width:2"/>
+<path d="M166 354L196.7 354" style="stroke:var(--muted);stroke-width:1.4"/>
+<rect x="170.0" y="336.7" width="18.7" height="15.299999999999999" rx="3" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.2"/>
+<text x="179.35" y="348.0" class="t t-xs t-b" text-anchor="middle">C</text>
+<rect x="170.0" y="319.4" width="18.7" height="15.299999999999999" rx="3" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.2"/>
+<text x="179.35" y="330.7" class="t t-xs t-b" text-anchor="middle">B</text>
+<rect x="170.0" y="302.1" width="18.7" height="15.299999999999999" rx="3" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.2"/>
+<text x="179.35" y="313.40000000000003" class="t t-xs t-b" text-anchor="middle">A</text>
+<text x="186" y="380" class="t t-xs t-mono" text-anchor="middle">Mover(A,Mesa,B)</text>
+<text x="186" y="396" class="t t-xs t-b" text-anchor="middle" style="fill:var(--good)">meta cumplida</text>
+<text x="20" y="418" class="t t-s t-b" text-anchor="start">anchura: 10 nodos expandidos, 28 generados</text>
+<rect x="520" y="40" width="170" height="44" rx="8" class="caja" style="stroke:var(--accent);stroke-width:1.6"/>
+<text x="605.0" y="59.0" class="t t-xs t-b t-mono" text-anchor="middle">Sobre(A,B), Sobre(B,C)</text>
+<text x="605.0" y="75.0" class="t t-s t-m" text-anchor="middle">la meta</text>
+<path d="M605 84L457 150" class="ln" style="stroke:var(--muted);stroke-width:1.4"/>
+<rect x="412" y="154" width="90" height="82" rx="6" class="caja" style="fill:var(--warm-soft);stroke:var(--warm)"/>
+<text x="457" y="172" class="t t-xs t-mono" text-anchor="middle">Sobre(A,C)</text>
+<text x="457" y="188" class="t t-xs t-mono" text-anchor="middle">Sobre(B,C)</text>
+<text x="457" y="204" class="t t-xs t-mono" text-anchor="middle">Libre(A)</text>
+<text x="457" y="220" class="t t-xs t-mono" text-anchor="middle">Libre(B)</text>
+<text x="457" y="252" class="t t-xs t-mono" text-anchor="middle">Mover(A,C,B)</text>
+<text x="457" y="266" class="t t-xs t-b" text-anchor="middle" style="fill:var(--warm)">imposible</text>
+<path d="M605 84L553 150" class="ln" style="stroke:var(--accent);stroke-width:3"/>
+<rect x="508" y="154" width="90" height="82" rx="6" class="caja" style="stroke:var(--accent);stroke-width:2"/>
+<text x="553" y="172" class="t t-xs t-mono" text-anchor="middle">Sobre(A,Mesa)</text>
+<text x="553" y="188" class="t t-xs t-mono" text-anchor="middle">Sobre(B,C)</text>
+<text x="553" y="204" class="t t-xs t-mono" text-anchor="middle">Libre(A)</text>
+<text x="553" y="220" class="t t-xs t-mono" text-anchor="middle">Libre(B)</text>
+<text x="553" y="266" class="t t-xs t-mono" text-anchor="middle">Mover(A,Mesa,B)</text>
+<path d="M605 84L649 150" class="ln" style="stroke:var(--muted);stroke-width:1.4"/>
+<rect x="604" y="154" width="90" height="82" rx="6" class="caja" style="fill:var(--warm-soft);stroke:var(--warm)"/>
+<text x="649" y="172" class="t t-xs t-mono" text-anchor="middle">Sobre(A,B)</text>
+<text x="649" y="188" class="t t-xs t-mono" text-anchor="middle">Sobre(B,A)</text>
+<text x="649" y="204" class="t t-xs t-mono" text-anchor="middle">Libre(B)</text>
+<text x="649" y="220" class="t t-xs t-mono" text-anchor="middle">Libre(C)</text>
+<text x="649" y="252" class="t t-xs t-mono" text-anchor="middle">Mover(B,A,C)</text>
+<text x="649" y="266" class="t t-xs t-b" text-anchor="middle" style="fill:var(--warm)">imposible</text>
+<path d="M605 84L745 150" class="ln" style="stroke:var(--muted);stroke-width:1.4"/>
+<rect x="700" y="154" width="90" height="82" rx="6" class="caja" style="fill:var(--warm-soft);stroke:var(--warm)"/>
+<text x="745" y="172" class="t t-xs t-mono" text-anchor="middle">Sobre(A,B)</text>
+<text x="745" y="188" class="t t-xs t-mono" text-anchor="middle">Sobre(B,Mesa)</text>
+<text x="745" y="204" class="t t-xs t-mono" text-anchor="middle">Libre(B)</text>
+<text x="745" y="220" class="t t-xs t-mono" text-anchor="middle">Libre(C)</text>
+<text x="745" y="266" class="t t-xs t-mono" text-anchor="middle">Mover(B,Mesa,C)</text>
+<text x="745" y="280" class="t t-xs t-b" text-anchor="middle" style="fill:var(--warm)">imposible</text>
+<path d="M553 272L553 298" class="ln" style="stroke:var(--accent);stroke-width:3"/>
+<rect x="443" y="300" width="220" height="64" rx="8" class="caja" style="stroke:var(--accent);stroke-width:2"/>
+<text x="553.0" y="321.0" class="t t-xs t-b t-mono" text-anchor="middle">Mover(B,Mesa,C)</text>
+<text x="553.0" y="336.0" class="t t-xs t-mono" text-anchor="middle">Sobre(A,Mesa), Sobre(B,Mesa),</text>
+<text x="553.0" y="351.0" class="t t-xs t-mono" text-anchor="middle">Libre(A), Libre(B), Libre(C)</text>
+<text x="735" y="318" class="t t-xs t-mono" text-anchor="middle">← BajarAMesa(C,A)</text>
+<text x="735" y="336" class="t t-xs t-m" text-anchor="middle">ya es cierta en</text>
+<text x="735" y="350" class="t t-xs t-b" text-anchor="middle" style="fill:var(--good)">el inicio: fin</text>
+<text x="420" y="418" class="t t-s t-b" text-anchor="start">regresión: 16 expandidos (12 imposibles), 94 generados</text>
+</svg></div><figcaption><b>Hacia adelante y hacia atrás en el mundo de bloques.</b> El problema es la anomalía de Sussman: C está sobre A y la meta es A sobre B y B sobre C. A la izquierda, la progresión: desde el estado inicial salen las acciones aplicables (bajar C a la mesa, poner B sobre C, poner C sobre B) y cada nodo es una configuración completa de bloques; el camino resaltado llega a la meta en tres acciones. A la derecha, la regresión: desde la meta salen las acciones que la logran y cada nodo es un conjunto de condiciones; algunas ramas piden cosas imposibles, como A sobre B y B sobre A. Abajo, los contadores del proyecto: hacia adelante con anchura, 10 nodos expandidos; hacia atrás, 16, de los cuales 12 son metas imposibles.</figcaption></figure><div class="prose"><p>Para probarlas, el capítulo usa el mundo de bloques, el banco de pruebas más famoso del área, y su problema más famoso: la <b>anomalía de Sussman</b> (<i>Sussman anomaly</i>), que Gerald Sussman describió en 1973. C está sobre A, B está en la mesa, y la meta es A sobre B y B sobre C. Si intentas lograr las metas de a una, cualquiera que logres primero estorba a la otra: para poner A sobre B hay que bajar C, pero si después pones B sobre C tienes que desarmar lo hecho. El plan correcto intercala las dos: bajar C a la mesa, poner B sobre C y poner A sobre B.</p></div><div class="lab" id="13-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Mundo de bloques: hacia adelante contra hacia atrás, nodo por nodo</h3></div><p class="hint">Pulsa «Paso» para expandir un nodo en cada búsqueda. A la izquierda, la progresión dibuja cada estado como pilas de bloques; a la derecha, la regresión muestra cada meta como su lista de condiciones, con las imposibles marcadas. Compara los contadores de nodos expandidos y generados y mira en qué momento cada una encuentra el plan.</p><style>
+[id="13-lab-2"] .c13b-rot{font:700 .7rem var(--f-display);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:block;margin:10px 0 6px}
+[id="13-lab-2"] .c13b-dos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;align-items:start}
+[id="13-lab-2"] .c13b-panel{border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--card);min-width:0}
+[id="13-lab-2"] .c13b-panel h4{margin:0 0 4px;font:700 .95rem var(--f-display)}
+[id="13-lab-2"] .c13b-cont{font:600 .8rem var(--f-mono);color:var(--muted);margin:0 0 8px}
+[id="13-lab-2"] svg{width:100%;height:auto;display:block}
+[id="13-lab-2"] svg text{font-family:var(--f-display);fill:var(--ink)}
+[id="13-lab-2"] .c13b-meta{display:flex;flex-wrap:wrap;gap:6px;min-height:64px;align-content:flex-start}
+[id="13-lab-2"] .c13b-meta span{font:600 .78rem var(--f-mono);padding:3px 7px;border-radius:6px;background:var(--accent-soft);color:var(--ink)}
+[id="13-lab-2"] .c13b-meta span.mal{background:var(--warm-soft);color:var(--warm);text-decoration:line-through}
+[id="13-lab-2"] .c13b-hist{list-style:none;margin:8px 0 0;padding:0;max-height:180px;overflow:auto;font:500 .74rem var(--f-mono)}
+[id="13-lab-2"] .c13b-hist li{padding:2px 4px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+[id="13-lab-2"] .c13b-hist li.imp{color:var(--warm)}
+[id="13-lab-2"] .c13b-ok{font:700 .85rem var(--f-display);color:var(--good);margin-top:6px}
+</style>
+<div class="btns">
+  <button type="button" id="c13b-paso" class="primary">Paso</button>
+  <button type="button" id="c13b-todo">Hasta el final</button>
+  <button type="button" id="c13b-rei">Reiniciar</button>
+</div>
+<p class="hint">Inicio: C sobre A, A y B en la mesa. Meta: A sobre B y B sobre C. Las dos búsquedas son en anchura y prueban la meta al generar cada nodo, como el proyecto.</p>
+<div class="c13b-dos">
+  <div class="c13b-panel">
+    <h4>Hacia adelante (progresión)</h4>
+    <p class="c13b-cont" id="c13b-ca"></p>
+    <span class="c13b-rot">Estado que se expande</span>
+    <svg id="c13b-sv" viewBox="0 0 300 130" role="img" aria-label="Las pilas de bloques del estado que se está expandiendo"></svg>
+    <span class="c13b-rot">Estados expandidos, en orden</span>
+    <ol class="c13b-hist" id="c13b-ha"></ol>
+    <div id="c13b-fa" class="c13b-ok" aria-live="polite"></div>
+  </div>
+  <div class="c13b-panel">
+    <h4>Hacia atrás (regresión)</h4>
+    <p class="c13b-cont" id="c13b-cb"></p>
+    <span class="c13b-rot">Meta que se expande (condiciones que deben ser ciertas)</span>
+    <div class="c13b-meta" id="c13b-mb"></div>
+    <span class="c13b-rot">Metas expandidas, en orden (en rojo, las imposibles)</span>
+    <ol class="c13b-hist" id="c13b-hb"></ol>
+    <div id="c13b-fb" class="c13b-ok" aria-live="polite"></div>
+  </div>
+</div>
+<div class="readout texto" id="c13b-out" aria-live="polite"></div></div><div class="prose"><p>La planificación moderna resolvió el problema del factor de ramificación con <b>heurísticas independientes del dominio</b> (<i>domain-independent heuristics</i>): estimaciones del costo hasta la meta que se calculan automáticamente a partir de la descripción STRIPS, sin que nadie las invente para cada problema. La más simple cuenta <b>cuántas metas faltan</b>. La más influyente usa la idea de los <b>problemas relajados</b> del capítulo 4: resolver una versión fácil del problema y usar su costo como estimación. La relajación clásica es <b>ignorar las listas de borrar</b>: si ninguna acción deshiciera nada, los hechos solo se acumularían y alcanzar la meta sería mucho más fácil de calcular.</p><p>De esa relajación salen <span class="math">h_{max}</span>, que toma el costo de la meta más cara y es admisible, y <span class="math">h_{add}</span>, que suma los costos de todas y está mejor informada aunque no sea admisible, propuestas por Blai Bonet y Héctor Geffner en su planificador HSP (1998, publicado en 2001). El planificador FF de Jörg Hoffmann y Bernhard Nebel (2001) refinó la idea extrayendo un plan relajado completo. Hoy, Fast Downward, un sistema de código abierto creado por Malte Helmert en 2006, reúne estas heurísticas y muchas más. En la anomalía de Sussman, el proyecto del curso muestra la diferencia: la búsqueda hacia adelante con anchura expande 10 nodos; A* sin heurística, 15; con «metas que faltan», 6; con <span class="math">h_{max}</span>, 4, y con <span class="math">h_{add}</span>, 3.</p><p>En el día completo de R-1 la diferencia es de otra escala. Aterrizado, el dominio tiene 500 acciones concretas. A* hacia adelante con la heurística de metas que faltan expande unos 38.000 nodos y encuentra en un par de segundos el plan óptimo: 24 acciones y 128 minutos. Primera vuelta: carga los paquetes de D, E y F, los entrega en ese orden y recarga. Segunda vuelta: vuelve al depósito, carga A, B y C, entrega C, recarga de nuevo y termina por B y A antes de volver.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>El día de R-1 y la anomalía de Sussman en el código de ejemplo</h3></div><p>Vas a correr el planificador STRIPS del proyecto sobre el día completo de entregas y sobre el mundo de bloques, con varias estrategias. Si todavía no lo tienes, descarga y descomprime el proyecto <code>iacl-ejemplo</code> (Python 3.11 o más reciente, sin bibliotecas extra; las instrucciones completas están en su <code>README.md</code>). Tarda unos segundos.</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>cd $HOME\Downloads</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>Invoke-WebRequest https://aaramirez.github.io/inteligencia-artificial/iacl-ejemplo.zip -OutFile iacl-ejemplo.zip</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>Expand-Archive iacl-ejemplo.zip -DestinationPath . -Force</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>cd iacl-ejemplo</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python -m cap13 --sin-cierre</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>cd ~/Downloads</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>curl -LO https://aaramirez.github.io/inteligencia-artificial/iacl-ejemplo.zip</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>unzip -o iacl-ejemplo.zip</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>cd iacl-ejemplo</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python3 -m cap13 --sin-cierre</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>En la primera parte, busca cuántas acciones aterrizadas tiene el dominio, cuántos estados expandió A* y el plan de 24 acciones con su costo.</span></li><li><span>En la tabla final, compara los nodos expandidos de cada planificador en la anomalía de Sussman y comprueba que todos dan el mismo plan de tres acciones.</span></li><li><span>Abre <code>planificacion/bloques.py</code> y lee el dominio en PDDL simplificado: son dos esquemas de acción y nada más.</span></li></ol><p><b>Qué observar:</b> las heurísticas independientes del dominio reducen los nodos expandidos de 15 (A* sin heurística) a 3 (<span class="math">h_{add}</span>) sin que nadie escriba nada específico de bloques, y la regresión expande más que la progresión porque genera metas imposibles. En el día de R-1, el plan respeta la capacidad de tres paquetes y la batería, y pasa dos veces por la recarga: el planificador no sabe qué es una batería, solo encadena precondiciones y efectos.</p></div></section>
+<section><h2>Planificación de orden parcial</h2><div class="prose"><p>El plan del día es una secuencia total: cada acción tiene un lugar fijo. Pero muchas veces el orden no importa. Cargar PA antes o después de PB da lo mismo; lo único que importa es que los dos estén cargados antes de salir. Un <b>plan de orden parcial</b> (<i>partial-order plan</i>) deja sin ordenar lo que no hace falta ordenar, y fija solo las restricciones necesarias.</p></div><figure class="fig fig-esquema" id="13-diagrama-3"><div class="lienzo"><svg viewBox="0 0 800 340" style="min-width:680px" role="img" aria-label="Plan de orden parcial para entregar PA y PC: dos cargas sin orden entre ellas, ir a C, entregar PC, ir a A y entregar PA; flechas de vínculos causales con el hecho que llevan; una amenaza en rojo porque ir de C a A borra En(C), que necesita entregar PC, resuelta con una restricción de orden punteada">
+<defs><marker id="c13d3-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker><marker id="c13d3-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker><marker id="c13d3-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker></defs>
+<rect x="20" y="140" width="70" height="40" rx="8" class="caja"/>
+<text x="55.0" y="164.0" class="t t-s t-b t-mono" text-anchor="middle">Inicio</text>
+<rect x="130" y="60" width="110" height="40" rx="8" class="caja" style="stroke:var(--accent);stroke-width:1.6"/>
+<text x="185.0" y="84.0" class="t t-s t-b t-mono" text-anchor="middle">Cargar(PA)</text>
+<rect x="130" y="220" width="110" height="40" rx="8" class="caja" style="stroke:var(--accent);stroke-width:1.6"/>
+<text x="185.0" y="244.0" class="t t-s t-b t-mono" text-anchor="middle">Cargar(PC)</text>
+<rect x="290" y="140" width="110" height="40" rx="8" class="caja" style="stroke:var(--accent);stroke-width:1.6"/>
+<text x="345.0" y="164.0" class="t t-s t-b t-mono" text-anchor="middle">Ir(Dep, C)</text>
+<rect x="450" y="60" width="110" height="40" rx="8" class="caja" style="stroke:var(--accent);stroke-width:1.6"/>
+<text x="505.0" y="84.0" class="t t-s t-b t-mono" text-anchor="middle">Ir(C, A)</text>
+<rect x="450" y="220" width="120" height="40" rx="8" class="caja" style="stroke:var(--accent);stroke-width:1.6"/>
+<text x="510.0" y="244.0" class="t t-s t-b t-mono" text-anchor="middle">Entregar(PC)</text>
+<rect x="610" y="60" width="120" height="40" rx="8" class="caja" style="stroke:var(--accent);stroke-width:1.6"/>
+<text x="670.0" y="84.0" class="t t-s t-b t-mono" text-anchor="middle">Entregar(PA)</text>
+<rect x="700" y="220" width="80" height="40" rx="8" class="caja"/>
+<text x="740.0" y="244.0" class="t t-s t-b t-mono" text-anchor="middle">Meta</text>
+<path d="M90 160L126 80" class="ln" style="stroke:var(--accent);stroke-width:2.2" marker-end="url(#c13d3-accent)"/>
+<text x="58" y="104" class="t t-xs t-mono" text-anchor="middle" style="fill:var(--accent)">EnDeposito(PA)</text>
+<path d="M90 160L126 240" class="ln" style="stroke:var(--accent);stroke-width:2.2" marker-end="url(#c13d3-accent)"/>
+<text x="58" y="224" class="t t-xs t-mono" text-anchor="middle" style="fill:var(--accent)">EnDeposito(PC)</text>
+<path d="M240 80L286 160" class="ln" style="stroke:var(--accent);stroke-width:2.2" marker-end="url(#c13d3-accent)"/>
+<text x="272" y="104" class="t t-xs t-mono" text-anchor="start" style="fill:var(--accent)">EnRobot(PA)</text>
+<path d="M240 240L286 160" class="ln" style="stroke:var(--accent);stroke-width:2.2" marker-end="url(#c13d3-accent)"/>
+<text x="272" y="222" class="t t-xs t-mono" text-anchor="start" style="fill:var(--accent)">EnRobot(PC)</text>
+<path d="M400 160L446 80" class="ln" style="stroke:var(--accent);stroke-width:2.2" marker-end="url(#c13d3-accent)"/>
+<text x="412" y="112" class="t t-xs t-mono" text-anchor="end" style="fill:var(--accent)">En(C)</text>
+<path d="M400 160L446 240" class="ln" style="stroke:var(--accent);stroke-width:2.2" marker-end="url(#c13d3-accent)"/>
+<text x="412" y="216" class="t t-xs t-mono" text-anchor="end" style="fill:var(--accent)">En(C)</text>
+<path d="M560 80L606 80" class="ln" style="stroke:var(--accent);stroke-width:2.2" marker-end="url(#c13d3-accent)"/>
+<text x="585" y="70" class="t t-xs t-mono" text-anchor="middle" style="fill:var(--accent)">En(A)</text>
+<path d="M570 240L696 240" class="ln" style="stroke:var(--accent);stroke-width:2.2" marker-end="url(#c13d3-accent)"/>
+<text x="635" y="230" class="t t-xs t-mono" text-anchor="middle" style="fill:var(--accent)">Entregado(PC)</text>
+<path d="M670.0 100L740.0 216" class="ln" style="stroke:var(--accent);stroke-width:2.2" marker-end="url(#c13d3-accent)"/>
+<text x="688" y="146" class="t t-xs t-mono" text-anchor="end" style="fill:var(--accent)">Entregado(PA)</text>
+<path d="M525 100C565 140 565 180 527 216" style="fill:none;stroke:var(--warm);stroke-width:2.2" marker-end="url(#c13d3-warm)"/>
+<text x="566" y="152" class="t t-xs t-b" text-anchor="start" style="fill:var(--warm)">amenaza:</text>
+<text x="566" y="166" class="t t-xs t-b" text-anchor="start" style="fill:var(--warm)">borra En(C)</text>
+<path d="M470 216C440 180 440 140 468 104" style="fill:none;stroke:var(--muted);stroke-width:1.8;stroke-dasharray:5 4" marker-end="url(#c13d3-muted)"/>
+<text x="498" y="152" class="t t-xs" text-anchor="middle" style="fill:var(--muted)">orden:</text>
+<text x="498" y="166" class="t t-xs" text-anchor="middle" style="fill:var(--muted)">entregar PC</text>
+<text x="498" y="180" class="t t-xs" text-anchor="middle" style="fill:var(--muted)">antes de irse</text>
+<text x="20" y="24" class="t t-xs t-b t-m" text-anchor="start">LAS DOS CARGAS NO TIENEN ORDEN ENTRE SÍ</text>
+<text x="20" y="304" class="t t-s t-m" text-anchor="start">Flecha llena: vínculo causal (el hecho que una acción produce para otra que lo necesita).</text>
+<text x="20" y="322" class="t t-s t-m" text-anchor="start">Punteada: restricción de orden agregada para resolver la amenaza.</text>
+</svg></div><figcaption><b>Un plan de orden parcial para dos entregas.</b> De izquierda a derecha, las acciones de R-1 para llevar PA y PC: dos cargas en paralelo, sin orden entre ellas, después ir a C, entregar PC, ir a A y entregar PA. Las flechas gruesas son vínculos causales: cada una lleva un hecho, como EnRobot(PC), desde la acción que lo produce hasta la que lo necesita. En rojo, una amenaza: la acción «ir de C a A» borra En(C), que necesita «entregar PC». Se resuelve con una restricción de orden (entregar PC antes de irse), que es la flecha punteada.</figcaption></figure><div class="prose"><p>Un planificador de orden parcial no busca en el espacio de estados, sino en el <b>espacio de planes</b> (<i>plan space</i>). Empieza con un plan vacío que solo tiene un paso de inicio y uno de meta, y lo va refinando: agrega una acción para lograr una precondición pendiente, registra un <b>vínculo causal</b> (<i>causal link</i>) que dice «esta acción produce este hecho para aquella» y, si otra acción podría borrar ese hecho en el medio, detecta una <b>amenaza</b> (<i>threat</i>) y la resuelve ordenando la acción peligrosa antes o después del vínculo. Ese esquema viene de NOAH (Earl Sacerdoti, 1975) y se formalizó en planificadores como SNLP (1991) y UCPOP (1992).</p><p>La ventaja es la flexibilidad: un plan de orden parcial dice qué se puede hacer en paralelo, por ejemplo dos robots cargando a la vez, y deja al ejecutor elegir el orden en el momento. La anomalía de Sussman, que derrotaba a los planificadores que lograban una meta por vez, se resuelve con naturalidad: el vínculo causal que protege «C está libre» obliga a bajar C antes de apilar B sobre C. Durante los años noventa, los planificadores más rápidos pasaron a buscar en el espacio de estados con heurísticas, pero las ideas de orden parcial siguen vivas en la planificación con tiempo, en la ejecución flexible de planes y en la explicación de planes a personas.</p></div></section>
+<section><h2>Planificación jerárquica: descomponer tareas en subtareas</h2><div class="prose"><p>Nadie planifica su día pensando en cada paso que da. Pensamos en tareas grandes («hacer las compras») que se descomponen en tareas más chicas («ir al mercado», «elegir la fruta», «pagar») hasta llegar a acciones concretas. La <b>planificación jerárquica</b> usa la misma idea, en la forma de <b>redes de tareas jerárquicas</b> (<i>hierarchical task networks</i>, HTN).</p></div><figure class="fig fig-esquema" id="13-diagrama-4"><div class="lienzo"><svg viewBox="0 0 800 360" style="min-width:680px" role="img" aria-label="Red de tareas jerárquica del día de R-1: la tarea Hacer el día se descompone en dos rondas y volver al depósito; la primera ronda tiene dos métodos, ronda directa si alcanza la batería y ronda con recarga si no, y el planificador elige el segundo; abajo, sus acciones primitivas: cargar tres paquetes, ir y entregar tres veces, ir a la recarga y recargar">
+<defs><marker id="c13d4-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker><marker id="c13d4-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<text x="20" y="24" class="t t-xs t-b t-m" text-anchor="start">TAREAS COMPUESTAS (VIOLETA) · MÉTODOS (PUNTEADOS) · ACCIONES PRIMITIVAS (VERDE)</text>
+<rect x="320" y="40" width="160" height="44" rx="8" class="caja" style="stroke:var(--c-tra);stroke-width:2"/>
+<text x="400.0" y="59.0" class="t t-b" text-anchor="middle">Hacer el día</text>
+<text x="400.0" y="75.0" class="t t-s t-m" text-anchor="middle">tarea compuesta</text>
+<text x="500" y="58" class="t t-xs t-m" text-anchor="start">método: una ronda mientras</text>
+<text x="500" y="72" class="t t-xs t-m" text-anchor="start">queden paquetes; al final, volver</text>
+<path d="M400 84L170 124" class="ln" style="stroke:var(--muted);stroke-width:1.4" marker-end="url(#c13d4-muted)"/>
+<rect x="100" y="126" width="140" height="40" rx="8" class="caja" style="stroke:var(--c-tra);stroke-width:1.6"/>
+<text x="170.0" y="150.0" class="t t-b" text-anchor="middle">Ronda 1</text>
+<path d="M400 84L400 124" class="ln" style="stroke:var(--muted);stroke-width:1.4" marker-end="url(#c13d4-muted)"/>
+<rect x="330" y="126" width="140" height="40" rx="8" class="caja" style="stroke:var(--c-tra);stroke-width:1.6"/>
+<text x="400.0" y="150.0" class="t t-b" text-anchor="middle">Ronda 2</text>
+<path d="M400 84L650 124" class="ln" style="stroke:var(--muted);stroke-width:1.4" marker-end="url(#c13d4-muted)"/>
+<rect x="580" y="126" width="140" height="40" rx="8" class="caja" style="stroke:var(--c-tra);stroke-width:1.6"/>
+<text x="650.0" y="150.0" class="t t-b" text-anchor="middle">Volver al depósito</text>
+<text x="400" y="190" class="t t-xs t-m" text-anchor="middle">(se descompone igual)</text>
+<path d="M170 166L95 206" class="ln" style="stroke:var(--muted);stroke-width:1.2;stroke-dasharray:4 3" marker-end="url(#c13d4-muted)"/>
+<path d="M170 166L250 206" class="ln" style="stroke:var(--accent);stroke-width:2" marker-end="url(#c13d4-accent)"/>
+<rect x="20" y="208" width="150" height="46" rx="8" class="caja" style="stroke:var(--muted);stroke-dasharray:5 4;opacity:.7"/>
+<text x="95.0" y="228.0" class="t t-b" text-anchor="middle">Ronda directa</text>
+<text x="95.0" y="244.0" class="t t-xs t-m" text-anchor="middle">si alcanza la batería</text>
+<rect x="180" y="208" width="150" height="46" rx="8" class="caja" style="stroke:var(--accent);stroke-width:2;stroke-dasharray:5 4"/>
+<text x="255.0" y="228.0" class="t t-b" text-anchor="middle">Ronda con recarga</text>
+<text x="255.0" y="244.0" class="t t-xs t-m" text-anchor="middle">si no alcanza: elegido</text>
+<path d="M255 254L72.0 298" class="ln" style="stroke:var(--muted);stroke-width:1.1" marker-end="url(#c13d4-muted)"/>
+<rect x="30" y="300" width="84" height="32" rx="8" class="caja" style="fill:var(--good-soft);stroke:var(--good)"/>
+<text x="72.0" y="320.0" class="t t-xs t-b" text-anchor="middle">cargar ×3</text>
+<path d="M255 254L186.0 298" class="ln" style="stroke:var(--muted);stroke-width:1.1" marker-end="url(#c13d4-muted)"/>
+<rect x="124" y="300" width="124" height="32" rx="8" class="caja" style="fill:var(--good-soft);stroke:var(--good)"/>
+<text x="186.0" y="320.0" class="t t-xs t-b" text-anchor="middle">ir y entregar ×3</text>
+<path d="M255 254L290.0 298" class="ln" style="stroke:var(--muted);stroke-width:1.1" marker-end="url(#c13d4-muted)"/>
+<rect x="258" y="300" width="64" height="32" rx="8" class="caja" style="fill:var(--good-soft);stroke:var(--good)"/>
+<text x="290.0" y="320.0" class="t t-xs t-b" text-anchor="middle">ir a R</text>
+<path d="M255 254L370.0 298" class="ln" style="stroke:var(--muted);stroke-width:1.1" marker-end="url(#c13d4-muted)"/>
+<rect x="332" y="300" width="76" height="32" rx="8" class="caja" style="fill:var(--good-soft);stroke:var(--good)"/>
+<text x="370.0" y="320.0" class="t t-xs t-b" text-anchor="middle">recargar</text>
+<path d="M650 166L650 298" class="ln" style="stroke:var(--muted);stroke-width:1.1" marker-end="url(#c13d4-muted)"/>
+<rect x="600" y="300" width="100" height="32" rx="8" class="caja" style="fill:var(--good-soft);stroke:var(--good)"/>
+<text x="650.0" y="320.0" class="t t-xs t-b" text-anchor="middle">ir al depósito</text>
+</svg></div><figcaption><b>El día de R-1 como una red de tareas jerárquica.</b> Arriba, la tarea abstracta «Hacer el día». Un método la descompone en una «Ronda» mientras queden paquetes (aquí, dos) y «Volver al depósito». La primera ronda tiene dos métodos posibles, cada uno con su condición: «Ronda directa», si la batería alcanza, y «Ronda con recarga», si no; el planificador elige el segundo. Abajo, en verde, las acciones primitivas en que termina la descomposición: cargar tres paquetes, ir y entregar tres veces, ir a R y recargar, las mismas acciones del dominio STRIPS. La segunda ronda se descompone de la misma manera.</figcaption></figure><div class="prose"><p>En un planificador HTN, además de las acciones primitivas hay <b>tareas compuestas</b> (<i>compound tasks</i>) y <b>métodos</b> (<i>methods</i>): recetas que dicen cómo descomponer una tarea compuesta en subtareas, con condiciones sobre cuándo se puede usar cada receta. El planificador elige métodos y descompone hasta que solo quedan acciones primitivas, y busca solo cuando hay varios métodos posibles. El conocimiento del experto, «una ronda son hasta tres paquetes y conviene recargar si la batería no alcanza», entra en los métodos y poda enormemente la búsqueda.</p><p>El costo es que el planificador ya no es independiente del dominio: alguien tiene que escribir los métodos, y un plan que no se pueda expresar con ellos no se encontrará nunca. Por eso las HTN dominan donde el conocimiento experto existe y el tiempo de respuesta importa. SHOP2, de Dana Nau y su grupo en la Universidad de Maryland, fue uno de los planificadores HTN más usados en investigación y en aplicaciones, y muchos videojuegos planifican el comportamiento de sus personajes con redes de tareas jerárquicas.</p></div></section>
+<section><h2>Planificar y actuar en un mundo que cambia: monitoreo y replanificación</h2><div class="prose"><p>La planificación clásica supone un mundo <b>determinista</b> y <b>estático</b>: nada cambia salvo por las acciones del agente. La ciudad de R-1 no es así. El martes, a las 8 y 20, R-1 salía de F hacia E cuando una grúa averiada cerró la avenida sur, entre los cruces (5, 9) y (6, 9). El plan decía «ir de F a E» por esa calle. ¿Qué hace un robot que sigue un plan cuando el mundo ya no coincide con el plan?</p><p>La respuesta es separar planificar de ejecutar y poner en el medio un <b>monitoreo de la ejecución</b> (<i>execution monitoring</i>). Hay dos niveles:</p><ul><li><b>Monitoreo de acciones</b> (<i>action monitoring</i>): antes de ejecutar cada acción, se comprueba que sus precondiciones sigan siendo ciertas. R-1, antes de entrar a cada calle, mira si está abierta.</li><li><b>Monitoreo del plan</b> (<i>plan monitoring</i>): se comprueba que el resto del plan todavía pueda llevar a la meta, aunque la acción inmediata sea posible. Detecta antes los problemas, pero cuesta más.</li></ul><p>Cuando el monitoreo detecta una falla, el agente <b>replanifica</b> (<i>replanning</i>): toma el estado actual como nuevo estado inicial y vuelve a llamar al planificador con lo que falta. R-1 recorrió una calle de la avenida, vio la siguiente cerrada y se detuvo en el cruce (5, 9) con 5 niveles de batería. Desde ahí replanificó el resto del día con el mapa actualizado: el plan nuevo empieza con «ir de aquí a E» por otras calles, y todo lo que falta del día cuesta 111 minutos. En total, el día llevó 132 minutos en lugar de los 128 planeados, y todos los paquetes llegaron.</p></div><figure class="fig fig-mapa" id="13-diagrama-5"><div class="lienzo"><svg viewBox="0 0 800 420" style="min-width:660px" role="img" aria-label="El día de R-1 en el mapa: en azul la primera vuelta por D, F, E y la recarga; en violeta la segunda por C, la recarga, B y A; una X roja grande en la avenida sur entre los cruces 5,9 y 6,9, que se cierra mientras R-1 va de F a E; un punto naranja donde se detiene y una línea naranja punteada con el tramo replanificado; a la derecha, el ciclo de planificar, ejecutar, monitorear y replanificar">
+<defs><marker id="c13d5-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker><marker id="c13d5-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker></defs>
+<text x="40" y="28" class="t t-xs t-m" text-anchor="middle">0</text>
+<text x="76" y="28" class="t t-xs t-m" text-anchor="middle">1</text>
+<text x="112" y="28" class="t t-xs t-m" text-anchor="middle">2</text>
+<text x="148" y="28" class="t t-xs t-m" text-anchor="middle">3</text>
+<text x="184" y="28" class="t t-xs t-m" text-anchor="middle">4</text>
+<text x="220" y="28" class="t t-xs t-m" text-anchor="middle">5</text>
+<text x="256" y="28" class="t t-xs t-m" text-anchor="middle">6</text>
+<text x="292" y="28" class="t t-xs t-m" text-anchor="middle">7</text>
+<text x="328" y="28" class="t t-xs t-m" text-anchor="middle">8</text>
+<text x="364" y="28" class="t t-xs t-m" text-anchor="middle">9</text>
+<text x="26" y="44" class="t t-xs t-m" text-anchor="middle">0</text>
+<text x="26" y="80" class="t t-xs t-m" text-anchor="middle">1</text>
+<text x="26" y="116" class="t t-xs t-m" text-anchor="middle">2</text>
+<text x="26" y="152" class="t t-xs t-m" text-anchor="middle">3</text>
+<text x="26" y="188" class="t t-xs t-m" text-anchor="middle">4</text>
+<text x="26" y="224" class="t t-xs t-m" text-anchor="middle">5</text>
+<text x="26" y="260" class="t t-xs t-m" text-anchor="middle">6</text>
+<text x="26" y="296" class="t t-xs t-m" text-anchor="middle">7</text>
+<text x="26" y="332" class="t t-xs t-m" text-anchor="middle">8</text>
+<text x="26" y="368" class="t t-xs t-m" text-anchor="middle">9</text>
+<path d="M40 40L40 76" style="stroke:var(--muted);stroke-width:1.2;opacity:0.35"/>
+<path d="M40 40L76 40" style="stroke:var(--muted);stroke-width:1.2;opacity:0.35"/>
+<path d="M40 76L40 112" style="stroke:var(--muted);stroke-width:1.2;opacity:0.35"/>
+<path d="M40 76L76 76" style="stroke:var(--muted);stroke-width:1.2;opacity:0.35"/>
+<path d="M40 112L40 148" style="stroke:var(--muted);stroke-width:1.2;opacity:0.35"/>
+<path d="M40 112L76 112" style="stroke:var(--muted);stroke-width:1.2;opacity:0.35"/>
+<path d="M40 148L40 184" style="stroke:var(--muted);stroke-width:1.2;opacity:0.35"/>
+<path d="M40 148L76 148" style="stroke:var(--muted);stroke-width:1.2;opacity:0.35"/>
+<path d="M40 184L40 220" style="stroke:var(--muted);stroke-width:1.2;opacity:0.35"/>
+<path d="M40 184L76 184" style="stroke:var(--muted);stroke-width:1.2;opacity:0.35"/>
+<path d="M40 220L40 256" style="stroke:var(--muted);stroke-width:1.2;opacity:0.35"/>
+<path d="M40 220L76 220" style="stroke:var(--muted);stroke-width:1.2;opacity:0.35"/>
+<path d="M40 256L40 292" style="stroke:var(--muted);stroke-width:1.2;opacity:0.35"/>
+<path d="M40 256L76 256" style="stroke:var(--muted);stroke-width:1.2;opacity:0.35"/>
+<path d="M40 292L40 328" style="stroke:var(--muted);stroke-width:1.2;opacity:0.35"/>
+<path d="M40 292L76 292" style="stroke:var(--muted);stroke-width:1.2;opacity:0.35"/>
+<path d="M40 328L40 364" style="stroke:var(--muted);stroke-width:1.2;opacity:0.35"/>
+<path d="M40 328L76 328" style="stroke:var(--muted);stroke-width:1.2;opacity:0.35"/>
+<path d="M40 364L76 364" style="stroke:var(--muted);stroke-width:1.2;opacity:0.35"/>
+<path d="M76 40L76 76" style="stroke:var(--muted);stroke-width:1.2;opacity:0.35"/>
+<path d="M76 40L112 40" style="stroke:var(--muted);stroke-width:1.2;opacity:0.35"/>
+<path d="M76 76L76 112" style="stroke:var(--muted);stroke-width:2.6;opacity:0.35"/>
+<path d="M76 76L112 76" style="stroke:var(--muted);stroke-width:2.6;opacity:0.35"/>
+<path d="M76 112L76 148" style="stroke:var(--muted);stroke-width:2.6;opacity:0.35"/>
+<path d="M76 112L112 112" style="stroke:var(--muted);stroke-width:2.6;opacity:0.35"/>
+<path d="M76 148L76 184" style="stroke:var(--muted);stroke-width:2.6;opacity:0.35"/>
+<path d="M76 148L112 148" style="stroke:var(--muted);stroke-width:2.6;opacity:0.35"/>
+<path d="M76 184L76 220" style="stroke:var(--muted);stroke-width:2.6;opacity:0.35"/>
+<path d="M76 184L112 184" style="stroke:var(--muted);stroke-width:2.6;opacity:0.35"/>
+<path d="M76 220L76 256" style="stroke:var(--muted);stroke-width:2.6;opacity:0.35"/>
+<path d="M76 220L112 220" style="stroke:var(--muted);stroke-width:2.6;opacity:0.35"/>
+<path d="M76 256L76 292" style="stroke:var(--muted);stroke-width:2.6;opacity:0.35"/>
+<path d="M76 256L112 256" style="stroke:var(--muted);stroke-width:2.6;opacity:0.35"/>
+<path d="M76 292L76 328" style="stroke:var(--muted);stroke-width:2.6;opacity:0.35"/>
+<path d="M76 292L112 292" style="stroke:var(--muted);stroke-width:2.6;opacity:0.35"/>
+<path d="M76 328L76 364" style="stroke:var(--muted);stroke-width:1.2;opacity:0.35"/>
+<path d="M76 328L112 328" style="stroke:var(--muted);stroke-width:2.6;opacity:0.35"/>
+<path d="M76 364L112 364" style="stroke:var(--muted);stroke-width:1.2;opacity:0.35"/>
+<path d="M112 40L112 76" style="stroke:var(--muted);stroke-width:1.2;opacity:0.35"/>
+<path d="M112 40L148 40" style="stroke:var(--warm);stroke-width:1.2;stroke-dasharray:3 3;opacity:.8"/>
+<path d="M125.0 35.0L135.0 45.0M125.0 45.0L135.0 35.0" style="stroke:var(--warm);stroke-width:2.2"/>
+<path d="M112 76L112 112" style="stroke:var(--muted);stroke-width:2.6;opacity:0.35"/>
+<path d="M112 76L148 76" style="stroke:var(--warm);stroke-width:1.2;stroke-dasharray:3 3;opacity:.8"/>
+<path d="M125.0 71.0L135.0 81.0M125.0 81.0L135.0 71.0" style="stroke:var(--warm);stroke-width:2.2"/>
+<path d="M112 112L112 148" style="stroke:var(--muted);stroke-width:2.6;opacity:0.35"/>
+<path d="M112 112L148 112" style="stroke:var(--warm);stroke-width:1.2;stroke-dasharray:3 3;opacity:.8"/>
+<path d="M125.0 107.0L135.0 117.0M125.0 117.0L135.0 107.0" style="stroke:var(--warm);stroke-width:2.2"/>
+<path d="M112 148L112 184" style="stroke:var(--muted);stroke-width:2.6;opacity:0.35"/>
+<path d="M112 148L148 148" style="stroke:var(--muted);stroke-width:2.6;opacity:0.35"/>
+<path d="M112 184L112 220" style="stroke:var(--muted);stroke-width:2.6;opacity:0.35"/>
+<path d="M112 184L148 184" style="stroke:var(--muted);stroke-width:2.6;opacity:0.35"/>
+<path d="M112 220L112 256" style="stroke:var(--muted);stroke-width:2.6;opacity:0.35"/>
+<path d="M112 220L148 220" style="stroke:var(--muted);stroke-width:2.6;opacity:0.35"/>
+<path d="M112 256L112 292" style="stroke:var(--muted);stroke-width:2.6;opacity:0.35"/>
+<path d="M112 256L148 256" style="stroke:var(--muted);stroke-width:2.6;opacity:0.35"/>
+<path d="M112 292L112 328" style="stroke:var(--muted);stroke-width:2.6;opacity:0.35"/>
+<path d="M112 292L148 292" style="stroke:var(--muted);stroke-width:2.6;opacity:0.35"/>
+<path d="M112 328L112 364" style="stroke:var(--muted);stroke-width:1.2;opacity:0.35"/>
+<path d="M112 328L148 328" style="stroke:var(--muted);stroke-width:2.6;opacity:0.35"/>
+<path d="M112 364L148 364" style="stroke:var(--muted);stroke-width:1.2;opacity:0.35"/>
+<path d="M148 40L148 76" style="stroke:var(--muted);stroke-width:1.2;opacity:0.35"/>
+<path d="M148 40L184 40" style="stroke:var(--muted);stroke-width:1.2;opacity:0.35"/>
+<path d="M148 76L148 112" style="stroke:var(--muted);stroke-width:2.6;opacity:0.35"/>
+<path d="M148 76L184 76" style="stroke:var(--muted);stroke-width:2.6;opacity:0.35"/>
+<path d="M148 112L148 148" style="stroke:var(--muted);stroke-width:2.6;opacity:0.35"/>
+<path d="M148 112L184 112" style="stroke:var(--muted);stroke-width:2.6;opacity:0.35"/>
+<path d="M148 148L148 184" style="stroke:var(--muted);stroke-width:4.6;opacity:0.5"/>
+<path d="M148 148L184 148" style="stroke:var(--muted);stroke-width:4.6;opacity:0.5"/>
+<path d="M148 184L148 220" style="stroke:var(--muted);stroke-width:4.6;opacity:0.5"/>
+<path d="M148 184L184 184" style="stroke:var(--muted);stroke-width:4.6;opacity:0.5"/>
+<path d="M148 220L148 256" style="stroke:var(--muted);stroke-width:4.6;opacity:0.5"/>
+<path d="M148 220L184 220" style="stroke:var(--muted);stroke-width:4.6;opacity:0.5"/>
+<path d="M148 256L148 292" style="stroke:var(--muted);stroke-width:2.6;opacity:0.35"/>
+<path d="M148 256L184 256" style="stroke:var(--muted);stroke-width:4.6;opacity:0.5"/>
+<path d="M148 292L148 328" style="stroke:var(--muted);stroke-width:2.6;opacity:0.35"/>
+<path d="M148 292L184 292" style="stroke:var(--muted);stroke-width:2.6;opacity:0.35"/>
+<path d="M148 328L148 364" style="stroke:var(--muted);stroke-width:1.2;opacity:0.35"/>
+<path d="M148 328L184 328" style="stroke:var(--muted);stroke-width:2.6;opacity:0.35"/>
+<path d="M148 364L184 364" style="stroke:var(--muted);stroke-width:1.2;opacity:0.35"/>
+<path d="M184 40L184 76" style="stroke:var(--muted);stroke-width:1.2;opacity:0.35"/>
+<path d="M184 40L220 40" style="stroke:var(--muted);stroke-width:1.2;opacity:0.35"/>
+<path d="M184 76L184 112" style="stroke:var(--muted);stroke-width:2.6;opacity:0.35"/>
+<path d="M184 76L220 76" style="stroke:var(--muted);stroke-width:2.6;opacity:0.35"/>
+<path d="M184 112L184 148" style="stroke:var(--muted);stroke-width:2.6;opacity:0.35"/>
+<path d="M184 112L220 112" style="stroke:var(--muted);stroke-width:2.6;opacity:0.35"/>
+<path d="M184 148L184 184" style="stroke:var(--muted);stroke-width:4.6;opacity:0.5"/>
+<path d="M184 148L220 148" style="stroke:var(--muted);stroke-width:4.6;opacity:0.5"/>
+<path d="M184 184L184 220" style="stroke:var(--muted);stroke-width:4.6;opacity:0.5"/>
+<path d="M184 184L220 184" style="stroke:var(--muted);stroke-width:4.6;opacity:0.5"/>
+<path d="M184 220L184 256" style="stroke:var(--muted);stroke-width:4.6;opacity:0.5"/>
+<path d="M184 220L220 220" style="stroke:var(--muted);stroke-width:4.6;opacity:0.5"/>
+<path d="M184 256L184 292" style="stroke:var(--muted);stroke-width:2.6;opacity:0.35"/>
+<path d="M184 256L220 256" style="stroke:var(--muted);stroke-width:4.6;opacity:0.5"/>
+<path d="M184 292L184 328" style="stroke:var(--muted);stroke-width:2.6;opacity:0.35"/>
+<path d="M184 292L220 292" style="stroke:var(--muted);stroke-width:2.6;opacity:0.35"/>
+<path d="M184 328L184 364" style="stroke:var(--warm);stroke-width:1.2;stroke-dasharray:3 3;opacity:.8"/>
+<path d="M179.0 341.0L189.0 351.0M179.0 351.0L189.0 341.0" style="stroke:var(--warm);stroke-width:2.2"/>
+<path d="M184 328L220 328" style="stroke:var(--muted);stroke-width:2.6;opacity:0.35"/>
+<path d="M184 364L220 364" style="stroke:var(--muted);stroke-width:1.2;opacity:0.35"/>
+<path d="M220 40L220 76" style="stroke:var(--muted);stroke-width:1.2;opacity:0.35"/>
+<path d="M220 40L256 40" style="stroke:var(--muted);stroke-width:1.2;opacity:0.35"/>
+<path d="M220 76L220 112" style="stroke:var(--muted);stroke-width:2.6;opacity:0.35"/>
+<path d="M220 76L256 76" style="stroke:var(--muted);stroke-width:2.6;opacity:0.35"/>
+<path d="M220 112L220 148" style="stroke:var(--muted);stroke-width:2.6;opacity:0.35"/>
+<path d="M220 112L256 112" style="stroke:var(--muted);stroke-width:2.6;opacity:0.35"/>
+<path d="M220 148L220 184" style="stroke:var(--muted);stroke-width:4.6;opacity:0.5"/>
+<path d="M220 148L256 148" style="stroke:var(--muted);stroke-width:4.6;opacity:0.5"/>
+<path d="M220 184L220 220" style="stroke:var(--muted);stroke-width:4.6;opacity:0.5"/>
+<path d="M220 184L256 184" style="stroke:var(--muted);stroke-width:4.6;opacity:0.5"/>
+<path d="M220 220L220 256" style="stroke:var(--muted);stroke-width:4.6;opacity:0.5"/>
+<path d="M220 220L256 220" style="stroke:var(--muted);stroke-width:4.6;opacity:0.5"/>
+<path d="M220 256L220 292" style="stroke:var(--muted);stroke-width:2.6;opacity:0.35"/>
+<path d="M220 256L256 256" style="stroke:var(--muted);stroke-width:4.6;opacity:0.5"/>
+<path d="M220 292L220 328" style="stroke:var(--warm);stroke-width:1.2;stroke-dasharray:3 3;opacity:.8"/>
+<path d="M215.0 305.0L225.0 315.0M215.0 315.0L225.0 305.0" style="stroke:var(--warm);stroke-width:2.2"/>
+<path d="M220 292L256 292" style="stroke:var(--muted);stroke-width:2.6;opacity:0.35"/>
+<path d="M220 328L220 364" style="stroke:var(--muted);stroke-width:1.2;opacity:0.35"/>
+<path d="M220 328L256 328" style="stroke:var(--muted);stroke-width:2.6;opacity:0.35"/>
+<path d="M220 364L256 364" style="stroke:var(--warm);stroke-width:1.2;stroke-dasharray:3 3;opacity:.8"/>
+<path d="M233.0 359.0L243.0 369.0M233.0 369.0L243.0 359.0" style="stroke:var(--warm);stroke-width:2.2"/>
+<path d="M256 40L256 76" style="stroke:var(--muted);stroke-width:1.2;opacity:0.35"/>
+<path d="M256 40L292 40" style="stroke:var(--muted);stroke-width:1.2;opacity:0.35"/>
+<path d="M256 76L256 112" style="stroke:var(--muted);stroke-width:2.6;opacity:0.35"/>
+<path d="M256 76L292 76" style="stroke:var(--muted);stroke-width:2.6;opacity:0.35"/>
+<path d="M256 112L256 148" style="stroke:var(--muted);stroke-width:2.6;opacity:0.35"/>
+<path d="M256 112L292 112" style="stroke:var(--muted);stroke-width:2.6;opacity:0.35"/>
+<path d="M256 148L256 184" style="stroke:var(--muted);stroke-width:4.6;opacity:0.5"/>
+<path d="M256 148L292 148" style="stroke:var(--muted);stroke-width:2.6;opacity:0.35"/>
+<path d="M256 184L256 220" style="stroke:var(--warm);stroke-width:1.2;stroke-dasharray:3 3;opacity:.8"/>
+<path d="M251.0 197.0L261.0 207.0M251.0 207.0L261.0 197.0" style="stroke:var(--warm);stroke-width:2.2"/>
+<path d="M256 184L292 184" style="stroke:var(--muted);stroke-width:2.6;opacity:0.35"/>
+<path d="M256 220L256 256" style="stroke:var(--muted);stroke-width:4.6;opacity:0.5"/>
+<path d="M256 220L292 220" style="stroke:var(--muted);stroke-width:2.6;opacity:0.35"/>
+<path d="M256 256L256 292" style="stroke:var(--muted);stroke-width:2.6;opacity:0.35"/>
+<path d="M256 256L292 256" style="stroke:var(--muted);stroke-width:2.6;opacity:0.35"/>
+<path d="M256 292L256 328" style="stroke:var(--muted);stroke-width:2.6;opacity:0.35"/>
+<path d="M256 292L292 292" style="stroke:var(--muted);stroke-width:2.6;opacity:0.35"/>
+<path d="M256 328L256 364" style="stroke:var(--muted);stroke-width:1.2;opacity:0.35"/>
+<path d="M256 328L292 328" style="stroke:var(--muted);stroke-width:2.6;opacity:0.35"/>
+<path d="M256 364L292 364" style="stroke:var(--muted);stroke-width:1.2;opacity:0.35"/>
+<path d="M292 40L292 76" style="stroke:var(--muted);stroke-width:1.2;opacity:0.35"/>
+<path d="M292 40L328 40" style="stroke:var(--muted);stroke-width:1.2;opacity:0.35"/>
+<path d="M292 76L292 112" style="stroke:var(--muted);stroke-width:2.6;opacity:0.35"/>
+<path d="M292 76L328 76" style="stroke:var(--muted);stroke-width:2.6;opacity:0.35"/>
+<path d="M292 112L292 148" style="stroke:var(--muted);stroke-width:2.6;opacity:0.35"/>
+<path d="M292 112L328 112" style="stroke:var(--muted);stroke-width:2.6;opacity:0.35"/>
+<path d="M292 148L292 184" style="stroke:var(--muted);stroke-width:2.6;opacity:0.35"/>
+<path d="M292 148L328 148" style="stroke:var(--muted);stroke-width:2.6;opacity:0.35"/>
+<path d="M292 184L292 220" style="stroke:var(--warm);stroke-width:1.2;stroke-dasharray:3 3;opacity:.8"/>
+<path d="M287.0 197.0L297.0 207.0M287.0 207.0L297.0 197.0" style="stroke:var(--warm);stroke-width:2.2"/>
+<path d="M292 184L328 184" style="stroke:var(--muted);stroke-width:2.6;opacity:0.35"/>
+<path d="M292 220L292 256" style="stroke:var(--muted);stroke-width:2.6;opacity:0.35"/>
+<path d="M292 220L328 220" style="stroke:var(--muted);stroke-width:2.6;opacity:0.35"/>
+<path d="M292 256L292 292" style="stroke:var(--muted);stroke-width:2.6;opacity:0.35"/>
+<path d="M292 256L328 256" style="stroke:var(--muted);stroke-width:2.6;opacity:0.35"/>
+<path d="M292 292L292 328" style="stroke:var(--muted);stroke-width:2.6;opacity:0.35"/>
+<path d="M292 292L328 292" style="stroke:var(--muted);stroke-width:2.6;opacity:0.35"/>
+<path d="M292 328L292 364" style="stroke:var(--muted);stroke-width:1.2;opacity:0.35"/>
+<path d="M292 328L328 328" style="stroke:var(--muted);stroke-width:2.6;opacity:0.35"/>
+<path d="M292 364L328 364" style="stroke:var(--muted);stroke-width:1.2;opacity:0.35"/>
+<path d="M328 40L328 76" style="stroke:var(--muted);stroke-width:1.2;opacity:0.35"/>
+<path d="M328 40L364 40" style="stroke:var(--muted);stroke-width:1.2;opacity:0.35"/>
+<path d="M328 76L328 112" style="stroke:var(--muted);stroke-width:2.6;opacity:0.35"/>
+<path d="M328 76L364 76" style="stroke:var(--muted);stroke-width:1.2;opacity:0.35"/>
+<path d="M328 112L328 148" style="stroke:var(--muted);stroke-width:2.6;opacity:0.35"/>
+<path d="M328 112L364 112" style="stroke:var(--muted);stroke-width:1.2;opacity:0.35"/>
+<path d="M328 148L328 184" style="stroke:var(--muted);stroke-width:2.6;opacity:0.35"/>
+<path d="M328 148L364 148" style="stroke:var(--muted);stroke-width:1.2;opacity:0.35"/>
+<path d="M328 184L328 220" style="stroke:var(--muted);stroke-width:2.6;opacity:0.35"/>
+<path d="M328 184L364 184" style="stroke:var(--muted);stroke-width:1.2;opacity:0.35"/>
+<path d="M328 220L328 256" style="stroke:var(--muted);stroke-width:2.6;opacity:0.35"/>
+<path d="M328 220L364 220" style="stroke:var(--muted);stroke-width:1.2;opacity:0.35"/>
+<path d="M328 256L328 292" style="stroke:var(--muted);stroke-width:2.6;opacity:0.35"/>
+<path d="M328 256L364 256" style="stroke:var(--warm);stroke-width:1.2;stroke-dasharray:3 3;opacity:.8"/>
+<path d="M341.0 251.0L351.0 261.0M341.0 261.0L351.0 251.0" style="stroke:var(--warm);stroke-width:2.2"/>
+<path d="M328 292L328 328" style="stroke:var(--muted);stroke-width:2.6;opacity:0.35"/>
+<path d="M328 292L364 292" style="stroke:var(--muted);stroke-width:1.2;opacity:0.35"/>
+<path d="M328 328L328 364" style="stroke:var(--muted);stroke-width:1.2;opacity:0.35"/>
+<path d="M328 328L364 328" style="stroke:var(--muted);stroke-width:1.2;opacity:0.35"/>
+<path d="M328 364L364 364" style="stroke:var(--muted);stroke-width:1.2;opacity:0.35"/>
+<path d="M364 40L364 76" style="stroke:var(--muted);stroke-width:1.2;opacity:0.35"/>
+<path d="M364 76L364 112" style="stroke:var(--muted);stroke-width:1.2;opacity:0.35"/>
+<path d="M364 112L364 148" style="stroke:var(--muted);stroke-width:1.2;opacity:0.35"/>
+<path d="M364 148L364 184" style="stroke:var(--muted);stroke-width:1.2;opacity:0.35"/>
+<path d="M364 184L364 220" style="stroke:var(--muted);stroke-width:1.2;opacity:0.35"/>
+<path d="M364 220L364 256" style="stroke:var(--muted);stroke-width:1.2;opacity:0.35"/>
+<path d="M364 256L364 292" style="stroke:var(--muted);stroke-width:1.2;opacity:0.35"/>
+<path d="M364 292L364 328" style="stroke:var(--muted);stroke-width:1.2;opacity:0.35"/>
+<path d="M364 328L364 364" style="stroke:var(--muted);stroke-width:1.2;opacity:0.35"/>
+<path d="M40 40L40 76L40 112L40 148L40 184L40 220L40 256L76 256L76 292L76 328L76 364L112 364L148 364L184 364L220 364L256 364L292 364L292 328L292 292L328 292L364 292L364 256L364 220L364 256L364 292L364 328L328 328L328 364L292 364L256 364L220 364L184 364L148 364L112 364L76 364L76 328L40 328L40 292L40 256L40 220L40 184L40 148L40 112L40 76L40 40" style="fill:none;stroke:var(--accent);stroke-width:4;stroke-linejoin:round;stroke-linecap:round;opacity:.9"/>
+<path d="M40 40L40 76L40 112L40 148L40 184L76 184L112 184L148 184L184 184L220 184L256 184L292 184L328 184L364 184L364 220L364 184L364 148L364 112L364 76L328 76L328 40L292 40L256 40L220 40L184 40L148 40L148 76L148 112L148 148L112 148L76 148L40 148L40 112L40 76L40 40" style="fill:none;stroke:var(--c-tra);stroke-width:4;stroke-linejoin:round;stroke-linecap:round;opacity:.9;stroke-dasharray:7 4"/>
+<path d="M220 364L220 328L256 328L256 292L292 292" style="fill:none;stroke:var(--warm);stroke-width:4;stroke-linejoin:round;stroke-linecap:round;opacity:.9;stroke-dasharray:5 4"/>
+<circle cx="40" cy="40" r="10" style="fill:var(--d-casa)"/>
+<text x="40" y="44" class="t t-s t-b" text-anchor="middle" style="fill:var(--card)">@</text>
+<circle cx="364" cy="220" r="10" style="fill:var(--c-enl)"/>
+<text x="364" y="224" class="t t-s t-b" text-anchor="middle" style="fill:var(--card)">R</text>
+<circle cx="148" cy="76" r="10" style="fill:var(--c-tra)"/>
+<text x="148" y="80" class="t t-s t-b" text-anchor="middle" style="fill:var(--card)">A</text>
+<circle cx="328" cy="76" r="10" style="fill:var(--c-tra)"/>
+<text x="328" y="80" class="t t-s t-b" text-anchor="middle" style="fill:var(--card)">B</text>
+<circle cx="220" cy="184" r="10" style="fill:var(--c-tra)"/>
+<text x="220" y="188" class="t t-s t-b" text-anchor="middle" style="fill:var(--card)">C</text>
+<circle cx="76" cy="256" r="10" style="fill:var(--c-tra)"/>
+<text x="76" y="260" class="t t-s t-b" text-anchor="middle" style="fill:var(--card)">D</text>
+<circle cx="292" cy="292" r="10" style="fill:var(--c-tra)"/>
+<text x="292" y="296" class="t t-s t-b" text-anchor="middle" style="fill:var(--card)">E</text>
+<circle cx="184" cy="364" r="10" style="fill:var(--c-tra)"/>
+<text x="184" y="368" class="t t-s t-b" text-anchor="middle" style="fill:var(--card)">F</text>
+<path d="M229.0 355L247.0 373M229.0 373L247.0 355" style="stroke:var(--warm);stroke-width:4"/>
+<circle cx="220" cy="364" r="7" style="fill:var(--warm);stroke:var(--card);stroke-width:2"/>
+<text x="430" y="40" class="t t-xs t-b t-m" text-anchor="start">EL PLAN DEL DÍA (128 MIN)</text>
+<path d="M430 62L466 62" class="ln" style="stroke:var(--accent);stroke-width:4"/>
+<text x="474" y="66" class="t t-s" text-anchor="start">vuelta 1: D, F, E y recarga</text>
+<path d="M430 86L466 86" class="ln" style="stroke:var(--c-tra);stroke-width:4;stroke-dasharray:7 4"/>
+<text x="474" y="90" class="t t-s" text-anchor="start">vuelta 2: C, recarga, B y A</text>
+<path d="M430 110L466 110" class="ln" style="stroke:var(--warm);stroke-width:4;stroke-dasharray:5 4"/>
+<text x="474" y="114" class="t t-s" text-anchor="start">replanificado: de (5, 9) a E</text>
+<text x="430" y="140" class="t t-s t-b" text-anchor="start">Día real: 132 min, una replanificación.</text>
+<text x="430" y="180" class="t t-xs t-b t-m" text-anchor="start">EL CICLO DE EJECUCIÓN</text>
+<rect x="540" y="193" width="120" height="34" rx="8" class="caja" style="stroke:var(--accent);stroke-width:1.6"/>
+<text x="600.0" y="214.0" class="t t-s t-b" text-anchor="middle">Planificar</text>
+<rect x="650" y="273" width="120" height="34" rx="8" class="caja" style="stroke:var(--accent);stroke-width:1.6"/>
+<text x="710.0" y="294.0" class="t t-s t-b" text-anchor="middle">Ejecutar un paso</text>
+<rect x="540" y="353" width="120" height="34" rx="8" class="caja" style="stroke:var(--accent);stroke-width:1.6"/>
+<text x="600.0" y="374.0" class="t t-s t-b" text-anchor="middle">Monitorear</text>
+<rect x="430" y="273" width="120" height="34" rx="8" class="caja" style="stroke:var(--warm);stroke-width:1.6"/>
+<text x="490.0" y="294.0" class="t t-s t-b" text-anchor="middle">Replanificar</text>
+<path d="M640 227Q700 230 708 271" style="fill:none;stroke:var(--accent);stroke-width:1.6" marker-end="url(#c13d5-accent)"/>
+<path d="M708 309Q700 350 662 360" style="fill:none;stroke:var(--accent);stroke-width:1.6" marker-end="url(#c13d5-accent)"/>
+<path d="M660 356Q750 330 740 309" style="fill:none;stroke:var(--accent);stroke-width:1.4;stroke-dasharray:4 3" marker-end="url(#c13d5-accent)"/>
+<text x="750" y="348" class="t t-xs t-m" text-anchor="start">todo bien</text>
+<path d="M538 360Q500 350 492 309" style="fill:none;stroke:var(--warm);stroke-width:1.6" marker-end="url(#c13d5-warm)"/>
+<text x="422" y="354" class="t t-xs" text-anchor="start" style="fill:var(--warm)">falla una</text>
+<text x="422" y="367" class="t t-xs" text-anchor="start" style="fill:var(--warm)">precondición</text>
+<path d="M492 271Q500 230 538 224" style="fill:none;stroke:var(--warm);stroke-width:1.6" marker-end="url(#c13d5-warm)"/>
+<text x="400" y="228" class="t t-xs" text-anchor="start" style="fill:var(--warm)">desde el cruce</text>
+<text x="400" y="241" class="t t-xs" text-anchor="start" style="fill:var(--warm)">y la batería actual</text>
+</svg></div><figcaption><b>El día de R-1 y la calle que se cierra.</b> El mapa canónico con el plan del día: en azul, la primera vuelta (depósito, D, F, E y recarga); en violeta, la segunda (depósito, C, recarga, B, A y depósito). La X roja grande marca la calle de la avenida sur, entre (5, 9) y (6, 9), que se cierra mientras R-1 va de F a E. El punto naranja es donde se detiene; la línea naranja punteada, el tramo replanificado hasta E. A la derecha, el ciclo de ejecución: planificar, ejecutar un paso, monitorear las precondiciones del siguiente y, si fallan, replanificar desde el estado actual.</figcaption></figure><div class="lab" id="13-lab-3"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Cierra una calle a mitad del plan y mira cómo el robot replanifica</h3></div><p class="hint">Pulsa «Ejecutar» y mira a R-1 recorrer el plan del día calle por calle, con su batería y el reloj. Haz clic en cualquier calle del mapa para cerrarla, antes o durante el recorrido: cuando R-1 llega a una calle cerrada se detiene, replanifica todo lo que falta desde donde está y sigue con el plan nuevo. El botón del escenario repite el cierre de la avenida sur del texto.</p><style>
+[id="13-lab-3"] .c13c-rot{font:700 .7rem var(--f-display);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:block;margin:10px 0 6px}
+[id="13-lab-3"] .c13c-dos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;align-items:start}
+[id="13-lab-3"] svg{width:100%;height:auto;display:block;touch-action:manipulation}
+[id="13-lab-3"] svg text{font-family:var(--f-display)}
+[id="13-lab-3"] .c13c-hit{stroke:transparent;stroke-width:14;cursor:pointer}
+[id="13-lab-3"] .c13c-hit:hover{stroke:var(--accent-soft)}
+[id="13-lab-3"] .c13c-plan{list-style:none;margin:0;padding:0;max-height:330px;overflow:auto;font:500 .78rem var(--f-mono)}
+[id="13-lab-3"] .c13c-plan li{padding:3px 6px;border-left:3px solid var(--line);margin:0 0 2px;border-radius:4px}
+[id="13-lab-3"] .c13c-plan li.hecho{color:var(--muted);text-decoration:line-through}
+[id="13-lab-3"] .c13c-plan li.ahora{border-left-color:var(--accent);background:var(--accent-soft);font-weight:700}
+[id="13-lab-3"] .c13c-plan li.tit{border:0;font:700 .72rem var(--f-display);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-top:6px}
+[id="13-lab-3"] .c13c-bit{list-style:none;margin:6px 0 0;padding:0;font:500 .74rem var(--f-mono);color:var(--muted)}
+[id="13-lab-3"] .c13c-bit li.alerta{color:var(--warm);font-weight:700}
+[id="13-lab-3"] .c13c-bat{height:10px;border-radius:5px;background:var(--line);overflow:hidden;margin:4px 0 8px}
+[id="13-lab-3"] .c13c-bat i{display:block;height:100%;background:var(--good);transition:width .2s}
+</style>
+<div class="btns">
+  <button type="button" id="c13c-run" class="primary">Ejecutar</button>
+  <button type="button" id="c13c-paso">Un paso</button>
+  <button type="button" id="c13c-cerrar">Cerrar la calle que R-1 tiene adelante</button>
+  <button type="button" id="c13c-esc">Escenario del texto: se cierra la avenida sur</button>
+  <button type="button" id="c13c-rei">Reiniciar</button>
+</div>
+<div class="c13c-dos">
+  <div>
+    <span class="c13c-rot">La ciudad (haz clic en una calle para cerrarla o abrirla)</span>
+    <svg id="c13c-map" viewBox="0 0 420 420" role="img" aria-label="Mapa de la ciudad con el recorrido de R-1, las calles cerradas y los puntos de entrega"></svg>
+    <div class="legend"><span><i style="background:var(--c-tra);opacity:.5"></i>lo que falta del plan</span><span><i style="background:var(--accent)"></i>recorrido de R-1</span><span><i style="background:var(--warm)"></i>R-1 y calles cerradas</span><span><i style="background:var(--good)"></i>entregado</span></div>
+  </div>
+  <div>
+    <span class="c13c-rot">Batería</span>
+    <div class="c13c-bat"><i id="c13c-batv" style="width:100%"></i></div>
+    <span class="c13c-rot">El plan</span>
+    <ol class="c13c-plan" id="c13c-plan"></ol>
+    <span class="c13c-rot">Bitácora</span>
+    <ul class="c13c-bit" id="c13c-bit" aria-live="polite"></ul>
+  </div>
+</div>
+<div class="readout texto" id="c13c-out" aria-live="polite"></div></div><div class="prose"><p>Hay una sutileza que el laboratorio muestra bien: replanificar todo desde cero es lo más simple y lo más seguro, pero no siempre lo más rápido. Las alternativas son <b>reparar el plan</b> (<i>plan repair</i>), cambiando solo la parte afectada, o tener <b>planes contingentes</b> (<i>contingency plans</i>) preparados para las fallas previsibles. En el otro extremo están los entornos tan inciertos que conviene no planificar de punta a punta, sino decidir paso a paso con una política, como los MDP del capítulo 12. Muchos robots reales combinan las dos cosas: un planificador para el día y un controlador reactivo para los segundos.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>La calle que se cierra, en el código de ejemplo</h3></div><p>Vas a ejecutar el día de R-1 con vigilancia: a mitad del recorrido se cierra una calle y el robot replanifica. Entra a la carpeta <code>iacl-ejemplo</code> de la práctica anterior.</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>python -m cap13</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python -m cap13 --cerrar-en 2 --despues-de 3</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 -m cap13</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python3 -m cap13 --cerrar-en 2 --despues-de 3</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>En la primera corrida, busca en la ejecución con vigilancia el momento en que se cierra la calle, el cruce donde R-1 se detiene y su batería.</span></li><li><span>Compara el costo del plan original con el tiempo real del día.</span></li><li><span>En la segunda corrida, el cierre cae durante el segundo movimiento, después de tres calles: ¿qué calle se cierra y desde dónde replanifica?</span></li></ol><p><b>Qué observar:</b> R-1 no sigue ciegamente el plan: antes de cada calle comprueba la precondición «la calle está abierta». En la primera corrida se cierra (5, 9)-(6, 9), R-1 replanifica desde (5, 9) con batería 5 y el día termina en 132 minutos en lugar de 128. En la segunda se cierra (1, 9)-(2, 9) mientras va de D a F y replanifica desde (1, 9). En los dos casos el plan nuevo conserva casi igual la segunda vuelta: replanificar desde cero no significa que todo cambie.</p></div></section>
+<section><h2>Planificación con tiempo y recursos</h2><div class="prose"><p>El plan de R-1 trata el tiempo de forma muy simple: cada acción cuesta unos minutos y se ejecutan una detrás de otra. Los problemas reales tienen <b>acciones con duración</b> que pueden solaparse, <b>plazos</b> (el cliente de C espera hasta las 10), y <b>recursos</b> que se consumen y se reponen: batería, combustible, espacio en el vehículo, horas de un técnico. La batería de R-1 ya es un recurso, y el proyecto la modela de la manera más tosca posible: niveles discretos de 5 minutos, con una acción distinta para cada nivel. Por eso el dominio tiene 500 acciones aterrizadas.</p></div><figure class="fig fig-comparacion" id="13-diagrama-6"><div class="lienzo"><svg viewBox="0 0 800 330" style="min-width:680px" role="img" aria-label="Diagrama de Gantt del día de R-1 de 0 a 128 minutos, con una barra por acción coloreada según sea cargar, ir, entregar o recargar; abajo, la batería en niveles que baja con cada trayecto y sube a 10 en las dos recargas">
+<defs></defs>
+<text x="20" y="24" class="t t-xs t-b t-m" text-anchor="start">EL PLAN EN EL TIEMPO</text>
+<text x="54" y="63" class="t t-xs t-m" text-anchor="end">cargar</text>
+<text x="54" y="93" class="t t-xs t-m" text-anchor="end">ir</text>
+<text x="54" y="123" class="t t-xs t-m" text-anchor="end">entregar</text>
+<text x="54" y="153" class="t t-xs t-m" text-anchor="end">recargar</text>
+<rect x="60.0" y="50" width="5.5" height="18" rx="2" style="fill:var(--c-tra);opacity:.85"/>
+<rect x="65.5" y="50" width="5.5" height="18" rx="2" style="fill:var(--c-tra);opacity:.85"/>
+<rect x="70.9" y="50" width="5.5" height="18" rx="2" style="fill:var(--c-tra);opacity:.85"/>
+<rect x="76.4" y="80" width="38.3" height="18" rx="2" style="fill:var(--accent);opacity:.85"/>
+<text x="95.546875" y="93" class="t t-xs" text-anchor="middle" style="fill:var(--card)">Dep→D</text>
+<rect x="114.7" y="110" width="5.5" height="18" rx="2" style="fill:var(--good);opacity:.85"/>
+<rect x="120.2" y="80" width="43.8" height="18" rx="2" style="fill:var(--accent);opacity:.85"/>
+<text x="142.03125" y="93" class="t t-xs" text-anchor="middle" style="fill:var(--card)">D→F</text>
+<rect x="163.9" y="110" width="5.5" height="18" rx="2" style="fill:var(--good);opacity:.85"/>
+<rect x="169.4" y="80" width="32.8" height="18" rx="2" style="fill:var(--accent);opacity:.85"/>
+<rect x="202.2" y="110" width="5.5" height="18" rx="2" style="fill:var(--good);opacity:.85"/>
+<rect x="207.7" y="80" width="27.3" height="18" rx="2" style="fill:var(--accent);opacity:.85"/>
+<rect x="235.0" y="140" width="54.7" height="18" rx="2" style="fill:var(--c-fis);opacity:.85"/>
+<rect x="289.7" y="80" width="120.3" height="18" rx="2" style="fill:var(--accent);opacity:.85"/>
+<text x="349.84375" y="93" class="t t-xs" text-anchor="middle" style="fill:var(--card)">Rec→Dep</text>
+<rect x="410.0" y="50" width="5.5" height="18" rx="2" style="fill:var(--c-tra);opacity:.85"/>
+<rect x="415.5" y="50" width="5.5" height="18" rx="2" style="fill:var(--c-tra);opacity:.85"/>
+<rect x="420.9" y="50" width="5.5" height="18" rx="2" style="fill:var(--c-tra);opacity:.85"/>
+<rect x="426.4" y="80" width="82.0" height="18" rx="2" style="fill:var(--accent);opacity:.85"/>
+<text x="467.421875" y="93" class="t t-xs" text-anchor="middle" style="fill:var(--card)">Dep→C</text>
+<rect x="508.4" y="110" width="5.5" height="18" rx="2" style="fill:var(--good);opacity:.85"/>
+<rect x="513.9" y="80" width="49.2" height="18" rx="2" style="fill:var(--accent);opacity:.85"/>
+<text x="538.515625" y="93" class="t t-xs" text-anchor="middle" style="fill:var(--card)">C→Rec</text>
+<rect x="563.1" y="140" width="54.7" height="18" rx="2" style="fill:var(--c-fis);opacity:.85"/>
+<rect x="617.8" y="80" width="27.3" height="18" rx="2" style="fill:var(--accent);opacity:.85"/>
+<rect x="645.2" y="110" width="5.5" height="18" rx="2" style="fill:var(--good);opacity:.85"/>
+<rect x="650.6" y="80" width="38.3" height="18" rx="2" style="fill:var(--accent);opacity:.85"/>
+<text x="669.765625" y="93" class="t t-xs" text-anchor="middle" style="fill:var(--card)">B→A</text>
+<rect x="688.9" y="110" width="5.5" height="18" rx="2" style="fill:var(--good);opacity:.85"/>
+<rect x="694.4" y="80" width="65.6" height="18" rx="2" style="fill:var(--accent);opacity:.85"/>
+<text x="727.1875" y="93" class="t t-xs" text-anchor="middle" style="fill:var(--card)">A→Dep</text>
+<text x="60.0" y="176" class="t t-xs t-m" text-anchor="middle">0</text>
+<path d="M60.0 44L60.0 164" style="stroke:var(--grid);stroke-width:1"/>
+<text x="147.5" y="176" class="t t-xs t-m" text-anchor="middle">16</text>
+<path d="M147.5 44L147.5 164" style="stroke:var(--grid);stroke-width:1"/>
+<text x="235.0" y="176" class="t t-xs t-m" text-anchor="middle">32</text>
+<path d="M235.0 44L235.0 164" style="stroke:var(--grid);stroke-width:1"/>
+<text x="322.5" y="176" class="t t-xs t-m" text-anchor="middle">48</text>
+<path d="M322.5 44L322.5 164" style="stroke:var(--grid);stroke-width:1"/>
+<text x="410.0" y="176" class="t t-xs t-m" text-anchor="middle">64</text>
+<path d="M410.0 44L410.0 164" style="stroke:var(--grid);stroke-width:1"/>
+<text x="497.5" y="176" class="t t-xs t-m" text-anchor="middle">80</text>
+<path d="M497.5 44L497.5 164" style="stroke:var(--grid);stroke-width:1"/>
+<text x="585.0" y="176" class="t t-xs t-m" text-anchor="middle">96</text>
+<path d="M585.0 44L585.0 164" style="stroke:var(--grid);stroke-width:1"/>
+<text x="672.5" y="176" class="t t-xs t-m" text-anchor="middle">112</text>
+<path d="M672.5 44L672.5 164" style="stroke:var(--grid);stroke-width:1"/>
+<text x="760.0" y="176" class="t t-xs t-m" text-anchor="middle">128</text>
+<path d="M760.0 44L760.0 164" style="stroke:var(--grid);stroke-width:1"/>
+<text x="410.0" y="192" class="t t-xs t-m" text-anchor="middle">minutos</text>
+<text x="54" y="224.0" class="t t-xs t-m" text-anchor="end">10</text>
+<text x="54" y="314.0" class="t t-xs t-m" text-anchor="end">0</text>
+<text x="20" y="214" class="t t-xs t-b t-m" text-anchor="start">BATERÍA (NIVELES DE 5 MIN)</text>
+<path d="M60 310L760 310" style="stroke:var(--muted);stroke-width:1"/>
+<path d="M60.0 220.0 L65.5 220.0 L70.9 220.0 L76.4 220.0 L114.7 238.0 L120.2 238.0 L163.9 256.0 L169.4 256.0 L202.2 274.0 L207.7 274.0 L235.0 283.0 L289.7 220.0 L410.0 265.0 L415.5 265.0 L420.9 265.0 L426.4 265.0 L508.4 292.0 L513.9 292.0 L563.1 310.0 L617.8 220.0 L645.2 229.0 L650.6 229.0 L688.9 247.0 L694.4 247.0 L760.0 274.0" style="fill:none;stroke:var(--good);stroke-width:2.5"/>
+</svg></div><figcaption><b>El día de R-1 en el tiempo.</b> Arriba, un diagrama de Gantt: cada barra es una acción del plan, con su inicio y su duración en minutos, de 0 a 128; los colores separan cargar, ir, entregar y recargar. Abajo, la batería en niveles de 5 minutos: baja con cada trayecto y sube a 10 en cada recarga. Las dos recargas caen justo antes de que la batería deje de alcanzar para el trayecto siguiente: el planificador las ubicó porque sin ellas las precondiciones de los movimientos no se cumplían.</figcaption></figure><div class="prose"><p>PDDL 2.1, de 2003, agregó al lenguaje <b>fluentes numéricos</b> (<i>numeric fluents</i>), variables con valores numéricos como <code>(bateria r1)</code>, y <b>acciones durativas</b> (<i>durative actions</i>), con condiciones al inicio, durante y al final. Con ellos, la batería es un número que baja y sube, no diez hechos distintos. Del lado de la investigación de operaciones, el <b>cronograma</b> (<i>scheduling</i>) se ocupa de asignar tareas ya decididas a recursos y momentos, con métodos como la ruta crítica o la programación con restricciones del capítulo 7. Los sistemas reales suelen separar los dos trabajos: planificar decide <b>qué</b> hacer, el cronograma decide <b>cuándo</b> y <b>con qué</b>. Esa separación está a fondo en <a href="https://aaramirez.github.io/investigacion-de-operaciones/temario.html" target="_blank" rel="noopener">Investigación de operaciones</a>.</p><p>Donde estas ideas trabajan a diario es en el espacio. En 1999, el sistema Remote Agent de la NASA controló durante varios días la sonda Deep Space 1 sin intervención humana: un planificador con tiempo y recursos armaba el plan, un ejecutor lo seguía y un módulo de diagnóstico detectaba fallas y pedía replanificar. Fue la primera vez que una inteligencia artificial planificó y controló una nave en vuelo.</p></div><div class="caso"><b>Un caso real</b><p>Los videojuegos son uno de los usos más visibles de la planificación clásica. En F.E.A.R. (2005), los soldados enemigos no seguían guiones fijos: cada uno tenía metas (eliminar al jugador, cubrirse, no morir) y un planificador al estilo STRIPS que armaba con A* una secuencia de acciones (correr a una cobertura, recargar, flanquear, tirar una granada) según la situación. El diseñador Jeff Orkin llamó a la técnica GOAP (<i>Goal-Oriented Action Planning</i>, planificación de acciones orientada a metas). Como cada acción declaraba sus precondiciones y efectos, agregar un comportamiento nuevo era agregar una acción, no reescribir una máquina de estados. Muchos juegos posteriores adoptaron GOAP o planificadores HTN para sus personajes.</p></div><div class="ml"><b>En la práctica</b><p><b>El dominio vive en un archivo.</b> Inés dejó el dominio del día de R-1 en un archivo de texto, separado del código del planificador. Cuando operaciones decidió que el robot podía llevar cuatro paquetes en lugar de tres, no tocó el planificador: cambió la capacidad en el dominio y el plan pasó a dos vueltas más largas. Cuando la empresa agregó un segundo punto de recarga, agregó un lugar. Y cuando un cliente pidió que su paquete se entregara antes que los demás, agregó una precondición. El planificador nunca supo de qué empresa se trataba. Lo que sí pidió Inés fue una regla de operación: ningún plan sale a la calle sin pasar por el verificador, que lo recorre paso a paso y comprueba cada precondición. Esa regla vuelve en el capítulo 14, cuando el plan lo propone un modelo de lenguaje.</p></div></section>
+<section><h2>La idea clave</h2><div class="prose"><p>Planificar es encontrar una secuencia de acciones que lleve de un estado inicial a una meta, cuando el estado tiene muchas partes. La planificación clásica describe cada acción por sus <b>precondiciones</b> y sus <b>efectos</b> (lo que agrega y lo que borra), en STRIPS o en PDDL, y deja que un planificador genérico arme y recorra el espacio, hacia adelante desde el estado inicial o hacia atrás desde la meta, guiado por heurísticas que se calculan solas a partir de la descripción, como ignorar las listas de borrar. Los planes de orden parcial fijan solo el orden necesario, las redes de tareas jerárquicas aprovechan el conocimiento experto para descomponer, y el monitoreo con replanificación permite actuar en un mundo que cambia. Como el conocimiento está en la descripción y no en el algoritmo, un mismo planificador sirve para cualquier dominio.</p></div></section>
+<section><h2>Pruébate</h2><div class="quiz"><h3>Pruébate</h3><details><summary>¿Qué tres listas describen una acción STRIPS y cómo se calcula el estado siguiente?</summary><p>Precondiciones, lista de agregar y lista de borrar. Si las precondiciones están en el estado s, el estado siguiente es (s − borrar) ∪ agregar; lo demás no cambia.</p></details><details><summary>¿Cómo resuelve STRIPS el problema del marco?</summary><p>Con la suposición de que todo lo que una acción no menciona en sus listas sigue igual, y con la suposición del mundo cerrado: lo que no está en el estado es falso.</p></details><details><summary>¿Cuándo es relevante una acción para una meta en la planificación hacia atrás?</summary><p>Cuando agrega al menos un hecho de la meta y no borra ninguno. La meta anterior es (meta − agregar) ∪ precondiciones.</p></details><details><summary>¿Por qué ignorar las listas de borrar da una buena heurística?</summary><p>Porque el problema relajado es mucho más fácil (los hechos solo se acumulan) y su costo nunca supera al del problema real si se toma el máximo, así que estima la distancia a la meta sin que nadie la diseñe para cada dominio.</p></details><details><summary>¿Qué es una amenaza en un plan de orden parcial y cómo se resuelve?</summary><p>Una acción que podría ejecutarse entre las dos puntas de un vínculo causal y borrar el hecho que ese vínculo protege. Se resuelve ordenándola antes del productor o después del consumidor.</p></details><details><summary>¿Qué hace R-1 cuando encuentra cerrada la calle siguiente?</summary><p>El monitoreo detecta que falla la precondición de la acción. R-1 toma el cruce donde está y la batería que le queda como nuevo estado inicial, y replanifica todo lo que falta con el mapa actualizado.</p></details></div></section>
+<section><h2>Para investigar</h2><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es Graphplan y qué estructura construye para estimar qué hechos se pueden lograr en cada paso?<small>Pista: busca «Graphplan Blum Furst 1995 planning graph».</small></li><li>¿Cómo se puede convertir un problema de planificación en un problema SAT, y quién lo propuso?<small>Pista: busca «SATPLAN Kautz Selman planning as satisfiability».</small></li><li>¿Qué son los «landmarks» de un problema de planificación y por qué los usa el planificador LAMA?<small>Pista: busca «landmarks planning LAMA Richter Westphal».</small></li><li>¿Qué cambia en la planificación cuando las acciones tienen efectos inciertos y el agente no ve todo el estado?<small>Pista: busca «planificación conformante y contingente».</small></li><li>¿Qué es PDDL+ y qué tipo de procesos permite describir que PDDL 2.1 no?<small>Pista: busca «PDDL+ procesos y eventos Fox Long».</small></li></ol></div></section>
+<section><h2>Para saber más</h2><div class="vids"><span>Para saber más</span><a class="vid" href="https://ai.stanford.edu/users/nilsson/OnlinePubs-Nils/PublishedPapers/strips.pdf" target="_blank" rel="noopener">STRIPS: A New Approach to the Application of Theorem Proving to Problem Solving <small>el artículo original de Fikes y Nilsson (1971), en inglés</small></a><a class="vid" href="https://planning.wiki/" target="_blank" rel="noopener">Planning.wiki <small>guía de PDDL y de sus versiones, con ejemplos, en inglés</small></a><a class="vid" href="https://editor.planning.domains/" target="_blank" rel="noopener">Planning.Domains: editor de PDDL <small>editor en el navegador con dominios de las competencias de planificación, en inglés</small></a><a class="vid" href="https://www.fast-downward.org/" target="_blank" rel="noopener">Fast Downward <small>el planificador de código abierto que reúne las heurísticas del capítulo, en inglés</small></a><a class="vid" href="https://www.sri.com/hoi/shakey-the-robot/" target="_blank" rel="noopener">Shakey the Robot <small>la historia del robot para el que se inventó STRIPS, en inglés</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const raiz=document.querySelector('[id="13-lab-1"]');
+  const $=s=>raiz.querySelector(s), $$=s=>[...raiz.querySelectorAll(s)];
+  const EJ={dia:`# Día corto de R-1: tres paquetes, lugar para dos y batería para cuatro tramos
+OBJETOS lugar: Deposito A C E Recarga
+OBJETOS paquete: PA PC PE
+OBJETOS hueco: H1 H2
+OBJETOS nivel: N0 N1 N2 N3 N4
+
+# Ir por un tramo gasta un nivel de batería
+ACCION Ir(?x:lugar, ?y:lugar, ?b:nivel, ?c:nivel)
+  PRE    En(?x), Tramo(?x,?y), Bateria(?b), Gasta(?b,?c)
+  EFECTO En(?y), Bateria(?c), -En(?x), -Bateria(?b)
+
+# Cargar un paquete en un hueco libre (solo en el depósito)
+ACCION Cargar(?p:paquete, ?h:hueco)
+  PRE    En(Deposito), EnDeposito(?p), Libre(?h)
+  EFECTO Lleva(?p,?h), -EnDeposito(?p), -Libre(?h)
+
+# Entregar un paquete en su destino
+ACCION Entregar(?p:paquete, ?h:hueco, ?x:lugar)
+  PRE    En(?x), Destino(?p,?x), Lleva(?p,?h)
+  EFECTO Entregado(?p), Libre(?h), -Lleva(?p,?h)
+
+# Recargar la batería en la estación
+ACCION Recargar(?b:nivel)
+  PRE    En(Recarga), Bateria(?b)
+  EFECTO Bateria(N4), -Bateria(?b)
+  COSTO  2
+
+INICIO En(Deposito), Bateria(N4), Libre(H1), Libre(H2), EnDeposito(PA), EnDeposito(PC), EnDeposito(PE), Destino(PA,A), Destino(PC,C), Destino(PE,E), Gasta(N4,N3), Gasta(N3,N2), Gasta(N2,N1), Gasta(N1,N0), Tramo(Deposito,A), Tramo(A,Deposito), Tramo(A,C), Tramo(C,A), Tramo(Deposito,C), Tramo(C,Deposito), Tramo(C,Recarga), Tramo(Recarga,C), Tramo(Recarga,E), Tramo(E,Recarga), Tramo(C,E), Tramo(E,C)
+META   Entregado(PA), Entregado(PC), Entregado(PE), En(Deposito)
+`,bloques:`# La anomalía de Sussman: C está sobre A; la meta es A sobre B y B sobre C
+OBJETOS bloque: A B C
+OBJETOS lugar: A B C Mesa
+
+# Mover el bloque ?b, que está sobre ?x (un bloque o la mesa), encima del bloque ?y.
+ACCION Mover(?b:bloque, ?x:lugar, ?y:bloque)
+  PRE    Sobre(?b,?x), Libre(?b), Libre(?y)
+  EFECTO Sobre(?b,?y), Libre(?x), -Sobre(?b,?x), -Libre(?y)
+
+# Bajar el bloque ?b, que está sobre el bloque ?x, a la mesa.
+ACCION BajarAMesa(?b:bloque, ?x:bloque)
+  PRE    Sobre(?b,?x), Libre(?b)
+  EFECTO Sobre(?b,Mesa), Libre(?x), -Sobre(?b,?x)
+
+INICIO Sobre(C,A), Sobre(A,Mesa), Sobre(B,Mesa), Libre(B), Libre(C)
+META   Sobre(A,B), Sobre(B,C)
+`};
+  let ej='dia',alg='astar';
+  /* ---------- PDDL simplificado (el mismo formato que planificacion/strips.py del proyecto) ---------- */
+  function atomos(t){t=t.replace(/ /g,'');return (t.match(/-?\w+\([^)]*\)|-?\w+/g)||[]).filter(Boolean);}
+  function sust(a,lig){return a.replace(/\?\w+/g,m=>{if(!(m in lig))throw new Error('la variable '+m+' no es un parámetro de la acción');return lig[m];});}
+  function leer(texto){
+    const objetos={},esquemas=[];let inicio=[],meta=[],actual=null;
+    texto.split(/\r?\n/).forEach((l0,num)=>{
+      const l=l0.split('#')[0].trim();if(!l)return;
+      const i=l.indexOf(' ');const clave=i<0?l:l.slice(0,i),resto=i<0?'':l.slice(i+1);
+      if(clave==='OBJETOS'){const k=resto.indexOf(':');if(k<0)throw new Error('línea '+(num+1)+': falta «:» después del tipo');
+        const tipo=resto.slice(0,k).trim();(objetos[tipo]=objetos[tipo]||[]).push(...resto.slice(k+1).split(/\s+/).filter(Boolean));}
+      else if(clave==='ACCION'){const m=resto.replace(/ /g,'').match(/^(\w+)\((.*)\)$/);if(!m)throw new Error('línea '+(num+1)+': escribe la acción como Nombre(?x:tipo, ...)');
+        const params=m[2]?m[2].split(',').map(p=>p.split(':')):[];
+        params.forEach(p=>{if(p.length!==2)throw new Error('línea '+(num+1)+': cada parámetro va como ?x:tipo');});
+        actual={nombre:m[1],params,pre:[],efecto:[],costo:1};esquemas.push(actual);}
+      else if(clave==='PRE'){if(!actual)throw new Error('línea '+(num+1)+': PRE fuera de una acción');actual.pre=atomos(resto);}
+      else if(clave==='EFECTO'){if(!actual)throw new Error('línea '+(num+1)+': EFECTO fuera de una acción');actual.efecto=atomos(resto);}
+      else if(clave==='COSTO'){if(!actual)throw new Error('línea '+(num+1)+': COSTO fuera de una acción');actual.costo=parseFloat(resto);}
+      else if(clave==='INICIO')inicio=atomos(resto);
+      else if(clave==='META')meta=atomos(resto);
+      else throw new Error('línea '+(num+1)+': no entiendo «'+l+'»');});
+    const acciones=[];
+    for(const e of esquemas){
+      const doms=e.params.map(([n,t])=>{if(!objetos[t])throw new Error('el tipo «'+t+'» de '+e.nombre+' no tiene objetos');return objetos[t];});
+      const prod=doms.reduce((acc,d)=>{const out=[];acc.forEach(a=>d.forEach(v=>out.push(a.concat([v]))));return out;},[[]]);
+      for(const vals of prod){
+        if(new Set(vals).size<vals.length)continue;
+        const lig={};e.params.forEach(([n],k)=>lig[n]=vals[k]);
+        acciones.push({nombre:e.nombre+'('+vals.join(',')+')',pre:e.pre.map(a=>sust(a,lig)),
+          agregar:e.efecto.filter(a=>a[0]!=='-').map(a=>sust(a,lig)),borrar:e.efecto.filter(a=>a[0]==='-').map(a=>sust(a.slice(1),lig)),costo:e.costo});
+        if(acciones.length>20000)throw new Error('demasiadas acciones aterrizadas (más de 20.000)');}}
+    if(!meta.length)throw new Error('falta la línea META');
+    return {inicio,meta,acciones};}
+  /* ---------- Búsqueda (los mismos desempates que el proyecto: f y luego orden de llegada) ---------- */
+  function Heap(){const a=[];const less=(x,y)=>x[0]<y[0]||(x[0]===y[0]&&x[1]<y[1]);
+    return {push(v){a.push(v);let i=a.length-1;while(i>0){const p=(i-1)>>1;if(less(a[i],a[p])){[a[i],a[p]]=[a[p],a[i]];i=p;}else break;}},
+      pop(){const top=a[0],last=a.pop();if(a.length){a[0]=last;let i=0;for(;;){const l=2*i+1,r=l+1;let m=i;if(l<a.length&&less(a[l],a[m]))m=l;if(r<a.length&&less(a[r],a[m]))m=r;if(m===i)break;[a[i],a[m]]=[a[m],a[i]];i=m;}}return top;},
+      get size(){return a.length;}};}
+  function planificar(P,modo){
+    const idx=new Map();const id=t=>{if(!idx.has(t))idx.set(t,idx.size);return idx.get(t);};
+    const A=P.acciones.map(a=>({nombre:a.nombre,pre:a.pre.map(id),ag:a.agregar.map(id),bo:new Set(a.borrar.map(id)),costo:a.costo}));
+    const metas=P.meta.map(id);
+    const clave=s=>s.join(',');
+    const ini=[...new Set(P.inicio.map(id))].sort((x,y)=>x-y);
+    const esMeta=set=>metas.every(m=>set.has(m));
+    const h=set=>metas.reduce((n,m)=>n+(set.has(m)?0:1),0);
+    function hijos(s){const set=new Set(s),out=[];for(const a of A){if(a.pre.every(p=>set.has(p))){const n=new Set();for(const x of s)if(!a.bo.has(x))n.add(x);for(const x of a.ag)n.add(x);out.push([a,[...n].sort((x,y)=>x-y)]);}}return out;}
+    let exp=0,gen=1;const LIM=60000;
+    if(modo==='anchura'){
+      if(esMeta(new Set(ini)))return {plan:[],costo:0,exp,gen};
+      const cola=[{s:ini,padre:null,a:null,g:0}];let cab=0;const alc=new Set([clave(ini)]);
+      while(cab<cola.length){const n=cola[cab++];exp++;if(exp>LIM)return {limite:true,exp,gen};
+        for(const [a,s2] of hijos(n.s)){gen++;const hijo={s:s2,padre:n,a,g:n.g+a.costo};
+          if(esMeta(new Set(s2)))return fin(hijo);
+          const k=clave(s2);if(!alc.has(k)){alc.add(k);cola.push(hijo);}}}
+      return {plan:null,exp,gen};}
+    const heap=Heap();let cont=0;const raizN={s:ini,padre:null,a:null,g:0};
+    const alc=new Map([[clave(ini),raizN]]);heap.push([h(new Set(ini)),cont++,raizN]);
+    while(heap.size){const [,,n]=heap.pop();if(alc.get(clave(n.s))!==n)continue;
+      const set=new Set(n.s);if(esMeta(set))return fin(n);
+      exp++;if(exp>LIM)return {limite:true,exp,gen};
+      for(const [a,s2] of hijos(n.s)){gen++;const k=clave(s2),hijo={s:s2,padre:n,a,g:n.g+a.costo};
+        const v=alc.get(k);if(!v||hijo.g<v.g){alc.set(k,hijo);heap.push([hijo.g+h(new Set(s2)),cont++,hijo]);}}}
+    return {plan:null,exp,gen};
+    function fin(n){const plan=[];const g=n.g;while(n.padre){plan.unshift(n.a.nombre);n=n.padre;}return {plan,costo:g,exp,gen};}}
+  const nf=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+  function correr(){
+    const out=$('#c13a-res'),rd=$('#c13a-out');
+    let P;
+    try{P=leer($('#c13a-txt').value);}catch(e){out.innerHTML='<p class="c13a-err">Error al leer el dominio: '+e.message+'</p>';rd.innerHTML='<span>El planificador no pudo leer la descripción. Revisa la línea indicada.</span>';return;}
+    const t0=performance.now();const R=planificar(P,alg);const ms=Math.round(performance.now()-t0);
+    if(R.limite){out.innerHTML='<p class="c13a-err">Se cortó la búsqueda después de '+nf(R.exp)+' nodos expandidos.</p>';rd.innerHTML='<span>El espacio de estados es demasiado grande para este laboratorio. Prueba con A* o achica el problema.</span>';return;}
+    if(!R.plan){out.innerHTML='<p class="c13a-err">No hay plan: ninguna secuencia de acciones llega a la meta.</p>';
+      rd.innerHTML='<span>'+P.acciones.length+' acciones aterrizadas, '+nf(R.exp)+' nodos expandidos y '+nf(R.gen)+' generados antes de agotar el espacio. El planificador recorrió todos los estados alcanzables: con esta descripción, la meta es imposible.</span>';return;}
+    out.innerHTML='<ol class="c13a-plan">'+R.plan.map(n=>'<li class="'+(/^Ir\(/.test(n)?'ir':/^Recargar/.test(n)?'rec':'')+'">'+n+'</li>').join('')+'</ol>';
+    let t=P.acciones.length+' acciones aterrizadas a partir de los esquemas. '+(alg==='astar'?'A*':'Anchura')+' expandió '+nf(R.exp)+' nodos y generó '+nf(R.gen)+' en '+ms+' ms. Plan de '+R.plan.length+' acciones, costo '+String(R.costo).replace('.',',')+'. ';
+    if(ej==='dia'&&!/En\(\?x\)\s*,\s*Destino/.test($('#c13a-txt').value))t+='Si R-1 entrega sin moverse, es porque la descripción ya no exige estar en el destino: el planificador hace lo que la descripción permite.';
+    else if(ej==='dia')t+='Mira dónde quedó la recarga: el planificador la puso porque sin ella no se cumplen las precondiciones de Ir.';
+    else t+='El plan intercala las dos metas: bajar C, poner B sobre C y recién entonces A sobre B.';
+    rd.innerHTML='<span>'+t+'</span>';}
+  function cargar(){$('#c13a-txt').value=EJ[ej];correr();}
+  $$('.c13a-ej').forEach(b=>b.addEventListener('click',()=>{$$('.c13a-ej').forEach(x=>x.setAttribute('aria-pressed',x===b));ej=b.dataset.ej;cargar();}));
+  $$('.c13a-al').forEach(b=>b.addEventListener('click',()=>{$$('.c13a-al').forEach(x=>x.setAttribute('aria-pressed',x===b));alg=b.dataset.al;correr();}));
+  $('#c13a-go').addEventListener('click',correr);
+  $('#c13a-reset').addEventListener('click',cargar);
+  cargar();
+})();
+</script>
+<script>
+(function(){
+  const raiz=document.querySelector('[id="13-lab-2"]');
+  const $=s=>raiz.querySelector(s);
+  /* El dominio de planificacion/bloques.py del proyecto, aterrizado igual: Mover(?b:bloque, ?x:lugar, ?y:bloque) y BajarAMesa(?b, ?x). */
+  const B=['A','B','C'],L=['A','B','C','Mesa'];
+  const acciones=[];
+  for(const b of B)for(const x of L)for(const y of B){if(b===x||b===y||x===y)continue;
+    acciones.push({n:`Mover(${b},${x},${y})`,pre:[`Sobre(${b},${x})`,`Libre(${b})`,`Libre(${y})`],ag:[`Sobre(${b},${y})`,`Libre(${x})`],bo:[`Sobre(${b},${x})`,`Libre(${y})`]});}
+  for(const b of B)for(const x of B){if(b===x)continue;
+    acciones.push({n:`BajarAMesa(${b},${x})`,pre:[`Sobre(${b},${x})`,`Libre(${b})`],ag:[`Sobre(${b},Mesa)`,`Libre(${x})`],bo:[`Sobre(${b},${x})`]});}
+  const INI=['Sobre(C,A)','Sobre(A,Mesa)','Sobre(B,Mesa)','Libre(B)','Libre(C)'];
+  const META=['Sobre(A,B)','Sobre(B,C)'];
+  const key=s=>[...s].sort().join(' ');
+  const sub=(a,set)=>a.every(x=>set.has(x));
+  /* Traza de una búsqueda en anchura con prueba de meta al generar. */
+  function bfs(inicial,esMeta,sucesores){
+    const traza=[];const cola=[{s:inicial,plan:[]}];let cab=0;const alc=new Set([key(inicial)]);let gen=1;
+    while(cab<cola.length){const n=cola[cab++];const paso={s:n.s,gen0:gen,hijos:0,fin:null};
+      for(const [a,s2] of sucesores(n.s)){gen++;paso.hijos++;const plan=n.plan.concat([a]);
+        if(esMeta(s2)){paso.fin={plan,s:s2};paso.gen=gen;traza.push(paso);return traza;}
+        const k=key(s2);if(!alc.has(k)){alc.add(k);cola.push({s:s2,plan});}}
+      paso.gen=gen;paso.frontera=cola.length-cab;traza.push(paso);}
+    return traza;}
+  const adelante=bfs(INI,s=>sub(META,new Set(s)),s=>{const set=new Set(s);return acciones.filter(a=>sub(a.pre,set)).map(a=>{const n=new Set(s.filter(x=>!a.bo.includes(x)));a.ag.forEach(x=>n.add(x));return [a.n,[...n]];});});
+  const atras=bfs(META,g=>sub(g,new Set(INI)),g=>{const set=new Set(g);return acciones.filter(a=>a.ag.some(x=>set.has(x))&&!a.bo.some(x=>set.has(x))).map(a=>{const n=new Set(g.filter(x=>!a.ag.includes(x)));a.pre.forEach(x=>n.add(x));return [a.n,[...n]];});});
+  /* ¿La meta pide algo imposible? (un bloque en dos lugares, dos bloques sobre el mismo, o un bloque libre con otro encima) */
+  function imposibles(g){const mal=new Set();const sobre=g.filter(x=>x.startsWith('Sobre')).map(x=>x.slice(6,-1).split(','));
+    for(const [b,x] of sobre){for(const [c,y] of sobre){if(b===c&&x!==y){mal.add(`Sobre(${b},${x})`);}if(b!==c&&x===y&&x!=='Mesa'){mal.add(`Sobre(${b},${x})`);}if(b===y&&c===x)mal.add(`Sobre(${b},${x})`);}
+      if(x!=='Mesa'&&g.includes(`Libre(${x})`)){mal.add(`Sobre(${b},${x})`);mal.add(`Libre(${x})`);}}
+    return mal;}
+  let k=0;
+  function dibujarPilas(svg,s){svg.innerHTML='';const set=new Set(s);const NS='http://www.w3.org/2000/svg';
+    const encima={};let bases=[];s.forEach(x=>{if(x.startsWith('Sobre')){const [b,y]=x.slice(6,-1).split(',');if(y==='Mesa')bases.push(b);else encima[y]=b;}});
+    bases.sort();const mk=(t,at,txt)=>{const e=document.createElementNS(NS,t);for(const a in at)e.setAttribute(a,at[a]);if(txt)e.textContent=txt;svg.appendChild(e);};
+    mk('line',{x1:10,y1:120,x2:290,y2:120,style:'stroke:var(--muted);stroke-width:2'});
+    bases.forEach((b,i)=>{let x=40+i*90,y=88,c=b;while(c){mk('rect',{x,y,width:56,height:30,rx:4,style:'fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5'});mk('text',{x:x+28,y:y+20,'text-anchor':'middle','font-size':14,'font-weight':700},c);c=encima[c];y-=32;}});}
+  function pinta(){
+    const ka=Math.min(k,adelante.length),kb=Math.min(k,atras.length);
+    const ua=adelante[ka-1],ub=atras[kb-1];
+    $('#c13b-ca').textContent='expandidos '+ka+' · generados '+(ua?ua.gen:1);
+    $('#c13b-cb').textContent='expandidos '+kb+' · generados '+(ub?ub.gen:1);
+    dibujarPilas($('#c13b-sv'),ua?ua.s:INI);
+    const g=ub?ub.s:META,mal=imposibles(g);
+    $('#c13b-mb').innerHTML=[...g].sort().map(x=>'<span class="'+(mal.has(x)?'mal':'')+'">'+x+'</span>').join('');
+    const resumen=s=>{const encima={};let bases=[];s.forEach(x=>{if(x.startsWith('Sobre')){const [b,y]=x.slice(6,-1).split(',');if(y==='Mesa')bases.push(b);else encima[y]=b;}});
+      return bases.sort().map(b=>{let t=b,c=encima[b];while(c){t+='/'+c;c=encima[c];}return t;}).join(' · ');};
+    $('#c13b-ha').innerHTML=adelante.slice(0,ka).map(p=>'<li>'+resumen(p.s)+'</li>').join('');
+    $('#c13b-hb').innerHTML=atras.slice(0,kb).map(p=>'<li class="'+(imposibles(p.s).size?'imp':'')+'">'+[...p.s].sort().join(' ')+'</li>').join('');
+    $('#c13b-fa').textContent=ua&&ua.fin?'Plan encontrado: '+ua.fin.plan.join(', '):'';
+    $('#c13b-fb').textContent=ub&&ub.fin?'Plan encontrado: '+ub.fin.plan.slice().reverse().join(', '):'';
+    const nImp=atras.slice(0,kb).filter(p=>imposibles(p.s).size).length;
+    let t;
+    if(k===0)t='Pulsa «Paso». Adelante, cada nodo es un estado completo; atrás, cada nodo es un conjunto de condiciones.';
+    else if(ua&&ua.fin&&ub&&ub.fin)t='Las dos encontraron el mismo plan de tres acciones. Adelante: '+ka+' nodos expandidos y '+ua.gen+' generados. Atrás: '+kb+' expandidos y '+ub.gen+' generados, y '+nImp+' de las metas que expandió eran imposibles: la regresión sin conocimiento del dominio no sabe que un bloque no puede estar en dos lugares.';
+    else t='Paso '+k+'. '+(ua&&ua.fin?'La progresión ya terminó. ':'')+(ub&&ub.fin?'La regresión ya terminó. ':'')+(nImp?nImp+' metas imposibles expandidas hacia atrás hasta ahora.':'');
+    $('#c13b-out').innerHTML='<span>'+t+'</span>';
+    $('#c13b-paso').disabled=k>=Math.max(adelante.length,atras.length);
+  }
+  $('#c13b-paso').addEventListener('click',()=>{k++;pinta();});
+  $('#c13b-todo').addEventListener('click',()=>{k=Math.max(adelante.length,atras.length);pinta();});
+  $('#c13b-rei').addEventListener('click',()=>{k=0;pinta();});
+  pinta();
+})();
+</script>
+<script>
+(function(){
+  const raiz=document.querySelector('[id="13-lab-3"]');
+  const $=s=>raiz.querySelector(s);
+  /* Copia del mapa canónico mundo/ciudad.json: «x1 y1 x2 y2 costo» por calle y una x si está cerrada. */
+  const CALLES='00011;00101;01021;01111;02031;02121;03041;03131;04051;04141;05061;05151;06071;06161;07081;07171;08091;08181;09191;10111;10201;11122;11212;12132;12222;13142;13232;14152;14242;15162;15252;16172;16262;17182;17272;18191;18282;19291;20211;20301x;21222;21312x;22232;22322x;23242;23332;24252;24342;25262;25352;26272;26362;27282;27372;28291;28382;29391;30311;30401;31322;31412;32332;32422;33343;33433;34353;34443;35363;35453;36372;36463;37382;37472;38391;38482;39491;40411;40501;41422;41512;42432;42522;43443;43533;44453;44543;45463;45553;46472;46563;47482;47572;48491x;48582;49591;50511;50601;51522;51612;52532;52622;53543;53633;54553;54643;55563;55653;56572;56663;57582x;57672;58591;58682;59691;60611;60701;61622;61712;62632;62722;63643;63732;64653x;64742;65663;65752;66672;66762;67682;67772;68691;68782;69791;70711;70801;71722;71812;72732;72822;73742;73832;74752x;74842;75762;75852;76772;76862;77782;77872;78791;78882;79891;80811;80901;81822;81911;82832;82921;83842;83931;84852;84941;85862;85951;86872;86961x;87882;87971;88891;88981;89991;90911;91921;92931;93941;94951;95961;96971;97981;98991';
+  const DEP=[0,0],REC=[9,5],ENT={A:[3,1],B:[8,1],C:[5,4],D:[1,6],E:[7,7],F:[4,9]};
+  const PKG=['PA','PB','PC','PD','PE','PF'],DEST={PA:'A',PB:'B',PC:'C',PD:'D',PE:'E',PF:'F'};
+  const LLENA=10,CAP=3,MIN_NIVEL=5,RECARGA=10;
+  const ck=(a,b)=>{const [p,q]=(a[0]<b[0]||(a[0]===b[0]&&a[1]<=b[1]))?[a,b]:[b,a];return p+'|'+q;};
+  const CAL=new Map();
+  CALLES.split(';').forEach(t=>{const a=[+t[0],+t[1]],b=[+t[2],+t[3]];CAL.set(ck(a,b),{a,b,costo:+t[4],cerrada:t[5]==='x',orig:t[5]==='x'});});
+  const abierta=(a,b)=>{const c=CAL.get(ck(a,b));return !!c&&!c.cerrada;};
+  const costo=(a,b)=>CAL.get(ck(a,b)).costo;
+  const DIRS=[[0,-1],[1,0],[0,1],[-1,0]];
+  const suc=c=>DIRS.map(([dx,dy])=>[c[0]+dx,c[1]+dy]).filter(v=>abierta(c,v)).map(v=>[v,costo(c,v)]);
+  const cs=c=>c[0]+','+c[1];
+  function Heap(){const a=[];const less=(x,y)=>x[0]<y[0]||(x[0]===y[0]&&x[1]<y[1]);
+    return {push(v){a.push(v);let i=a.length-1;while(i>0){const p=(i-1)>>1;if(less(a[i],a[p])){[a[i],a[p]]=[a[p],a[i]];i=p;}else break;}},
+      pop(){const top=a[0],last=a.pop();if(a.length){a[0]=last;let i=0;for(;;){const l=2*i+1,r=l+1;let m=i;if(l<a.length&&less(a[l],a[m]))m=l;if(r<a.length&&less(a[r],a[m]))m=r;if(m===i)break;[a[i],a[m]]=[a[m],a[i]];i=m;}}return top;},
+      get size(){return a.length;}};}
+  function dijkstra(o){const d=new Map([[cs(o),0]]);const h=Heap();let n=0;h.push([0,n++,o]);
+    while(h.size){const [g,,c]=h.pop();if(g>d.get(cs(c)))continue;for(const [v,w] of suc(c)){const k=cs(v);if(g+w<(d.has(k)?d.get(k):Infinity)){d.set(k,g+w);h.push([g+w,n++,v]);}}}return d;}
+  /* A* de ruta como busqueda/ruta.py: f = g + Manhattan, sucesores norte, este, sur, oeste, desempate por llegada. */
+  function ruta(o,m){const man=c=>Math.abs(c[0]-m[0])+Math.abs(c[1]-m[1]);const h=Heap();let n=0;const raizN={c:o,g:0,p:null};
+    const alc=new Map([[cs(o),raizN]]);h.push([man(o),n++,raizN]);
+    while(h.size){const [,,x]=h.pop();if(alc.get(cs(x.c))!==x)continue;if(x.c[0]===m[0]&&x.c[1]===m[1]){const cam=[];let y=x;while(y){cam.unshift(y.c);y=y.p;}return cam;}
+      for(const [v,w] of suc(x.c)){const k=cs(v),hijo={c:v,g:x.g+w,p:x};const ya=alc.get(k);if(!ya||hijo.g<ya.g){alc.set(k,hijo);h.push([hijo.g+man(v),n++,hijo]);}}}
+    return [];}
+  const consumo=d=>Math.ceil(d/MIN_NIVEL);
+  /* El planificador del día: A* sobre los mismos estados y acciones que planificacion/entregas.py, con la heurística «metas que faltan». */
+  function planificarDia(ini){ // ini: {lugares:[[nombre,cruce]...], loc:índice, bat, st:[0|1|2 x6]}
+    const L=ini.lugares,NL=L.length,iAqui=L.findIndex(x=>x[0]==='Aqui'),iDep=0,iRec=L.findIndex(x=>x[0]==='Recarga');
+    const D=L.map(([,c])=>{const d=dijkstra(c);return L.map(([,c2])=>d.has(cs(c2))?d.get(cs(c2)):null);});
+    const dest=PKG.map(p=>L.findIndex(x=>x[0]===DEST[p]));
+    const cod=(loc,bat,st)=>{let s=0;for(let i=5;i>=0;i--)s=s*3+st[i];return (loc*11+bat)*729+s;};
+    const h=(loc,st)=>st.reduce((n,v)=>n+(v===2?0:1),0)+(loc===iDep?0:1);
+    const heap=Heap();let n=0;const r0={loc:ini.loc,bat:ini.bat,st:ini.st.slice(),g:0,p:null,a:null};
+    const alc=new Map([[cod(r0.loc,r0.bat,r0.st),r0]]);heap.push([h(r0.loc,r0.st),n++,r0]);let exp=0;
+    while(heap.size){const [,,x]=heap.pop();if(alc.get(cod(x.loc,x.bat,x.st))!==x)continue;
+      if(x.loc===iDep&&x.st.every(v=>v===2)){const plan=[];let y=x;while(y.p){plan.unshift(y.a);y=y.p;}return {plan,costo:x.g,exp,L};}
+      exp++;if(exp>400000)return null;
+      const hijos=[];const carga=x.st.filter(v=>v===1).length;
+      for(let y=0;y<NL;y++){if(y===x.loc||y===iAqui)continue;const d=D[x.loc][y];if(d===null)continue;const c=consumo(d);
+        if(x.bat>=c)hijos.push([{t:'ir',x:x.loc,y,b:x.bat,c,d,costo:d},y,x.bat-c,x.st]);}
+      for(let i=0;i<6;i++){
+        if(x.loc===iDep&&x.st[i]===0&&carga<CAP){const st=x.st.slice();st[i]=1;hijos.push([{t:'cargar',p:i,costo:1},x.loc,x.bat,st]);}
+        if(x.loc===dest[i]&&x.st[i]===1){const st=x.st.slice();st[i]=2;hijos.push([{t:'entregar',p:i,costo:1},x.loc,x.bat,st]);}}
+      if(x.loc===iRec&&x.bat<LLENA)hijos.push([{t:'recargar',b:x.bat,costo:RECARGA},x.loc,LLENA,x.st]);
+      for(const [a,loc,bat,st] of hijos){const k=cod(loc,bat,st),hijo={loc,bat,st,g:x.g+a.costo,p:x,a};const ya=alc.get(k);
+        if(!ya||hijo.g<ya.g){alc.set(k,hijo);heap.push([hijo.g+h(loc,st),n++,hijo]);}}}
+    return null;}
+  const NOMBRE={Deposito:'el depósito',Recarga:'la recarga',Aqui:'aquí'};
+  const nom=x=>NOMBRE[x]||x;
+  function describir(a,L){if(a.t==='ir')return ('ir de '+nom(L[a.x][0])+' a '+nom(L[a.y][0])+' ('+a.d+' min)').replace(' de el ',' del ').replace(' a el ',' al ');if(a.t==='cargar')return 'cargar '+PKG[a.p];if(a.t==='entregar')return 'entregar '+PKG[a.p];return 'recargar (10 min)';}
+  const LUG0=[['Deposito',DEP],['A',ENT.A],['B',ENT.B],['C',ENT.C],['D',ENT.D],['E',ENT.E],['F',ENT.F],['Recarga',REC]];
+  /* ---------- Estado de la ejecución ---------- */
+  let S,timer=null;
+  function reiniciar(escenario){
+    if(timer){clearInterval(timer);timer=null;}
+    S={empezado:false,escenario:!!escenario,cierre:null,minutos:0,mov:0,i:0,tramo:null,pos:DEP.slice(),rastro:[DEP.slice()],
+      loc:0,bat:LLENA,st:[0,0,0,0,0,0],bit:[],planes:[],replanes:0,fin:false,falla:false};
+    const r=planificarDia({lugares:LUG0,loc:0,bat:LLENA,st:S.st});
+    if(!r){S.falla=true;S.bit.push(['Con estas calles cerradas no hay plan posible.',1]);S.planes=[];}
+    else{S.plan=r.plan;S.L=r.L;S.costoOriginal=r.costo;S.planes=[{desde:'el depósito',plan:r.plan,L:r.L,costo:r.costo,hechos:0}];}
+    pinta();}
+  function log(t,alerta){S.bit.push([t,alerta?1:0]);}
+  function paso(){
+    if(S.fin||S.falla)return false;S.empezado=true;
+    const P=S.planes[S.planes.length-1];
+    if(S.i>=S.plan.length){S.fin=true;log('día terminado en '+S.minutos+' minutos');return false;}
+    const a=S.plan[S.i];
+    if(a.t!=='ir'){
+      if(a.t==='cargar')S.st[a.p]=1;else if(a.t==='entregar')S.st[a.p]=2;else S.bat=LLENA;
+      S.minutos+=a.costo;log(describir(a,S.L));S.i++;P.hechos=S.i;return true;}
+    if(!S.tramo){S.mov++;const cam=ruta(S.L[a.x][1],S.L[a.y][1]);if(cam.length<2){S.falla=true;log('no hay ruta de '+nom(S.L[a.x][0])+' a '+nom(S.L[a.y][0]),1);return false;}S.tramo={cam,k:0,rec:0};}
+    const T=S.tramo,c1=T.cam[T.k],c2=T.cam[T.k+1];
+    if(S.escenario&&S.mov===3&&T.k===1&&!S.cierre){const c=CAL.get(ck(c1,c2));c.cerrada=true;S.cierre=[c1,c2];log('¡se cierra la calle ('+cs(c1)+')-('+cs(c2)+')!',1);}
+    if(!abierta(c1,c2)){
+      const niveles=a.b-consumo(T.rec);
+      log('calle ('+cs(c1)+')-('+cs(c2)+') cerrada: R-1 se detiene en ('+cs(c1)+') con batería '+niveles+' y replanifica',1);
+      const L=LUG0.concat([['Aqui',c1]]);
+      const r=planificarDia({lugares:L,loc:L.length-1,bat:niveles,st:S.st});
+      if(!r){S.falla=true;log('no hay plan posible desde aquí',1);return false;}
+      S.replanes++;S.plan=r.plan;S.L=r.L;S.i=0;S.tramo=null;S.planes.push({desde:'('+cs(c1)+')',plan:r.plan,L:r.L,costo:r.costo,hechos:0});return true;}
+    const w=costo(c1,c2);T.rec+=w;S.minutos+=w;T.k++;S.pos=c2.slice();S.rastro.push(c2.slice());
+    if(T.k===T.cam.length-1){S.bat=a.b-a.c;S.loc=a.y;log(describir(a,S.L));S.i++;S.tramo=null;P.hechos=S.i;}
+    return true;}
+  /* ---------- Dibujo ---------- */
+  const M=30,PASO=40,X=x=>M+x*PASO,Y=y=>M+y*PASO,NS='http://www.w3.org/2000/svg';
+  function el(svg,t,at,txt){const e=document.createElementNS(NS,t);for(const k in at)e.setAttribute(k,at[k]);if(txt!==undefined)e.textContent=txt;svg.appendChild(e);return e;}
+  function pinta(){
+    const svg=$('#c13c-map');svg.innerHTML='';
+    const W={1:1.3,2:2.8,3:4.8};
+    for(const [k,c] of CAL){const {a,b}=c;
+      if(c.cerrada){el(svg,'path',{d:`M${X(a[0])} ${Y(a[1])}L${X(b[0])} ${Y(b[1])}`,style:'stroke:var(--warm);stroke-width:1.3;stroke-dasharray:3 3'});
+        const mx=(X(a[0])+X(b[0]))/2,my=(Y(a[1])+Y(b[1]))/2,d=S&&S.cierre&&ck(S.cierre[0],S.cierre[1])===k?8:5;
+        el(svg,'path',{d:`M${mx-d} ${my-d}L${mx+d} ${my+d}M${mx-d} ${my+d}L${mx+d} ${my-d}`,style:'stroke:var(--warm);stroke-width:'+(d>5?3.2:2.2)});}
+      else el(svg,'path',{d:`M${X(a[0])} ${Y(a[1])}L${X(b[0])} ${Y(b[1])}`,style:'stroke:var(--muted);opacity:.45;stroke-width:'+W[c.costo]});}
+    /* lo que falta del plan, en tenue: la ruta de cada «ir» pendiente */
+    if(S.plan&&!S.fin&&!S.falla){for(let i=S.i+(S.tramo?1:0);i<S.plan.length;i++){const a=S.plan[i];if(a.t!=='ir')continue;
+      const r=ruta(S.L[a.x][1],S.L[a.y][1]);if(r.length>1)el(svg,'path',{d:'M'+r.map(c=>X(c[0])+' '+Y(c[1])).join('L'),style:'fill:none;stroke:var(--c-tra);stroke-width:2.5;opacity:.35;stroke-linejoin:round'});}}
+    /* recorrido que falta del tramo actual y rastro hecho */
+    if(S.tramo){const r=S.tramo.cam.slice(S.tramo.k);el(svg,'path',{d:'M'+r.map(c=>X(c[0])+' '+Y(c[1])).join('L'),style:'fill:none;stroke:var(--accent);stroke-width:3;stroke-dasharray:6 4;opacity:.8'});}
+    if(S.rastro.length>1)el(svg,'path',{d:'M'+S.rastro.map(c=>X(c[0])+' '+Y(c[1])).join('L'),style:'fill:none;stroke:var(--accent);stroke-width:4;stroke-linejoin:round;opacity:.55'});
+    const punto=(c,t,col)=>{el(svg,'circle',{cx:X(c[0]),cy:Y(c[1]),r:10,style:'fill:'+col});el(svg,'text',{x:X(c[0]),y:Y(c[1])+4,'text-anchor':'middle','font-size':11,'font-weight':700,style:'fill:var(--card)'},t);};
+    punto(DEP,'@','var(--d-casa)');punto(REC,'R','var(--c-enl)');
+    for(const l in ENT){const i=PKG.indexOf('P'+l);punto(ENT[l],l,S.st[i]===2?'var(--good)':'var(--c-tra)');}
+    el(svg,'circle',{cx:X(S.pos[0]),cy:Y(S.pos[1]),r:7,style:'fill:var(--warm);stroke:var(--card);stroke-width:2.5'});
+    /* zonas de clic */
+    for(const [k,c] of CAL){const {a,b}=c;const ln=el(svg,'path',{d:`M${X(a[0])} ${Y(a[1])}L${X(b[0])} ${Y(b[1])}`,class:'c13c-hit'});
+      ln.addEventListener('click',()=>alternar(k));}
+    /* plan */
+    let html='';S.planes.forEach((P,j)=>{const actual=j===S.planes.length-1;
+      html+='<li class="tit">'+(j===0?'Plan original':'Plan '+(j+1)+', desde '+P.desde)+' · '+P.costo+' min</li>';
+      P.plan.forEach((a,i)=>{const cls=!actual||i<P.hechos?'hecho':(i===S.i&&!S.fin?'ahora':'');html+='<li class="'+cls+'">'+describir(a,P.L)+'</li>';});});
+    $('#c13c-plan').innerHTML=html;const ah=$('#c13c-plan .ahora');if(ah&&ah.scrollIntoView&&S.empezado){const cont=$('#c13c-plan');cont.scrollTop=ah.offsetTop-cont.offsetTop-60;}
+    $('#c13c-bit').innerHTML=S.bit.slice(-6).map(([t,a])=>'<li class="'+(a?'alerta':'')+'">'+t+'</li>').join('');
+    $('#c13c-batv').style.width=(S.bat*10)+'%';
+    const ent=S.st.filter(v=>v===2).length;
+    let t='Minuto '+S.minutos+' · batería '+S.bat+' de 10 · entregados '+ent+' de 6 · replanificaciones '+S.replanes+'. ';
+    if(S.falla)t+='R-1 no puede terminar el día con estas calles cerradas.';
+    else if(S.fin)t+='Día terminado en '+S.minutos+' minutos; el plan original preveía '+S.costoOriginal+'. '+(S.replanes?'Cada replanificación tomó el cruce y la batería del momento como nuevo estado inicial.':'');
+    else if(!S.empezado)t+='Plan del día: '+S.plan.length+' acciones y '+S.costoOriginal+' minutos. Cierra calles antes de empezar y el plan se recalcula; ciérralas durante el recorrido y R-1 lo descubrirá al llegar.';
+    else t+='R-1 sigue el plan y, antes de cada calle, comprueba que esté abierta.';
+    $('#c13c-out').innerHTML='<span>'+t+'</span>';
+    $('#c13c-run').textContent=timer?'Pausa':(S.fin||S.falla?'Terminado':'Ejecutar');
+    $('#c13c-run').disabled=S.fin||S.falla;$('#c13c-paso').disabled=S.fin||S.falla;
+    $('#c13c-cerrar').disabled=!S.tramo||S.fin||S.falla;}
+  function alternar(k){const c=CAL.get(k);c.cerrada=!c.cerrada;
+    if(!S.empezado)reiniciar(S.escenario);
+    else{log((c.cerrada?'cerraste':'abriste')+' la calle ('+cs(c.a)+')-('+cs(c.b)+')',c.cerrada);pinta();}}
+  function restaurarMapa(){for(const c of CAL.values())c.cerrada=c.orig;}
+  $('#c13c-run').addEventListener('click',()=>{if(timer){clearInterval(timer);timer=null;pinta();return;}
+    timer=setInterval(()=>{const ok=paso();if(!ok){clearInterval(timer);timer=null;}pinta();},230);pinta();});
+  $('#c13c-paso').addEventListener('click',()=>{if(timer){clearInterval(timer);timer=null;}paso();pinta();});
+  $('#c13c-cerrar').addEventListener('click',()=>{if(!S.tramo)return;const T=S.tramo;const c=CAL.get(ck(T.cam[T.k],T.cam[T.k+1]));c.cerrada=true;log('cerraste la calle ('+cs(c.a)+')-('+cs(c.b)+')',1);pinta();});
+  $('#c13c-esc').addEventListener('click',()=>{restaurarMapa();reiniciar(true);$('#c13c-run').click();});
+  $('#c13c-rei').addEventListener('click',()=>{restaurarMapa();reiniciar(false);});
+  /* para las pruebas automáticas: correr todo el día de una vez */
+  raiz.dataset.listo='1';raiz.correrTodo=function(){let n=0;while(paso()&&n<5000)n++;pinta();};
+  reiniciar(false);
+})();
+</script>
+</body>
+</html>

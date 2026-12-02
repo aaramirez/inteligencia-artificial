@@ -1,0 +1,52 @@
+# Base de conocimiento de primer orden sobre la ciudad de R-1 (capítulo 09).
+# Una línea por cláusula. Variables con ?, constantes con mayúscula. # empieza un comentario.
+# Los lugares son los puntos con nombre del mapa canónico; un Tramo une dos lugares vecinos.
+
+# --- Lugares y tramos -------------------------------------------------------
+Tramo(Deposito, A).
+Tramo(Deposito, D).
+Tramo(A, B).
+Tramo(A, C).
+Tramo(B, Recarga).
+Tramo(C, E).
+Tramo(C, Recarga).
+Tramo(D, F).
+Tramo(E, F).
+Tramo(E, Recarga).
+
+# Todos los tramos están abiertos menos C-E (hay una obra).
+Abierto(Deposito, A).
+Abierto(Deposito, D).
+Abierto(A, B).
+Abierto(A, C).
+Abierto(B, Recarga).
+Abierto(C, Recarga).
+Abierto(D, F).
+Abierto(E, F).
+Abierto(E, Recarga).
+
+# --- Paquetes ----------------------------------------------------------------
+Paquete(P1).
+Paquete(P2).
+Paquete(P3).
+Paquete(P4).
+Destino(P1, C).
+Destino(P2, E).
+Destino(P3, F).
+Destino(P4, Bodega).
+Urgente(P1).
+Urgente(P3).
+
+# --- Reglas ------------------------------------------------------------------
+# Los tramos y las aperturas valen en los dos sentidos.
+Tramo(?x, ?y) => Tramo(?y, ?x).
+Abierto(?x, ?y) => Abierto(?y, ?x).
+# Se pasa por un tramo si existe y está abierto.
+Tramo(?x, ?y) & Abierto(?x, ?y) => Pasa(?x, ?y).
+# Llegar es pasar una o más veces (recursión por la derecha).
+Pasa(?x, ?y) => Llega(?x, ?y).
+Pasa(?x, ?y) & Llega(?y, ?z) => Llega(?x, ?z).
+# Un paquete es entregable si R-1 llega desde el depósito a su destino.
+Paquete(?p) & Destino(?p, ?d) & Llega(Deposito, ?d) => Entregable(?p).
+# Los urgentes que se pueden entregar van primero.
+Entregable(?p) & Urgente(?p) => Prioritario(?p).

@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Redes bayesianas · Inteligencia artificial clásica · Inteligencia artificial clásica</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Agentes racionales, búsqueda informada y adversaria, restricciones, lógica, razonamiento con incertidumbre, planificación y sistemas expertos: las ideas de la IA simbólica, con laboratorios donde ves a los algoritmos pensar paso a paso.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous" referrerpolicy="no-referrer">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="redes-bayesianas">
+<header class="topbar"><a class="brand" href="index.html">Inteligencia artificial <b>clásica</b></a><span class="eyebrow">Curso visual e interactivo · Datos e inteligencia artificial</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 11 DE 14</span><h1>Razonar con incertidumbre: redes bayesianas</h1><p class="lede">R-1 llegó tarde a la entrega C. ¿Se averió, o solo llovió y había tráfico? Las reglas del capítulo anterior no saben contestar «probablemente», y los factores de certeza se equivocan cuando las causas están relacionadas. Este capítulo arma la red bayesiana del retraso con los números del código del curso, la recorre de la causa al efecto y del efecto a la causa, y muestra cómo una evidencia nueva puede bajar la sospecha sobre otra causa.</p></header>
+<section><h2>Por qué la lógica sola no alcanza: sensores ruidosos y conocimiento incompleto</h2><div class="prose"><p>Un martes, R-1 llegó 25 minutos tarde a la entrega C. El jefe de operaciones de Reparto Ejemplo quiso saber si había que mandarlo al taller. Inés Calderón abrió la base de reglas del capítulo anterior y encontró reglas como «si llueve, hay tráfico» y «si hay tráfico, R-1 llega tarde». Ninguna era cierta del todo. Hay días de lluvia sin tráfico y días de tráfico en que R-1 llega a tiempo. Y al revés: que llegara tarde no probaba nada, porque un retraso lo explica la lluvia, el tráfico o una avería, y a veces ninguna de las tres.</p></div><div class="analogia"><b>Imagínalo así</b><p>Un médico no razona con certezas. Si un paciente tiene fiebre, piensa en una gripe, en una infección o en algo más raro, y le da a cada causa un peso según lo común que es y lo bien que explica la fiebre. Si después ve un análisis que confirma la gripe, la sospecha de lo raro baja, aunque el análisis no diga nada sobre lo raro. No cambió la fiebre: cambió lo que la explica.</p></div><div class="prose"><p>La lógica falla aquí por tres razones, que Stuart Russell y Peter Norvig resumen en su libro de referencia:</p><ul><li><b>Pereza</b> (<i>laziness</i>): escribir todas las excepciones de una regla es imposible. «Si llueve hay tráfico, salvo que sea domingo, o feriado, o que llueva poco, o…». Es el problema de la calificación del capítulo 9.</li><li><b>Ignorancia teórica</b> (<i>theoretical ignorance</i>): nadie conoce todas las causas de un retraso.</li><li><b>Ignorancia práctica</b> (<i>practical ignorance</i>): aunque se conocieran, R-1 no puede observarlas todas. Su sensor de tráfico falla, y el estado de sus motores lo conoce solo a medias.</li></ul><p>La salida es dejar de preguntar «¿es verdad?» y preguntar «¿cuánto lo creo?». La <b>probabilidad</b> (<i>probability</i>) mide ese <b>grado de creencia</b> (<i>degree of belief</i>) con un número entre 0 y 1. No dice que el mundo sea aleatorio: dice cuánta información le falta al agente. Para Inés, «la probabilidad de avería es 5 %» quiere decir que, de cada cien entregas parecidas, en unas cinco R-1 tiene un problema mecánico. Con números así, el agente puede combinar evidencias de manera coherente, algo que los factores de certeza del capítulo 10 no garantizaban.</p></div></section>
+<section><h2>Probabilidad y regla de Bayes en una línea (completas en Probabilidad, de Matemática)</h2><div class="prose"><p>Bastan tres ideas, que el curso <a href="https://aaramirez.github.io/mate-probabilidad/temario.html" target="_blank" rel="noopener">Probabilidad</a> desarrolla con cuidado:</p><ul><li>La <b>probabilidad condicional</b> (<i>conditional probability</i>) <span class="math">P(A \mid B)</span> es la probabilidad de A cuando se sabe que B ocurrió: <span class="math">P(A \mid B) = P(A \land B) / P(B)</span>.</li><li>La <b>regla del producto</b> (<i>product rule</i>): <span class="math">P(A \land B) = P(A \mid B)\, P(B)</span>.</li><li>La <b>regla de Bayes</b> (<i>Bayes' rule</i>), que sale de escribir el producto de las dos maneras:</li></ul><div class="math-display">P(\text{causa} \mid \text{efecto}) = \frac{P(\text{efecto} \mid \text{causa})\; P(\text{causa})}{P(\text{efecto})}</div><p>Su valor está en la dirección. El conocimiento suele venir <b>de la causa al efecto</b>: el taller sabe que, si R-1 tiene una avería, llega tarde el 91,5 % de las veces. Pero lo que se observa es el efecto, y lo que se quiere saber es la causa. La regla de Bayes da vuelta la flecha. Con los números del código del curso, la avería ocurre el 5 % de las veces y R-1 llega tarde en el 25 % de las entregas, así que</p><div class="math-display">P(\text{Avería} \mid \text{Retraso}) = \frac{0{,}915 \times 0{,}05}{0{,}25} = 0{,}183</div><p>Ver el retraso multiplica la sospecha de avería casi por cuatro, de 5 % a 18,3 %, pero todavía es más probable que R-1 esté bien. A <span class="math">P(\text{causa})</span> se la llama <b>probabilidad previa</b> (<i>prior probability</i>) y al resultado, <b>probabilidad posterior</b> (<i>posterior probability</i>).</p></div></section>
+<section><h2>Independencia condicional: la idea que hace manejable el problema</h2><div class="prose"><p>La forma más directa de razonar con incertidumbre es escribir la <b>distribución conjunta</b> (<i>joint distribution</i>): la probabilidad de cada combinación posible de valores. Con las cuatro variables del retraso (Lluvia, Tráfico, Avería y Retraso, cada una verdadera o falsa) son 2⁴ = 16 combinaciones, y con la tabla se responde cualquier pregunta sumando filas. El problema es el tamaño: con 30 variables, 2³⁰, más de mil millones de filas. Nadie puede estimar tantos números, ni guardarlos, ni sumarlos.</p><p>Lo que salva la situación es que la mayoría de las variables no tienen que ver directamente con la mayoría de las otras. Dos variables son <b>independientes</b> (<i>independent</i>) si saber una no cambia la probabilidad de la otra: la lluvia no hace que R-1 se averíe más, así que <span class="math">P(\text{Avería} \mid \text{Lluvia}) = P(\text{Avería})</span>. Y hay una forma más útil y más común, la <b>independencia condicional</b> (<i>conditional independence</i>): dos variables que dependen entre sí dejan de depender cuando se conoce una tercera. La lluvia y el retraso están relacionados, pero solo a través del tráfico: si Inés ya sabe que hubo tráfico, saber además que llovió no le dice nada nuevo sobre el retraso. Se escribe</p><div class="math-display">P(\text{Retraso} \mid \text{Tráfico}, \text{Lluvia}) = P(\text{Retraso} \mid \text{Tráfico})</div></div><figure class="fig fig-comparacion" id="11-diagrama-1"><div class="lienzo"><svg viewBox="0 0 740 330" style="min-width:620px" role="img" aria-label="Comparación en escala logarítmica de cuántos números hacen falta: con 4 variables, 15 en la tabla conjunta y 8 en la red del retraso; con 10 variables, 1.023 frente a como mucho 80; con 30 variables, más de mil millones frente a como mucho 240, suponiendo hasta tres padres por nodo">
+<text x="20" y="26" class="t t-xs t-b t-m">CUÁNTOS NÚMEROS HAY QUE CONOCER (ESCALA LOGARÍTMICA)</text>
+<text x="20" y="52" class="t t-s t-m">tabla conjunta: 2ⁿ − 1</text><rect x="160" y="42" width="14" height="12" rx="3" class="c-apl"/>
+<text x="200" y="52" class="t t-s t-m">red bayesiana, hasta 3 padres por nodo: ≤ n · 2³</text><rect x="480" y="42" width="14" height="12" rx="3" class="c-enl"/>
+<g>
+<text x="20" y="98" class="t t-b">4 variables</text><text x="20" y="114" class="t t-s t-m">la red del retraso</text>
+<rect x="160" y="82" width="73" height="18" rx="4" class="c-apl"/><text x="241" y="96" class="t t-s t-b">15</text>
+<rect x="160" y="104" width="56" height="18" rx="4" class="c-enl"/><text x="224" y="118" class="t t-s t-b">8 (exactamente)</text>
+</g>
+<g>
+<text x="20" y="168" class="t t-b">10 variables</text>
+<rect x="160" y="152" width="187" height="18" rx="4" class="c-apl"/><text x="355" y="166" class="t t-s t-b">1.023</text>
+<rect x="160" y="174" width="118" height="18" rx="4" class="c-enl"/><text x="286" y="188" class="t t-s t-b">≤ 80</text>
+</g>
+<g>
+<text x="20" y="238" class="t t-b">30 variables</text>
+<rect x="160" y="222" width="560" height="18" rx="4" class="c-apl"/><text x="704" y="236" class="t t-s t-b" text-anchor="end">1.073.741.823</text>
+<rect x="160" y="244" width="148" height="18" rx="4" class="c-enl"/><text x="316" y="258" class="t t-s t-b">≤ 240</text>
+</g>
+<path d="M160 276H720" class="ln"/>
+<text x="160" y="292" class="t t-xs t-m">1</text><text x="284" y="292" class="t t-xs t-m" text-anchor="middle">100</text><text x="409" y="292" class="t t-xs t-m" text-anchor="middle">10.000</text><text x="595" y="292" class="t t-xs t-m" text-anchor="middle">10⁷</text><text x="720" y="292" class="t t-xs t-m" text-anchor="end">10⁹</text>
+<text x="20" y="318" class="t t-s t-m">Cada independencia condicional que se reconoce le quita filas a la tabla.</text>
+</svg></div><figcaption><b>Cuántos números hay que conocer.</b> A la izquierda, la tabla conjunta: con n variables de dos valores, 2ⁿ − 1 números independientes (15 para las cuatro del retraso, más de mil millones para 30). A la derecha, una red bayesiana en la que cada variable tiene a lo sumo k padres: como mucho n · 2ᵏ números (8 para la red del retraso; 240 para 30 variables con hasta tres padres). Las barras usan escala logarítmica.</figcaption></figure><div class="prose"><p>Cada independencia que se reconoce le quita filas a la tabla. Con suficientes, la tabla de mil millones de filas se reemplaza por unas pocas tablas pequeñas. Esa es exactamente la idea de una red bayesiana.</p></div></section>
+<section><h2>Redes bayesianas: el grafo, las tablas y lo que significa cada flecha</h2><div class="prose"><p>Una <b>red bayesiana</b> (<i>Bayesian network</i>) tiene dos partes:</p><ol class="steps"><li><span>Un <b>grafo dirigido acíclico</b> (<i>directed acyclic graph</i>, DAG): un nodo por variable y una flecha de A a B cuando A influye directamente en B. «Acíclico» quiere decir que siguiendo las flechas nunca se vuelve al punto de partida.</span></li><li><span>Una <b>tabla de probabilidad condicional</b> (<i>conditional probability table</i>, CPT) por nodo: la probabilidad de cada valor del nodo para cada combinación de valores de sus padres.</span></li></ol><p>El nombre lo puso Judea Pearl en 1985, en un artículo sobre memoria y razonamiento con evidencias, y su libro de 1988, <i>Probabilistic Reasoning in Intelligent Systems</i>, convirtió las redes en la herramienta estándar de la IA para la incertidumbre. Pearl recibió el premio Turing de 2011 por ese trabajo y por el que hizo después sobre causalidad.</p><p>La red del retraso es la que trae el código del curso, en <code>bayes/red.py</code>:</p></div><figure class="fig fig-esquema" id="11-diagrama-2"><div class="lienzo"><svg viewBox="0 0 740 400" style="min-width:640px" role="img" aria-label="Red bayesiana del retraso: Lluvia apunta a Tráfico, Tráfico y Avería apuntan a Retraso. Tablas: P de Lluvia 0,20; P de Tráfico 0,70 si llueve y 0,20 si no; P de Avería 0,05; P de Retraso 0,95 con tráfico y avería, 0,60 con tráfico sin avería, 0,90 sin tráfico con avería y 0,05 sin ninguno. Abajo, la conjunta como producto de las cuatro tablas">
+<defs><marker id="c11d2-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl-muted"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b t-m">LA RED DEL RETRASO DE R-1 (BAYES/RED.PY DEL CÓDIGO DEL CURSO)</text>
+<rect x="40" y="50" width="130" height="44" rx="22" class="c-red"/><text x="105" y="77" class="t t-b k-red" text-anchor="middle">Lluvia</text>
+<rect x="40" y="200" width="130" height="44" rx="22" class="c-fis"/><text x="105" y="227" class="t t-b k-fis" text-anchor="middle">Tráfico</text>
+<rect x="430" y="50" width="130" height="44" rx="22" class="c-apl"/><text x="495" y="77" class="t t-b k-apl" text-anchor="middle">Avería</text>
+<rect x="300" y="200" width="130" height="44" rx="22" class="c-tra"/><text x="365" y="227" class="t t-b k-tra" text-anchor="middle">Retraso</text>
+<path d="M105 94V198" class="ln" style="stroke-width:1.8" marker-end="url(#c11d2-m)"/>
+<path d="M170 222H298" class="ln" style="stroke-width:1.8" marker-end="url(#c11d2-m)"/>
+<path d="M470 94L395 198" class="ln" style="stroke-width:1.8" marker-end="url(#c11d2-m)"/>
+<rect x="190" y="46" width="150" height="52" rx="8" class="caja"/><text x="202" y="66" class="t t-xs t-b t-m">P(LLUVIA)</text><text x="202" y="88" class="t t-s t-mono">sí 0,20 · no 0,80</text>
+<rect x="580" y="46" width="140" height="52" rx="8" class="caja"/><text x="592" y="66" class="t t-xs t-b t-m">P(AVERÍA)</text><text x="592" y="88" class="t t-s t-mono">sí 0,05 · no 0,95</text>
+<rect x="20" y="268" width="170" height="70" rx="8" class="caja"/><text x="32" y="288" class="t t-xs t-b t-m">P(TRÁFICO | LLUVIA)</text><text x="32" y="308" class="t t-s t-mono">llueve     0,70</text><text x="32" y="326" class="t t-s t-mono">no llueve  0,20</text>
+<rect x="450" y="168" width="270" height="134" rx="8" class="caja"/><text x="462" y="188" class="t t-xs t-b t-m">P(RETRASO | TRÁFICO, AVERÍA)</text>
+<text x="462" y="210" class="t t-s t-b">tráfico</text><text x="550" y="210" class="t t-s t-b">avería</text><text x="640" y="210" class="t t-s t-b">P(retraso)</text>
+<text x="462" y="232" class="t t-s t-mono">sí</text><text x="550" y="232" class="t t-s t-mono">sí</text><text x="640" y="232" class="t t-s t-mono">0,95</text>
+<text x="462" y="250" class="t t-s t-mono">sí</text><text x="550" y="250" class="t t-s t-mono">no</text><text x="640" y="250" class="t t-s t-mono">0,60</text>
+<text x="462" y="268" class="t t-s t-mono">no</text><text x="550" y="268" class="t t-s t-mono">sí</text><text x="640" y="268" class="t t-s t-mono">0,90</text>
+<text x="462" y="286" class="t t-s t-mono">no</text><text x="550" y="286" class="t t-s t-mono">no</text><text x="640" y="286" class="t t-s t-mono">0,05</text>
+<rect x="20" y="352" width="700" height="38" rx="8" class="c-enl"/>
+<text x="370" y="376" class="t t-s t-b" text-anchor="middle">P(L, T, A, R) = P(L) · P(T | L) · P(A) · P(R | T, A)   ·   8 números en lugar de 15</text>
+</svg></div><figcaption><b>La red bayesiana del retraso de R-1.</b> Cuatro nodos: Lluvia apunta a Tráfico, y Tráfico y Avería apuntan a Retraso. Junto a cada nodo, su tabla: P(Lluvia) = 0,20; P(Tráfico) es 0,70 si llueve y 0,20 si no; P(Avería) = 0,05; P(Retraso) depende de las cuatro combinaciones de tráfico y avería, de 0,05 (ni tráfico ni avería) a 0,95 (las dos). Abajo, la fórmula que une todo: la probabilidad conjunta es el producto de las cuatro tablas.</figcaption></figure><div class="prose"><p>Lo que significa la red está en una sola fórmula. La probabilidad de cualquier combinación completa de valores es el producto de lo que dice cada tabla:</p><div class="math-display">P(L, T, A, R) = P(L)\; P(T \mid L)\; P(A)\; P(R \mid T, A)</div><p>Por ejemplo, la probabilidad de que llueva, haya tráfico, R-1 esté sano y llegue tarde es 0,20 × 0,70 × 0,95 × 0,60 = 0,0798. La red tiene ocho números en sus tablas en lugar de los 15 de la tabla conjunta. La diferencia parece chica con cuatro variables, pero es la que separa lo imposible de lo trivial con treinta.</p><p>Una flecha dice «influye directamente», y la <b>ausencia</b> de una flecha dice algo todavía más importante: una independencia. No hay flecha de Lluvia a Avería (son independientes), ni de Lluvia a Retraso (la lluvia actúa solo a través del tráfico). En general, cada nodo es condicionalmente independiente de los que no son sus descendientes, dados sus padres. Con esa regla se leen tres patrones que aparecen en cualquier red:</p></div><figure class="fig fig-comparacion" id="11-diagrama-3"><div class="lienzo"><svg viewBox="0 0 740 300" style="min-width:640px" role="img" aria-label="Tres formas de conectar tres nodos: cadena, Lluvia a Tráfico a Retraso, donde observar el medio corta el paso; causa común, Lluvia a Tráfico y a Piso mojado, donde observar la causa vuelve independientes a los efectos; efecto común o colisionador, Tráfico y Avería a Retraso, donde las causas son independientes hasta que se observa el efecto">
+<defs><marker id="c11d3-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl-muted"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b t-m">TRES PATRONES Y QUÉ PASA AL OBSERVAR EL NODO DEL MEDIO</text>
+<rect x="20" y="40" width="220" height="250" rx="10" class="caja"/><text x="34" y="62" class="t t-b">Cadena</text>
+<rect x="60" y="78" width="140" height="32" rx="16" class="c-red"/><text x="130" y="99" class="t t-s t-b" text-anchor="middle">Lluvia</text>
+<rect x="60" y="132" width="140" height="32" rx="16" class="c-fis" style="stroke-width:3"/><text x="130" y="153" class="t t-s t-b" text-anchor="middle">Tráfico (medio)</text>
+<rect x="60" y="186" width="140" height="32" rx="16" class="c-tra"/><text x="130" y="207" class="t t-s t-b" text-anchor="middle">Retraso</text>
+<path d="M130 110V130" class="ln" marker-end="url(#c11d3-m)"/><path d="M130 164V184" class="ln" marker-end="url(#c11d3-m)"/>
+<text x="34" y="244" class="t t-s">Sin observar: dependen.</text><text x="34" y="262" class="t t-s k-enl t-b">Observar Tráfico corta</text><text x="34" y="278" class="t t-s k-enl t-b">el paso: independientes.</text>
+<rect x="260" y="40" width="220" height="250" rx="10" class="caja"/><text x="274" y="62" class="t t-b">Causa común</text>
+<rect x="300" y="78" width="140" height="32" rx="16" class="c-red" style="stroke-width:3"/><text x="370" y="99" class="t t-s t-b" text-anchor="middle">Lluvia (medio)</text>
+<rect x="270" y="170" width="95" height="32" rx="16" class="c-fis"/><text x="317" y="191" class="t t-s t-b" text-anchor="middle">Tráfico</text>
+<rect x="375" y="170" width="95" height="32" rx="16" class="caja"/><text x="422" y="191" class="t t-s t-b" text-anchor="middle">Piso mojado</text>
+<path d="M350 110L322 168" class="ln" marker-end="url(#c11d3-m)"/><path d="M390 110L418 168" class="ln" marker-end="url(#c11d3-m)"/>
+<text x="274" y="244" class="t t-s">Sin observar: dependen.</text><text x="274" y="262" class="t t-s k-enl t-b">Observar Lluvia los</text><text x="274" y="278" class="t t-s k-enl t-b">vuelve independientes.</text>
+<rect x="500" y="40" width="220" height="250" rx="10" class="c-apl"/><text x="514" y="62" class="t t-b k-apl">Efecto común (colisionador)</text>
+<rect x="510" y="86" width="95" height="32" rx="16" class="c-fis"/><text x="557" y="107" class="t t-s t-b" text-anchor="middle">Tráfico</text>
+<rect x="615" y="86" width="95" height="32" rx="16" class="caja"/><text x="662" y="107" class="t t-s t-b" text-anchor="middle">Avería</text>
+<rect x="540" y="178" width="140" height="32" rx="16" class="c-tra" style="stroke-width:3"/><text x="610" y="199" class="t t-s t-b" text-anchor="middle">Retraso (medio)</text>
+<path d="M565 118L595 176" class="ln" marker-end="url(#c11d3-m)"/><path d="M655 118L625 176" class="ln" marker-end="url(#c11d3-m)"/>
+<text x="514" y="244" class="t t-s">Sin observar: independientes.</text><text x="514" y="262" class="t t-s k-apl t-b">Observar Retraso las vuelve</text><text x="514" y="278" class="t t-s k-apl t-b">dependientes: compiten.</text>
+</svg></div><figcaption><b>Tres formas de conectar tres nodos.</b> A la izquierda, una cadena (Lluvia → Tráfico → Retraso): observar el nodo del medio corta el paso de información. En el centro, una causa común (Tráfico ← Lluvia → Piso mojado): observar la causa vuelve independientes a sus efectos. A la derecha, un efecto común o colisionador (Tráfico → Retraso ← Avería): las dos causas son independientes, pero observar el efecto las vuelve dependientes. Abajo, en una línea, qué pasa con cada patrón si se observa el nodo del medio.</figcaption></figure><div class="prose"><p>El tercer patrón es el sorprendente, y la sección «Explicar descartando» lo muestra con números. La regla general para decidir, en una red de cualquier tamaño, si dos variables quedan independientes dada cierta evidencia se llama <b>separación d</b> (<i>d-separation</i>), y se arma con estos tres patrones.</p><p>¿De dónde salen los números? En los años 80 los daban los expertos, y la estructura de la red les facilitaba el trabajo: es más fácil estimar «cuánto tráfico hay cuando llueve» que la probabilidad de una combinación de cuatro cosas. Hoy suelen <b>aprenderse de datos</b>: si Reparto Ejemplo registra cada entrega con el clima, el tráfico y el estado de R-1, contar frecuencias llena las tablas. Aprender también la estructura, qué flechas poner, es un problema más difícil que se trata en <a href="https://aaramirez.github.io/mate-estadistica-bayesiana/temario.html" target="_blank" rel="noopener">Estadística bayesiana</a>.</p></div></section>
+<section><h2>Inferencia: de la causa al efecto y del efecto a la causa</h2><div class="prose"><p>Con la red armada, la <b>inferencia</b> (<i>inference</i>) es calcular la probabilidad de las variables que interesan dadas las que se observaron, la <b>evidencia</b> (<i>evidence</i>). Hay dos direcciones naturales:</p><ul><li><b>Inferencia causal o predictiva</b> (<i>causal inference</i>), siguiendo las flechas: si llueve, ¿qué tan probable es que R-1 llegue tarde? La probabilidad del retraso sube de 25 % a 46 %.</li><li><b>Inferencia diagnóstica</b> (<i>diagnostic inference</i>), contra las flechas: si R-1 llegó tarde, ¿qué tan probable es cada causa? La avería pasa de 5 % a 18,3 %, la lluvia de 20 % a 36,8 % y el tráfico de 30 % a 74,1 %.</li></ul><p>El método más simple es la <b>inferencia por enumeración</b> (<i>inference by enumeration</i>), la que usa el código del curso: para calcular <span class="math">P(\text{Avería} \mid \text{Retraso})</span>, se suman las filas de la conjunta en las que R-1 llegó tarde y está averiado, se suman todas las filas en las que llegó tarde, y se divide. Cada fila se calcula con el producto de las tablas, así que la conjunta nunca se guarda: se genera fila por fila.</p></div><figure class="fig fig-flujo" id="11-diagrama-4"><div class="lienzo"><svg viewBox="0 0 740 412" style="min-width:640px" role="img" aria-label="Inferencia por enumeración de P de Avería dado Retraso: las ocho combinaciones de Lluvia, Tráfico y Avería con Retraso igual a sí, cada una con su producto; las cuatro con avería suman 0,04575 y las ocho suman 0,25; la división da 0,183">
+<defs><marker id="c11d4-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl-muted"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b t-m">ENUMERACIÓN: SUMAR LAS FILAS COMPATIBLES Y DIVIDIR</text>
+<rect x="200" y="38" width="340" height="34" rx="10" class="c-red"/><text x="370" y="60" class="t t-b k-red" text-anchor="middle">Pregunta: P(Avería = sí | Retraso = sí)</text>
+<path d="M370 72V88" class="ln" marker-end="url(#c11d4-m)"/>
+<rect x="20" y="92" width="700" height="216" rx="10" class="caja"/>
+<text x="36" y="114" class="t t-xs t-b t-m">LAS 8 FILAS CON RETRASO = SÍ (LLUVIA Y TRÁFICO SE SUMAN: NO SE OBSERVARON)</text>
+<text x="36" y="136" class="t t-s t-b">Lluvia</text><text x="110" y="136" class="t t-s t-b">Tráfico</text><text x="190" y="136" class="t t-s t-b">Avería</text><text x="270" y="136" class="t t-s t-b">P(L) · P(T|L) · P(A) · P(R|T,A)</text><text x="640" y="136" class="t t-s t-b">producto</text>
+<g class="t t-s t-mono">
+<rect x="30" y="144" width="680" height="18" rx="4" class="c-apl" style="stroke:none"/>
+<text x="36" y="157">sí</text><text x="110" y="157">sí</text><text x="190" y="157">sí</text><text x="270" y="157">0,20 · 0,70 · 0,05 · 0,95</text><text x="640" y="157">0,00665</text>
+<text x="36" y="176">sí</text><text x="110" y="176">sí</text><text x="190" y="176">no</text><text x="270" y="176">0,20 · 0,70 · 0,95 · 0,60</text><text x="640" y="176">0,07980</text>
+<rect x="30" y="182" width="680" height="18" rx="4" class="c-apl" style="stroke:none"/>
+<text x="36" y="195">sí</text><text x="110" y="195">no</text><text x="190" y="195">sí</text><text x="270" y="195">0,20 · 0,30 · 0,05 · 0,90</text><text x="640" y="195">0,00270</text>
+<text x="36" y="214">sí</text><text x="110" y="214">no</text><text x="190" y="214">no</text><text x="270" y="214">0,20 · 0,30 · 0,95 · 0,05</text><text x="640" y="214">0,00285</text>
+<rect x="30" y="220" width="680" height="18" rx="4" class="c-apl" style="stroke:none"/>
+<text x="36" y="233">no</text><text x="110" y="233">sí</text><text x="190" y="233">sí</text><text x="270" y="233">0,80 · 0,20 · 0,05 · 0,95</text><text x="640" y="233">0,00760</text>
+<text x="36" y="252">no</text><text x="110" y="252">sí</text><text x="190" y="252">no</text><text x="270" y="252">0,80 · 0,20 · 0,95 · 0,60</text><text x="640" y="252">0,09120</text>
+<rect x="30" y="258" width="680" height="18" rx="4" class="c-apl" style="stroke:none"/>
+<text x="36" y="271">no</text><text x="110" y="271">no</text><text x="190" y="271">sí</text><text x="270" y="271">0,80 · 0,80 · 0,05 · 0,90</text><text x="640" y="271">0,02880</text>
+<text x="36" y="290">no</text><text x="110" y="290">no</text><text x="190" y="290">no</text><text x="270" y="290">0,80 · 0,80 · 0,95 · 0,05</text><text x="640" y="290">0,03040</text>
+</g>
+<rect x="20" y="322" width="330" height="64" rx="10" class="c-apl"/><text x="34" y="344" class="t t-s t-b k-apl">Filas con avería (rosa)</text><text x="34" y="366" class="t t-s t-mono">suma = P(Avería, Retraso) = 0,04575</text>
+<rect x="390" y="322" width="330" height="64" rx="10" class="c-tra"/><text x="404" y="344" class="t t-s t-b k-tra">Las 8 filas</text><text x="404" y="366" class="t t-s t-mono">suma = P(Retraso) = 0,25000</text>
+<text x="370" y="398" class="t t-s t-b" text-anchor="middle">P(Avería | Retraso) = 0,04575 / 0,25 = 0,183</text>
+</svg></div><figcaption><b>Inferencia por enumeración, paso a paso.</b> Arriba, la pregunta: P(Avería | Retraso = sí). En el centro, las ocho combinaciones de Lluvia, Tráfico y Avería con Retraso = sí, cada una con su producto de tablas; las cuatro con avería, en rosa, suman 0,04575, y las ocho suman 0,25. Abajo, la división: 0,04575 / 0,25 = 0,183. Las variables que no se observaron ni se preguntaron (Lluvia y Tráfico) se suman, porque pueden haber valido cualquier cosa.</figcaption></figure><div class="lab" id="11-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Red bayesiana del retraso de una entrega (lluvia, tráfico, avería): fija evidencias y mira cómo se actualizan todas las probabilidades</h3></div><p class="hint">Toca el nodo Retraso para marcarlo como observado (sí) y mira qué barras suben: las tres causas a la vez. Después marca Lluvia = sí sin observar el retraso: ¿se mueve la avería? Abre la tabla de la enumeración para ver qué filas quedan con cada evidencia. Por último, con el retraso observado, mueve P(Avería): ¿desde qué valor la avería pasa del 50 %, es decir, se vuelve más probable que R-1 esté averiado que sano?</p><style>
+[id="11-lab-1"] .c11l1-red{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px;overflow-x:auto}
+[id="11-lab-1"] .c11l1-red svg{display:block;width:100%;min-width:520px;height:auto;font-family:var(--f-display)}
+[id="11-lab-1"] .c11l1-red g.c11l1-n{cursor:pointer}
+[id="11-lab-1"] .c11l1-red g.c11l1-n:focus{outline:none}
+[id="11-lab-1"] .c11l1-red g.c11l1-n:focus rect.c11l1-caja{stroke-width:3.2}
+[id="11-lab-1"] .c11l1-ev{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:8px}
+[id="11-lab-1"] .c11l1-ev fieldset{border:1px solid var(--line);border-radius:8px;padding:6px 8px;margin:0;min-width:0}
+[id="11-lab-1"] .c11l1-ev legend{font:600 .82rem var(--f-display);padding:0 4px}
+[id="11-lab-1"] .c11l1-ev label{font:500 .82rem var(--f-display);margin-right:8px;white-space:nowrap}
+[id="11-lab-1"] table{width:100%;border-collapse:collapse;font:500 .78rem var(--f-mono)}
+[id="11-lab-1"] td,[id="11-lab-1"] th{padding:3px 6px;border-bottom:1px solid var(--line);text-align:center}
+[id="11-lab-1"] th{font-family:var(--f-display);font-size:.74rem}
+[id="11-lab-1"] tr.c11l1-fuera td{opacity:.3}
+[id="11-lab-1"] details{font-size:.9rem}
+[id="11-lab-1"] summary{cursor:pointer;font:600 .86rem var(--f-display)}
+[id="11-lab-1"] .c11l1-tbl{overflow-x:auto;margin-top:8px}
+</style>
+<div class="c11l1-ev" id="c11l1-ev" role="group" aria-label="Evidencia observada"></div>
+<div class="c11l1-red"><svg id="c11l1-svg" viewBox="0 0 640 330" role="img" aria-label="Red bayesiana del retraso: Lluvia apunta a Tráfico, y Tráfico y Avería apuntan a Retraso. Cada nodo muestra la probabilidad de que sea verdadero con la evidencia elegida, y la previa como marca gris."></svg></div>
+<div class="ctls">
+  <div class="ctl"><label for="c11l1-pl">P(Lluvia): qué tan seguido llueve</label><input type="range" id="c11l1-pl" min="0.01" max="0.9" step="0.01" value="0.2"><output id="c11l1-plv">0,20</output></div>
+  <div class="ctl"><label for="c11l1-pa">P(Avería): qué tan seguido falla R-1</label><input type="range" id="c11l1-pa" min="0.01" max="0.5" step="0.01" value="0.05"><output id="c11l1-pav">0,05</output></div>
+</div>
+<div class="btns"><button type="button" id="c11l1-ini">Valores del código del curso y sin evidencia</button></div>
+<div class="readout texto" id="c11l1-out" aria-live="polite"></div>
+<details><summary>Ver la enumeración: las 16 filas de la tabla conjunta</summary>
+<div class="c11l1-tbl"><table><thead><tr><th>Lluvia</th><th>Tráfico</th><th>Avería</th><th>Retraso</th><th>P(L)·P(T|L)·P(A)·P(R|T,A)</th></tr></thead><tbody id="c11l1-tb"></tbody></table></div></details></div><div class="prose"><p>La enumeración tiene un problema: su costo crece exponencialmente con el número de variables ocultas, porque recorre todas sus combinaciones. Hay dos maneras de mejorarla:</p><ul><li>La <b>eliminación de variables</b> (<i>variable elimination</i>) evita repetir cuentas: suma una variable oculta por vez y guarda los resultados intermedios en tablas pequeñas, como la programación dinámica. En redes con forma de árbol, la inferencia exacta se hace en tiempo lineal con el algoritmo de <b>propagación de creencias</b> (<i>belief propagation</i>) de Pearl.</li><li>La <b>inferencia aproximada</b> (<i>approximate inference</i>) renuncia a la exactitud. La más simple es el <b>muestreo por rechazo</b> (<i>rejection sampling</i>): se generan miles de situaciones al azar siguiendo las tablas de la red, se descartan las que contradicen la evidencia y se cuenta en cuántas de las que quedan R-1 estaba averiado.</li></ul><p>En redes generales no hay atajo: Gregory Cooper demostró en 1990 que la inferencia exacta en redes bayesianas es NP-difícil. Las bibliotecas reales combinan los dos caminos según la forma de la red. En Python, pgmpy implementa enumeración, eliminación de variables y muestreo; los lenguajes de <b>programación probabilística</b> (<i>probabilistic programming</i>) como PyMC o Stan, que se usan en estadística bayesiana, generalizan la idea a variables continuas.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Enumeración y muestreo con la red del curso</h3></div><p>Vas a correr la red bayesiana del proyecto <code>iacl-ejemplo</code> (<code>bayes/red.py</code>), preguntarle por cada causa del retraso con distintas evidencias y comparar la inferencia exacta con el muestreo por rechazo. Usa la carpeta del proyecto con el entorno activado, como en la práctica del capítulo 9 (si no la tienes, los comandos de descarga están allí).</p><ol class="steps"><li><span>Corre la solución del capítulo:</span></li></ol><div class="cmds"><div class="cmd-panel" data-so="win mac linux"><div class="cmd-l"><code>python -m cap11</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps" start="2" style="counter-reset:st 1"><li><span>Lee la primera tabla: la probabilidad de cada variable sin evidencia y con seis evidencias distintas, calculadas por enumeración exacta. Debajo, la frase de explicar descartando.</span></li><li><span>Lee la segunda tabla: la estimación de P(Avería | Retraso = sí) por muestreo por rechazo con 100, 1.000, 10.000 y 100.000 muestras, cuántas se aceptaron y el error frente al valor exacto.</span></li><li><span>Pregunta con tu propia evidencia, por ejemplo un retraso en un día sin tráfico:</span></li></ol><div class="cmds"><div class="cmd-panel" data-so="win mac linux"><div class="cmd-l"><code>python -m cap11 --evidencia "Retraso=si,Trafico=no"</code><button type="button" class="copiar">Copiar</button></div></div></div><p><b>Qué observar:</b> las cifras son las del capítulo y las de los laboratorios: con el retraso, la avería sube de 0,05 a 0,183, la lluvia a 0,368 y el tráfico a 0,741; con el retraso y la lluvia, la avería baja a 0,102. El muestreo acepta solo una de cada cuatro muestras (las que tienen retraso): con 100 muestras usa 25 y estima 0,20; con 10.000 usa 2.547 y se acerca a 0,185. Más muestras no siempre achican el error de una corrida a la siguiente, pero en promedio sí. Con <code>Trafico=no</code>, la avería sube a 0,4865: si no hubo tráfico, algo tiene que explicar el retraso.</p></div></section>
+<section><h2>Explicar descartando (<i>explaining away</i>)</h2><div class="prose"><p>Vuelve al martes del retraso. Inés ya sabe que R-1 llegó tarde y que, por eso, la avería subió a 18,3 %. Entonces el jefe de operaciones le cuenta que ese martes llovió. Nadie revisó el robot, y la lluvia no tiene ninguna flecha hacia la avería. Aun así, la probabilidad de avería baja a 10,2 %.</p></div><div class="analogia"><b>Imagínalo así</b><p>Llegas a casa y el pasto del jardín está mojado. Puede ser que llovió o que alguien dejó el aspersor encendido. Entonces ves que la calle y los techos de los vecinos también están mojados: llovió. Ya no sospechas tanto del aspersor, aunque nadie te dijo nada sobre él. La lluvia explicó el pasto mojado, y la otra explicación dejó de hacer falta.</p></div><div class="prose"><p>Esto es <b>explicar descartando</b> (<i>explaining away</i>), y es la firma del patrón colisionador: dos causas independientes de un mismo efecto. Mientras no se observa el efecto, las causas no tienen nada que ver entre sí. En cuanto se observa, compiten por explicarlo: confirmar una hace menos necesaria la otra, y descartar una hace más probable la otra. Con los números del código del curso:</p></div><figure class="fig fig-comparacion" id="11-diagrama-5"><div class="lienzo"><svg viewBox="0 0 740 320" style="min-width:620px" role="img" aria-label="Barras de la probabilidad de avería en cinco escenarios: sin evidencia 5 por ciento; R-1 llegó tarde 18,3; tarde y llovió 10,2; tarde y hubo tráfico 7,7; tarde y sin tráfico 48,6. Una línea punteada marca el 18,3 por ciento del retraso solo">
+<text x="20" y="26" class="t t-xs t-b t-m">EXPLICAR DESCARTANDO: P(AVERÍA) SEGÚN LO QUE SE SABE</text>
+<path d="M70 260H720" class="ln"/>
+<path d="M70 260V48" class="ln"/>
+<text x="62" y="264" class="t t-xs t-m" text-anchor="end">0 %</text><text x="62" y="160" class="t t-xs t-m" text-anchor="end">25 %</text><text x="62" y="56" class="t t-xs t-m" text-anchor="end">50 %</text>
+<path d="M70 156H720" class="ln ln-d" style="opacity:.4"/><path d="M70 52H720" class="ln ln-d" style="opacity:.4"/>
+<path d="M70 184H720" class="ln ln-d s-apl" style="stroke-width:1.6"/><text x="80" y="178" class="t t-s k-apl t-b">18,3 %: solo el retraso</text>
+<rect x="100" y="239" width="80" height="21" rx="4" class="caja"/><text x="140" y="232" class="t t-s t-b" text-anchor="middle">5,0 %</text>
+<rect x="225" y="184" width="80" height="76" rx="4" class="c-apl"/><text x="265" y="203" class="t t-s t-b" text-anchor="middle">18,3 %</text>
+<rect x="350" y="218" width="80" height="42" rx="4" class="c-red"/><text x="390" y="211" class="t t-s t-b" text-anchor="middle">10,2 %</text>
+<rect x="475" y="228" width="80" height="32" rx="4" class="c-fis"/><text x="515" y="221" class="t t-s t-b" text-anchor="middle">7,7 %</text>
+<rect x="600" y="58" width="80" height="202" rx="4" class="c-enl"/><text x="640" y="80" class="t t-s t-b" text-anchor="middle">48,6 %</text>
+<text x="140" y="280" class="t t-s" text-anchor="middle">sin evidencia</text>
+<text x="265" y="280" class="t t-s" text-anchor="middle">llegó tarde</text>
+<text x="390" y="280" class="t t-s" text-anchor="middle">tarde + llovió</text>
+<text x="515" y="280" class="t t-s" text-anchor="middle">tarde + tráfico</text>
+<text x="640" y="280" class="t t-s" text-anchor="middle">tarde, sin tráfico</text>
+<text x="390" y="300" class="t t-s t-m" text-anchor="middle">otra causa lo explica: baja</text>
+<text x="640" y="300" class="t t-s t-m" text-anchor="middle">la explicación común falta: sube</text>
+</svg></div><figcaption><b>Explicar descartando, en cinco escenarios.</b> Barras de P(Avería) según lo que se sabe: sin evidencia, 5 %; R-1 llegó tarde, 18,3 %; tarde y llovió, 10,2 %; tarde y hubo tráfico, 7,7 %; tarde y no hubo tráfico, 48,6 %. La línea punteada marca el 18,3 % del retraso solo: la lluvia y el tráfico bajan la barra porque explican el retraso, y la falta de tráfico la sube porque deja a la avería como la explicación que queda.</figcaption></figure><div class="prose"><ul><li>Sin evidencia, P(Avería) = 5 %.</li><li>R-1 llegó tarde: 18,3 %.</li><li>Llegó tarde y llovió: 10,2 %. La lluvia explica el retraso por medio del tráfico.</li><li>Llegó tarde y hubo tráfico: 7,7 %. El tráfico lo explica todavía mejor, porque es la causa directa.</li><li>Llegó tarde y no llovió: 23,0 %. Una explicación posible se cayó.</li><li>Llegó tarde y no hubo tráfico: 48,6 %. Casi la mitad: sin tráfico, la avería es una de las pocas explicaciones que quedan.</li></ul><p>Los factores de certeza del capítulo 10 no pueden hacer esto. Cada regla aporta su evidencia por separado, como si todo fuera independiente, y nada en la combinación permite que una conclusión sobre la lluvia baje la certeza de una avería. Fue exactamente el problema que Inés vio en el sistema experto cuando la obra y la lluvia llegaron juntas. Las personas sí razonamos así, sin esfuerzo: cuando encontramos una buena explicación, dejamos de buscar otras.</p></div><div class="lab" id="11-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Explicar descartando en vivo: observa el retraso, luego la lluvia, y mira cómo baja la sospecha de avería</h3></div><p class="hint">Recorre los botones del 1 al 6 y sigue la barra rosa de la avería: sube con el retraso, baja con la lluvia o el tráfico y sube mucho cuando se descarta la explicación común. Después mueve «cuánto atasca la lluvia» hasta 0,99 y vuelve al escenario 3: ¿baja más o menos la avería que antes? Lleva «P(Retraso | Tráfico, sin avería)» a 0,05: si el tráfico casi nunca causa retraso, ¿todavía lo explica?</p><style>
+[id="11-lab-2"] .c11l2-pasos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:6px}
+[id="11-lab-2"] .c11l2-pasos button{text-align:left;line-height:1.3}
+[id="11-lab-2"] .c11l2-graf{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px;overflow-x:auto}
+[id="11-lab-2"] .c11l2-graf svg{display:block;width:100%;min-width:480px;height:auto;font-family:var(--f-display)}
+[id="11-lab-2"] .c11l2-ley{display:flex;flex-wrap:wrap;gap:4px 14px;font:500 .8rem var(--f-display);color:var(--muted)}
+[id="11-lab-2"] .c11l2-ley i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+</style>
+<div class="c11l2-pasos" role="group" aria-label="Qué se sabe">
+  <button type="button" data-k="0" aria-pressed="true">① No se sabe nada</button>
+  <button type="button" data-k="1" aria-pressed="false">② R-1 llegó tarde</button>
+  <button type="button" data-k="2" aria-pressed="false">③ Llegó tarde y llovió</button>
+  <button type="button" data-k="3" aria-pressed="false">④ Llegó tarde y hubo tráfico</button>
+  <button type="button" data-k="4" aria-pressed="false">⑤ Llegó tarde y no llovió</button>
+  <button type="button" data-k="5" aria-pressed="false">⑥ Llegó tarde sin tráfico</button>
+</div>
+<div class="ctls">
+  <div class="ctl"><label for="c11l2-tl">P(Tráfico | Lluvia): cuánto atasca la lluvia</label><input type="range" id="c11l2-tl" min="0.2" max="0.99" step="0.01" value="0.7"><output id="c11l2-tlv">0,70</output></div>
+  <div class="ctl"><label for="c11l2-r">P(Retraso | Tráfico, sin avería)</label><input type="range" id="c11l2-r" min="0.05" max="0.95" step="0.01" value="0.6"><output id="c11l2-rv">0,60</output></div>
+</div>
+<div class="c11l2-graf"><svg id="c11l2-svg" viewBox="0 0 640 250" role="img" aria-label="Barras de la probabilidad de avería, lluvia y tráfico en cada uno de los seis escenarios de evidencia"></svg></div>
+<div class="c11l2-ley"><span><i style="background:var(--c-apl)"></i>P(Avería | lo que se sabe)</span><span><i style="background:var(--c-red)"></i>P(Lluvia | …)</span><span><i style="background:var(--c-fis)"></i>P(Tráfico | …)</span><span>barras con borde grueso: el escenario elegido</span></div>
+<div class="readout texto" id="c11l2-out" aria-live="polite"></div></div></section>
+<section><h2>Modelos en el tiempo, en una línea: cadenas de Markov y modelos ocultos (el filtro de Kalman está en Robótica)</h2><div class="prose"><p>La red del retraso describe un instante. Pero el estado de una calle cambia a lo largo del día, y R-1 lo observa una y otra vez con un sensor que se equivoca. Para eso, la misma idea se repite en el tiempo. Una <b>cadena de Markov</b> (<i>Markov chain</i>) es una secuencia de estados en la que cada uno depende solo del anterior: el tráfico de las 10 depende del de las 9, no del de las 8. Es la misma suposición de Markov de los procesos de decisión del curso <a href="https://aaramirez.github.io/aprendizaje-por-refuerzo/02-procesos-de-decision-de-markov.html" target="_blank" rel="noopener">Aprendizaje por refuerzo</a>, que agregan acciones y recompensas.</p><p>Cuando el estado no se ve directamente, el modelo se llama <b>modelo oculto de Markov</b> (<i>hidden Markov model</i>, HMM): el tráfico real de la calle es oculto, y lo que R-1 recibe cada minuto es una lectura de su sensor, que acierta casi siempre pero no siempre. Con un HMM se responden cuatro preguntas: el <b>filtrado</b> (<i>filtering</i>, cómo está la calle ahora), la <b>predicción</b> (<i>prediction</i>, cómo estará en diez minutos), el <b>suavizado</b> (<i>smoothing</i>, cómo estaba hace media hora, con todo lo que se vio después) y la <b>explicación más probable</b> (<i>most likely explanation</i>), la secuencia de estados que mejor explica las lecturas, que calcula el algoritmo de Viterbi. Los HMM fueron durante décadas la base del reconocimiento de voz.</p></div><figure class="fig fig-esquema" id="11-diagrama-6"><div class="lienzo"><svg viewBox="0 0 740 280" style="min-width:620px" role="img" aria-label="Modelo oculto de Markov desplegado en el tiempo: arriba, el tráfico real de una calle a las 9:00, 9:05, 9:10 y 9:15, cada uno con una flecha al siguiente; abajo, la lectura del sensor de R-1 en cada instante, con una flecha desde el estado real. Los estados están en gris porque no se ven y las lecturas en color porque son la evidencia">
+<defs><marker id="c11d6-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl-muted"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b t-m">UN MODELO OCULTO DE MARKOV: LA MISMA RED REPETIDA EN EL TIEMPO</text>
+<text x="20" y="76" class="t t-xs t-b t-m">OCULTO</text><text x="20" y="90" class="t t-s t-m">tráfico real</text>
+<text x="20" y="196" class="t t-xs t-b t-m">OBSERVADO</text><text x="20" y="210" class="t t-s t-m">sensor de R-1</text>
+<g>
+<rect x="120" y="58" width="120" height="44" rx="22" class="caja" style="stroke-dasharray:4 3"/><text x="180" y="78" class="t t-s t-b" text-anchor="middle">Tráfico 9:00</text><text x="180" y="94" class="t t-s t-m" text-anchor="middle">¿fluido o lento?</text>
+<rect x="270" y="58" width="120" height="44" rx="22" class="caja" style="stroke-dasharray:4 3"/><text x="330" y="78" class="t t-s t-b" text-anchor="middle">Tráfico 9:05</text><text x="330" y="94" class="t t-s t-m" text-anchor="middle">¿fluido o lento?</text>
+<rect x="420" y="58" width="120" height="44" rx="22" class="caja" style="stroke-dasharray:4 3"/><text x="480" y="78" class="t t-s t-b" text-anchor="middle">Tráfico 9:10</text><text x="480" y="94" class="t t-s t-m" text-anchor="middle">¿fluido o lento?</text>
+<rect x="570" y="58" width="120" height="44" rx="22" class="caja" style="stroke-dasharray:4 3"/><text x="630" y="78" class="t t-s t-b" text-anchor="middle">Tráfico 9:15</text><text x="630" y="94" class="t t-s t-m" text-anchor="middle">¿fluido o lento?</text>
+</g>
+<path d="M240 80H268" class="ln" style="stroke-width:1.8" marker-end="url(#c11d6-m)"/><path d="M390 80H418" class="ln" style="stroke-width:1.8" marker-end="url(#c11d6-m)"/><path d="M540 80H568" class="ln" style="stroke-width:1.8" marker-end="url(#c11d6-m)"/>
+<path d="M690 80H720" class="ln ln-d"/>
+<text x="404" y="50" class="t t-s t-m" text-anchor="middle">transición: P(tráfico ahora | tráfico hace 5 min)</text>
+<path d="M180 102V176" class="ln" marker-end="url(#c11d6-m)"/><path d="M330 102V176" class="ln" marker-end="url(#c11d6-m)"/><path d="M480 102V176" class="ln" marker-end="url(#c11d6-m)"/><path d="M630 102V176" class="ln" marker-end="url(#c11d6-m)"/>
+<text x="188" y="150" class="t t-s t-m">observación:</text><text x="188" y="164" class="t t-s t-m">P(lectura | tráfico)</text>
+<rect x="120" y="180" width="120" height="40" rx="8" class="c-red"/><text x="180" y="205" class="t t-s t-b k-red" text-anchor="middle">lee «lento»</text>
+<rect x="270" y="180" width="120" height="40" rx="8" class="c-red"/><text x="330" y="205" class="t t-s t-b k-red" text-anchor="middle">lee «lento»</text>
+<rect x="420" y="180" width="120" height="40" rx="8" class="c-red"/><text x="480" y="205" class="t t-s t-b k-red" text-anchor="middle">lee «fluido»</text>
+<rect x="570" y="180" width="120" height="40" rx="8" class="c-red"/><text x="630" y="205" class="t t-s t-b k-red" text-anchor="middle">lee «lento»</text>
+<text x="20" y="252" class="t t-s">Filtrado: ¿cómo está ahora? · Predicción: ¿cómo estará? · Suavizado: ¿cómo estaba?</text>
+<text x="20" y="270" class="t t-s">Explicación más probable (Viterbi): ¿qué secuencia de estados explica mejor las lecturas?</text>
+</svg></div><figcaption><b>Un modelo oculto de Markov desplegado en el tiempo.</b> Arriba, una fila de nodos para el tráfico real de una calle a las 9:00, 9:05, 9:10 y 9:15, cada uno con una flecha al siguiente (la transición). Abajo, una fila de nodos para la lectura del sensor de R-1 en cada instante, con una flecha desde el estado real (la observación). Los estados están en gris porque no se ven; las lecturas, en color, porque son la evidencia. Es una red bayesiana con la misma forma repetida.</figcaption></figure><div class="prose"><p>Un HMM es una red bayesiana con la misma forma repetida en cada instante; la generalización a varias variables por instante se llama <b>red bayesiana dinámica</b> (<i>dynamic Bayesian network</i>). Y cuando el estado es continuo, como la posición de un robot en metros, y el ruido es gaussiano, el filtrado se hace con el <b>filtro de Kalman</b> (<i>Kalman filter</i>), que guía a robots, aviones y teléfonos. Está en el curso <a href="https://aaramirez.github.io/robotica/temario.html" target="_blank" rel="noopener">Robótica</a>.</p></div><div class="caso"><b>Un caso real</b><p>A mediados de los años 90, Microsoft incluyó en Windows asistentes de solución de problemas, como el de impresión, que preguntaban al usuario y sugerían qué revisar. Por dentro había redes bayesianas. David Heckerman, John Breese y Koos Rommelse describieron el método en 1995: una red relaciona las fallas posibles (el cable, el controlador, la cola de impresión, el papel) con lo que el usuario puede observar o probar. En cada paso, el sistema elige la pregunta o la prueba que más reduce la incertidumbre por unidad de costo, un cálculo que el capítulo 12 llama valor de la información. Cuando el usuario responde, la red se actualiza, y una falla confirmada explica los síntomas y descarta las demás, como la lluvia con la avería. La misma idea vive hoy en sistemas de diagnóstico técnico y de detección de fraude, donde el modelo tiene que explicar por qué sospecha.</p></div><div class="ml"><b>En la práctica</b><p><b>El martes del retraso, resuelto.</b> Inés le mostró al jefe de operaciones la red con la evidencia del martes: R-1 llegó tarde, y llovió. La sospecha de avería quedó en 10 %, la mitad que con el retraso solo. «No vale la pena mandarlo al taller por esto», concluyó él. Una semana después, R-1 volvió a llegar tarde, en un día seco y con el tráfico registrado como fluido. La red marcó 49 % de avería, y esta vez sí fue al taller: un rodamiento gastado. Inés agregó a la red un nodo nuevo, la lectura de vibración de los motores, para que la próxima vez la evidencia llegara antes que el retraso. Lo que no podía hacer la red era decidir si convenía revisar a R-1 antes de salir o arriesgarse. Para eso hacía falta ponerle precio a cada resultado.</p></div></section>
+<section><h2>La idea clave</h2><div class="prose"><p>La lógica no alcanza cuando las reglas tienen excepciones, las causas no se conocen todas y los sensores fallan; la probabilidad mide cuánto cree el agente. La regla de Bayes da vuelta el conocimiento de la causa al efecto para razonar del efecto a la causa, pero la tabla conjunta crece como 2ⁿ. La independencia condicional la achica: una red bayesiana escribe solo las dependencias directas, con un grafo dirigido acíclico y una tabla pequeña por nodo, y la conjunta es el producto de esas tablas. Con la red del retraso, la inferencia por enumeración calcula que ver el retraso sube la avería de 5 % a 18,3 %, y que saber que llovió la baja a 10,2 %: dos causas de un mismo efecto compiten por explicarlo. La inferencia exacta es NP-difícil en general, y por eso existen la eliminación de variables y el muestreo; en el tiempo, la misma idea da las cadenas de Markov y los modelos ocultos. Una red bayesiana representa qué depende de qué y actualiza todas las creencias con cada evidencia.</p></div></section>
+<section><h2>Pruébate</h2><div class="quiz"><h3>Pruébate</h3><details><summary>¿Cuáles son las tres razones por las que la lógica no alcanza para razonar sobre el retraso de R-1?</summary><p>Pereza (no se pueden escribir todas las excepciones), ignorancia teórica (no se conocen todas las causas) e ignorancia práctica (aunque se conocieran, no se pueden observar todas).</p></details><details><summary>Con P(Retraso | Avería) = 0,915, P(Avería) = 0,05 y P(Retraso) = 0,25, ¿cuánto vale P(Avería | Retraso)?</summary><p>0,915 × 0,05 / 0,25 = 0,183, por la regla de Bayes.</p></details><details><summary>¿Cuántos números independientes tiene la tabla conjunta de 10 variables binarias? ¿Y una red bayesiana de 10 variables con a lo sumo dos padres cada una?</summary><p>La conjunta, 2¹⁰ − 1 = 1.023. La red, como mucho 10 · 2² = 40.</p></details><details><summary>¿Qué significa que no haya una flecha de Lluvia a Retraso en la red?</summary><p>Que la lluvia influye en el retraso solo a través del tráfico: conociendo el tráfico, saber si llovió no cambia la probabilidad del retraso (independencia condicional).</p></details><details><summary>¿Por qué observar la lluvia baja la probabilidad de avería, si no hay ninguna flecha entre ellas?</summary><p>Porque las dos explican el retraso, que ya se observó (patrón colisionador). La lluvia, a través del tráfico, explica el retraso, y la avería deja de ser necesaria: es explicar descartando.</p></details><details><summary>¿Qué hace el muestreo por rechazo y cuál es su debilidad?</summary><p>Genera situaciones al azar con las tablas de la red, descarta las que contradicen la evidencia y cuenta en las restantes. Su debilidad es que, si la evidencia es poco probable, descarta casi todas las muestras.</p></details></div></section>
+<section><h2>Para investigar</h2><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es el muestreo de Gibbs y por qué no desperdicia muestras como el muestreo por rechazo?<small>Pista: busca «Gibbs sampling Bayesian network Markov blanket».</small></li><li>¿Qué es la manta de Markov (<i>Markov blanket</i>) de un nodo y por qué basta para predecirlo?<small>Pista: busca «Markov blanket parents children co-parents».</small></li><li>¿Qué es un clasificador bayesiano ingenuo (<i>naive Bayes</i>) y qué independencia supone?<small>Pista: busca «naive Bayes spam filter conditional independence».</small></li><li>¿En qué se diferencia una red bayesiana de un modelo causal, y qué es el operador <i>do</i> de Pearl?<small>Pista: busca «Pearl do-calculus intervention vs observation».</small></li><li>¿Qué es el algoritmo del árbol de uniones (<i>junction tree</i>) y cuándo hace exacta la inferencia en redes con ciclos no dirigidos?<small>Pista: busca «junction tree algorithm Lauritzen Spiegelhalter 1988».</small></li></ol></div></section>
+<section><h2>Para saber más</h2><div class="vids"><span>Para saber más</span><a class="vid" href="https://ftp.cs.ucla.edu/pub/stat_ser/r43-1985.pdf" target="_blank" rel="noopener">Bayesian Networks: A Model of Self-Activated Memory for Evidential Reasoning <small>el artículo de Judea Pearl (1985) que les dio nombre, en inglés</small></a><a class="vid" href="https://www.bnlearn.com/bnrepository/" target="_blank" rel="noopener">bnlearn: Bayesian Network Repository <small>redes bayesianas reales (médicas, de seguros, de diagnóstico) para descargar y estudiar, en inglés</small></a><a class="vid" href="https://pgmpy.org/" target="_blank" rel="noopener">pgmpy <small>biblioteca de Python para redes bayesianas, con inferencia exacta y aproximada, en inglés</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const raiz=document.querySelector('[id="11-lab-1"]');
+  const $=s=>raiz.querySelector(s);
+  const NS='http://www.w3.org/2000/svg';
+  const nf=(x,d)=>x.toFixed(d===undefined?3:d).replace('.',',');
+  const pc=x=>(100*x).toFixed(1).replace('.',',')+' %';
+  /* La red de bayes/red.py del código del curso: P(nodo = verdadero | padres). */
+  const DEF={L:0.20,TL:[0.20,0.70],A:0.05,R:{'11':0.95,'10':0.60,'01':0.90,'00':0.05}};
+  const V=['L','T','A','R'],NOM={L:'Lluvia',T:'Tráfico',A:'Avería',R:'Retraso'};
+  let par=JSON.parse(JSON.stringify(DEF));let ev={L:null,T:null,A:null,R:null};
+  function conj(a){const pL=a.L?par.L:1-par.L;const t=par.TL[a.L?1:0];const pT=a.T?t:1-t;const pA=a.A?par.A:1-par.A;const r=par.R[(a.T?'1':'0')+(a.A?'1':'0')];const pR=a.R?r:1-r;return pL*pT*pA*pR;}
+  function filas(){const F=[];for(let k=0;k<16;k++){const a={L:!!(k&8),T:!!(k&4),A:!!(k&2),R:!!(k&1)};F.push({a,p:conj(a)});}return F.reverse();}
+  function posterior(e){const F=filas();const ok=f=>V.every(v=>e[v]===null||f.a[v]===e[v]);let Z=0;const s={L:0,T:0,A:0,R:0};
+    F.forEach(f=>{if(ok(f)){Z+=f.p;V.forEach(v=>{if(f.a[v])s[v]+=f.p;});}});const P={};V.forEach(v=>P[v]=s[v]/Z);return {P,Z,F,ok};}
+  /* Evidencia */
+  const evc=$('#c11l1-ev');
+  V.forEach(v=>{const fs=document.createElement('fieldset');fs.innerHTML='<legend>'+NOM[v]+'</legend>'+[['?','no se sabe',null],['si','sí',true],['no','no',false]].map(([k,t,val])=>'<label><input type="radio" name="c11l1-'+v+'" value="'+k+'"'+(val===null?' checked':'')+'> '+t+'</label>').join('');
+    fs.querySelectorAll('input').forEach(i=>i.addEventListener('change',()=>{ev[v]=i.value==='?'?null:i.value==='si';pintar();}));evc.appendChild(fs);});
+  /* Dibujo */
+  const svg=$('#c11l1-svg');
+  const POS={L:[110,60],T:[110,250],A:[480,60],R:[320,250]};
+  svg.innerHTML='<defs><marker id="c11l1-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs>';
+  function el(n,a,p){const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);(p||svg).appendChild(e);return e;}
+  const W=170,H=74;
+  [['L','T'],['T','R'],['A','R']].forEach(([a,b])=>{const [x1,y1]=POS[a],[x2,y2]=POS[b];let X1=x1,Y1=y1,X2=x2,Y2=y2;
+    if(x1===x2){Y1=y1+H/2;Y2=y2-H/2-3;}else if(y1===y2){X1=x1+W/2;X2=x2-W/2-3;}else{X1=x1-W/4;Y1=y1+H/2;X2=x2+W/4;Y2=y2-H/2-3;}
+    el('line',{x1:X1,y1:Y1,x2:X2,y2:Y2,stroke:'var(--muted)','stroke-width':1.8,'marker-end':'url(#c11l1-m)'});});
+  const nodos={};
+  V.forEach(v=>{const [x,y]=POS[v];const g=el('g',{class:'c11l1-n',tabindex:'0',role:'button'});
+    const caja=el('rect',{class:'c11l1-caja',x:x-W/2,y:y-H/2,width:W,height:H,rx:10,'stroke-width':1.6},g);
+    const t=el('text',{x:x-W/2+12,y:y-H/2+22,'font-size':'14','font-weight':'700',fill:'var(--ink)'},g);t.textContent=NOM[v];
+    const est=el('text',{x:x+W/2-12,y:y-H/2+22,'font-size':'11','text-anchor':'end',fill:'var(--muted)'},g);
+    el('rect',{x:x-W/2+12,y:y+2,width:W-24,height:14,rx:7,fill:'var(--paper)',stroke:'var(--line)'},g);
+    const bar=el('rect',{x:x-W/2+12,y:y+2,width:0,height:14,rx:7,fill:'var(--c-red)'},g);
+    const pre=el('line',{x1:0,y1:y-1,x2:0,y2:y+19,stroke:'var(--muted)','stroke-width':2,'stroke-dasharray':'2 2'},g);
+    const val=el('text',{x:x-W/2+12,y:y+H/2-8,'font-size':'12','font-family':'var(--f-mono)',fill:'var(--ink)'},g);
+    nodos[v]={caja,est,bar,pre,val,x,y};
+    const ciclo=()=>{ev[v]=ev[v]===null?true:(ev[v]===true?false:null);const r=raiz.querySelector('input[name="c11l1-'+v+'"][value="'+(ev[v]===null?'?':ev[v]?'si':'no')+'"]');r.checked=true;pintar();};
+    g.addEventListener('click',ciclo);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();ciclo();}});});
+  const lt=el('text',{x:630,y:322,'text-anchor':'end','font-size':'10',fill:'var(--muted)'});lt.textContent='barra: P(verdadero | evidencia) · raya punteada: sin evidencia · toca un nodo para fijarlo';
+  function pintar(){
+    $('#c11l1-plv').textContent=nf(par.L,2);$('#c11l1-pav').textContent=nf(par.A,2);
+    const sinEv={L:null,T:null,A:null,R:null};const prev=posterior(sinEv).P;const {P,Z,F,ok}=posterior(ev);
+    V.forEach(v=>{const n=nodos[v];const bw=W-24;n.bar.setAttribute('width',Math.max(0,bw*P[v]));
+      const px=n.x-W/2+12+bw*prev[v];n.pre.setAttribute('x1',px);n.pre.setAttribute('x2',px);
+      const obs=ev[v]!==null;n.caja.setAttribute('fill',obs?'var(--c-fis-s)':'var(--card)');n.caja.setAttribute('stroke',obs?'var(--c-fis)':'var(--line)');
+      n.est.textContent=obs?'observado: '+(ev[v]?'sí':'no'):'';
+      n.bar.setAttribute('fill',obs?'var(--c-fis)':'var(--c-red)');
+      const d=P[v]-prev[v];n.val.textContent='P = '+pc(P[v])+(obs?'':(Math.abs(d)>0.0005?'  ('+(d>0?'+':'−')+(100*Math.abs(d)).toFixed(1).replace('.',',')+' pts)':''));
+      n.caja.parentNode.setAttribute('aria-label',NOM[v]+': '+(obs?'observado '+(ev[v]?'sí':'no'):'probabilidad '+pc(P[v])));});
+    const tb=$('#c11l1-tb');tb.innerHTML=F.map(f=>'<tr class="'+(ok(f)?'':'c11l1-fuera')+'">'+V.map(v=>'<td>'+(f.a[v]?'sí':'no')+'</td>').join('')+'<td>'+nf(f.p,5)+'</td></tr>').join('');
+    const nev=V.filter(v=>ev[v]!==null);const comp=F.filter(ok).length;
+    let h='';
+    if(!nev.length)h='<span>Sin evidencia, cada barra muestra la probabilidad previa: el retraso ocurre el '+pc(P.R)+' de las entregas.</span>';
+    else{h='<span>Evidencia: '+nev.map(v=>NOM[v]+' = '+(ev[v]?'sí':'no')).join(', ')+'. Filas compatibles de la tabla conjunta: '+comp+' de 16; su suma, P(evidencia) = '+nf(Z,4)+'.</span>';
+      const ocultas=V.filter(v=>ev[v]===null);
+      h+='<span>'+ocultas.map(v=>{const d=P[v]-prev[v];return NOM[v]+': '+pc(prev[v])+' → <b>'+pc(P[v])+'</b>';}).join(' · ')+'</span>';
+      if(ev.R===true&&ev.L===null&&ev.T===null&&ev.A===null)h+='<span class="ok">Del efecto a la causa: al ver el retraso suben a la vez la sospecha de avería y la de lluvia, aunque las flechas apunten al revés.</span>';
+      if(ev.R===true&&(ev.L===true||ev.T===true)&&ev.A===null)h+='<span class="ok">Explicar descartando: la lluvia o el tráfico ya explican el retraso, y la avería vuelve a parecer improbable.</span>';
+      if(ev.R===null&&ev.L!==null&&ev.A===null)h+='<span>Avería no se mueve: sin observar el retraso, lluvia y avería son independientes.</span>';}
+    $('#c11l1-out').innerHTML=h;
+  }
+  $('#c11l1-pl').addEventListener('input',e=>{par.L=+e.target.value;pintar();});
+  $('#c11l1-pa').addEventListener('input',e=>{par.A=+e.target.value;pintar();});
+  $('#c11l1-ini').addEventListener('click',()=>{par=JSON.parse(JSON.stringify(DEF));$('#c11l1-pl').value=par.L;$('#c11l1-pa').value=par.A;ev={L:null,T:null,A:null,R:null};raiz.querySelectorAll('input[type=radio][value="?"]').forEach(r=>r.checked=true);pintar();});
+  pintar();
+})();
+</script>
+<script>
+(function(){
+  const raiz=document.querySelector('[id="11-lab-2"]');
+  const $=s=>raiz.querySelector(s);
+  const NS='http://www.w3.org/2000/svg';
+  const pc=x=>(100*x).toFixed(1).replace('.',',')+' %';
+  const ESC=[{},{R:1},{R:1,L:1},{R:1,T:1},{R:1,L:0},{R:1,T:0}];
+  const ETQ=[['sin','evidencia'],['llegó','tarde'],['tarde','+ lluvia'],['tarde','+ tráfico'],['tarde,','sin lluvia'],['tarde,','sin tráfico']];
+  let pTL=0.7,pR10=0.6,sel=0;
+  /* Red de bayes/red.py; los deslizadores cambian P(T | L) y P(R | T, no A). */
+  function conj(L,T,A,R){const pL=L?0.2:0.8;const t=L?pTL:0.2;const pT=T?t:1-t;const pA=A?0.05:0.95;const r=T?(A?0.95:pR10):(A?0.90:0.05);return pL*pT*pA*(R?r:1-r);}
+  function post(e){let Z=0;const s={L:0,T:0,A:0};
+    for(let k=0;k<16;k++){const a={L:(k>>3)&1,T:(k>>2)&1,A:(k>>1)&1,R:k&1};if(Object.keys(e).some(v=>a[v]!==e[v]))continue;
+      const p=conj(a.L,a.T,a.A,a.R);Z+=p;if(a.L)s.L+=p;if(a.T)s.T+=p;if(a.A)s.A+=p;}
+    return {L:s.L/Z,T:s.T/Z,A:s.A/Z};}
+  const svg=$('#c11l2-svg');
+  function el(n,a){const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);svg.appendChild(e);return e;}
+  function pintar(){
+    $('#c11l2-tlv').textContent=pTL.toFixed(2).replace('.',',');$('#c11l2-rv').textContent=pR10.toFixed(2).replace('.',',');
+    while(svg.firstChild)svg.removeChild(svg.firstChild);
+    const X0=40,Y0=20,HH=190,cw=(640-X0-10)/6;
+    [0,0.25,0.5,0.75,1].forEach(v=>{const y=Y0+HH*(1-v);el('line',{x1:X0,y1:y,x2:630,y2:y,stroke:'var(--grid)','stroke-width':1});const t=el('text',{x:X0-6,y:y+4,'text-anchor':'end','font-size':'10',fill:'var(--muted)'});t.textContent=(v*100)+' %';});
+    const R=ESC.map(post);
+    R.forEach((p,i)=>{const x=X0+i*cw+8;const bw=(cw-16)/3;
+      [['A','var(--c-apl)'],['L','var(--c-red)'],['T','var(--c-fis)']].forEach(([v,c],j)=>{const conocido=ESC[i][v]!==undefined;const h=HH*p[v];
+        el('rect',{x:x+j*bw,y:Y0+HH-h,width:bw-3,height:Math.max(h,0.5),fill:c,opacity:conocido?0.25:1,stroke:i===sel?'var(--ink)':'none','stroke-width':i===sel?1.6:0});
+        if(v==='A'){const t=el('text',{x:x+bw/2,y:Y0+HH-h-5,'text-anchor':'middle','font-size':'10','font-weight':'700',fill:'var(--c-apl)'});t.textContent=Math.round(100*p.A)+'%';}});
+      ETQ[i].forEach((s,j)=>{const t=el('text',{x:x+(cw-16)/2,y:Y0+HH+17+j*14,'text-anchor':'middle','font-size':'11.5','font-weight':i===sel?'700':'500',fill:i===sel?'var(--ink)':'var(--muted)'});t.textContent=(j===0?(i+1)+'. ':'')+s;});
+    });
+    const p=R[sel],a1=R[1].A;
+    let h='<span>Escenario '+(sel+1)+': P(Avería) = <b>'+pc(p.A)+'</b>'+(ESC[sel].L===undefined?' · P(Lluvia) = '+pc(p.L):'')+(ESC[sel].T===undefined?' · P(Tráfico) = '+pc(p.T):'')+'.</span>';
+    if(sel===0)h+='<span>Sin evidencia, la avería es rara (5 %) y no tiene nada que ver con la lluvia: son causas independientes.</span>';
+    if(sel===1)h+='<span class="ok">Ver el retraso sube todas las causas posibles: la avería pasa de 5 % a '+pc(a1)+'.</span>';
+    if(sel===2||sel===3)h+='<span class="ok">Explicar descartando: '+(sel===2?'la lluvia':'el tráfico')+' ya explica el retraso, y la avería baja de '+pc(a1)+' a '+pc(p.A)+', aunque nadie miró el robot.</span>';
+    if(sel===4||sel===5)h+='<span class="warn">Al revés: '+(sel===4?'si no llovió':'si no hubo tráfico')+', la explicación más común desaparece y la avería sube de '+pc(a1)+' a '+pc(p.A)+'.</span>';
+    h+='<span>Mueve los deslizadores: cuanto más fuerte es la otra explicación, más fuerte es el efecto de descartar.</span>';
+    $('#c11l2-out').innerHTML=h;
+    raiz.querySelectorAll('.c11l2-pasos button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.k===sel?'true':'false'));
+  }
+  raiz.querySelectorAll('.c11l2-pasos button').forEach(b=>b.addEventListener('click',()=>{sel=+b.dataset.k;pintar();}));
+  $('#c11l2-tl').addEventListener('input',e=>{pTL=+e.target.value;pintar();});
+  $('#c11l2-r').addEventListener('input',e=>{pR10=+e.target.value;pintar();});
+  pintar();
+})();
+</script>
+</body>
+</html>

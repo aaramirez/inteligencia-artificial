@@ -1,0 +1,889 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Restricciones · Inteligencia artificial clásica · Inteligencia artificial clásica</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Agentes racionales, búsqueda informada y adversaria, restricciones, lógica, razonamiento con incertidumbre, planificación y sistemas expertos: las ideas de la IA simbólica, con laboratorios donde ves a los algoritmos pensar paso a paso.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous" referrerpolicy="no-referrer">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="restricciones">
+<header class="topbar"><a class="brand" href="index.html">Inteligencia artificial <b>clásica</b></a><span class="eyebrow">Curso visual e interactivo · Datos e inteligencia artificial</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 07 DE 14</span><h1>Problemas de satisfacción de restricciones</h1><p class="lede">R-1 ya sabe buscar rutas y competir con Veloz. Ahora tiene que cumplir horarios: seis entregas, cuatro franjas y clientes que solo reciben a ciertas horas. Este capítulo enseña a describir un problema por sus variables y sus restricciones, a buscar con vuelta atrás, a elegir bien qué probar primero y a propagar restricciones hasta que el problema se resuelve casi solo.</p></header>
+<section><h2>Formular un CSP: variables, dominios y restricciones</h2><div class="prose"><p>Cada mañana, Inés Calderón recibe la lista de entregas del día de R-1: seis paquetes para los puntos A a F de la ciudad. El robot trabaja de 9 a 13 y el día se divide en cuatro <b>franjas</b> de una hora. El cliente de A solo puede recibir antes de las 11; el de F, solo de 12 a 13; el paquete de E sale del mismo cliente que recibe en C, así que C va antes que E; y dos entregas pueden compartir franja solo si están cerca, porque si no R-1 no llega a las dos en una hora. Inés necesita una franja para cada entrega que cumpla todo eso a la vez.</p><p>El A* del capítulo 4 no sirve de mucho aquí. No hay un camino que importe ni un costo que minimizar: hay que encontrar una combinación de valores que no viole ninguna regla. Y la estructura del problema, qué reglas hay entre qué entregas, es justamente lo que permite resolverlo rápido. Para aprovecharla hace falta escribirlo de otra manera.</p></div><div class="analogia"><b>Imagínalo así</b><p>Piensa en armar las mesas de una boda. Cada invitado tiene que quedar en una mesa (esa es su variable, y las mesas posibles, su dominio). Hay reglas: los novios en la mesa principal, la tía Rosa lejos del tío Julio, los niños juntos. No importa en qué orden sientes a la gente; importa que al final nadie esté en una mesa prohibida. Y si sientas primero a los invitados con más reglas, casi no tienes que deshacer nada.</p></div><div class="prose"><p>Un <b>problema de satisfacción de restricciones</b> (<i>constraint satisfaction problem</i>, CSP) tiene tres partes:</p><ul><li>Un conjunto de <b>variables</b> (<i>variables</i>) <span class="math">X_1, \dots, X_n</span>: aquí, las entregas A, B, C, D, E y F.</li><li>Un <b>dominio</b> (<i>domain</i>) para cada variable, el conjunto de valores que puede tomar: las franjas 09-10, 10-11, 11-12 y 12-13.</li><li>Un conjunto de <b>restricciones</b> (<i>constraints</i>), cada una sobre algunas variables, que dicen qué combinaciones de valores se permiten: «C antes que E».</li></ul><p>Asignar valores a algunas variables es una <b>asignación</b> (<i>assignment</i>). Es <b>consistente</b> (<i>consistent</i>) si no viola ninguna restricción y <b>completa</b> (<i>complete</i>) si le da valor a todas las variables. Una <b>solución</b> es una asignación consistente y completa.</p><p>Las restricciones se clasifican por cuántas variables tocan. Una <b>restricción unaria</b> (<i>unary constraint</i>) toca una sola: «F solo de 12 a 13». Una <b>restricción binaria</b> (<i>binary constraint</i>) relaciona dos: «C antes que E». Una <b>restricción global</b> (<i>global constraint</i>) toca un número cualquiera, como «todas distintas» (<i>Alldiff</i>), que pide que un grupo de variables tome valores diferentes. Con restricciones binarias, el problema se dibuja como un <b>grafo de restricciones</b> (<i>constraint graph</i>): un nodo por variable y una arista por cada restricción entre dos variables.</p></div><figure class="fig fig-esquema" id="07-diagrama-1"><div class="lienzo"><svg viewBox="0 0 760 416" style="min-width:620px" role="img" aria-label="A la izquierda, el mapa canónico de la ciudad con el depósito, los seis puntos de entrega de A a F y las calles cerradas. A la derecha, el grafo de restricciones de las franjas: A acepta 9 y 10, B todo el día, C 10 y 11, D 11 y 12, E 9, 10 y 11, F solo 12. Aristas grises entre A y D, A y E, A y F, B y D, B y F, C y D, C y F, D y E, que están lejos; una flecha morada de C a E, C antes que E. A y B están a 7 minutos y pueden ir juntas.">
+<defs><marker id="c7d1-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl-muted"/></marker><marker id="c7d1-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-tra)"/></marker></defs>
+<text x="20" y="24" class="t t-xs t-b t-m">LAS FRANJAS DE R-1: MAPA Y GRAFO DE RESTRICCIONES</text>
+<line x1="40" y1="56" x2="40" y2="82" class="ln" style="stroke-width:1.1"/><line x1="40" y1="56" x2="66" y2="56" class="ln" style="stroke-width:1.1"/><line x1="40" y1="82" x2="40" y2="108" class="ln" style="stroke-width:1.1"/><line x1="40" y1="82" x2="66" y2="82" class="ln" style="stroke-width:1.1"/><line x1="40" y1="108" x2="40" y2="134" class="ln" style="stroke-width:1.1"/><line x1="40" y1="108" x2="66" y2="108" class="ln" style="stroke-width:1.1"/><line x1="40" y1="134" x2="40" y2="160" class="ln" style="stroke-width:1.1"/><line x1="40" y1="134" x2="66" y2="134" class="ln" style="stroke-width:1.1"/><line x1="40" y1="160" x2="40" y2="186" class="ln" style="stroke-width:1.1"/><line x1="40" y1="160" x2="66" y2="160" class="ln" style="stroke-width:1.1"/><line x1="40" y1="186" x2="40" y2="212" class="ln" style="stroke-width:1.1"/><line x1="40" y1="186" x2="66" y2="186" class="ln" style="stroke-width:1.1"/><line x1="40" y1="212" x2="40" y2="238" class="ln" style="stroke-width:1.1"/><line x1="40" y1="212" x2="66" y2="212" class="ln" style="stroke-width:1.1"/><line x1="40" y1="238" x2="40" y2="264" class="ln" style="stroke-width:1.1"/><line x1="40" y1="238" x2="66" y2="238" class="ln" style="stroke-width:1.1"/><line x1="40" y1="264" x2="40" y2="290" class="ln" style="stroke-width:1.1"/><line x1="40" y1="264" x2="66" y2="264" class="ln" style="stroke-width:1.1"/><line x1="40" y1="290" x2="66" y2="290" class="ln" style="stroke-width:1.1"/><line x1="66" y1="56" x2="66" y2="82" class="ln" style="stroke-width:1.1"/><line x1="66" y1="56" x2="92" y2="56" class="ln" style="stroke-width:1.1"/><line x1="66" y1="82" x2="66" y2="108" class="ln" style="stroke-width:1.1"/><line x1="66" y1="82" x2="92" y2="82" class="ln" style="stroke-width:1.1"/><line x1="66" y1="108" x2="66" y2="134" class="ln" style="stroke-width:1.1"/><line x1="66" y1="108" x2="92" y2="108" class="ln" style="stroke-width:1.1"/><line x1="66" y1="134" x2="66" y2="160" class="ln" style="stroke-width:1.1"/><line x1="66" y1="134" x2="92" y2="134" class="ln" style="stroke-width:1.1"/><line x1="66" y1="160" x2="66" y2="186" class="ln" style="stroke-width:1.1"/><line x1="66" y1="160" x2="92" y2="160" class="ln" style="stroke-width:1.1"/><line x1="66" y1="186" x2="66" y2="212" class="ln" style="stroke-width:1.1"/><line x1="66" y1="186" x2="92" y2="186" class="ln" style="stroke-width:1.1"/><line x1="66" y1="212" x2="66" y2="238" class="ln" style="stroke-width:1.1"/><line x1="66" y1="212" x2="92" y2="212" class="ln" style="stroke-width:1.1"/><line x1="66" y1="238" x2="66" y2="264" class="ln" style="stroke-width:1.1"/><line x1="66" y1="238" x2="92" y2="238" class="ln" style="stroke-width:1.1"/><line x1="66" y1="264" x2="66" y2="290" class="ln" style="stroke-width:1.1"/><line x1="66" y1="264" x2="92" y2="264" class="ln" style="stroke-width:1.1"/><line x1="66" y1="290" x2="92" y2="290" class="ln" style="stroke-width:1.1"/><line x1="92" y1="56" x2="92" y2="82" class="ln" style="stroke-width:1.1"/><line x1="92" y1="56" x2="118" y2="56" class="ln ln-d" style="stroke-width:1"/><line x1="102.0" y1="53.0" x2="108.0" y2="59.0" class="ln" style="stroke:var(--warm);stroke-width:1.8"/><line x1="102.0" y1="59.0" x2="108.0" y2="53.0" class="ln" style="stroke:var(--warm);stroke-width:1.8"/><line x1="92" y1="82" x2="92" y2="108" class="ln" style="stroke-width:1.1"/><line x1="92" y1="82" x2="118" y2="82" class="ln ln-d" style="stroke-width:1"/><line x1="102.0" y1="79.0" x2="108.0" y2="85.0" class="ln" style="stroke:var(--warm);stroke-width:1.8"/><line x1="102.0" y1="85.0" x2="108.0" y2="79.0" class="ln" style="stroke:var(--warm);stroke-width:1.8"/><line x1="92" y1="108" x2="92" y2="134" class="ln" style="stroke-width:1.1"/><line x1="92" y1="108" x2="118" y2="108" class="ln ln-d" style="stroke-width:1"/><line x1="102.0" y1="105.0" x2="108.0" y2="111.0" class="ln" style="stroke:var(--warm);stroke-width:1.8"/><line x1="102.0" y1="111.0" x2="108.0" y2="105.0" class="ln" style="stroke:var(--warm);stroke-width:1.8"/><line x1="92" y1="134" x2="92" y2="160" class="ln" style="stroke-width:1.1"/><line x1="92" y1="134" x2="118" y2="134" class="ln" style="stroke-width:1.1"/><line x1="92" y1="160" x2="92" y2="186" class="ln" style="stroke-width:1.1"/><line x1="92" y1="160" x2="118" y2="160" class="ln" style="stroke-width:1.1"/><line x1="92" y1="186" x2="92" y2="212" class="ln" style="stroke-width:1.1"/><line x1="92" y1="186" x2="118" y2="186" class="ln" style="stroke-width:1.1"/><line x1="92" y1="212" x2="92" y2="238" class="ln" style="stroke-width:1.1"/><line x1="92" y1="212" x2="118" y2="212" class="ln" style="stroke-width:1.1"/><line x1="92" y1="238" x2="92" y2="264" class="ln" style="stroke-width:1.1"/><line x1="92" y1="238" x2="118" y2="238" class="ln" style="stroke-width:1.1"/><line x1="92" y1="264" x2="92" y2="290" class="ln" style="stroke-width:1.1"/><line x1="92" y1="264" x2="118" y2="264" class="ln" style="stroke-width:1.1"/><line x1="92" y1="290" x2="118" y2="290" class="ln" style="stroke-width:1.1"/><line x1="118" y1="56" x2="118" y2="82" class="ln" style="stroke-width:1.1"/><line x1="118" y1="56" x2="144" y2="56" class="ln" style="stroke-width:1.1"/><line x1="118" y1="82" x2="118" y2="108" class="ln" style="stroke-width:1.1"/><line x1="118" y1="82" x2="144" y2="82" class="ln" style="stroke-width:1.1"/><line x1="118" y1="108" x2="118" y2="134" class="ln" style="stroke-width:1.1"/><line x1="118" y1="108" x2="144" y2="108" class="ln" style="stroke-width:1.1"/><line x1="118" y1="134" x2="118" y2="160" class="ln" style="stroke-width:1.1"/><line x1="118" y1="134" x2="144" y2="134" class="ln" style="stroke-width:1.1"/><line x1="118" y1="160" x2="118" y2="186" class="ln" style="stroke-width:1.1"/><line x1="118" y1="160" x2="144" y2="160" class="ln" style="stroke-width:1.1"/><line x1="118" y1="186" x2="118" y2="212" class="ln" style="stroke-width:1.1"/><line x1="118" y1="186" x2="144" y2="186" class="ln" style="stroke-width:1.1"/><line x1="118" y1="212" x2="118" y2="238" class="ln" style="stroke-width:1.1"/><line x1="118" y1="212" x2="144" y2="212" class="ln" style="stroke-width:1.1"/><line x1="118" y1="238" x2="118" y2="264" class="ln" style="stroke-width:1.1"/><line x1="118" y1="238" x2="144" y2="238" class="ln" style="stroke-width:1.1"/><line x1="118" y1="264" x2="118" y2="290" class="ln" style="stroke-width:1.1"/><line x1="118" y1="264" x2="144" y2="264" class="ln" style="stroke-width:1.1"/><line x1="118" y1="290" x2="144" y2="290" class="ln" style="stroke-width:1.1"/><line x1="144" y1="56" x2="144" y2="82" class="ln" style="stroke-width:1.1"/><line x1="144" y1="56" x2="170" y2="56" class="ln" style="stroke-width:1.1"/><line x1="144" y1="82" x2="144" y2="108" class="ln" style="stroke-width:1.1"/><line x1="144" y1="82" x2="170" y2="82" class="ln" style="stroke-width:1.1"/><line x1="144" y1="108" x2="144" y2="134" class="ln" style="stroke-width:1.1"/><line x1="144" y1="108" x2="170" y2="108" class="ln" style="stroke-width:1.1"/><line x1="144" y1="134" x2="144" y2="160" class="ln" style="stroke-width:1.1"/><line x1="144" y1="134" x2="170" y2="134" class="ln" style="stroke-width:1.1"/><line x1="144" y1="160" x2="144" y2="186" class="ln" style="stroke-width:1.1"/><line x1="144" y1="160" x2="170" y2="160" class="ln" style="stroke-width:1.1"/><line x1="144" y1="186" x2="144" y2="212" class="ln" style="stroke-width:1.1"/><line x1="144" y1="186" x2="170" y2="186" class="ln" style="stroke-width:1.1"/><line x1="144" y1="212" x2="144" y2="238" class="ln" style="stroke-width:1.1"/><line x1="144" y1="212" x2="170" y2="212" class="ln" style="stroke-width:1.1"/><line x1="144" y1="238" x2="144" y2="264" class="ln" style="stroke-width:1.1"/><line x1="144" y1="238" x2="170" y2="238" class="ln" style="stroke-width:1.1"/><line x1="144" y1="264" x2="144" y2="290" class="ln ln-d" style="stroke-width:1"/><line x1="141.0" y1="274.0" x2="147.0" y2="280.0" class="ln" style="stroke:var(--warm);stroke-width:1.8"/><line x1="141.0" y1="280.0" x2="147.0" y2="274.0" class="ln" style="stroke:var(--warm);stroke-width:1.8"/><line x1="144" y1="264" x2="170" y2="264" class="ln" style="stroke-width:1.1"/><line x1="144" y1="290" x2="170" y2="290" class="ln" style="stroke-width:1.1"/><line x1="170" y1="56" x2="170" y2="82" class="ln" style="stroke-width:1.1"/><line x1="170" y1="56" x2="196" y2="56" class="ln" style="stroke-width:1.1"/><line x1="170" y1="82" x2="170" y2="108" class="ln" style="stroke-width:1.1"/><line x1="170" y1="82" x2="196" y2="82" class="ln" style="stroke-width:1.1"/><line x1="170" y1="108" x2="170" y2="134" class="ln" style="stroke-width:1.1"/><line x1="170" y1="108" x2="196" y2="108" class="ln" style="stroke-width:1.1"/><line x1="170" y1="134" x2="170" y2="160" class="ln" style="stroke-width:1.1"/><line x1="170" y1="134" x2="196" y2="134" class="ln" style="stroke-width:1.1"/><line x1="170" y1="160" x2="170" y2="186" class="ln" style="stroke-width:1.1"/><line x1="170" y1="160" x2="196" y2="160" class="ln" style="stroke-width:1.1"/><line x1="170" y1="186" x2="170" y2="212" class="ln" style="stroke-width:1.1"/><line x1="170" y1="186" x2="196" y2="186" class="ln" style="stroke-width:1.1"/><line x1="170" y1="212" x2="170" y2="238" class="ln" style="stroke-width:1.1"/><line x1="170" y1="212" x2="196" y2="212" class="ln" style="stroke-width:1.1"/><line x1="170" y1="238" x2="170" y2="264" class="ln ln-d" style="stroke-width:1"/><line x1="167.0" y1="248.0" x2="173.0" y2="254.0" class="ln" style="stroke:var(--warm);stroke-width:1.8"/><line x1="167.0" y1="254.0" x2="173.0" y2="248.0" class="ln" style="stroke:var(--warm);stroke-width:1.8"/><line x1="170" y1="238" x2="196" y2="238" class="ln" style="stroke-width:1.1"/><line x1="170" y1="264" x2="170" y2="290" class="ln" style="stroke-width:1.1"/><line x1="170" y1="264" x2="196" y2="264" class="ln" style="stroke-width:1.1"/><line x1="170" y1="290" x2="196" y2="290" class="ln" style="stroke-width:1.1"/><line x1="196" y1="56" x2="196" y2="82" class="ln" style="stroke-width:1.1"/><line x1="196" y1="56" x2="222" y2="56" class="ln" style="stroke-width:1.1"/><line x1="196" y1="82" x2="196" y2="108" class="ln" style="stroke-width:1.1"/><line x1="196" y1="82" x2="222" y2="82" class="ln" style="stroke-width:1.1"/><line x1="196" y1="108" x2="196" y2="134" class="ln" style="stroke-width:1.1"/><line x1="196" y1="108" x2="222" y2="108" class="ln" style="stroke-width:1.1"/><line x1="196" y1="134" x2="196" y2="160" class="ln" style="stroke-width:1.1"/><line x1="196" y1="134" x2="222" y2="134" class="ln" style="stroke-width:1.1"/><line x1="196" y1="160" x2="196" y2="186" class="ln ln-d" style="stroke-width:1"/><line x1="193.0" y1="170.0" x2="199.0" y2="176.0" class="ln" style="stroke:var(--warm);stroke-width:1.8"/><line x1="193.0" y1="176.0" x2="199.0" y2="170.0" class="ln" style="stroke:var(--warm);stroke-width:1.8"/><line x1="196" y1="160" x2="222" y2="160" class="ln" style="stroke-width:1.1"/><line x1="196" y1="186" x2="196" y2="212" class="ln" style="stroke-width:1.1"/><line x1="196" y1="186" x2="222" y2="186" class="ln" style="stroke-width:1.1"/><line x1="196" y1="212" x2="196" y2="238" class="ln" style="stroke-width:1.1"/><line x1="196" y1="212" x2="222" y2="212" class="ln" style="stroke-width:1.1"/><line x1="196" y1="238" x2="196" y2="264" class="ln" style="stroke-width:1.1"/><line x1="196" y1="238" x2="222" y2="238" class="ln" style="stroke-width:1.1"/><line x1="196" y1="264" x2="196" y2="290" class="ln" style="stroke-width:1.1"/><line x1="196" y1="264" x2="222" y2="264" class="ln" style="stroke-width:1.1"/><line x1="196" y1="290" x2="222" y2="290" class="ln" style="stroke-width:1.1"/><line x1="222" y1="56" x2="222" y2="82" class="ln" style="stroke-width:1.1"/><line x1="222" y1="56" x2="248" y2="56" class="ln" style="stroke-width:1.1"/><line x1="222" y1="82" x2="222" y2="108" class="ln" style="stroke-width:1.1"/><line x1="222" y1="82" x2="248" y2="82" class="ln" style="stroke-width:1.1"/><line x1="222" y1="108" x2="222" y2="134" class="ln" style="stroke-width:1.1"/><line x1="222" y1="108" x2="248" y2="108" class="ln" style="stroke-width:1.1"/><line x1="222" y1="134" x2="222" y2="160" class="ln" style="stroke-width:1.1"/><line x1="222" y1="134" x2="248" y2="134" class="ln" style="stroke-width:1.1"/><line x1="222" y1="160" x2="222" y2="186" class="ln ln-d" style="stroke-width:1"/><line x1="219.0" y1="170.0" x2="225.0" y2="176.0" class="ln" style="stroke:var(--warm);stroke-width:1.8"/><line x1="219.0" y1="176.0" x2="225.0" y2="170.0" class="ln" style="stroke:var(--warm);stroke-width:1.8"/><line x1="222" y1="160" x2="248" y2="160" class="ln" style="stroke-width:1.1"/><line x1="222" y1="186" x2="222" y2="212" class="ln" style="stroke-width:1.1"/><line x1="222" y1="186" x2="248" y2="186" class="ln" style="stroke-width:1.1"/><line x1="222" y1="212" x2="222" y2="238" class="ln" style="stroke-width:1.1"/><line x1="222" y1="212" x2="248" y2="212" class="ln" style="stroke-width:1.1"/><line x1="222" y1="238" x2="222" y2="264" class="ln" style="stroke-width:1.1"/><line x1="222" y1="238" x2="248" y2="238" class="ln" style="stroke-width:1.1"/><line x1="222" y1="264" x2="222" y2="290" class="ln" style="stroke-width:1.1"/><line x1="222" y1="264" x2="248" y2="264" class="ln" style="stroke-width:1.1"/><line x1="222" y1="290" x2="248" y2="290" class="ln" style="stroke-width:1.1"/><line x1="248" y1="56" x2="248" y2="82" class="ln" style="stroke-width:1.1"/><line x1="248" y1="56" x2="274" y2="56" class="ln" style="stroke-width:1.1"/><line x1="248" y1="82" x2="248" y2="108" class="ln" style="stroke-width:1.1"/><line x1="248" y1="82" x2="274" y2="82" class="ln" style="stroke-width:1.1"/><line x1="248" y1="108" x2="248" y2="134" class="ln" style="stroke-width:1.1"/><line x1="248" y1="108" x2="274" y2="108" class="ln" style="stroke-width:1.1"/><line x1="248" y1="134" x2="248" y2="160" class="ln" style="stroke-width:1.1"/><line x1="248" y1="134" x2="274" y2="134" class="ln" style="stroke-width:1.1"/><line x1="248" y1="160" x2="248" y2="186" class="ln" style="stroke-width:1.1"/><line x1="248" y1="160" x2="274" y2="160" class="ln" style="stroke-width:1.1"/><line x1="248" y1="186" x2="248" y2="212" class="ln" style="stroke-width:1.1"/><line x1="248" y1="186" x2="274" y2="186" class="ln" style="stroke-width:1.1"/><line x1="248" y1="212" x2="248" y2="238" class="ln" style="stroke-width:1.1"/><line x1="248" y1="212" x2="274" y2="212" class="ln ln-d" style="stroke-width:1"/><line x1="258.0" y1="209.0" x2="264.0" y2="215.0" class="ln" style="stroke:var(--warm);stroke-width:1.8"/><line x1="258.0" y1="215.0" x2="264.0" y2="209.0" class="ln" style="stroke:var(--warm);stroke-width:1.8"/><line x1="248" y1="238" x2="248" y2="264" class="ln" style="stroke-width:1.1"/><line x1="248" y1="238" x2="274" y2="238" class="ln" style="stroke-width:1.1"/><line x1="248" y1="264" x2="248" y2="290" class="ln" style="stroke-width:1.1"/><line x1="248" y1="264" x2="274" y2="264" class="ln" style="stroke-width:1.1"/><line x1="248" y1="290" x2="274" y2="290" class="ln" style="stroke-width:1.1"/><line x1="274" y1="56" x2="274" y2="82" class="ln" style="stroke-width:1.1"/><line x1="274" y1="82" x2="274" y2="108" class="ln" style="stroke-width:1.1"/><line x1="274" y1="108" x2="274" y2="134" class="ln" style="stroke-width:1.1"/><line x1="274" y1="134" x2="274" y2="160" class="ln" style="stroke-width:1.1"/><line x1="274" y1="160" x2="274" y2="186" class="ln" style="stroke-width:1.1"/><line x1="274" y1="186" x2="274" y2="212" class="ln" style="stroke-width:1.1"/><line x1="274" y1="212" x2="274" y2="238" class="ln" style="stroke-width:1.1"/><line x1="274" y1="238" x2="274" y2="264" class="ln" style="stroke-width:1.1"/><line x1="274" y1="264" x2="274" y2="290" class="ln" style="stroke-width:1.1"/><rect x="33" y="49" width="14" height="14" rx="3" class="c-fis"/><circle cx="118" cy="82" r="9" class="c-red"/><text x="118" y="86" class="t t-s t-b k-red" text-anchor="middle">A</text><circle cx="248" cy="82" r="9" class="c-red"/><text x="248" y="86" class="t t-s t-b k-red" text-anchor="middle">B</text><circle cx="170" cy="160" r="9" class="c-red"/><text x="170" y="164" class="t t-s t-b k-red" text-anchor="middle">C</text><circle cx="66" cy="212" r="9" class="c-red"/><text x="66" y="216" class="t t-s t-b k-red" text-anchor="middle">D</text><circle cx="222" cy="238" r="9" class="c-red"/><text x="222" y="242" class="t t-s t-b k-red" text-anchor="middle">E</text><circle cx="144" cy="290" r="9" class="c-red"/><text x="144" y="294" class="t t-s t-b k-red" text-anchor="middle">F</text>
+<text x="40" y="316" class="t t-s t-m">■ depósito  ● punto de entrega  × calle cerrada</text>
+<line x1="420" y1="110" x2="420" y2="320" class="ln" style="stroke-width:1.6"/>
+<line x1="420" y1="110" x2="600" y2="320" class="ln" style="stroke-width:1.6"/>
+<line x1="420" y1="110" x2="330" y2="215" class="ln" style="stroke-width:1.6"/>
+<line x1="600" y1="110" x2="420" y2="320" class="ln" style="stroke-width:1.6"/>
+<line x1="600" y1="110" x2="330" y2="215" class="ln" style="stroke-width:1.6"/>
+<line x1="690" y1="215" x2="420" y2="320" class="ln" style="stroke-width:1.6"/>
+<line x1="690" y1="215" x2="330" y2="215" class="ln" style="stroke-width:1.6"/>
+<line x1="420" y1="320" x2="600" y2="320" class="ln" style="stroke-width:1.6"/>
+<path d="M680 233L614 302" class="ln" style="stroke:var(--c-tra);stroke-width:2.4" marker-end="url(#c7d1-tra)"/>
+<text x="667.0" y="275.5" class="t t-s t-b k-tra">C antes que E</text>
+<text x="510" y="106" class="t t-s t-m" text-anchor="middle">7 min:</text>
+<text x="510" y="122" class="t t-s t-m" text-anchor="middle">pueden ir juntas</text>
+<circle cx="420" cy="110" r="20" class="c-red"/>
+<text x="420" y="115" class="t t-b k-red" text-anchor="middle">A</text>
+<text x="420" y="80" class="t t-s t-mono" text-anchor="middle">09 · 10</text>
+<circle cx="600" cy="110" r="20" class="c-red"/>
+<text x="600" y="115" class="t t-b k-red" text-anchor="middle">B</text>
+<text x="600" y="80" class="t t-s t-mono" text-anchor="middle">09 · 10 · 11 · 12</text>
+<circle cx="690" cy="215" r="20" class="c-red"/>
+<text x="690" y="220" class="t t-b k-red" text-anchor="middle">C</text>
+<text x="690" y="185" class="t t-s t-mono" text-anchor="middle">10 · 11</text>
+<circle cx="600" cy="320" r="20" class="c-red"/>
+<text x="600" y="325" class="t t-b k-red" text-anchor="middle">E</text>
+<text x="600" y="358" class="t t-s t-mono" text-anchor="middle">09 · 10 · 11</text>
+<circle cx="420" cy="320" r="20" class="c-red"/>
+<text x="420" y="325" class="t t-b k-red" text-anchor="middle">D</text>
+<text x="420" y="358" class="t t-s t-mono" text-anchor="middle">11 · 12</text>
+<circle cx="330" cy="215" r="20" class="c-red"/>
+<text x="330" y="220" class="t t-b k-red" text-anchor="middle">F</text>
+<text x="330" y="185" class="t t-s t-mono" text-anchor="middle">12</text>
+<text x="300" y="386" class="t t-s t-m">Junto a cada entrega, las franjas que acepta su cliente (hora de inicio).</text>
+<text x="300" y="402" class="t t-s t-m">Arista gris: a más de 12 min, no pueden compartir franja.</text>
+</svg></div><figcaption><b>Las franjas de R-1 como CSP.</b> A la izquierda, el mapa canónico de la ciudad con el depósito (cuadro ámbar), los seis puntos de entrega y las calles cerradas (×). A la derecha, el grafo de restricciones: un nodo por entrega, con su dominio al lado (la hora de inicio de las franjas en que el cliente puede recibir). Las aristas grises unen entregas que están a más de 12 minutos de ruta y no pueden compartir franja; la arista morada con flecha es la restricción de orden, C antes que E. A y B no están unidas porque están a 7 minutos: pueden ir juntas.</figcaption></figure><div class="prose"><p>La formulación paga de inmediato. Una búsqueda ciega probaría las <span class="math">4^6 = 4.096</span> combinaciones de franjas. Si antes de buscar se aplican las restricciones unarias, cada entrega queda solo con las franjas que su cliente acepta: A tiene 2, B 4, C 2, D 2, E 3 y F 1, y quedan <span class="math">2 \cdot 4 \cdot 2 \cdot 2 \cdot 3 \cdot 1 = 192</span> combinaciones. Y eso es solo el comienzo de lo que la propagación puede hacer.</p></div></section>
+<section><h2>Ejemplos: coloreo de mapas, sudoku y turnos de entrega</h2><div class="prose"><p>Tres problemas recorren el capítulo, y los tres tienen la misma forma.</p><p><b>Coloreo de mapas.</b> R-1 y los robots de prueba de Reparto Ejemplo se comunican por radio. Inés dividió la ciudad en siete zonas: Noroeste (NO), Noreste (NE), Oeste (O), Centro (C), Este (E), Suroeste (SO) y Sureste (SE). Tiene tres canales, y dos zonas vecinas no pueden usar el mismo, porque las señales se pisan. Es el <b>coloreo de mapas</b> (<i>map coloring</i>): variables, las zonas; dominio, los tres canales (dibujados como rojo, verde y azul); una restricción «distinto» por cada par de zonas que comparten un borde. La asignación de frecuencias en redes de radio y celulares es, en el fondo, este mismo problema. El ejemplo clásico de los libros es el mapa de Australia con sus siete estados y territorios; el código del curso lo trae listo.</p></div><figure class="fig fig-mapa" id="07-diagrama-2"><div class="lienzo"><svg viewBox="0 0 760 372" style="min-width:620px" role="img" aria-label="A la izquierda, la cuadrícula de 10 por 10 cruces dividida en siete zonas: Noroeste, Noreste, Oeste, Centro, Este, Suroeste y Sureste, pintadas con una solución de tres canales. A la derecha, el grafo de restricciones: el Centro unido a las otras seis y un anillo Noroeste, Noreste, Este, Sureste, Suroeste, Oeste. En la solución, el Centro usa el rojo y el anillo alterna verde y azul.">
+<text x="20" y="24" class="t t-xs t-b t-m">SIETE ZONAS DE RADIO Y TRES CANALES: UNA SOLUCIÓN</text>
+<rect x="30" y="44" width="112" height="112" class="c-enl" style="stroke-width:2"/>
+<rect x="142" y="44" width="168" height="84" class="c-red" style="stroke-width:2"/>
+<rect x="30" y="156" width="112" height="84" class="c-red" style="stroke-width:2"/>
+<rect x="142" y="128" width="84" height="112" class="c-apl" style="stroke-width:2"/>
+<rect x="226" y="128" width="84" height="112" class="c-enl" style="stroke-width:2"/>
+<rect x="30" y="240" width="140" height="84" class="c-enl" style="stroke-width:2"/>
+<rect x="170" y="240" width="140" height="84" class="c-red" style="stroke-width:2"/>
+<line x1="30" y1="44" x2="30" y2="324" class="ln" style="stroke-width:.4;opacity:.5"/>
+<line x1="30" y1="44" x2="310" y2="44" class="ln" style="stroke-width:.4;opacity:.5"/>
+<line x1="58" y1="44" x2="58" y2="324" class="ln" style="stroke-width:.4;opacity:.5"/>
+<line x1="30" y1="72" x2="310" y2="72" class="ln" style="stroke-width:.4;opacity:.5"/>
+<line x1="86" y1="44" x2="86" y2="324" class="ln" style="stroke-width:.4;opacity:.5"/>
+<line x1="30" y1="100" x2="310" y2="100" class="ln" style="stroke-width:.4;opacity:.5"/>
+<line x1="114" y1="44" x2="114" y2="324" class="ln" style="stroke-width:.4;opacity:.5"/>
+<line x1="30" y1="128" x2="310" y2="128" class="ln" style="stroke-width:.4;opacity:.5"/>
+<line x1="142" y1="44" x2="142" y2="324" class="ln" style="stroke-width:.4;opacity:.5"/>
+<line x1="30" y1="156" x2="310" y2="156" class="ln" style="stroke-width:.4;opacity:.5"/>
+<line x1="170" y1="44" x2="170" y2="324" class="ln" style="stroke-width:.4;opacity:.5"/>
+<line x1="30" y1="184" x2="310" y2="184" class="ln" style="stroke-width:.4;opacity:.5"/>
+<line x1="198" y1="44" x2="198" y2="324" class="ln" style="stroke-width:.4;opacity:.5"/>
+<line x1="30" y1="212" x2="310" y2="212" class="ln" style="stroke-width:.4;opacity:.5"/>
+<line x1="226" y1="44" x2="226" y2="324" class="ln" style="stroke-width:.4;opacity:.5"/>
+<line x1="30" y1="240" x2="310" y2="240" class="ln" style="stroke-width:.4;opacity:.5"/>
+<line x1="254" y1="44" x2="254" y2="324" class="ln" style="stroke-width:.4;opacity:.5"/>
+<line x1="30" y1="268" x2="310" y2="268" class="ln" style="stroke-width:.4;opacity:.5"/>
+<line x1="282" y1="44" x2="282" y2="324" class="ln" style="stroke-width:.4;opacity:.5"/>
+<line x1="30" y1="296" x2="310" y2="296" class="ln" style="stroke-width:.4;opacity:.5"/>
+<line x1="310" y1="44" x2="310" y2="324" class="ln" style="stroke-width:.4;opacity:.5"/>
+<line x1="30" y1="324" x2="310" y2="324" class="ln" style="stroke-width:.4;opacity:.5"/>
+<text x="86.0" y="105.0" class="t t-b k-enl" text-anchor="middle">NO</text>
+<text x="226.0" y="91.0" class="t t-b k-red" text-anchor="middle">NE</text>
+<text x="86.0" y="203.0" class="t t-b k-red" text-anchor="middle">O</text>
+<text x="184.0" y="189.0" class="t t-b k-apl" text-anchor="middle">C</text>
+<text x="268.0" y="189.0" class="t t-b k-enl" text-anchor="middle">E</text>
+<text x="100.0" y="287.0" class="t t-b k-enl" text-anchor="middle">SO</text>
+<text x="240.0" y="287.0" class="t t-b k-red" text-anchor="middle">SE</text>
+<text x="30" y="344" class="t t-s t-m">Cada cuadro es un cruce de la ciudad.</text>
+<line x1="470" y1="80" x2="650" y2="80" class="ln" style="stroke-width:1.6"/>
+<line x1="470" y1="80" x2="560" y2="190" class="ln" style="stroke-width:1.6"/>
+<line x1="470" y1="80" x2="400" y2="190" class="ln" style="stroke-width:1.6"/>
+<line x1="650" y1="80" x2="560" y2="190" class="ln" style="stroke-width:1.6"/>
+<line x1="650" y1="80" x2="720" y2="190" class="ln" style="stroke-width:1.6"/>
+<line x1="400" y1="190" x2="560" y2="190" class="ln" style="stroke-width:1.6"/>
+<line x1="400" y1="190" x2="470" y2="300" class="ln" style="stroke-width:1.6"/>
+<line x1="560" y1="190" x2="720" y2="190" class="ln" style="stroke-width:1.6"/>
+<line x1="560" y1="190" x2="470" y2="300" class="ln" style="stroke-width:1.6"/>
+<line x1="560" y1="190" x2="650" y2="300" class="ln" style="stroke-width:1.6"/>
+<line x1="720" y1="190" x2="650" y2="300" class="ln" style="stroke-width:1.6"/>
+<line x1="470" y1="300" x2="650" y2="300" class="ln" style="stroke-width:1.6"/>
+<circle cx="560" cy="190" r="22" class="c-apl"/>
+<text x="560" y="195" class="t t-b k-apl" text-anchor="middle">C</text>
+<text x="560" y="228" class="t t-s t-m" text-anchor="middle">rojo</text>
+<circle cx="470" cy="80" r="22" class="c-enl"/>
+<text x="470" y="85" class="t t-b k-enl" text-anchor="middle">NO</text>
+<text x="470" y="118" class="t t-s t-m" text-anchor="middle">verde</text>
+<circle cx="650" cy="80" r="22" class="c-red"/>
+<text x="650" y="85" class="t t-b k-red" text-anchor="middle">NE</text>
+<text x="650" y="118" class="t t-s t-m" text-anchor="middle">azul</text>
+<circle cx="720" cy="190" r="22" class="c-enl"/>
+<text x="720" y="195" class="t t-b k-enl" text-anchor="middle">E</text>
+<text x="720" y="228" class="t t-s t-m" text-anchor="middle">verde</text>
+<circle cx="650" cy="300" r="22" class="c-red"/>
+<text x="650" y="305" class="t t-b k-red" text-anchor="middle">SE</text>
+<text x="650" y="338" class="t t-s t-m" text-anchor="middle">azul</text>
+<circle cx="470" cy="300" r="22" class="c-enl"/>
+<text x="470" y="305" class="t t-b k-enl" text-anchor="middle">SO</text>
+<text x="470" y="338" class="t t-s t-m" text-anchor="middle">verde</text>
+<circle cx="400" cy="190" r="22" class="c-red"/>
+<text x="400" y="195" class="t t-b k-red" text-anchor="middle">O</text>
+<text x="400" y="228" class="t t-s t-m" text-anchor="middle">azul</text>
+<text x="400" y="350" class="t t-s t-m">El Centro toca a las seis; el anillo de afuera alterna dos canales.</text>
+</svg></div><figcaption><b>Las siete zonas de radio y su grafo.</b> A la izquierda, la cuadrícula de 10 × 10 cruces dividida en siete zonas, cada una con su sigla. A la derecha, el grafo de restricciones: el Centro toca a las otras seis zonas, y las seis de afuera forman un anillo (NO, NE, E, SE, SO, O), donde cada una toca a sus dos vecinas. Con tres canales hay solución: el Centro usa uno y el anillo alterna los otros dos. Con dos canales no la hay, porque el Centro y dos vecinas del anillo que se tocan forman un triángulo.</figcaption></figure><div class="prose"><p><b>Sudoku.</b> Una cuadrícula de 9 × 9 con algunas cifras dadas. Hay 81 variables, una por casilla; el dominio de cada casilla vacía es {1, …, 9} y el de una casilla dada, la cifra que trae. Las restricciones son 27 «todas distintas»: 9 filas, 9 columnas y 9 cajas de 3 × 3. Escrito con restricciones binarias, cada casilla tiene 20 <b>pares</b> (<i>peers</i>), las casillas que comparten con ella fila, columna o caja, y en total hay 810 restricciones «distinto». El código del curso trae los dos del ensayo de Peter Norvig sobre el sudoku: uno fácil, el primero del problema 96 de Project Euler, con 32 cifras dadas, y uno difícil, con solo 17.</p><p><b>Turnos de entrega.</b> El problema de Inés. Las restricciones vienen del mapa canónico y de los clientes:</p><div class="tbl"><table><thead><tr><th>Entrega</th><th>Puede recibir</th><th>Restricciones con otras entregas</th></tr></thead><tbody><tr><td>A</td><td>09-10, 10-11</td><td>lejos de D, E y F (13, 17 y 19 min)</td></tr><tr><td>B</td><td>todo el día</td><td>lejos de D y F (20 y 14 min)</td></tr><tr><td>C</td><td>10-11, 11-12</td><td>antes que E; lejos de D y F (14 y 15 min)</td></tr><tr><td>D</td><td>11-12, 12-13</td><td>lejos de A, B, C y E</td></tr><tr><td>E</td><td>09-10, 10-11, 11-12</td><td>después de C; lejos de A y D</td></tr><tr><td>F</td><td>12-13</td><td>lejos de A, B y C</td></tr></tbody></table></div><p>«Lejos» significa más de 12 minutos por la ruta más barata del mapa, con sus calles cerradas. Es un problema de <b>programación de horarios</b> (<i>scheduling</i>) en miniatura. Los de verdad, como los turnos de un hospital, el calendario de una liga deportiva o los horarios de una universidad, tienen miles de variables y restricciones globales de capacidad y de tiempo, pero la forma es la misma.</p></div></section>
+<section><h2>Búsqueda con vuelta atrás (<i>backtracking</i>)</h2><div class="prose"><p>La forma más directa de resolver un CSP es buscar, como en el capítulo 3, en un árbol donde cada nivel asigna una variable más. Pero un CSP tiene una propiedad que conviene aprovechar: el orden en que se asignan las variables no cambia el resultado. Da lo mismo asignar primero A y después B que al revés. Así que en cada nivel basta con elegir <b>una</b> variable y probar sus valores. Esa es la <b>búsqueda con vuelta atrás</b> (<i>backtracking search</i>): una búsqueda en profundidad que asigna una variable por vez, revisa las restricciones en cuanto puede y, si una variable se queda sin valores legales, vuelve atrás y cambia la anterior.</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">función vuelta_atrás(asignación):</span>
+<span class="ln">    si la asignación está completa: devolver asignación</span>
+<span class="ln">    var = elegir una variable sin asignar</span>
+<span class="ln">    para cada valor en ordenar(dominio de var):</span>
+<span class="ln">        si valor es consistente con la asignación:</span>
+<span class="ln">            agregar var = valor</span>
+<span class="ln">            inferencias = propagar(var, valor)        # opcional: ver más abajo</span>
+<span class="ln">            si las inferencias no vaciaron ningún dominio:</span>
+<span class="ln">                resultado = vuelta_atrás(asignación)</span>
+<span class="ln">                si resultado no es fallo: devolver resultado</span>
+<span class="ln">            quitar var = valor y las inferencias      # el «retroceso»</span>
+<span class="ln">    devolver fallo</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>El algoritmo tiene tres puntos donde se puede ser más listo: qué variable elegir, en qué orden probar sus valores y qué deducir después de cada asignación. Sin ninguna de esas mejoras, la vuelta atrás ya es mucho mejor que generar todas las combinaciones, porque descarta una rama entera en cuanto viola una restricción. Pero puede ser muy torpe.</p></div><figure class="fig fig-esquema" id="07-diagrama-3"><div class="lienzo"><svg viewBox="0 0 760 392" style="min-width:620px" role="img" aria-label="Árbol de la vuelta atrás en el coloreo de las zonas de radio, asignando NO, SE, NE, O, E, SO y C en ese orden. Con NO rojo y SE rojo, el subárbol sombreado prueba todas las combinaciones de NE, O, E y SO y cada rama muere al llegar al Centro sin canal libre: 15 retrocesos. Al cambiar SE a verde, la búsqueda baja en línea recta: NE verde, O verde, E rojo, SO rojo y C azul. Total, 22 asignaciones y 15 retrocesos; con MRV y grado, 7 y 0.">
+<defs><marker id="c7d3-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl-muted"/></marker></defs>
+<text x="20" y="24" class="t t-xs t-b t-m">VUELTA ATRÁS EN EL ORDEN NO, SE, NE, O, E, SO, C (ROJO, VERDE, AZUL)</text>
+<text x="20" y="64" class="t t-b">NO</text>
+<text x="20" y="108" class="t t-b">SE</text>
+<text x="20" y="152" class="t t-b">NE</text>
+<text x="20" y="196" class="t t-b">O</text>
+<text x="20" y="240" class="t t-b">E</text>
+<text x="20" y="284" class="t t-b">SO</text>
+<text x="20" y="328" class="t t-b">C</text>
+<circle cx="300" cy="60" r="11" class="c-apl"/>
+<line x1="300" y1="71" x2="180" y2="93" class="ln"/>
+<line x1="300" y1="71" x2="470" y2="93" class="ln" style="stroke:var(--warm);stroke-width:3"/>
+<circle cx="180" cy="104" r="11" class="c-apl"/>
+<circle cx="470" cy="104" r="11" class="c-enl"/>
+<path d="M180 116L60 340L300 340Z" class="caja" style="opacity:.9;stroke-dasharray:5 4"/>
+<text x="180" y="190" class="t t-s t-b" text-anchor="middle">NE, O, E, SO:</text>
+<text x="180" y="206" class="t t-s" text-anchor="middle">todas las combinaciones</text>
+<text x="180" y="222" class="t t-s" text-anchor="middle">posibles…</text>
+<text x="180" y="252" class="t t-s t-b k-apl" text-anchor="middle">15 retrocesos</text>
+<text x="180" y="268" class="t t-s" text-anchor="middle">y 14 asignaciones</text>
+<text x="180" y="284" class="t t-s" text-anchor="middle">inútiles</text>
+<text x="86" y="358" class="t t-b k-apl" text-anchor="middle">✗</text>
+<text x="120" y="358" class="t t-b k-apl" text-anchor="middle">✗</text>
+<text x="154" y="358" class="t t-b k-apl" text-anchor="middle">✗</text>
+<text x="206" y="358" class="t t-b k-apl" text-anchor="middle">✗</text>
+<text x="240" y="358" class="t t-b k-apl" text-anchor="middle">✗</text>
+<text x="274" y="358" class="t t-b k-apl" text-anchor="middle">✗</text>
+<text x="180" y="378" class="t t-s t-m" text-anchor="middle">cada rama muere al llegar a C: sin canal libre</text>
+<line x1="470" y1="115" x2="470" y2="137" class="ln" style="stroke:var(--warm);stroke-width:3"/>
+<circle cx="470" cy="148" r="11" class="c-enl"/>
+<line x1="470" y1="159" x2="470" y2="181" class="ln" style="stroke:var(--warm);stroke-width:3"/>
+<circle cx="470" cy="192" r="11" class="c-enl"/>
+<line x1="470" y1="203" x2="470" y2="225" class="ln" style="stroke:var(--warm);stroke-width:3"/>
+<circle cx="470" cy="236" r="11" class="c-apl"/>
+<line x1="470" y1="247" x2="470" y2="269" class="ln" style="stroke:var(--warm);stroke-width:3"/>
+<circle cx="470" cy="280" r="11" class="c-apl"/>
+<line x1="470" y1="291" x2="470" y2="313" class="ln" style="stroke:var(--warm);stroke-width:3"/>
+<circle cx="470" cy="324" r="11" class="c-red"/>
+<text x="490" y="108" class="t t-s">SE = verde</text>
+<text x="490" y="152" class="t t-s">NE = verde</text>
+<text x="490" y="196" class="t t-s">O = verde</text>
+<text x="490" y="240" class="t t-s">E = rojo</text>
+<text x="490" y="284" class="t t-s">SO = rojo</text>
+<text x="490" y="328" class="t t-s t-b k-enl">C = azul ✓ solución</text>
+<text x="200" y="98" class="t t-s">SE = rojo</text>
+<text x="318" y="64" class="t t-s">NO = rojo</text>
+<rect x="560" y="120" width="190" height="110" rx="8" class="caja"/>
+<text x="572" y="142" class="t t-s t-b">El error fue SE = rojo:</text>
+<text x="572" y="160" class="t t-s">NO y SE son opuestas en el</text>
+<text x="572" y="176" class="t t-s">anillo y necesitan canales</text>
+<text x="572" y="192" class="t t-s">distintos. La búsqueda lo</text>
+<text x="572" y="208" class="t t-s">descubre cinco niveles abajo.</text>
+<text x="572" y="268" class="t t-s t-b">Total: 22 asignaciones</text>
+<text x="572" y="284" class="t t-s t-b">y 15 retrocesos.</text>
+<text x="572" y="306" class="t t-s k-enl t-b">Con MRV y grado: 7 y 0.</text>
+</svg></div><figcaption><b>La vuelta atrás en las zonas de radio, en el orden en que Inés las anotó.</b> El árbol asigna NO, SE, NE, O, E, SO y C, en ese orden, probando rojo, verde y azul. Con NO = rojo y SE = rojo (dos zonas opuestas del anillo, que no se tocan), el subárbol sombreado se recorre entero sin encontrar nada: cada rama muere cuando el Centro se queda sin canal, cinco niveles más abajo del error. Tras 14 asignaciones y 15 retrocesos inútiles, la búsqueda vuelve a SE, prueba verde y llega a la solución en una línea recta. En total, 22 asignaciones.</figcaption></figure><div class="prose"><p>La figura muestra el defecto típico. El error estuvo en el segundo nivel: con NO y SE del mismo color, el anillo de seis zonas no se puede pintar con los dos canales que deja libres el Centro. Pero la búsqueda lo descubre recién al llegar al Centro, en el último nivel, y retrocede de a un paso, probando una y otra vez combinaciones de las zonas intermedias que no tenían la culpa. Ese ir y venir inútil se llama <i>thrashing</i> (sacudirse en vano). Hay variantes que saltan directo a la variable culpable, como el <b>salto atrás dirigido por conflictos</b> (<i>conflict-directed backjumping</i>), pero la mejor defensa es elegir bien y propagar.</p></div></section>
+<section><h2>Heurísticas: variable más restringida y valor menos restrictivo</h2><div class="prose"><p><b>¿Qué variable elegir?</b> La regla que más ayuda es la de los <b>mínimos valores restantes</b> (<i>minimum remaining values</i>, MRV), también llamada <b>variable más restringida</b> (<i>most constrained variable</i>) o «falla primero»: elegir la variable que tiene menos valores legales. Si alguna se quedó sin valores, MRV la elige de inmediato y el fallo aparece ya, no seis niveles más abajo. Si hay empate (al principio todas tienen los tres canales), se desempata con la <b>heurística de grado</b> (<i>degree heuristic</i>): la variable que participa en más restricciones con variables sin asignar. En las zonas de radio, el grado elige primero el Centro, que toca a seis zonas. Después de fijar una zona del anillo, MRV elige siempre una vecina que quedó con un solo canal libre, y la vuelta atrás llega a la solución con <b>7 asignaciones y ningún retroceso</b>.</p><p><b>¿En qué orden probar los valores?</b> Aquí la lógica se invierte. Para la variable hay que fallar pronto; para el valor, conviene acertar. La heurística del <b>valor menos restrictivo</b> (<i>least constraining value</i>, LCV) prueba primero el valor que deja más opciones a los vecinos sin asignar. Si solo se busca una solución, conviene probar primero lo que tiene más chances de funcionar.</p></div><div class="analogia"><b>Imagínalo así</b><p>Cuando armas un rompecabezas, empiezas por la pieza que solo encaja en un lugar (variable más restringida): si no encaja, lo sabes ya. Pero cuando dudas entre dos lugares para una pieza, la pones donde menos estorbe a las que faltan (valor menos restrictivo).</p></div><div class="prose"><p>En el sudoku difícil, la diferencia es enorme. La vuelta atrás que toma las casillas en orden de lectura, con verificación hacia adelante (la sección siguiente), pasa de 50.000 asignaciones sin terminar, el tope que usa la práctica. Con MRV, termina con 2.107 asignaciones. Elegir bien la variable es, muchas veces, la mitad del trabajo.</p></div></section>
+<section><h2>Propagación: verificación hacia adelante y consistencia de arcos (AC-3)</h2><div class="prose"><p>Buscar es caro. <b>Propagar</b> (<i>constraint propagation</i>) es deducir, antes de buscar o después de cada asignación, qué valores ya no pueden formar parte de una solución, y tacharlos del dominio. Cada valor tachado es una rama que la búsqueda nunca tendrá que recorrer.</p><p>La forma más sencilla es la <b>verificación hacia adelante</b> (<i>forward checking</i>), que Robert Haralick y Gordon Elliott analizaron en 1980: cada vez que se asigna una variable, se tachan los valores incompatibles en los dominios de sus vecinos sin asignar. Si algún dominio queda vacío, la asignación ya no tiene futuro y se retrocede de inmediato. En las zonas de radio con el orden de Inés, la verificación hacia adelante baja de 22 asignaciones y 15 retrocesos a 16 y 9.</p><p>La verificación hacia adelante solo mira una arista: la que une la variable recién asignada con cada vecino. No se da cuenta de que dos vecinos sin asignar se han quedado, entre los dos, sin opciones. Para eso hace falta una idea más fuerte, la <b>consistencia de arcos</b> (<i>arc consistency</i>). Un <b>arco</b> (<i>arc</i>) es una restricción binaria vista en un sentido: el arco (X, Y) es <b>consistente</b> si para cada valor de X hay al menos un valor de Y compatible con él. Si algún valor de X no tiene pareja en Y, se tacha.</p><p>El algoritmo <b>AC-3</b>, que Alan Mackworth publicó en 1977, hace consistentes todos los arcos de un CSP con una cola:</p><ol class="steps"><li><span>Poner en la cola todos los arcos del problema, en los dos sentidos.</span></li><li><span>Sacar un arco (X, Y) y <b>revisarlo</b>: tachar de X los valores sin pareja en Y.</span></li><li><span>Si se tachó algo, volver a poner en la cola los arcos (Z, X) de los otros vecinos Z de X, porque al achicarse el dominio de X, puede que algún valor de Z haya perdido su pareja.</span></li><li><span>Si un dominio queda vacío, el problema no tiene solución. Si la cola se vacía, todos los arcos son consistentes.</span></li></ol></div><figure class="fig fig-flujo" id="07-diagrama-4"><div class="lienzo"><svg viewBox="0 0 760 398" style="min-width:620px" role="img" aria-label="Diagrama de flujo de AC-3: se ponen todos los arcos en una cola; mientras quede alguno, se saca un arco X, Y y se revisa, tachando de X los valores sin pareja en Y; si se tachó algo y el dominio de X quedó vacío, no hay solución; si quedan valores, se vuelven a encolar los arcos Z, X de los otros vecinos de X; si no se tachó nada, se sigue con el próximo arco. Cuando la cola se vacía, todos los arcos son consistentes. A la derecha, el ejemplo de C antes que E: el arco C, E tacha las 11 de C y el arco E, C tacha las 9 y las 10 de E.">
+<defs><marker id="c7d4-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl-muted"/></marker><marker id="c7d4-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-apl)"/></marker><marker id="c7d4-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-enl)"/></marker></defs>
+<text x="20" y="24" class="t t-xs t-b t-m">AC-3: UNA COLA DE ARCOS HASTA QUE TODOS SON CONSISTENTES</text>
+<rect x="30" y="44" width="220" height="44" rx="9" class="c-red"/><text x="140.0" y="63" class="t t-b k-red" text-anchor="middle">① Cola = todos los arcos</text><text x="140.0" y="79" class="t t-s" text-anchor="middle">(X, Y) y (Y, X) de cada restricción</text>
+<rect x="30" y="118" width="220" height="44" rx="9" class="caja"/><text x="140.0" y="137" class="t t-b" text-anchor="middle">② ¿Queda algún arco?</text><text x="140.0" y="153" class="t t-s t-m" text-anchor="middle">sacar (X, Y) de la cola</text>
+<rect x="290" y="118" width="200" height="44" rx="9" class="c-enl"/><text x="390.0" y="137" class="t t-b k-enl" text-anchor="middle">Todos consistentes</text><text x="390.0" y="153" class="t t-s" text-anchor="middle">devolver los dominios</text>
+<rect x="30" y="192" width="220" height="44" rx="9" class="c-tra"/><text x="140.0" y="211" class="t t-b k-tra" text-anchor="middle">③ Revisar (X, Y)</text><text x="140.0" y="227" class="t t-s" text-anchor="middle">tachar de X lo que no tiene pareja</text>
+<rect x="30" y="266" width="220" height="44" rx="9" class="caja"/><text x="140.0" y="285" class="t t-b" text-anchor="middle">¿Se tachó algo?</text><text x="140.0" y="301" class="t t-s" text-anchor="middle"></text>
+<rect x="290" y="266" width="200" height="44" rx="9" class="caja"/><text x="390.0" y="285" class="t t-b" text-anchor="middle">¿Quedó vacío el dominio de X?</text><text x="390.0" y="301" class="t t-s" text-anchor="middle"></text>
+<rect x="530" y="266" width="200" height="44" rx="9" class="c-apl"/><text x="630.0" y="285" class="t t-b k-apl" text-anchor="middle">Sin solución</text><text x="630.0" y="301" class="t t-s" text-anchor="middle">se puede dejar de buscar</text>
+<rect x="290" y="340" width="200" height="44" rx="9" class="c-fis"/><text x="390.0" y="359" class="t t-b k-fis" text-anchor="middle">④ Encolar (Z, X)</text><text x="390.0" y="375" class="t t-s" text-anchor="middle">para cada otro vecino Z de X</text>
+<line x1="140" y1="88" x2="140" y2="116" class="ln" marker-end="url(#c7d4-muted)"/>
+<line x1="250" y1="140" x2="288" y2="140" class="ln" marker-end="url(#c7d4-enl)"/>
+<text x="268" y="134" class="t t-s" text-anchor="middle">no</text>
+<line x1="140" y1="162" x2="140" y2="190" class="ln" marker-end="url(#c7d4-muted)"/>
+<text x="148" y="180" class="t t-s">sí</text>
+<line x1="140" y1="236" x2="140" y2="264" class="ln" marker-end="url(#c7d4-muted)"/>
+<line x1="250" y1="288" x2="288" y2="288" class="ln" marker-end="url(#c7d4-muted)"/>
+<text x="268" y="282" class="t t-s" text-anchor="middle">sí</text>
+<line x1="490" y1="288" x2="528" y2="288" class="ln" marker-end="url(#c7d4-apl)"/>
+<text x="508" y="282" class="t t-s" text-anchor="middle">sí</text>
+<line x1="390" y1="310" x2="390" y2="338" class="ln" marker-end="url(#c7d4-muted)"/>
+<text x="398" y="328" class="t t-s">no</text>
+<path d="M30 288H16V140H28" class="ln" marker-end="url(#c7d4-muted)"/>
+<text x="20" y="306" class="t t-s">no</text>
+<path d="M290 362H8V128H28" class="ln ln-d" marker-end="url(#c7d4-muted)"/>
+<rect x="510" y="44" width="230" height="200" rx="10" class="caja"/>
+<text x="524" y="66" class="t t-b">Ejemplo: C antes que E</text>
+<text x="524" y="88" class="t t-s t-mono">dom(C) = {10, 11}</text>
+<text x="524" y="104" class="t t-s t-mono">dom(E) = {9, 10, 11}</text>
+<text x="524" y="130" class="t t-s">Arco (C, E): C = 11 no tiene</text>
+<text x="524" y="146" class="t t-s">una E posterior → tachar 11</text>
+<text x="524" y="172" class="t t-s">Arco (E, C): E = 9 y E = 10</text>
+<text x="524" y="188" class="t t-s">no tienen una C anterior</text>
+<text x="524" y="204" class="t t-s">→ tachar 9 y 10</text>
+<text x="524" y="230" class="t t-s t-b k-tra">Queda C = 10-11 y E = 11-12</text>
+</svg></div><figcaption><b>AC-3, paso a paso.</b> El ciclo de la cola de arcos: sacar un arco (X, Y); revisar, tachando de X los valores sin pareja en Y; si se tachó algo y el dominio quedó vacío, no hay solución; si se tachó algo y quedan valores, volver a encolar los arcos (Z, X) de los vecinos de X; si no se tachó nada, seguir con el siguiente arco. Abajo, un ejemplo con las franjas y la restricción «C antes que E»: el arco (C, E) tacha 11-12 de C, porque E no tiene ninguna franja posterior; el arco (E, C) tacha 09-10 y 10-11 de E, porque ninguna franja de C es anterior a ellas.</figcaption></figure><div class="prose"><p>Con <span class="math">c</span> restricciones binarias y dominios de hasta <span class="math">d</span> valores, AC-3 tarda en el peor caso <span class="math">O(c\,d^3)</span>: cada arco puede volver a la cola hasta <span class="math">d</span> veces y revisarlo cuesta <span class="math">d^2</span>. Es barato comparado con buscar.</p><p>Mira lo que hace AC-3 con las franjas de R-1, sin asignar nada todavía. F solo puede ir a las 12-13 y está lejos de B, así que B pierde esa franja. El orden «C antes que E» deja a C sin 11-12 y a E sin 09-10 ni 10-11. Con E fijo en 11-12, D, que está lejos de E, pierde esa franja. Arco tras arco, la cola termina así: <b>C en 10-11, E en 11-12, D en 12-13 y F en 12-13</b>, cuatro entregas resueltas sin buscar, y solo A (09-10 o 10-11) y B (09-10, 10-11 u 11-12) con alternativas. Las 192 combinaciones quedaron en 6, y todas son soluciones.</p><p>En el sudoku fácil pasa algo más llamativo. La vuelta atrás sola, en orden y sin propagar, necesita 997.550 asignaciones para resolverlo; AC-3 solo, sin buscar, deja las 81 casillas con un único valor posible. En el difícil no deduce nada nuevo y hace falta buscar. Combinar las dos cosas, correr AC-3 después de cada asignación de la vuelta atrás, se llama <b>mantener la consistencia de arcos</b> (<i>maintaining arc consistency</i>, MAC). En el sudoku difícil, MAC con MRV baja de 2.107 a 1.096 asignaciones.</p></div><div class="lab" id="07-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Colorea un mapa con vuelta atrás y con AC-3: mira cómo se tachan valores de los dominios en cada paso</h3></div><p class="hint">Elige el método y pulsa «Un paso» para ver cada asignación, cada valor tachado y cada retroceso. Empieza con «Vuelta atrás sola» en el orden de Inés y cuenta los retrocesos; después prueba «Con verificación hacia adelante» y «Con AC-3 (MAC)». Activa «MRV y grado» para ver por qué el Centro va primero. Por último, deja solo dos canales: ¿AC-3 se da cuenta de que no hay solución antes de buscar?</p><style>
+[id="07-lab-1"] .c7l1-cuerpo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px;align-items:start;margin-top:10px}
+[id="07-lab-1"] .c7l1-mapa svg{display:block;width:100%;max-width:340px;height:auto;font-family:var(--f-display)}
+[id="07-lab-1"] table{border-collapse:collapse;width:100%;font:500 .86rem var(--f-display)}
+[id="07-lab-1"] td,[id="07-lab-1"] th{padding:4px 6px;border-bottom:1px solid var(--line);text-align:left}
+[id="07-lab-1"] th{font-size:.75rem;color:var(--muted);font-weight:600}
+[id="07-lab-1"] tr.act td{background:var(--accent-soft)}
+[id="07-lab-1"] .c7l1-chip{display:inline-grid;place-items:center;width:26px;height:22px;border-radius:5px;margin-right:4px;font:700 .72rem var(--f-mono);border:1.5px solid}
+[id="07-lab-1"] .c7l1-chip.fuera{opacity:.35;text-decoration:line-through;border-style:dashed}
+[id="07-lab-1"] .c7l1-chip.elegido{box-shadow:0 0 0 2px var(--ink)}
+[id="07-lab-1"] .c7l1-cuenta{display:flex;gap:16px;flex-wrap:wrap;font:600 .9rem var(--f-display);margin-top:6px}
+</style>
+<div class="opciones">
+  <label>Método<select id="c7l1-met"><option value="ninguna">Vuelta atrás sola</option><option value="adelante">Con verificación hacia adelante</option><option value="mac">Con AC-3 después de cada asignación (MAC)</option></select></label>
+  <label>Orden de las variables<select id="c7l1-sel"><option value="primera">El orden de Inés: NO, SE, NE, O, E, SO, C</option><option value="mrv">MRV y grado</option></select></label>
+  <label>Canales<select id="c7l1-can"><option value="3">Tres canales</option><option value="2">Dos canales</option></select></label>
+</div>
+<div class="btns" style="margin-top:8px">
+  <button type="button" id="c7l1-paso">Un paso</button>
+  <button type="button" id="c7l1-fin">Hasta el final</button>
+  <button type="button" id="c7l1-re">Reiniciar</button>
+  <button type="button" id="c7l1-ac3">Solo AC-3, sin buscar</button>
+</div>
+<div class="c7l1-cuerpo">
+  <div class="c7l1-mapa"><svg id="c7l1-svg" viewBox="0 0 300 300" role="img" aria-label="Mapa de las siete zonas de radio de la ciudad, pintadas con el canal asignado a cada una"></svg>
+    <div class="c7l1-cuenta"><span>Asignaciones: <b id="c7l1-na">0</b></span><span>Retrocesos: <b id="c7l1-nr">0</b></span><span>Valores tachados: <b id="c7l1-nt">0</b></span></div></div>
+  <div><table><thead><tr><th>Zona</th><th>Dominio (canales que le quedan)</th></tr></thead><tbody id="c7l1-tb"></tbody></table></div>
+</div>
+<div class="readout texto" id="c7l1-out" aria-live="polite"></div></div><div class="lab" id="07-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Sudoku con propagación: activa o apaga cada heurística y cuenta los retrocesos</h3></div><p class="hint">Elige el sudoku fácil o el difícil y combina las opciones: elegir la casilla en orden o con MRV, y propagar con nada, con verificación hacia adelante o con AC-3 después de cada asignación (MAC). Pulsa «Resolver» y compara asignaciones y retrocesos. Pulsa «Solo AC-3» para ver cuánto resuelve la propagación sin buscar: en azul las casillas que dedujo. La vuelta atrás sola se rinde a las 50.000 asignaciones, como en la práctica.</p><style>
+[id="07-lab-2"] .c7l2-cuerpo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:14px;align-items:start;margin-top:10px}
+[id="07-lab-2"] .c7l2-tab{display:grid;grid-template-columns:repeat(9,1fr);max-width:340px;aspect-ratio:1;border:2px solid var(--ink);border-radius:6px;overflow:hidden}
+[id="07-lab-2"] .c7l2-tab div{display:grid;place-items:center;font:500 1rem var(--f-mono);border-right:1px solid var(--line);border-bottom:1px solid var(--line);color:var(--muted);background:var(--card);min-width:0}
+[id="07-lab-2"] .c7l2-tab div.pista{color:var(--ink);font-weight:700;background:var(--paper)}
+[id="07-lab-2"] .c7l2-tab div.ac3{color:var(--accent);font-weight:700;background:var(--accent-soft)}
+[id="07-lab-2"] .c7l2-tab div.bus{color:var(--c-fis)}
+[id="07-lab-2"] .c7l2-tab div.dc{border-right:2px solid var(--ink)}
+[id="07-lab-2"] .c7l2-tab div.df{border-bottom:2px solid var(--ink)}
+[id="07-lab-2"] .c7l2-tbl{width:100%;border-collapse:collapse;font:500 .84rem var(--f-display)}
+[id="07-lab-2"] .c7l2-tbl td,[id="07-lab-2"] .c7l2-tbl th{padding:4px 6px;border-bottom:1px solid var(--line);text-align:left}
+[id="07-lab-2"] .c7l2-tbl th{font-size:.74rem;color:var(--muted)}
+[id="07-lab-2"] .c7l2-tbl td.n{font-family:var(--f-mono);text-align:right}
+</style>
+<div class="opciones">
+  <label>Sudoku<select id="c7l2-s"><option value="f">Fácil (32 cifras dadas)</option><option value="d">Difícil (17 cifras dadas)</option></select></label>
+  <label>Elegir la casilla<select id="c7l2-sel"><option value="primera">En orden de lectura</option><option value="mrv">MRV (menos valores legales) y grado</option></select></label>
+  <label>Propagar después de cada asignación<select id="c7l2-inf"><option value="ninguna">Nada</option><option value="adelante">Verificación hacia adelante</option><option value="mac">AC-3 (MAC)</option></select></label>
+</div>
+<div class="btns" style="margin-top:8px">
+  <button type="button" id="c7l2-res">Resolver</button>
+  <button type="button" id="c7l2-ac3">Solo AC-3</button>
+  <button type="button" id="c7l2-lim">Limpiar</button>
+</div>
+<div class="c7l2-cuerpo">
+  <div><div class="c7l2-tab" id="c7l2-tab" role="img" aria-label="Cuadrícula del sudoku"></div>
+    <div class="legend" style="margin-top:6px"><span><i style="background:var(--ink)"></i>cifra dada</span><span><i style="background:var(--accent)"></i>deducida por AC-3</span><span><i style="background:var(--c-fis)"></i>puesta por la búsqueda</span></div></div>
+  <div><table class="c7l2-tbl"><thead><tr><th>Corrida</th><th>Asign.</th><th>Retroc.</th></tr></thead><tbody id="c7l2-hist"></tbody></table>
+    <p class="hint" style="margin-top:6px">Cada corrida se agrega a la tabla para que compares.</p></div>
+</div>
+<div class="readout texto" id="c7l2-out" aria-live="polite"></div></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Sudoku y franjas con el código del curso</h3></div><p>Vas a resolver los dos sudokus y las franjas de R-1 con el módulo <code>csp</code> del proyecto de ejemplo y a comparar cuántas asignaciones necesita cada combinación de heurísticas e inferencias. Si ya lo tienes del <a href="01-que-es-la-ia.html">capítulo 1</a>, entra a la carpeta <code>iacl-ejemplo</code> y activa su entorno virtual; si no, estos comandos lo descargan, lo descomprimen y crean el entorno (necesitas Python 3.11 o más nuevo; el proyecto solo usa la biblioteca estándar):</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>cd $HOME</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>curl.exe -L -o iacl-ejemplo.zip https://aaramirez.github.io/inteligencia-artificial/iacl-ejemplo.zip</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>Expand-Archive iacl-ejemplo.zip -DestinationPath .</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>cd iacl-ejemplo</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python -m venv .venv</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>.venv\Scripts\activate</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>cd ~</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>curl -L -o iacl-ejemplo.zip https://aaramirez.github.io/inteligencia-artificial/iacl-ejemplo.zip</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>unzip iacl-ejemplo.zip</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>cd iacl-ejemplo</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python3 -m venv .venv</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>source .venv/bin/activate</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Corre la práctica del capítulo (tarda unos 15 segundos). Compara la vuelta atrás con cada combinación de heurística e inferencia en los dos sudokus, colorea el mapa de Australia, asigna las franjas de R-1 y corre mínimos conflictos:</span></li></ol><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>python -m cap07</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 -m cap07</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps" start="2" style="counter-reset:st 1"><li><span>Si tienes medio minuto, deja que la vuelta atrás sin ninguna ayuda termine el sudoku fácil:</span></li></ol><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>python -m cap07 --lento</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 -m cap07 --lento</code><button type="button" class="copiar">Copiar</button></div></div></div><p><b>Qué observar:</b> en el sudoku fácil, AC-3 solo pasa de 32 casillas dadas a 81, y la vuelta atrás sin ayuda necesita 997 550 asignaciones (el programa separa los miles con un espacio). En el difícil, la vuelta atrás en orden se rinde a las 50 000 asignaciones; con MRV y verificación hacia adelante termina en 2 107, y con MRV y MAC en 1 096. En las franjas, la solución es A 09-10, B 09-10, C 10-11, D 12-13, E 11-12 y F 12-13: C, D, E y F son las que AC-3 fija antes de buscar. Son las mismas cifras de este capítulo, porque el código es determinista.</p></div></section>
+<section><h2>Búsqueda local para CSP: mínimos conflictos</h2><div class="prose"><p>La vuelta atrás construye la solución pieza por pieza. Hay otra manera, que viene de la búsqueda local del <a href="05-busqueda-local.html">capítulo 5</a>: empezar con una asignación <b>completa</b>, aunque viole restricciones, e irla arreglando. El algoritmo de <b>mínimos conflictos</b> (<i>min-conflicts</i>) repite un paso muy simple: elegir al azar una variable que esté en conflicto y darle el valor que provoca menos conflictos con las demás, desempatando al azar.</p></div><figure class="fig fig-esquema" id="07-diagrama-5"><div class="lienzo"><svg viewBox="0 0 760 344" style="min-width:620px" role="img" aria-label="Tres tableros de 8 reinas seguidos. En el primero hay 5 pares de reinas en ataque; se elige la columna 8, en conflicto, y se anotan los ataques que tendría la reina en cada fila: el mínimo es 0, en la fila 4. En el segundo quedan 2 pares en ataque; se elige la columna 7 y su mínimo es 0, en la fila 2. En el tercero ninguna reina ataca a otra: es una solución.">
+<text x="20" y="24" class="t t-xs t-b t-m">MÍNIMOS CONFLICTOS: REPARAR EN LUGAR DE CONSTRUIR</text>
+<rect x="24" y="50" width="24" height="24" class="caja" style="stroke-width:.6"/>
+<rect x="48" y="50" width="24" height="24" class="caja" style="stroke-width:.6"/>
+<rect x="72" y="50" width="24" height="24" class="caja" style="stroke-width:.6"/>
+<rect x="96" y="50" width="24" height="24" class="caja" style="stroke-width:.6"/>
+<rect x="120" y="50" width="24" height="24" class="caja" style="stroke-width:.6"/>
+<rect x="144" y="50" width="24" height="24" class="caja" style="stroke-width:.6"/>
+<rect x="168" y="50" width="24" height="24" class="caja" style="stroke-width:.6"/>
+<rect x="192" y="50" width="24" height="24" class="c-fis" style="stroke-width:.6"/>
+<rect x="24" y="74" width="24" height="24" class="caja" style="stroke-width:.6"/>
+<rect x="48" y="74" width="24" height="24" class="caja" style="stroke-width:.6"/>
+<rect x="72" y="74" width="24" height="24" class="caja" style="stroke-width:.6"/>
+<rect x="96" y="74" width="24" height="24" class="caja" style="stroke-width:.6"/>
+<rect x="120" y="74" width="24" height="24" class="caja" style="stroke-width:.6"/>
+<rect x="144" y="74" width="24" height="24" class="caja" style="stroke-width:.6"/>
+<rect x="168" y="74" width="24" height="24" class="caja" style="stroke-width:.6"/>
+<rect x="192" y="74" width="24" height="24" class="c-fis" style="stroke-width:.6"/>
+<rect x="24" y="98" width="24" height="24" class="caja" style="stroke-width:.6"/>
+<rect x="48" y="98" width="24" height="24" class="caja" style="stroke-width:.6"/>
+<rect x="72" y="98" width="24" height="24" class="caja" style="stroke-width:.6"/>
+<rect x="96" y="98" width="24" height="24" class="caja" style="stroke-width:.6"/>
+<rect x="120" y="98" width="24" height="24" class="caja" style="stroke-width:.6"/>
+<rect x="144" y="98" width="24" height="24" class="caja" style="stroke-width:.6"/>
+<rect x="168" y="98" width="24" height="24" class="caja" style="stroke-width:.6"/>
+<rect x="192" y="98" width="24" height="24" class="c-fis" style="stroke-width:.6"/>
+<rect x="24" y="122" width="24" height="24" class="caja" style="stroke-width:.6"/>
+<rect x="48" y="122" width="24" height="24" class="caja" style="stroke-width:.6"/>
+<rect x="72" y="122" width="24" height="24" class="caja" style="stroke-width:.6"/>
+<rect x="96" y="122" width="24" height="24" class="caja" style="stroke-width:.6"/>
+<rect x="120" y="122" width="24" height="24" class="caja" style="stroke-width:.6"/>
+<rect x="144" y="122" width="24" height="24" class="caja" style="stroke-width:.6"/>
+<rect x="168" y="122" width="24" height="24" class="caja" style="stroke-width:.6"/>
+<rect x="192" y="122" width="24" height="24" class="c-fis" style="stroke-width:.6"/>
+<rect x="24" y="146" width="24" height="24" class="caja" style="stroke-width:.6"/>
+<rect x="48" y="146" width="24" height="24" class="caja" style="stroke-width:.6"/>
+<rect x="72" y="146" width="24" height="24" class="caja" style="stroke-width:.6"/>
+<rect x="96" y="146" width="24" height="24" class="caja" style="stroke-width:.6"/>
+<rect x="120" y="146" width="24" height="24" class="caja" style="stroke-width:.6"/>
+<rect x="144" y="146" width="24" height="24" class="caja" style="stroke-width:.6"/>
+<rect x="168" y="146" width="24" height="24" class="caja" style="stroke-width:.6"/>
+<rect x="192" y="146" width="24" height="24" class="c-fis" style="stroke-width:.6"/>
+<rect x="24" y="170" width="24" height="24" class="caja" style="stroke-width:.6"/>
+<rect x="48" y="170" width="24" height="24" class="caja" style="stroke-width:.6"/>
+<rect x="72" y="170" width="24" height="24" class="caja" style="stroke-width:.6"/>
+<rect x="96" y="170" width="24" height="24" class="caja" style="stroke-width:.6"/>
+<rect x="120" y="170" width="24" height="24" class="caja" style="stroke-width:.6"/>
+<rect x="144" y="170" width="24" height="24" class="caja" style="stroke-width:.6"/>
+<rect x="168" y="170" width="24" height="24" class="caja" style="stroke-width:.6"/>
+<rect x="192" y="170" width="24" height="24" class="c-fis" style="stroke-width:.6"/>
+<rect x="24" y="194" width="24" height="24" class="caja" style="stroke-width:.6"/>
+<rect x="48" y="194" width="24" height="24" class="caja" style="stroke-width:.6"/>
+<rect x="72" y="194" width="24" height="24" class="caja" style="stroke-width:.6"/>
+<rect x="96" y="194" width="24" height="24" class="caja" style="stroke-width:.6"/>
+<rect x="120" y="194" width="24" height="24" class="caja" style="stroke-width:.6"/>
+<rect x="144" y="194" width="24" height="24" class="caja" style="stroke-width:.6"/>
+<rect x="168" y="194" width="24" height="24" class="caja" style="stroke-width:.6"/>
+<rect x="192" y="194" width="24" height="24" class="c-fis" style="stroke-width:.6"/>
+<rect x="24" y="218" width="24" height="24" class="caja" style="stroke-width:.6"/>
+<rect x="48" y="218" width="24" height="24" class="caja" style="stroke-width:.6"/>
+<rect x="72" y="218" width="24" height="24" class="caja" style="stroke-width:.6"/>
+<rect x="96" y="218" width="24" height="24" class="caja" style="stroke-width:.6"/>
+<rect x="120" y="218" width="24" height="24" class="caja" style="stroke-width:.6"/>
+<rect x="144" y="218" width="24" height="24" class="caja" style="stroke-width:.6"/>
+<rect x="168" y="218" width="24" height="24" class="caja" style="stroke-width:.6"/>
+<rect x="192" y="218" width="24" height="24" class="c-fis" style="stroke-width:.6"/>
+<circle cx="36.0" cy="62.0" r="8" class="c-apl"/>
+<circle cx="60.0" cy="158.0" r="8" class="c-enl"/>
+<circle cx="84.0" cy="230.0" r="8" class="c-apl"/>
+<circle cx="108.0" cy="182.0" r="8" class="c-enl"/>
+<circle cx="132.0" cy="110.0" r="8" class="c-enl"/>
+<circle cx="156.0" cy="206.0" r="8" class="c-apl"/>
+<circle cx="180.0" cy="230.0" r="8" class="c-apl"/>
+<circle cx="204.0" cy="230.0" r="8" class="c-apl"/>
+<text x="222" y="66" class="t t-s"></text>
+<text x="222" y="90" class="t t-s"></text>
+<text x="222" y="114" class="t t-s"></text>
+<text x="222" y="138" class="t t-s"></text>
+<text x="222" y="162" class="t t-s"></text>
+<text x="222" y="186" class="t t-s"></text>
+<text x="222" y="210" class="t t-s"></text>
+<text x="222" y="234" class="t t-s"></text>
+<text x="204.0" y="66" class="t t-s t-m" text-anchor="middle">1</text>
+<text x="204.0" y="90" class="t t-s t-m" text-anchor="middle">1</text>
+<text x="204.0" y="114" class="t t-s t-m" text-anchor="middle">2</text>
+<text x="204.0" y="138" class="t t-s t-b k-fis" text-anchor="middle">0</text>
+<text x="204.0" y="162" class="t t-s t-m" text-anchor="middle">2</text>
+<text x="204.0" y="186" class="t t-s t-m" text-anchor="middle">2</text>
+<text x="204.0" y="210" class="t t-s t-m" text-anchor="middle">2</text>
+<text x="24" y="262" class="t t-s">Columna 8: se mueve a la fila</text>
+<text x="24" y="278" class="t t-s">con menos ataques (0)</text>
+<text x="24" y="298" class="t t-s t-b">5 pares en ataque</text>
+<text x="230" y="152" class="t t-b" text-anchor="middle">→</text>
+<rect x="270" y="50" width="24" height="24" class="caja" style="stroke-width:.6"/>
+<rect x="294" y="50" width="24" height="24" class="caja" style="stroke-width:.6"/>
+<rect x="318" y="50" width="24" height="24" class="caja" style="stroke-width:.6"/>
+<rect x="342" y="50" width="24" height="24" class="caja" style="stroke-width:.6"/>
+<rect x="366" y="50" width="24" height="24" class="caja" style="stroke-width:.6"/>
+<rect x="390" y="50" width="24" height="24" class="caja" style="stroke-width:.6"/>
+<rect x="414" y="50" width="24" height="24" class="c-fis" style="stroke-width:.6"/>
+<rect x="438" y="50" width="24" height="24" class="caja" style="stroke-width:.6"/>
+<rect x="270" y="74" width="24" height="24" class="caja" style="stroke-width:.6"/>
+<rect x="294" y="74" width="24" height="24" class="caja" style="stroke-width:.6"/>
+<rect x="318" y="74" width="24" height="24" class="caja" style="stroke-width:.6"/>
+<rect x="342" y="74" width="24" height="24" class="caja" style="stroke-width:.6"/>
+<rect x="366" y="74" width="24" height="24" class="caja" style="stroke-width:.6"/>
+<rect x="390" y="74" width="24" height="24" class="caja" style="stroke-width:.6"/>
+<rect x="414" y="74" width="24" height="24" class="c-fis" style="stroke-width:.6"/>
+<rect x="438" y="74" width="24" height="24" class="caja" style="stroke-width:.6"/>
+<rect x="270" y="98" width="24" height="24" class="caja" style="stroke-width:.6"/>
+<rect x="294" y="98" width="24" height="24" class="caja" style="stroke-width:.6"/>
+<rect x="318" y="98" width="24" height="24" class="caja" style="stroke-width:.6"/>
+<rect x="342" y="98" width="24" height="24" class="caja" style="stroke-width:.6"/>
+<rect x="366" y="98" width="24" height="24" class="caja" style="stroke-width:.6"/>
+<rect x="390" y="98" width="24" height="24" class="caja" style="stroke-width:.6"/>
+<rect x="414" y="98" width="24" height="24" class="c-fis" style="stroke-width:.6"/>
+<rect x="438" y="98" width="24" height="24" class="caja" style="stroke-width:.6"/>
+<rect x="270" y="122" width="24" height="24" class="caja" style="stroke-width:.6"/>
+<rect x="294" y="122" width="24" height="24" class="caja" style="stroke-width:.6"/>
+<rect x="318" y="122" width="24" height="24" class="caja" style="stroke-width:.6"/>
+<rect x="342" y="122" width="24" height="24" class="caja" style="stroke-width:.6"/>
+<rect x="366" y="122" width="24" height="24" class="caja" style="stroke-width:.6"/>
+<rect x="390" y="122" width="24" height="24" class="caja" style="stroke-width:.6"/>
+<rect x="414" y="122" width="24" height="24" class="c-fis" style="stroke-width:.6"/>
+<rect x="438" y="122" width="24" height="24" class="caja" style="stroke-width:.6"/>
+<rect x="270" y="146" width="24" height="24" class="caja" style="stroke-width:.6"/>
+<rect x="294" y="146" width="24" height="24" class="caja" style="stroke-width:.6"/>
+<rect x="318" y="146" width="24" height="24" class="caja" style="stroke-width:.6"/>
+<rect x="342" y="146" width="24" height="24" class="caja" style="stroke-width:.6"/>
+<rect x="366" y="146" width="24" height="24" class="caja" style="stroke-width:.6"/>
+<rect x="390" y="146" width="24" height="24" class="caja" style="stroke-width:.6"/>
+<rect x="414" y="146" width="24" height="24" class="c-fis" style="stroke-width:.6"/>
+<rect x="438" y="146" width="24" height="24" class="caja" style="stroke-width:.6"/>
+<rect x="270" y="170" width="24" height="24" class="caja" style="stroke-width:.6"/>
+<rect x="294" y="170" width="24" height="24" class="caja" style="stroke-width:.6"/>
+<rect x="318" y="170" width="24" height="24" class="caja" style="stroke-width:.6"/>
+<rect x="342" y="170" width="24" height="24" class="caja" style="stroke-width:.6"/>
+<rect x="366" y="170" width="24" height="24" class="caja" style="stroke-width:.6"/>
+<rect x="390" y="170" width="24" height="24" class="caja" style="stroke-width:.6"/>
+<rect x="414" y="170" width="24" height="24" class="c-fis" style="stroke-width:.6"/>
+<rect x="438" y="170" width="24" height="24" class="caja" style="stroke-width:.6"/>
+<rect x="270" y="194" width="24" height="24" class="caja" style="stroke-width:.6"/>
+<rect x="294" y="194" width="24" height="24" class="caja" style="stroke-width:.6"/>
+<rect x="318" y="194" width="24" height="24" class="caja" style="stroke-width:.6"/>
+<rect x="342" y="194" width="24" height="24" class="caja" style="stroke-width:.6"/>
+<rect x="366" y="194" width="24" height="24" class="caja" style="stroke-width:.6"/>
+<rect x="390" y="194" width="24" height="24" class="caja" style="stroke-width:.6"/>
+<rect x="414" y="194" width="24" height="24" class="c-fis" style="stroke-width:.6"/>
+<rect x="438" y="194" width="24" height="24" class="caja" style="stroke-width:.6"/>
+<rect x="270" y="218" width="24" height="24" class="caja" style="stroke-width:.6"/>
+<rect x="294" y="218" width="24" height="24" class="caja" style="stroke-width:.6"/>
+<rect x="318" y="218" width="24" height="24" class="caja" style="stroke-width:.6"/>
+<rect x="342" y="218" width="24" height="24" class="caja" style="stroke-width:.6"/>
+<rect x="366" y="218" width="24" height="24" class="caja" style="stroke-width:.6"/>
+<rect x="390" y="218" width="24" height="24" class="caja" style="stroke-width:.6"/>
+<rect x="414" y="218" width="24" height="24" class="c-fis" style="stroke-width:.6"/>
+<rect x="438" y="218" width="24" height="24" class="caja" style="stroke-width:.6"/>
+<circle cx="282.0" cy="62.0" r="8" class="c-enl"/>
+<circle cx="306.0" cy="158.0" r="8" class="c-enl"/>
+<circle cx="330.0" cy="230.0" r="8" class="c-apl"/>
+<circle cx="354.0" cy="182.0" r="8" class="c-enl"/>
+<circle cx="378.0" cy="110.0" r="8" class="c-enl"/>
+<circle cx="402.0" cy="206.0" r="8" class="c-apl"/>
+<circle cx="426.0" cy="230.0" r="8" class="c-apl"/>
+<circle cx="450.0" cy="134.0" r="8" class="c-enl"/>
+<text x="468" y="66" class="t t-s"></text>
+<text x="468" y="90" class="t t-s"></text>
+<text x="468" y="114" class="t t-s"></text>
+<text x="468" y="138" class="t t-s"></text>
+<text x="468" y="162" class="t t-s"></text>
+<text x="468" y="186" class="t t-s"></text>
+<text x="468" y="210" class="t t-s"></text>
+<text x="468" y="234" class="t t-s"></text>
+<text x="426.0" y="66" class="t t-s t-m" text-anchor="middle">2</text>
+<text x="426.0" y="90" class="t t-s t-b k-fis" text-anchor="middle">0</text>
+<text x="426.0" y="114" class="t t-s t-m" text-anchor="middle">3</text>
+<text x="426.0" y="138" class="t t-s t-m" text-anchor="middle">2</text>
+<text x="426.0" y="162" class="t t-s t-m" text-anchor="middle">3</text>
+<text x="426.0" y="186" class="t t-s t-m" text-anchor="middle">2</text>
+<text x="426.0" y="210" class="t t-s t-m" text-anchor="middle">2</text>
+<text x="270" y="262" class="t t-s">Columna 7: se mueve a la fila</text>
+<text x="270" y="278" class="t t-s">con menos ataques (0)</text>
+<text x="270" y="298" class="t t-s t-b">2 pares en ataque</text>
+<text x="476" y="152" class="t t-b" text-anchor="middle">→</text>
+<rect x="516" y="50" width="24" height="24" class="caja" style="stroke-width:.6"/>
+<rect x="540" y="50" width="24" height="24" class="caja" style="stroke-width:.6"/>
+<rect x="564" y="50" width="24" height="24" class="caja" style="stroke-width:.6"/>
+<rect x="588" y="50" width="24" height="24" class="caja" style="stroke-width:.6"/>
+<rect x="612" y="50" width="24" height="24" class="caja" style="stroke-width:.6"/>
+<rect x="636" y="50" width="24" height="24" class="caja" style="stroke-width:.6"/>
+<rect x="660" y="50" width="24" height="24" class="caja" style="stroke-width:.6"/>
+<rect x="684" y="50" width="24" height="24" class="caja" style="stroke-width:.6"/>
+<rect x="516" y="74" width="24" height="24" class="caja" style="stroke-width:.6"/>
+<rect x="540" y="74" width="24" height="24" class="caja" style="stroke-width:.6"/>
+<rect x="564" y="74" width="24" height="24" class="caja" style="stroke-width:.6"/>
+<rect x="588" y="74" width="24" height="24" class="caja" style="stroke-width:.6"/>
+<rect x="612" y="74" width="24" height="24" class="caja" style="stroke-width:.6"/>
+<rect x="636" y="74" width="24" height="24" class="caja" style="stroke-width:.6"/>
+<rect x="660" y="74" width="24" height="24" class="caja" style="stroke-width:.6"/>
+<rect x="684" y="74" width="24" height="24" class="caja" style="stroke-width:.6"/>
+<rect x="516" y="98" width="24" height="24" class="caja" style="stroke-width:.6"/>
+<rect x="540" y="98" width="24" height="24" class="caja" style="stroke-width:.6"/>
+<rect x="564" y="98" width="24" height="24" class="caja" style="stroke-width:.6"/>
+<rect x="588" y="98" width="24" height="24" class="caja" style="stroke-width:.6"/>
+<rect x="612" y="98" width="24" height="24" class="caja" style="stroke-width:.6"/>
+<rect x="636" y="98" width="24" height="24" class="caja" style="stroke-width:.6"/>
+<rect x="660" y="98" width="24" height="24" class="caja" style="stroke-width:.6"/>
+<rect x="684" y="98" width="24" height="24" class="caja" style="stroke-width:.6"/>
+<rect x="516" y="122" width="24" height="24" class="caja" style="stroke-width:.6"/>
+<rect x="540" y="122" width="24" height="24" class="caja" style="stroke-width:.6"/>
+<rect x="564" y="122" width="24" height="24" class="caja" style="stroke-width:.6"/>
+<rect x="588" y="122" width="24" height="24" class="caja" style="stroke-width:.6"/>
+<rect x="612" y="122" width="24" height="24" class="caja" style="stroke-width:.6"/>
+<rect x="636" y="122" width="24" height="24" class="caja" style="stroke-width:.6"/>
+<rect x="660" y="122" width="24" height="24" class="caja" style="stroke-width:.6"/>
+<rect x="684" y="122" width="24" height="24" class="caja" style="stroke-width:.6"/>
+<rect x="516" y="146" width="24" height="24" class="caja" style="stroke-width:.6"/>
+<rect x="540" y="146" width="24" height="24" class="caja" style="stroke-width:.6"/>
+<rect x="564" y="146" width="24" height="24" class="caja" style="stroke-width:.6"/>
+<rect x="588" y="146" width="24" height="24" class="caja" style="stroke-width:.6"/>
+<rect x="612" y="146" width="24" height="24" class="caja" style="stroke-width:.6"/>
+<rect x="636" y="146" width="24" height="24" class="caja" style="stroke-width:.6"/>
+<rect x="660" y="146" width="24" height="24" class="caja" style="stroke-width:.6"/>
+<rect x="684" y="146" width="24" height="24" class="caja" style="stroke-width:.6"/>
+<rect x="516" y="170" width="24" height="24" class="caja" style="stroke-width:.6"/>
+<rect x="540" y="170" width="24" height="24" class="caja" style="stroke-width:.6"/>
+<rect x="564" y="170" width="24" height="24" class="caja" style="stroke-width:.6"/>
+<rect x="588" y="170" width="24" height="24" class="caja" style="stroke-width:.6"/>
+<rect x="612" y="170" width="24" height="24" class="caja" style="stroke-width:.6"/>
+<rect x="636" y="170" width="24" height="24" class="caja" style="stroke-width:.6"/>
+<rect x="660" y="170" width="24" height="24" class="caja" style="stroke-width:.6"/>
+<rect x="684" y="170" width="24" height="24" class="caja" style="stroke-width:.6"/>
+<rect x="516" y="194" width="24" height="24" class="caja" style="stroke-width:.6"/>
+<rect x="540" y="194" width="24" height="24" class="caja" style="stroke-width:.6"/>
+<rect x="564" y="194" width="24" height="24" class="caja" style="stroke-width:.6"/>
+<rect x="588" y="194" width="24" height="24" class="caja" style="stroke-width:.6"/>
+<rect x="612" y="194" width="24" height="24" class="caja" style="stroke-width:.6"/>
+<rect x="636" y="194" width="24" height="24" class="caja" style="stroke-width:.6"/>
+<rect x="660" y="194" width="24" height="24" class="caja" style="stroke-width:.6"/>
+<rect x="684" y="194" width="24" height="24" class="caja" style="stroke-width:.6"/>
+<rect x="516" y="218" width="24" height="24" class="caja" style="stroke-width:.6"/>
+<rect x="540" y="218" width="24" height="24" class="caja" style="stroke-width:.6"/>
+<rect x="564" y="218" width="24" height="24" class="caja" style="stroke-width:.6"/>
+<rect x="588" y="218" width="24" height="24" class="caja" style="stroke-width:.6"/>
+<rect x="612" y="218" width="24" height="24" class="caja" style="stroke-width:.6"/>
+<rect x="636" y="218" width="24" height="24" class="caja" style="stroke-width:.6"/>
+<rect x="660" y="218" width="24" height="24" class="caja" style="stroke-width:.6"/>
+<rect x="684" y="218" width="24" height="24" class="caja" style="stroke-width:.6"/>
+<circle cx="528.0" cy="62.0" r="8" class="c-enl"/>
+<circle cx="552.0" cy="158.0" r="8" class="c-enl"/>
+<circle cx="576.0" cy="230.0" r="8" class="c-enl"/>
+<circle cx="600.0" cy="182.0" r="8" class="c-enl"/>
+<circle cx="624.0" cy="110.0" r="8" class="c-enl"/>
+<circle cx="648.0" cy="206.0" r="8" class="c-enl"/>
+<circle cx="672.0" cy="86.0" r="8" class="c-enl"/>
+<circle cx="696.0" cy="134.0" r="8" class="c-enl"/>
+<text x="516" y="262" class="t t-s t-b k-enl">Ninguna reina ataca a otra.</text>
+<text x="516" y="298" class="t t-s t-b">0: solución</text>
+<text x="24" y="330" class="t t-s t-m">● rojo: reina en conflicto   ● verde: sin conflictos   columna ámbar: la elegida, con los ataques que tendría en cada fila</text>
+</svg></div><figcaption><b>Mínimos conflictos en las 8 reinas.</b> Tres tableros seguidos (reinas rojas: en conflicto; verdes: libres). En el primero hay 5 pares de reinas que se atacan; se elige al azar una reina en conflicto, la de la columna 8, y en su columna se anota cuántos ataques tendría en cada fila: el mínimo es 0, en la fila 4. En el segundo quedan 2 pares; se elige la reina de la columna 7, cuyo mínimo también es 0, en la fila 2. En el tercero ninguna reina ataca a otra. No se construyó la solución: se reparó.</figcaption></figure><div class="prose"><p>Lo sorprendente es lo bien que funciona en algunos problemas. Steven Minton y sus colegas mostraron en 1992 que mínimos conflictos resuelve el problema de las <span class="math">n</span> reinas con un millón de reinas en un promedio de unos 50 pasos, casi sin importar <span class="math">n</span>: las soluciones están tan densamente repartidas que casi cualquier asignación tiene una cerca. El mismo método se usó para programar las observaciones del telescopio espacial Hubble.</p><p>Mínimos conflictos tiene otra virtud práctica: sirve para <b>reparar</b> un plan. Si a mitad del día una calle se cierra y una franja deja de servir, no hace falta resolver todo de nuevo: se parte del horario que ya existía y se arreglan solo las entregas en conflicto, con los menores cambios posibles. Sus debilidades son las de toda búsqueda local: puede atascarse en una meseta y, si el problema no tiene solución, nunca lo sabrá.</p></div><div class="lab" id="07-lab-3"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Asigna franjas de entrega al robot con restricciones de horario y mira qué restricción provoca cada conflicto</h3></div><p class="hint">Elige una franja para cada entrega con los menús y mira el mapa y la lista de conflictos: cada línea roja une dos entregas que chocan, y la lectura dice qué restricción violan (cliente no disponible, orden C antes que E o demasiado lejos para la misma franja). Después pulsa «Mínimos conflictos: un paso» varias veces desde una asignación al azar, o «Propagar (AC-3)» para ver qué franjas se tachan solas. ¿Cuántas soluciones distintas encuentras?</p><style>
+[id="07-lab-3"] .c7l3-cuerpo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px;align-items:start;margin-top:10px}
+[id="07-lab-3"] .c7l3-mapa svg{display:block;width:100%;max-width:360px;height:auto;font-family:var(--f-display)}
+[id="07-lab-3"] .c7l3-sel{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:8px}
+[id="07-lab-3"] .c7l3-sel label{display:grid;gap:3px;font:600 .82rem var(--f-display);color:var(--muted)}
+[id="07-lab-3"] .c7l3-sel label small{font-weight:500}
+[id="07-lab-3"] .c7l3-dom{font:500 .82rem var(--f-mono);margin-top:8px;display:grid;gap:3px}
+[id="07-lab-3"] .c7l3-dom s{opacity:.45}
+</style>
+<div class="c7l3-sel" id="c7l3-sel"></div>
+<div class="btns" style="margin-top:8px">
+  <button type="button" id="c7l3-azar">Al azar</button>
+  <button type="button" id="c7l3-mc">Mínimos conflictos: un paso</button>
+  <button type="button" id="c7l3-mcf">Mínimos conflictos hasta resolver</button>
+  <button type="button" id="c7l3-ac3">Propagar (AC-3)</button>
+</div>
+<div class="c7l3-cuerpo">
+  <div class="c7l3-mapa"><svg id="c7l3-svg" viewBox="0 0 300 300" role="img" aria-label="Mapa de la ciudad con los puntos de entrega pintados según su franja y líneas rojas entre las entregas que chocan"></svg>
+    <div class="legend" id="c7l3-ley"></div></div>
+  <div><div class="readout texto" id="c7l3-out" aria-live="polite"></div><div class="c7l3-dom" id="c7l3-dom"></div></div>
+</div></div></section>
+<section><h2>La estructura del problema: árboles y descomposición</h2><div class="prose"><p>La última idea del capítulo es mirar la forma del grafo de restricciones antes de buscar, porque a veces dice cuánto va a costar.</p><p>La primera observación es trivial pero útil: si el grafo tiene <b>componentes independientes</b> (<i>independent subproblems</i>), grupos de variables sin restricciones entre ellos, cada grupo se resuelve por separado. Un problema de 80 variables que se parte en cuatro de 20 con dos valores cada una pasa de <span class="math">2^{80}</span> combinaciones a <span class="math">4 \cdot 2^{20}</span>.</p><p>La segunda es más profunda: si el grafo de restricciones es un <b>árbol</b> (<i>tree-structured CSP</i>), sin ciclos, el problema se resuelve en tiempo <span class="math">O(n\,d^2)</span>, lineal en el número de variables. El método:</p><ol class="steps"><li><span>Elegir una variable como raíz y ordenar las demás de modo que cada una aparezca después de su padre (un <b>orden topológico</b>).</span></li><li><span>Recorrer de las hojas a la raíz haciendo consistente el arco de cada padre hacia su hijo: tachar del padre los valores sin pareja en el hijo.</span></li><li><span>Recorrer de la raíz a las hojas asignando a cada variable cualquier valor compatible con el de su padre. Gracias al paso 2, siempre hay uno, y nunca hace falta retroceder.</span></li></ol></div><figure class="fig fig-esquema" id="07-diagrama-6"><div class="lienzo"><svg viewBox="0 0 760 344" style="min-width:620px" role="img" aria-label="Tres pasos. Primero, el grafo de las zonas de radio, con ciclos. Segundo, se fijan el Centro y el Noroeste, que forman un conjunto de corte: sin ellos y sus aristas queda una cadena Noreste, Este, Sureste, Suroeste, Oeste. Tercero, la cadena, que es un árbol: se hace consistencia de arcos de las hojas a la raíz y luego se asigna de la raíz a las hojas sin retroceder, en tiempo proporcional a n por d al cuadrado, una vez por cada combinación de valores del corte.">
+<defs><marker id="c7d6-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl-muted"/></marker><marker id="c7d6-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-tra)"/></marker><marker id="c7d6-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-fis)"/></marker></defs>
+<text x="20" y="24" class="t t-xs t-b t-m">DEL GRAFO CON CICLOS AL ÁRBOL: CONJUNTO DE CORTE Y ORDEN TOPOLÓGICO</text>
+<line x1="80" y1="95" x2="180" y2="95" class="ln" style="stroke-width:1.5"/><line x1="80" y1="95" x2="130" y2="180" class="ln" style="stroke-width:1.5"/><line x1="80" y1="95" x2="35" y2="180" class="ln" style="stroke-width:1.5"/><line x1="180" y1="95" x2="130" y2="180" class="ln" style="stroke-width:1.5"/><line x1="180" y1="95" x2="225" y2="180" class="ln" style="stroke-width:1.5"/><line x1="35" y1="180" x2="130" y2="180" class="ln" style="stroke-width:1.5"/><line x1="35" y1="180" x2="80" y2="265" class="ln" style="stroke-width:1.5"/><line x1="130" y1="180" x2="225" y2="180" class="ln" style="stroke-width:1.5"/><line x1="130" y1="180" x2="80" y2="265" class="ln" style="stroke-width:1.5"/><line x1="130" y1="180" x2="180" y2="265" class="ln" style="stroke-width:1.5"/><line x1="225" y1="180" x2="180" y2="265" class="ln" style="stroke-width:1.5"/><line x1="80" y1="265" x2="180" y2="265" class="ln" style="stroke-width:1.5"/><circle cx="130" cy="180" r="17" class="caja"/><text x="130" y="184" class="t t-s t-b" text-anchor="middle">C</text><circle cx="80" cy="95" r="17" class="caja"/><text x="80" y="99" class="t t-s t-b" text-anchor="middle">NO</text><circle cx="180" cy="95" r="17" class="caja"/><text x="180" y="99" class="t t-s t-b" text-anchor="middle">NE</text><circle cx="225" cy="180" r="17" class="caja"/><text x="225" y="184" class="t t-s t-b" text-anchor="middle">E</text><circle cx="180" cy="265" r="17" class="caja"/><text x="180" y="269" class="t t-s t-b" text-anchor="middle">SE</text><circle cx="80" cy="265" r="17" class="caja"/><text x="80" y="269" class="t t-s t-b" text-anchor="middle">SO</text><circle cx="35" cy="180" r="17" class="caja"/><text x="35" y="184" class="t t-s t-b" text-anchor="middle">O</text>
+<text x="20" y="312" class="t t-b">① Grafo con ciclos</text>
+<line x1="430" y1="95" x2="475" y2="180" class="ln" style="stroke-width:1.5"/><line x1="285" y1="180" x2="330" y2="265" class="ln" style="stroke-width:1.5"/><line x1="475" y1="180" x2="430" y2="265" class="ln" style="stroke-width:1.5"/><line x1="330" y1="265" x2="430" y2="265" class="ln" style="stroke-width:1.5"/><circle cx="380" cy="180" r="17" class="c-fis"/><text x="380" y="184" class="t t-s t-b k-fis" text-anchor="middle">C</text><circle cx="330" cy="95" r="17" class="c-fis"/><text x="330" y="99" class="t t-s t-b k-fis" text-anchor="middle">NO</text><circle cx="430" cy="95" r="17" class="caja"/><text x="430" y="99" class="t t-s t-b" text-anchor="middle">NE</text><circle cx="475" cy="180" r="17" class="caja"/><text x="475" y="184" class="t t-s t-b" text-anchor="middle">E</text><circle cx="430" cy="265" r="17" class="caja"/><text x="430" y="269" class="t t-s t-b" text-anchor="middle">SE</text><circle cx="330" cy="265" r="17" class="caja"/><text x="330" y="269" class="t t-s t-b" text-anchor="middle">SO</text><circle cx="285" cy="180" r="17" class="caja"/><text x="285" y="184" class="t t-s t-b" text-anchor="middle">O</text>
+<text x="270" y="312" class="t t-b">② Fijar C y NO (corte)</text>
+<text x="270" y="330" class="t t-s t-m">lo que queda es una cadena</text>
+<circle cx="540" cy="180" r="17" class="caja"/>
+<text x="540" y="184" class="t t-s t-b" text-anchor="middle">NE</text>
+<line x1="557" y1="180" x2="571" y2="180" class="ln" style="stroke-width:1.5"/>
+<circle cx="588" cy="180" r="17" class="caja"/>
+<text x="588" y="184" class="t t-s t-b" text-anchor="middle">E</text>
+<line x1="605" y1="180" x2="619" y2="180" class="ln" style="stroke-width:1.5"/>
+<circle cx="636" cy="180" r="17" class="caja"/>
+<text x="636" y="184" class="t t-s t-b" text-anchor="middle">SE</text>
+<line x1="653" y1="180" x2="667" y2="180" class="ln" style="stroke-width:1.5"/>
+<circle cx="684" cy="180" r="17" class="caja"/>
+<text x="684" y="184" class="t t-s t-b" text-anchor="middle">SO</text>
+<line x1="701" y1="180" x2="715" y2="180" class="ln" style="stroke-width:1.5"/>
+<circle cx="732" cy="180" r="17" class="caja"/>
+<text x="732" y="184" class="t t-s t-b" text-anchor="middle">O</text>
+<path d="M732 150Q636 110 540 150" class="ln" style="stroke:var(--c-tra);stroke-width:2" marker-end="url(#c7d6-tra)"/>
+<text x="636" y="118" class="t t-s k-tra" text-anchor="middle">consistencia de arcos: de las hojas a la raíz</text>
+<path d="M540 210Q636 250 732 210" class="ln" style="stroke:var(--c-fis);stroke-width:2" marker-end="url(#c7d6-fis)"/>
+<text x="636" y="262" class="t t-s k-fis" text-anchor="middle">asignar: de la raíz a las hojas, sin retroceder</text>
+<text x="520" y="312" class="t t-b">③ La cadena es un árbol: O(n · d²)</text>
+<text x="520" y="330" class="t t-s t-m">una vuelta por cada valor de C y de NO</text>
+</svg></div><figcaption><b>Cuando el grafo es casi un árbol.</b> A la izquierda, el grafo de las zonas de radio: el Centro está unido a todas y el anillo de afuera tiene un ciclo. En el medio, el Centro como <b>conjunto de corte de ciclos</b> (<i>cycle cutset</i>): si se fija su canal, lo que queda es un anillo sin el Centro. Si se fija también NO, lo que queda es una cadena (NE, E, SE, SO, O), que es un árbol. A la derecha, la cadena ordenada de la raíz a las hojas, con las flechas de consistencia de arcos de las hojas hacia la raíz y la asignación de la raíz hacia las hojas, sin retrocesos.</figcaption></figure><div class="prose"><p>Los grafos de verdad casi nunca son árboles, pero muchos lo son «casi». Dos técnicas aprovechan eso. El <b>condicionamiento por corte</b> (<i>cutset conditioning</i>) elige un conjunto pequeño de variables cuya eliminación deja un árbol, prueba cada combinación de valores para ellas y resuelve el árbol que queda; si el corte tiene <span class="math">c</span> variables, el costo es <span class="math">O(d^c \cdot (n-c)\,d^2)</span>. La <b>descomposición en árbol</b> (<i>tree decomposition</i>) agrupa las variables en bolsas que, vistas como nodos, forman un árbol; el tamaño de la bolsa más grande, menos uno, se llama <b>ancho de árbol</b> (<i>treewidth</i>) y mide qué tan difícil es el problema.</p><p>Hoy, estas ideas viven dentro de los <b>resolutores de restricciones</b> (<i>constraint solvers</i>), programas que reciben un modelo con variables y restricciones y combinan propagación, heurísticas de elección y búsqueda. Entre los públicos y gratuitos están CP-SAT, de Google OR-Tools, MiniZinc (un lenguaje de modelado con varios resolutores detrás), Choco y Gecode. Se usan para turnos de personal, horarios escolares, ensamblaje de pedidos, configuradores de productos y diseño de circuitos. Los métodos con números, la programación lineal y la entera, se estudian en <a href="https://aaramirez.github.io/investigacion-de-operaciones/temario.html" target="_blank" rel="noopener">Investigación de operaciones</a>, y la satisfacibilidad booleana (SAT), que es un CSP con dominios de dos valores, en <a href="https://aaramirez.github.io/logica-simbolica/temario.html" target="_blank" rel="noopener">Lógica simbólica</a>.</p></div><div class="caso"><b>Un caso real</b><p>El sitio de Peter Norvig, director de investigación de Google durante años y coautor del libro de referencia de la materia, tiene un ensayo clásico, «Solving Every Sudoku Puzzle», que resuelve cualquier sudoku con un programa de una página. Usa exactamente las dos ideas de este capítulo: propagación de restricciones (si una casilla tiene un solo valor posible, tacharlo de sus pares; si una unidad tiene un solo lugar para una cifra, ponerla ahí) y búsqueda con vuelta atrás que elige primero la casilla con menos valores posibles, es decir, MRV. El sudoku difícil del código de este curso viene de su colección. El ensayo muestra también lo que no funciona y cuánto tarda cada caso, y es uno de los mejores ejemplos de cómo un problema bien formulado se resuelve casi solo.</p></div><div class="ml"><b>En la práctica</b><p><b>El horario de cada mañana.</b> Inés dejó de armar el horario de R-1 a mano. El sistema arma el CSP con las entregas del día, las ventanas de los clientes y las distancias del mapa, corre AC-3 y casi siempre quedan solo dos o tres entregas por decidir, que la vuelta atrás con MRV resuelve al instante. Cuando AC-3 vacía un dominio, el sistema no se queda callado: muestra qué restricciones dejaron sin franjas a esa entrega, y la persona de atención al cliente llama para mover una ventana. Y si a media mañana se cierra una calle, mínimos conflictos repara el horario cambiando lo mínimo. «Lo que más me sirvió», dice Inés, «no fue el algoritmo, sino escribir las reglas como restricciones: ahora cualquiera las lee».</p></div></section>
+<section><h2>La idea clave</h2><div class="prose"><p>Un CSP describe un problema por sus variables, sus dominios y sus restricciones, y deja de lado el camino. La vuelta atrás asigna una variable por vez y retrocede al primer conflicto, y mejora muchísimo con dos heurísticas: elegir la variable con menos valores restantes y probar primero el valor que menos restringe. La propagación tacha valores imposibles antes de buscar: la verificación hacia adelante mira los vecinos de cada asignación y AC-3 hace consistentes todos los arcos. En las franjas de R-1, AC-3 fija cuatro de las seis entregas sin buscar; en el sudoku fácil, las 81 casillas. Mínimos conflictos repara asignaciones completas y sirve para replanificar. Si el grafo de restricciones es un árbol, el problema se resuelve sin retrocesos. Propagar restricciones poda el espacio antes de buscar: muchas veces resuelve el problema casi solo.</p></div></section>
+<section><h2>Pruébate</h2><div class="quiz"><h3>Pruébate</h3><details><summary>¿Cuáles son las tres partes de un CSP?</summary><p>Las variables, el dominio de cada variable (los valores que puede tomar) y las restricciones, que dicen qué combinaciones de valores se permiten.</p></details><details><summary>¿Por qué la vuelta atrás asigna una sola variable por nivel del árbol?</summary><p>Porque en un CSP el orden de las asignaciones no cambia el resultado: basta con elegir una variable en cada nivel y probar sus valores, y el árbol queda mucho más chico.</p></details><details><summary>¿Qué hace la heurística MRV y por qué ayuda?</summary><p>Elige la variable con menos valores legales. Si alguna está por quedarse sin valores, la elige primero y el fallo se detecta enseguida, en lugar de varios niveles más abajo.</p></details><details><summary>¿Qué diferencia hay entre la verificación hacia adelante y AC-3?</summary><p>La verificación hacia adelante solo tacha valores en los vecinos de la variable recién asignada. AC-3 revisa todos los arcos y vuelve a revisar los que dependen de un dominio que se achicó, así que detecta también conflictos entre variables sin asignar.</p></details><details><summary>En las franjas, el arco (E, C) con «C antes que E» tacha 09-10 y 10-11 de E. ¿Por qué?</summary><p>Porque C solo puede ir a las 10-11 o a las 11-12, y ninguna de esas franjas es anterior a 09-10 ni a 10-11: esos valores de E no tienen pareja en C.</p></details><details><summary>¿Por qué un CSP cuyo grafo es un árbol se resuelve sin retroceder?</summary><p>Porque, después de hacer consistentes los arcos de cada padre hacia su hijo desde las hojas, al asignar de la raíz hacia las hojas siempre queda al menos un valor compatible con el del padre.</p></details></div></section>
+<section><h2>Para investigar</h2><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es la consistencia de caminos (<i>path consistency</i>) y la <i>k</i>-consistencia, y por qué casi no se usan más allá de la consistencia de arcos?<small>Pista: busca «path consistency k-consistency constraint networks».</small></li><li>¿Cómo propaga un resolutor la restricción global «todas distintas» (<i>Alldiff</i>) mejor que con 810 restricciones binarias?<small>Pista: busca «alldifferent constraint propagation Régin matching».</small></li><li>¿Qué es la programación con restricciones sobre intervalos de tiempo (<i>cumulative</i>, <i>no overlap</i>) y cómo se usa para turnos de máquinas?<small>Pista: busca «CP-SAT interval variables NoOverlap cumulative».</small></li><li>¿Qué es el teorema de los cuatro colores y por qué su demostración de 1976 fue polémica?<small>Pista: busca «teorema de los cuatro colores Appel Haken computadora».</small></li><li>¿Cuál es el menor número de cifras que puede tener un sudoku con solución única y cómo se demostró?<small>Pista: busca «minimum number of clues sudoku 17 McGuire».</small></li></ol></div></section>
+<section><h2>Para saber más</h2><div class="vids"><span>Para saber más</span><a class="vid" href="https://norvig.com/sudoku.html" target="_blank" rel="noopener">Solving Every Sudoku Puzzle <small>el ensayo de Peter Norvig sobre propagación y búsqueda en el sudoku, en inglés</small></a><a class="vid" href="https://developers.google.com/optimization/cp/cp_solver" target="_blank" rel="noopener">CP-SAT Solver <small>la guía del resolutor de restricciones de Google OR-Tools, con ejemplos en Python, en inglés</small></a><a class="vid" href="https://www.minizinc.org/" target="_blank" rel="noopener">MiniZinc <small>el lenguaje de modelado de restricciones, con su tutorial y un entorno para probar modelos, en inglés</small></a><a class="vid" href="https://aima.cs.berkeley.edu/" target="_blank" rel="noopener">Artificial Intelligence: A Modern Approach <small>el libro de referencia de Russell y Norvig, con el capítulo de CSP y código, en inglés</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const raiz=document.querySelector('[id="07-lab-1"]');
+  const q=s=>raiz.querySelector(s);
+  const ZONAS={NO:[0,0,3,3],NE:[4,0,9,2],O:[0,4,3,6],C:[4,3,6,6],E:[7,3,9,6],SO:[0,7,4,9],SE:[5,7,9,9]};
+  const VEC={NO:['NE','C','O'],SE:['C','E','SO'],NE:['NO','C','E'],O:['NO','C','SO'],E:['NE','C','SE'],SO:['O','C','SE'],C:['NO','NE','O','E','SO','SE']};
+  const ORDEN=['NO','SE','NE','O','E','SO','C'];
+  const COL={rojo:['--c-apl','--c-apl-s','R'],verde:['--c-enl','--c-enl-s','V'],azul:['--c-red','--c-red-s','A']};
+  const NS='http://www.w3.org/2000/svg';
+  let pasos=[],k=0;
+  const copia=d=>{const r={};for(const v in d)r[v]=d[v].slice();return r;};
+  /* Vuelta atrás con las mismas reglas que csp/nucleo.py del código del curso; guarda una foto por evento. */
+  function resolver(canales,sel,inf){
+    const dom0={};ORDEN.forEach(v=>dom0[v]=canales.slice());
+    const est={a:0,r:0,t:0};const fotos=[];
+    const conflictos=(v,x,asig)=>VEC[v].filter(w=>w in asig&&asig[w]===x).length;
+    function foto(asig,doms,actual,msg,tipo){fotos.push({asig:Object.assign({},asig),doms:copia(doms),actual,msg,tipo,a:est.a,r:est.r,t:est.t});}
+    function elegir(asig,doms){const libres=ORDEN.filter(v=>!(v in asig));
+      if(sel!=='mrv')return libres[0];
+      let mejor=null,clave=null;
+      for(const v of libres){const leg=doms[v].filter(x=>conflictos(v,x,asig)===0).length,gr=VEC[v].filter(w=>!(w in asig)).length;
+        if(!mejor||leg<clave[0]||(leg===clave[0]&&-gr<clave[1])){mejor=v;clave=[leg,-gr];}}
+      return mejor;}
+    function ac3(doms,cola,tachados){
+      while(cola.length){const [xi,xj]=cola.shift();let rev=false;
+        for(const x of doms[xi].slice()){if(!doms[xj].some(y=>y!==x)){doms[xi].splice(doms[xi].indexOf(x),1);est.t++;tachados.push(xi+' pierde '+x+' (arco '+xi+'→'+xj+')');rev=true;}}
+        if(rev){if(!doms[xi].length)return false;for(const xk of VEC[xi])if(xk!==xj)cola.push([xk,xi]);}}
+      return true;}
+    function inferir(v,x,asig,doms,tachados){const n=copia(doms);n[v]=[x];
+      if(inf==='adelante'){for(const w of VEC[v])if(!(w in asig)){const antes=n[w].length;n[w]=n[w].filter(y=>y!==x);if(n[w].length<antes){est.t+=antes-n[w].length;tachados.push(w+' pierde '+x);}if(!n[w].length)return {n,vacio:w};}}
+      else if(inf==='mac'){const ok=ac3(n,VEC[v].filter(w=>!(w in asig)).map(w=>[w,v]),tachados);if(!ok){const vac=ORDEN.find(z=>!n[z].length);return {n,vacio:vac};}}
+      return {n,vacio:null};}
+    function buscar(asig,doms){
+      if(Object.keys(asig).length===ORDEN.length){foto(asig,doms,null,'Todas las zonas tienen canal y ninguna choca con su vecina: solución.','fin');return true;}
+      const v=elegir(asig,doms);
+      let probo=false;
+      for(const x of doms[v].slice()){
+        if(conflictos(v,x,asig)!==0)continue;
+        probo=true;asig[v]=x;est.a++;
+        const tach=[];const {n,vacio}=inferir(v,x,asig,doms,tach);
+        let msg=`Asigna ${v} = ${x}`+(sel==='mrv'?` (MRV: es la zona con menos canales legales${v==='C'&&est.a===1?'; en el empate gana por grado, toca a 6 zonas':''})`:'')+'.';
+        if(tach.length)msg+=' Tacha: '+tach.join('; ')+'.';
+        if(vacio)msg+=` <span class="warn">El dominio de ${vacio} quedó vacío: este valor no tiene futuro.</span>`;
+        foto(asig,vacio?n:n,v,msg,'asigna');
+        if(!vacio&&buscar(asig,n))return true;
+        delete asig[v];est.r++;
+        foto(asig,doms,v,`Retrocede: quita ${v} = ${x}`+(vacio?'.':' porque más abajo nadie encontró canal.'),'retro');
+      }
+      if(!probo){foto(asig,doms,v,`<span class="warn">${v} no tiene ningún canal legal: sus vecinas ya usan ${[...new Set(VEC[v].filter(w=>w in asig).map(w=>asig[w]))].join(', ')}.</span>`,'falla');}
+      return false;
+    }
+    foto({},dom0,null,'Todas las zonas empiezan con todos los canales. Pulsa «Un paso».','ini');
+    const ok=buscar({},dom0);
+    if(!ok)foto({},dom0,null,'<span class="warn">La búsqueda recorrió todo el árbol: no hay solución con estos canales.</span>','fin');
+    return fotos;
+  }
+  function soloAC3(canales){
+    const doms={};ORDEN.forEach(v=>doms[v]=canales.slice());const tach=[];
+    const cola=[];ORDEN.forEach(v=>VEC[v].forEach(w=>cola.push([v,w])));
+    let revisados=0;const est={t:0};
+    while(cola.length){const [xi,xj]=cola.shift();revisados++;let rev=false;
+      for(const x of doms[xi].slice())if(!doms[xj].some(y=>y!==x)){doms[xi].splice(doms[xi].indexOf(x),1);tach.push(xi+' pierde '+x);rev=true;}
+      if(rev){if(!doms[xi].length)break;for(const xk of VEC[xi])if(xk!==xj)cola.push([xk,xi]);}}
+    const msg=`AC-3 revisó ${revisados} arcos y tachó ${tach.length} valores. `+(tach.length?'':(canales.length===2?'<span class="warn">No detectó nada: con dos canales, cada arco aislado parece consistente (para cada canal de una zona, la vecina tiene el otro), aunque el problema no tiene solución. La consistencia de arcos no mira triángulos como C, NO y NE.</span>':'Con tres canales y nada asignado, cada valor tiene pareja en cada vecina: hace falta buscar.'));
+    return [{asig:{},doms,actual:null,msg,tipo:'ac3',a:0,r:0,t:tach.length}];
+  }
+  function el(tag,at,txt){const e=document.createElementNS(NS,tag);for(const kk in at)e.setAttribute(kk,at[kk]);if(txt!==undefined)e.textContent=txt;return e;}
+  function pintar(){
+    const f=pasos[k],s=q('#c7l1-svg');s.textContent='';const c=30;
+    for(const z in ZONAS){const [x0,y0,x1,y1]=ZONAS[z],col=f.asig[z];
+      s.appendChild(el('rect',{x:x0*c,y:y0*c,width:(x1-x0+1)*c,height:(y1-y0+1)*c,style:`fill:${col?'var('+COL[col][1]+')':'var(--card)'};stroke:${col?'var('+COL[col][0]+')':'var(--line)'};stroke-width:${z===f.actual?4:2}`}));
+      s.appendChild(el('text',{x:(x0+x1+1)*c/2,y:(y0+y1+1)*c/2+6,'text-anchor':'middle',style:`font-size:17px;font-weight:700;fill:${col?'var('+COL[col][0]+')':'var(--muted)'}`},z));
+      if(col)s.appendChild(el('text',{x:(x0+x1+1)*c/2,y:(y0+y1+1)*c/2+22,'text-anchor':'middle',style:`font-size:11px;fill:var(${COL[col][0]})`},col));}
+    const canales=q('#c7l1-can').value==='3'?['rojo','verde','azul']:['rojo','verde'];
+    const tb=q('#c7l1-tb');tb.textContent='';
+    for(const z of ORDEN){const tr=document.createElement('tr');if(z===f.actual)tr.className='act';
+      tr.innerHTML=`<td><b>${z}</b>${f.asig[z]?' = '+f.asig[z]:''}</td><td>`+canales.map(x=>`<span class="c7l1-chip${f.doms[z].includes(x)?'':' fuera'}${f.asig[z]===x?' elegido':''}" style="color:var(${COL[x][0]});background:var(${COL[x][1]});border-color:var(${COL[x][0]})" title="${x}">${COL[x][2]}</span>`).join('')+'</td>';
+      tb.appendChild(tr);}
+    q('#c7l1-na').textContent=f.a;q('#c7l1-nr').textContent=f.r;q('#c7l1-nt').textContent=f.t;
+    q('#c7l1-out').innerHTML='<div>'+(pasos.length>1?`Paso ${k} de ${pasos.length-1}. `:'')+f.msg+'</div>';
+  }
+  function reiniciar(){const canales=q('#c7l1-can').value==='3'?['rojo','verde','azul']:['rojo','verde'];pasos=resolver(canales,q('#c7l1-sel').value,q('#c7l1-met').value);k=0;pintar();}
+  q('#c7l1-paso').addEventListener('click',()=>{if(pasos.length===1)reiniciar();if(k<pasos.length-1)k++;pintar();});
+  q('#c7l1-fin').addEventListener('click',()=>{if(pasos.length===1)reiniciar();k=pasos.length-1;pintar();});
+  q('#c7l1-re').addEventListener('click',reiniciar);
+  q('#c7l1-ac3').addEventListener('click',()=>{const canales=q('#c7l1-can').value==='3'?['rojo','verde','azul']:['rojo','verde'];pasos=soloAC3(canales);k=0;pintar();});
+  ['#c7l1-met','#c7l1-sel','#c7l1-can'].forEach(id=>q(id).addEventListener('change',reiniciar));
+  reiniciar();
+})();
+</script>
+<script>
+(function(){
+  const raiz=document.querySelector('[id="07-lab-2"]');
+  const q=s=>raiz.querySelector(s);
+  /* Los dos sudokus del código del curso (csp/problemas.py): Project Euler 96 n.º 1 y el difícil de Norvig. */
+  const SUDOKUS={f:'003020600900305001001806400008102900700000008006708200002609500800203009005010300',
+                 d:'4.....8.5.3..........7......2.....6.....8.4......1.......6.3.7.5..2.....1.4......'};
+  const MAX=50000;
+  const VARS=[],VEC=[];
+  for(let i=0;i<81;i++){VARS.push(i);const f=Math.floor(i/9),c=i%9,s=new Set();
+    for(let k=0;k<9;k++){s.add(f*9+k);s.add(k*9+c);}
+    const bf=3*Math.floor(f/3),bc=3*Math.floor(c/3);for(let a=bf;a<bf+3;a++)for(let b=bc;b<bc+3;b++)s.add(a*9+b);
+    s.delete(i);VEC.push([...s].sort((a,b)=>a-b));}
+  function dominios(txt){const t=txt.replace(/\./g,'0');return VARS.map(i=>{const d=+t[i];return d?[d]:[1,2,3,4,5,6,7,8,9];});}
+  function ac3(doms,cola,est){
+    let h=0;
+    while(h<cola.length){const xi=cola[h][0],xj=cola[h][1];h++;
+      if(doms[xj].length!==1)continue;           // con «distinto», solo tacha si el vecino tiene un único valor
+      const y=doms[xj][0],p=doms[xi].indexOf(y);
+      if(p<0)continue;
+      doms[xi]=doms[xi].slice();doms[xi].splice(p,1);est.t++;
+      if(!doms[xi].length)return false;
+      for(const xk of VEC[xi])if(xk!==xj)cola.push([xk,xi]);
+    }
+    return true;
+  }
+  /* Vuelta atrás con las mismas reglas que vuelta_atras() de csp/nucleo.py. */
+  function resolver(txt,sel,inf){
+    const est={a:0,r:0,t:0};
+    const asig=new Array(81).fill(0);let nasig=0;
+    const conflictos=(v,x)=>{let n=0;for(const w of VEC[v])if(asig[w]===x)n++;return n;};
+    function elegir(doms){
+      if(sel!=='mrv'){for(const v of VARS)if(!asig[v])return v;}
+      let mejor=-1,l0=99,g0=0;
+      for(const v of VARS){if(asig[v])continue;let leg=0;for(const x of doms[v])if(!conflictos(v,x))leg++;
+        let gr=0;for(const w of VEC[v])if(!asig[w])gr++;
+        if(mejor<0||leg<l0||(leg===l0&&gr>g0)){mejor=v;l0=leg;g0=gr;}}
+      return mejor;}
+    function inferir(v,x,doms){
+      const n=doms.slice();n[v]=[x];
+      if(inf==='adelante'){for(const w of VEC[v])if(!asig[w]){const p=n[w].indexOf(x);if(p>=0){n[w]=n[w].slice();n[w].splice(p,1);est.t++;if(!n[w].length)return null;}}}
+      else if(inf==='mac'){const cola=[];for(const w of VEC[v])if(!asig[w])cola.push([w,v]);if(!ac3(n,cola,est))return null;}
+      return n;}
+    let rendido=false;
+    function buscar(doms){
+      if(nasig===81)return true;
+      if(est.a>=MAX){rendido=true;return false;}
+      const v=elegir(doms);
+      for(const x of doms[v]){
+        if(conflictos(v,x))continue;
+        asig[v]=x;nasig++;est.a++;
+        const n=inferir(v,x,doms);
+        if(n&&buscar(n))return true;
+        asig[v]=0;nasig--;est.r++;
+        if(rendido)return false;
+      }
+      return false;}
+    const ok=buscar(dominios(txt));
+    return {ok,rendido,est,asig:asig.slice()};
+  }
+  function soloAC3(txt){const doms=dominios(txt),est={t:0},cola=[];for(const v of VARS)for(const w of VEC[v])cola.push([v,w]);const ok=ac3(doms,cola,est);return {ok,doms,est};}
+  let estado=null;
+  function pintar(){
+    const txt=SUDOKUS[q('#c7l2-s').value].replace(/\./g,'0');
+    const tab=q('#c7l2-tab');tab.textContent='';
+    const deduc=soloAC3(txt).doms;
+    for(let i=0;i<81;i++){const d=document.createElement('div');const f=Math.floor(i/9),c=i%9;
+      if(c===2||c===5)d.classList.add('dc');if(f===2||f===5)d.classList.add('df');
+      if(+txt[i]){d.textContent=txt[i];d.classList.add('pista');}
+      else if(estado&&estado.tipo==='ac3'&&estado.doms[i].length===1){d.textContent=estado.doms[i][0];d.classList.add('ac3');}
+      else if(estado&&estado.tipo==='bus'&&estado.asig[i]){d.textContent=estado.asig[i];d.classList.add(deduc[i].length===1?'ac3':'bus');}
+      tab.appendChild(d);}
+  }
+  const NOM={primera:'en orden',mrv:'MRV',ninguna:'sin propagar',adelante:'adelante',mac:'MAC'};
+  function fmt(n){return n.toLocaleString('es');}
+  q('#c7l2-res').addEventListener('click',()=>{
+    const s=q('#c7l2-s').value,sel=q('#c7l2-sel').value,inf=q('#c7l2-inf').value;
+    const r=resolver(SUDOKUS[s],sel,inf);estado={tipo:'bus',asig:r.asig};pintar();
+    const tr=document.createElement('tr');tr.innerHTML=`<td>${s==='f'?'Fácil':'Difícil'} · ${NOM[sel]} · ${NOM[inf]}</td><td class="n">${fmt(r.est.a)}</td><td class="n">${fmt(r.est.r)}</td>`;q('#c7l2-hist').prepend(tr);
+    let msg=r.ok?`<b class="ok">Resuelto</b> con ${fmt(r.est.a)} asignaciones y ${fmt(r.est.r)} retrocesos`+(r.est.t?`; la propagación tachó ${fmt(r.est.t)} valores.`:'.'):`<b class="warn">Se rindió</b> a las ${fmt(MAX)} asignaciones (${fmt(r.est.r)} retrocesos) sin encontrar la solución.`;
+    if(r.ok&&r.est.r===0)msg+=' Ningún retroceso: cada casilla elegida tenía un solo valor posible.';
+    if(!r.ok&&sel==='primera')msg+=' Prueba MRV: elegir la casilla más restringida cambia todo.';
+    q('#c7l2-out').innerHTML='<div>'+msg+'</div>';
+  });
+  q('#c7l2-ac3').addEventListener('click',()=>{
+    const s=q('#c7l2-s').value,r=soloAC3(SUDOKUS[s]);estado={tipo:'ac3',doms:r.doms};pintar();
+    const dadas=SUDOKUS[s].replace(/[.0]/g,'').length,res=r.doms.filter(d=>d.length===1).length;
+    q('#c7l2-out').innerHTML='<div>'+`AC-3 tachó ${fmt(r.est.t)} valores sin buscar. Casillas con un solo valor: <b>${res} de 81</b> (${dadas} dadas y ${res-dadas} deducidas). `+(res===81?'<span class="ok">La propagación sola resolvió el sudoku.</span>':'Las demás todavía tienen varias opciones: hace falta buscar.')+'</div>';
+  });
+  q('#c7l2-lim').addEventListener('click',()=>{estado=null;q('#c7l2-hist').textContent='';q('#c7l2-out').innerHTML='<div>Elige las opciones y pulsa «Resolver».</div>';pintar();});
+  q('#c7l2-s').addEventListener('change',()=>{estado=null;pintar();q('#c7l2-out').innerHTML='<div>Elige las opciones y pulsa «Resolver».</div>';});
+  pintar();q('#c7l2-out').innerHTML='<div>Elige las opciones y pulsa «Resolver». La vuelta atrás sola se rinde a las 50.000 asignaciones, como en la práctica.</div>';
+})();
+</script>
+<script>
+(function(){
+  const raiz=document.querySelector('[id="07-lab-3"]');
+  const q=s=>raiz.querySelector(s);
+  /* Copia del mapa canónico (mundo/ciudad.json): [x1, y1, x2, y2, costo, cerrada]. */
+  const CIUDAD={"ancho":10,"alto":10,"deposito":[0,0],"recarga":[9,5],"entregas":{"A":[3,1],"B":[8,1],"C":[5,4],"D":[1,6],"E":[7,7],"F":[4,9]},"calles":[[0,0,0,1,1,0],[0,0,1,0,1,0],[0,1,0,2,1,0],[0,1,1,1,1,0],[0,2,0,3,1,0],[0,2,1,2,1,0],[0,3,0,4,1,0],[0,3,1,3,1,0],[0,4,0,5,1,0],[0,4,1,4,1,0],[0,5,0,6,1,0],[0,5,1,5,1,0],[0,6,0,7,1,0],[0,6,1,6,1,0],[0,7,0,8,1,0],[0,7,1,7,1,0],[0,8,0,9,1,0],[0,8,1,8,1,0],[0,9,1,9,1,0],[1,0,1,1,1,0],[1,0,2,0,1,0],[1,1,1,2,2,0],[1,1,2,1,2,0],[1,2,1,3,2,0],[1,2,2,2,2,0],[1,3,1,4,2,0],[1,3,2,3,2,0],[1,4,1,5,2,0],[1,4,2,4,2,0],[1,5,1,6,2,0],[1,5,2,5,2,0],[1,6,1,7,2,0],[1,6,2,6,2,0],[1,7,1,8,2,0],[1,7,2,7,2,0],[1,8,1,9,1,0],[1,8,2,8,2,0],[1,9,2,9,1,0],[2,0,2,1,1,0],[2,0,3,0,1,1],[2,1,2,2,2,0],[2,1,3,1,2,1],[2,2,2,3,2,0],[2,2,3,2,2,1],[2,3,2,4,2,0],[2,3,3,3,2,0],[2,4,2,5,2,0],[2,4,3,4,2,0],[2,5,2,6,2,0],[2,5,3,5,2,0],[2,6,2,7,2,0],[2,6,3,6,2,0],[2,7,2,8,2,0],[2,7,3,7,2,0],[2,8,2,9,1,0],[2,8,3,8,2,0],[2,9,3,9,1,0],[3,0,3,1,1,0],[3,0,4,0,1,0],[3,1,3,2,2,0],[3,1,4,1,2,0],[3,2,3,3,2,0],[3,2,4,2,2,0],[3,3,3,4,3,0],[3,3,4,3,3,0],[3,4,3,5,3,0],[3,4,4,4,3,0],[3,5,3,6,3,0],[3,5,4,5,3,0],[3,6,3,7,2,0],[3,6,4,6,3,0],[3,7,3,8,2,0],[3,7,4,7,2,0],[3,8,3,9,1,0],[3,8,4,8,2,0],[3,9,4,9,1,0],[4,0,4,1,1,0],[4,0,5,0,1,0],[4,1,4,2,2,0],[4,1,5,1,2,0],[4,2,4,3,2,0],[4,2,5,2,2,0],[4,3,4,4,3,0],[4,3,5,3,3,0],[4,4,4,5,3,0],[4,4,5,4,3,0],[4,5,4,6,3,0],[4,5,5,5,3,0],[4,6,4,7,2,0],[4,6,5,6,3,0],[4,7,4,8,2,0],[4,7,5,7,2,0],[4,8,4,9,1,1],[4,8,5,8,2,0],[4,9,5,9,1,0],[5,0,5,1,1,0],[5,0,6,0,1,0],[5,1,5,2,2,0],[5,1,6,1,2,0],[5,2,5,3,2,0],[5,2,6,2,2,0],[5,3,5,4,3,0],[5,3,6,3,3,0],[5,4,5,5,3,0],[5,4,6,4,3,0],[5,5,5,6,3,0],[5,5,6,5,3,0],[5,6,5,7,2,0],[5,6,6,6,3,0],[5,7,5,8,2,1],[5,7,6,7,2,0],[5,8,5,9,1,0],[5,8,6,8,2,0],[5,9,6,9,1,0],[6,0,6,1,1,0],[6,0,7,0,1,0],[6,1,6,2,2,0],[6,1,7,1,2,0],[6,2,6,3,2,0],[6,2,7,2,2,0],[6,3,6,4,3,0],[6,3,7,3,2,0],[6,4,6,5,3,1],[6,4,7,4,2,0],[6,5,6,6,3,0],[6,5,7,5,2,0],[6,6,6,7,2,0],[6,6,7,6,2,0],[6,7,6,8,2,0],[6,7,7,7,2,0],[6,8,6,9,1,0],[6,8,7,8,2,0],[6,9,7,9,1,0],[7,0,7,1,1,0],[7,0,8,0,1,0],[7,1,7,2,2,0],[7,1,8,1,2,0],[7,2,7,3,2,0],[7,2,8,2,2,0],[7,3,7,4,2,0],[7,3,8,3,2,0],[7,4,7,5,2,1],[7,4,8,4,2,0],[7,5,7,6,2,0],[7,5,8,5,2,0],[7,6,7,7,2,0],[7,6,8,6,2,0],[7,7,7,8,2,0],[7,7,8,7,2,0],[7,8,7,9,1,0],[7,8,8,8,2,0],[7,9,8,9,1,0],[8,0,8,1,1,0],[8,0,9,0,1,0],[8,1,8,2,2,0],[8,1,9,1,1,0],[8,2,8,3,2,0],[8,2,9,2,1,0],[8,3,8,4,2,0],[8,3,9,3,1,0],[8,4,8,5,2,0],[8,4,9,4,1,0],[8,5,8,6,2,0],[8,5,9,5,1,0],[8,6,8,7,2,0],[8,6,9,6,1,1],[8,7,8,8,2,0],[8,7,9,7,1,0],[8,8,8,9,1,0],[8,8,9,8,1,0],[8,9,9,9,1,0],[9,0,9,1,1,0],[9,1,9,2,1,0],[9,2,9,3,1,0],[9,3,9,4,1,0],[9,4,9,5,1,0],[9,5,9,6,1,0],[9,6,9,7,1,0],[9,7,9,8,1,0],[9,8,9,9,1,0]]};
+  /* Las mismas reglas que csp/problemas.py: ventanas de los clientes, C antes que E y 12 minutos como máximo para compartir franja. */
+  const FRANJAS=['09-10','10-11','11-12','12-13'];
+  const COLF=['--c-red','--c-enl','--c-fis','--c-tra'];
+  const DISPONIBLE={A:['09-10','10-11'],B:FRANJAS.slice(),C:['10-11','11-12'],D:['11-12','12-13'],E:['09-10','10-11','11-12'],F:['12-13']};
+  const UMBRAL=12,LETRAS=['A','B','C','D','E','F'];
+  // Dijkstra desde cada entrega por las calles abiertas
+  const ady={};
+  for(const [x1,y1,x2,y2,c,ce] of CIUDAD.calles){if(ce)continue;const a=x1+','+y1,b=x2+','+y2;(ady[a]=ady[a]||[]).push([b,c]);(ady[b]=ady[b]||[]).push([a,c]);}
+  function dijkstra(o){const d={[o]:0},hecho=new Set();while(true){let u=null;for(const k in d)if(!hecho.has(k)&&(u===null||d[k]<d[u]))u=k;if(u===null)break;hecho.add(u);for(const [v,c] of ady[u]||[])if(d[u]+c<(d[v]??Infinity))d[v]=d[u]+c;}return d;}
+  const DIST={};
+  for(const a of LETRAS){const d=dijkstra(CIUDAD.entregas[a].join(','));DIST[a]={};for(const b of LETRAS)DIST[a][b]=d[CIUDAD.entregas[b].join(',')];}
+  const antes=(a,b)=>a==='C'&&b==='E';
+  function choque(a,x,b,y){
+    if(antes(a,b)&&!(FRANJAS.indexOf(x)<FRANJAS.indexOf(y)))return 'C tiene que ir antes que E';
+    if(antes(b,a)&&!(FRANJAS.indexOf(y)<FRANJAS.indexOf(x)))return 'C tiene que ir antes que E';
+    if(x===y&&DIST[a][b]>UMBRAL)return `${a} y ${b} están a ${DIST[a][b]} min: no caben en la misma franja`;
+    return null;}
+  let asig={A:'09-10',B:'09-10',C:'09-10',D:'12-13',E:'09-10',F:'12-13'},doms=null,encontradas=new Set();
+  let semilla=5;const rnd=()=>{semilla=(semilla*16807)%2147483647;return semilla/2147483647;};
+  function conflictosDe(v,x){let n=DISPONIBLE[v].includes(x)?0:1;for(const w of LETRAS)if(w!==v&&choque(v,x,w,asig[w]))n++;return n;}
+  function listaConflictos(){const l=[];for(const v of LETRAS)if(!DISPONIBLE[v].includes(asig[v]))l.push({a:v,txt:`${v}: el cliente no recibe de ${asig[v]} (acepta ${DISPONIBLE[v].join(', ')})`});
+    for(let i=0;i<6;i++)for(let j=i+1;j<6;j++){const a=LETRAS[i],b=LETRAS[j],t=choque(a,asig[a],b,asig[b]);if(t)l.push({a,b,txt:t});}return l;}
+  const sel=q('#c7l3-sel');
+  for(const v of LETRAS){const lab=document.createElement('label');lab.innerHTML=`Entrega ${v} <small>acepta ${DISPONIBLE[v].join(', ')}</small>`;const s=document.createElement('select');s.id='c7l3-'+v;
+    FRANJAS.forEach(f=>{const o=document.createElement('option');o.value=f;o.textContent=f;s.appendChild(o);});
+    s.addEventListener('change',()=>{asig[v]=s.value;doms=null;pintar('Cambiaste '+v+' a '+s.value+'.');});lab.appendChild(s);sel.appendChild(lab);}
+  q('#c7l3-ley').innerHTML=FRANJAS.map((f,i)=>`<span><i style="background:var(${COLF[i]})"></i>${f}</span>`).join('');
+  const NS='http://www.w3.org/2000/svg';
+  function el(tag,at,txt){const e=document.createElementNS(NS,tag);for(const k in at)e.setAttribute(k,at[k]);if(txt!==undefined)e.textContent=txt;return e;}
+  function pintar(nota){
+    LETRAS.forEach(v=>{q('#c7l3-'+v).value=asig[v];});
+    const s=q('#c7l3-svg');s.textContent='';const p=30,o=15;
+    for(const [x1,y1,x2,y2,c,ce] of CIUDAD.calles)s.appendChild(el('line',{x1:o+x1*p,y1:o+y1*p,x2:o+x2*p,y2:o+y2*p,style:ce?'stroke:var(--warm);stroke-width:1.2;stroke-dasharray:3 3':'stroke:var(--line);stroke-width:1.4'}));
+    const dep=CIUDAD.deposito;s.appendChild(el('rect',{x:o+dep[0]*p-7,y:o+dep[1]*p-7,width:14,height:14,rx:3,style:'fill:var(--c-fis-s);stroke:var(--c-fis)'}));
+    const conf=listaConflictos();
+    for(const c of conf)if(c.b){const [x1,y1]=CIUDAD.entregas[c.a],[x2,y2]=CIUDAD.entregas[c.b];s.appendChild(el('line',{x1:o+x1*p,y1:o+y1*p,x2:o+x2*p,y2:o+y2*p,style:'stroke:var(--warm);stroke-width:3;opacity:.85'}));}
+    for(const v of LETRAS){const [x,y]=CIUDAD.entregas[v],i=FRANJAS.indexOf(asig[v]),mal=!DISPONIBLE[v].includes(asig[v]);
+      s.appendChild(el('circle',{cx:o+x*p,cy:o+y*p,r:13,style:`fill:var(${COLF[i]});stroke:${mal?'var(--warm)':'var(--card)'};stroke-width:${mal?4:2}`}));
+      s.appendChild(el('text',{x:o+x*p,y:o+y*p+5,'text-anchor':'middle',style:'font-size:14px;font-weight:700;fill:var(--card)'},v));}
+    let txt='';
+    if(nota)txt+=nota+'<br>';
+    if(!conf.length){const clave=LETRAS.map(v=>asig[v]).join('|');encontradas.add(clave);txt+=`<b class="ok">Sin conflictos: es una solución.</b> Soluciones distintas que encontraste: <b>${encontradas.size}</b>.`;}
+    else txt+=`<b class="warn">${conf.length} conflicto${conf.length>1?'s':''}:</b><br>`+conf.map(c=>'· '+c.txt).join('<br>');
+    q('#c7l3-out').innerHTML='<div>'+txt+'</div>';
+    const dd=q('#c7l3-dom');
+    dd.innerHTML=doms?'<b style="font-family:var(--f-display)">Dominios después de AC-3</b>'+LETRAS.map(v=>`<span>${v}: `+FRANJAS.map(f=>doms[v].includes(f)?f:(DISPONIBLE[v].includes(f)?`<s>${f}</s>`:'')).filter(Boolean).join(' ')+'</span>').join(''):'';
+  }
+  function pasoMC(){const enC=LETRAS.filter(v=>conflictosDe(v,asig[v])>0);if(!enC.length)return null;
+    const v=enC[Math.floor(rnd()*enC.length)];const cuenta={};for(const x of DISPONIBLE[v])cuenta[x]=conflictosDe(v,x);
+    const m=Math.min(...Object.values(cuenta)),op=Object.keys(cuenta).filter(x=>cuenta[x]===m);const x=op[Math.floor(rnd()*op.length)];
+    const antesV=asig[v];asig[v]=x;return `Mínimos conflictos eligió ${v} (en conflicto) y probó sus franjas: `+Object.keys(cuenta).map(f=>f+' → '+cuenta[f]).join(', ')+`. La mueve de ${antesV} a ${x}.`;}
+  q('#c7l3-azar').addEventListener('click',()=>{for(const v of LETRAS)asig[v]=FRANJAS[Math.floor(rnd()*4)];doms=null;pintar('Asignación al azar.');});
+  q('#c7l3-mc').addEventListener('click',()=>{doms=null;const m=pasoMC();pintar(m||'Ya no hay conflictos.');});
+  q('#c7l3-mcf').addEventListener('click',()=>{doms=null;let n=0;while(n<200&&pasoMC())n++;pintar(`Mínimos conflictos dio ${n} paso${n===1?'':'s'}.`);});
+  q('#c7l3-ac3').addEventListener('click',()=>{
+    const d={};LETRAS.forEach(v=>d[v]=DISPONIBLE[v].slice());const cola=[];
+    const vec=v=>LETRAS.filter(w=>w!==v&&(antes(v,w)||antes(w,v)||DIST[v][w]>UMBRAL));
+    LETRAS.forEach(v=>vec(v).forEach(w=>cola.push([v,w])));let tach=[];
+    while(cola.length){const [xi,xj]=cola.shift();let rev=false;
+      for(const x of d[xi].slice())if(!d[xj].some(y=>!choque(xi,x,xj,y))){d[xi].splice(d[xi].indexOf(x),1);tach.push(`${xi} pierde ${x}`);rev=true;}
+      if(rev)for(const xk of vec(xi))if(xk!==xj)cola.push([xk,xi]);}
+    doms=d;
+    for(const v of LETRAS)if(d[v].length===1)asig[v]=d[v][0];
+    pintar(`AC-3 tachó ${tach.length} valores (${tach.join(', ')}). Las entregas con un solo valor quedaron fijas; elige A y B a mano.`);
+  });
+  pintar('Esta asignación tiene varios conflictos. Arréglalos con los menús.');
+})();
+</script>
+</body>
+</html>

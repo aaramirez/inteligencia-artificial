@@ -1,0 +1,693 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Decisiones · Inteligencia artificial clásica · Inteligencia artificial clásica</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Agentes racionales, búsqueda informada y adversaria, restricciones, lógica, razonamiento con incertidumbre, planificación y sistemas expertos: las ideas de la IA simbólica, con laboratorios donde ves a los algoritmos pensar paso a paso.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous" referrerpolicy="no-referrer">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="decisiones">
+<header class="topbar"><a class="brand" href="index.html">Inteligencia artificial <b>clásica</b></a><span class="eyebrow">Curso visual e interactivo · Datos e inteligencia artificial</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 12 DE 14</span><h1>Utilidades y decisiones</h1><p class="lede">Saber que hay un 20 % de probabilidad de lluvia no le dice a R-1 por dónde ir. Para decidir hace falta otra pieza: cuánto vale cada resultado. Este capítulo convierte preferencias en números, elige la acción con la mayor utilidad esperada, muestra cómo cambia la decisión cuando el riesgo pesa y calcula cuándo vale la pena consultar el pronóstico antes de salir.</p></header>
+<section><h2>Preferencias y utilidad: de lo que se prefiere a un número</h2><div class="prose"><p>Son las ocho de la mañana y R-1 tiene que llevar un paquete desde el depósito, en la esquina noroeste de la ciudad, hasta el punto de entrega C, en pleno centro. Inés Calderón, la ingeniera que programa al robot, ve dos rutas. La <b>ruta directa</b> baja por la avenida oeste y entra al centro por la calle de la fila 4: es la ruta más barata del mapa, 15 minutos. El <b>rodeo por los soportales</b> esquiva la obra por la fila 3, sube a la fila 1, donde las aceras tienen techo, y baja a C desde el norte: tarda 25 minutos. Hasta aquí, la directa gana sin discusión.</p><p>Pero la red bayesiana del capítulo 11 le dice a R-1 que hoy la probabilidad de lluvia es de 0,20. Cuando llueve, el centro se anega, el tránsito se detiene y la ruta directa tarda el triple: 45 minutos. El rodeo, en cambio, va casi todo bajo techo y la lluvia no lo frena: sigue tardando 25. Ahora la elección ya no es obvia. Saber la probabilidad de la lluvia no alcanza para decidir: hace falta saber <b>cuánto le importa</b> a R-1 cada resultado.</p></div><figure class="fig fig-mapa" id="12-diagrama-1"><div class="lienzo"><svg viewBox="0 0 780 420" style="min-width:640px" role="img" aria-label="Mapa canónico de 10 por 10 cruces con el depósito arriba a la izquierda, las entregas A a F y la recarga; en azul la ruta directa hacia C por la fila 4, de 15 minutos con tiempo seco y 45 con lluvia; en naranja punteado el rodeo por los soportales, que rodea la obra por la fila 3, sube a la fila 1 y baja a C desde el norte, de 25 minutos llueva o no">
+<defs></defs>
+<text x="40" y="28" class="t t-xs t-m" text-anchor="middle">0</text>
+<text x="78" y="28" class="t t-xs t-m" text-anchor="middle">1</text>
+<text x="116" y="28" class="t t-xs t-m" text-anchor="middle">2</text>
+<text x="154" y="28" class="t t-xs t-m" text-anchor="middle">3</text>
+<text x="192" y="28" class="t t-xs t-m" text-anchor="middle">4</text>
+<text x="230" y="28" class="t t-xs t-m" text-anchor="middle">5</text>
+<text x="268" y="28" class="t t-xs t-m" text-anchor="middle">6</text>
+<text x="306" y="28" class="t t-xs t-m" text-anchor="middle">7</text>
+<text x="344" y="28" class="t t-xs t-m" text-anchor="middle">8</text>
+<text x="382" y="28" class="t t-xs t-m" text-anchor="middle">9</text>
+<text x="26" y="44" class="t t-xs t-m" text-anchor="middle">0</text>
+<text x="26" y="82" class="t t-xs t-m" text-anchor="middle">1</text>
+<text x="26" y="120" class="t t-xs t-m" text-anchor="middle">2</text>
+<text x="26" y="158" class="t t-xs t-m" text-anchor="middle">3</text>
+<text x="26" y="196" class="t t-xs t-m" text-anchor="middle">4</text>
+<text x="26" y="234" class="t t-xs t-m" text-anchor="middle">5</text>
+<text x="26" y="272" class="t t-xs t-m" text-anchor="middle">6</text>
+<text x="26" y="310" class="t t-xs t-m" text-anchor="middle">7</text>
+<text x="26" y="348" class="t t-xs t-m" text-anchor="middle">8</text>
+<text x="26" y="386" class="t t-xs t-m" text-anchor="middle">9</text>
+<path d="M40 40L40 78" style="stroke:var(--muted);stroke-width:1.2;opacity:0.35"/>
+<path d="M40 40L78 40" style="stroke:var(--muted);stroke-width:1.2;opacity:0.35"/>
+<path d="M40 78L40 116" style="stroke:var(--muted);stroke-width:1.2;opacity:0.35"/>
+<path d="M40 78L78 78" style="stroke:var(--muted);stroke-width:1.2;opacity:0.35"/>
+<path d="M40 116L40 154" style="stroke:var(--muted);stroke-width:1.2;opacity:0.35"/>
+<path d="M40 116L78 116" style="stroke:var(--muted);stroke-width:1.2;opacity:0.35"/>
+<path d="M40 154L40 192" style="stroke:var(--muted);stroke-width:1.2;opacity:0.35"/>
+<path d="M40 154L78 154" style="stroke:var(--muted);stroke-width:1.2;opacity:0.35"/>
+<path d="M40 192L40 230" style="stroke:var(--muted);stroke-width:1.2;opacity:0.35"/>
+<path d="M40 192L78 192" style="stroke:var(--muted);stroke-width:1.2;opacity:0.35"/>
+<path d="M40 230L40 268" style="stroke:var(--muted);stroke-width:1.2;opacity:0.35"/>
+<path d="M40 230L78 230" style="stroke:var(--muted);stroke-width:1.2;opacity:0.35"/>
+<path d="M40 268L40 306" style="stroke:var(--muted);stroke-width:1.2;opacity:0.35"/>
+<path d="M40 268L78 268" style="stroke:var(--muted);stroke-width:1.2;opacity:0.35"/>
+<path d="M40 306L40 344" style="stroke:var(--muted);stroke-width:1.2;opacity:0.35"/>
+<path d="M40 306L78 306" style="stroke:var(--muted);stroke-width:1.2;opacity:0.35"/>
+<path d="M40 344L40 382" style="stroke:var(--muted);stroke-width:1.2;opacity:0.35"/>
+<path d="M40 344L78 344" style="stroke:var(--muted);stroke-width:1.2;opacity:0.35"/>
+<path d="M40 382L78 382" style="stroke:var(--muted);stroke-width:1.2;opacity:0.35"/>
+<path d="M78 40L78 78" style="stroke:var(--muted);stroke-width:1.2;opacity:0.35"/>
+<path d="M78 40L116 40" style="stroke:var(--muted);stroke-width:1.2;opacity:0.35"/>
+<path d="M78 78L78 116" style="stroke:var(--muted);stroke-width:2.6;opacity:0.35"/>
+<path d="M78 78L116 78" style="stroke:var(--muted);stroke-width:2.6;opacity:0.35"/>
+<path d="M78 116L78 154" style="stroke:var(--muted);stroke-width:2.6;opacity:0.35"/>
+<path d="M78 116L116 116" style="stroke:var(--muted);stroke-width:2.6;opacity:0.35"/>
+<path d="M78 154L78 192" style="stroke:var(--muted);stroke-width:2.6;opacity:0.35"/>
+<path d="M78 154L116 154" style="stroke:var(--muted);stroke-width:2.6;opacity:0.35"/>
+<path d="M78 192L78 230" style="stroke:var(--muted);stroke-width:2.6;opacity:0.35"/>
+<path d="M78 192L116 192" style="stroke:var(--muted);stroke-width:2.6;opacity:0.35"/>
+<path d="M78 230L78 268" style="stroke:var(--muted);stroke-width:2.6;opacity:0.35"/>
+<path d="M78 230L116 230" style="stroke:var(--muted);stroke-width:2.6;opacity:0.35"/>
+<path d="M78 268L78 306" style="stroke:var(--muted);stroke-width:2.6;opacity:0.35"/>
+<path d="M78 268L116 268" style="stroke:var(--muted);stroke-width:2.6;opacity:0.35"/>
+<path d="M78 306L78 344" style="stroke:var(--muted);stroke-width:2.6;opacity:0.35"/>
+<path d="M78 306L116 306" style="stroke:var(--muted);stroke-width:2.6;opacity:0.35"/>
+<path d="M78 344L78 382" style="stroke:var(--muted);stroke-width:1.2;opacity:0.35"/>
+<path d="M78 344L116 344" style="stroke:var(--muted);stroke-width:2.6;opacity:0.35"/>
+<path d="M78 382L116 382" style="stroke:var(--muted);stroke-width:1.2;opacity:0.35"/>
+<path d="M116 40L116 78" style="stroke:var(--muted);stroke-width:1.2;opacity:0.35"/>
+<path d="M116 40L154 40" style="stroke:var(--warm);stroke-width:1.2;stroke-dasharray:3 3;opacity:.8"/>
+<path d="M130.0 35.0L140.0 45.0M130.0 45.0L140.0 35.0" style="stroke:var(--warm);stroke-width:2.2"/>
+<path d="M116 78L116 116" style="stroke:var(--muted);stroke-width:2.6;opacity:0.35"/>
+<path d="M116 78L154 78" style="stroke:var(--warm);stroke-width:1.2;stroke-dasharray:3 3;opacity:.8"/>
+<path d="M130.0 73.0L140.0 83.0M130.0 83.0L140.0 73.0" style="stroke:var(--warm);stroke-width:2.2"/>
+<path d="M116 116L116 154" style="stroke:var(--muted);stroke-width:2.6;opacity:0.35"/>
+<path d="M116 116L154 116" style="stroke:var(--warm);stroke-width:1.2;stroke-dasharray:3 3;opacity:.8"/>
+<path d="M130.0 111.0L140.0 121.0M130.0 121.0L140.0 111.0" style="stroke:var(--warm);stroke-width:2.2"/>
+<path d="M116 154L116 192" style="stroke:var(--muted);stroke-width:2.6;opacity:0.35"/>
+<path d="M116 154L154 154" style="stroke:var(--muted);stroke-width:2.6;opacity:0.35"/>
+<path d="M116 192L116 230" style="stroke:var(--muted);stroke-width:2.6;opacity:0.35"/>
+<path d="M116 192L154 192" style="stroke:var(--muted);stroke-width:2.6;opacity:0.35"/>
+<path d="M116 230L116 268" style="stroke:var(--muted);stroke-width:2.6;opacity:0.35"/>
+<path d="M116 230L154 230" style="stroke:var(--muted);stroke-width:2.6;opacity:0.35"/>
+<path d="M116 268L116 306" style="stroke:var(--muted);stroke-width:2.6;opacity:0.35"/>
+<path d="M116 268L154 268" style="stroke:var(--muted);stroke-width:2.6;opacity:0.35"/>
+<path d="M116 306L116 344" style="stroke:var(--muted);stroke-width:2.6;opacity:0.35"/>
+<path d="M116 306L154 306" style="stroke:var(--muted);stroke-width:2.6;opacity:0.35"/>
+<path d="M116 344L116 382" style="stroke:var(--muted);stroke-width:1.2;opacity:0.35"/>
+<path d="M116 344L154 344" style="stroke:var(--muted);stroke-width:2.6;opacity:0.35"/>
+<path d="M116 382L154 382" style="stroke:var(--muted);stroke-width:1.2;opacity:0.35"/>
+<path d="M154 40L154 78" style="stroke:var(--muted);stroke-width:1.2;opacity:0.35"/>
+<path d="M154 40L192 40" style="stroke:var(--muted);stroke-width:1.2;opacity:0.35"/>
+<path d="M154 78L154 116" style="stroke:var(--muted);stroke-width:2.6;opacity:0.35"/>
+<path d="M154 78L192 78" style="stroke:var(--muted);stroke-width:2.6;opacity:0.35"/>
+<path d="M154 116L154 154" style="stroke:var(--muted);stroke-width:2.6;opacity:0.35"/>
+<path d="M154 116L192 116" style="stroke:var(--muted);stroke-width:2.6;opacity:0.35"/>
+<path d="M154 154L154 192" style="stroke:var(--muted);stroke-width:4.6;opacity:0.5"/>
+<path d="M154 154L192 154" style="stroke:var(--muted);stroke-width:4.6;opacity:0.5"/>
+<path d="M154 192L154 230" style="stroke:var(--muted);stroke-width:4.6;opacity:0.5"/>
+<path d="M154 192L192 192" style="stroke:var(--muted);stroke-width:4.6;opacity:0.5"/>
+<path d="M154 230L154 268" style="stroke:var(--muted);stroke-width:4.6;opacity:0.5"/>
+<path d="M154 230L192 230" style="stroke:var(--muted);stroke-width:4.6;opacity:0.5"/>
+<path d="M154 268L154 306" style="stroke:var(--muted);stroke-width:2.6;opacity:0.35"/>
+<path d="M154 268L192 268" style="stroke:var(--muted);stroke-width:4.6;opacity:0.5"/>
+<path d="M154 306L154 344" style="stroke:var(--muted);stroke-width:2.6;opacity:0.35"/>
+<path d="M154 306L192 306" style="stroke:var(--muted);stroke-width:2.6;opacity:0.35"/>
+<path d="M154 344L154 382" style="stroke:var(--muted);stroke-width:1.2;opacity:0.35"/>
+<path d="M154 344L192 344" style="stroke:var(--muted);stroke-width:2.6;opacity:0.35"/>
+<path d="M154 382L192 382" style="stroke:var(--muted);stroke-width:1.2;opacity:0.35"/>
+<path d="M192 40L192 78" style="stroke:var(--muted);stroke-width:1.2;opacity:0.35"/>
+<path d="M192 40L230 40" style="stroke:var(--muted);stroke-width:1.2;opacity:0.35"/>
+<path d="M192 78L192 116" style="stroke:var(--muted);stroke-width:2.6;opacity:0.35"/>
+<path d="M192 78L230 78" style="stroke:var(--muted);stroke-width:2.6;opacity:0.35"/>
+<path d="M192 116L192 154" style="stroke:var(--muted);stroke-width:2.6;opacity:0.35"/>
+<path d="M192 116L230 116" style="stroke:var(--muted);stroke-width:2.6;opacity:0.35"/>
+<path d="M192 154L192 192" style="stroke:var(--muted);stroke-width:4.6;opacity:0.5"/>
+<path d="M192 154L230 154" style="stroke:var(--muted);stroke-width:4.6;opacity:0.5"/>
+<path d="M192 192L192 230" style="stroke:var(--muted);stroke-width:4.6;opacity:0.5"/>
+<path d="M192 192L230 192" style="stroke:var(--muted);stroke-width:4.6;opacity:0.5"/>
+<path d="M192 230L192 268" style="stroke:var(--muted);stroke-width:4.6;opacity:0.5"/>
+<path d="M192 230L230 230" style="stroke:var(--muted);stroke-width:4.6;opacity:0.5"/>
+<path d="M192 268L192 306" style="stroke:var(--muted);stroke-width:2.6;opacity:0.35"/>
+<path d="M192 268L230 268" style="stroke:var(--muted);stroke-width:4.6;opacity:0.5"/>
+<path d="M192 306L192 344" style="stroke:var(--muted);stroke-width:2.6;opacity:0.35"/>
+<path d="M192 306L230 306" style="stroke:var(--muted);stroke-width:2.6;opacity:0.35"/>
+<path d="M192 344L192 382" style="stroke:var(--warm);stroke-width:1.2;stroke-dasharray:3 3;opacity:.8"/>
+<path d="M187.0 358.0L197.0 368.0M187.0 368.0L197.0 358.0" style="stroke:var(--warm);stroke-width:2.2"/>
+<path d="M192 344L230 344" style="stroke:var(--muted);stroke-width:2.6;opacity:0.35"/>
+<path d="M192 382L230 382" style="stroke:var(--muted);stroke-width:1.2;opacity:0.35"/>
+<path d="M230 40L230 78" style="stroke:var(--muted);stroke-width:1.2;opacity:0.35"/>
+<path d="M230 40L268 40" style="stroke:var(--muted);stroke-width:1.2;opacity:0.35"/>
+<path d="M230 78L230 116" style="stroke:var(--muted);stroke-width:2.6;opacity:0.35"/>
+<path d="M230 78L268 78" style="stroke:var(--muted);stroke-width:2.6;opacity:0.35"/>
+<path d="M230 116L230 154" style="stroke:var(--muted);stroke-width:2.6;opacity:0.35"/>
+<path d="M230 116L268 116" style="stroke:var(--muted);stroke-width:2.6;opacity:0.35"/>
+<path d="M230 154L230 192" style="stroke:var(--muted);stroke-width:4.6;opacity:0.5"/>
+<path d="M230 154L268 154" style="stroke:var(--muted);stroke-width:4.6;opacity:0.5"/>
+<path d="M230 192L230 230" style="stroke:var(--muted);stroke-width:4.6;opacity:0.5"/>
+<path d="M230 192L268 192" style="stroke:var(--muted);stroke-width:4.6;opacity:0.5"/>
+<path d="M230 230L230 268" style="stroke:var(--muted);stroke-width:4.6;opacity:0.5"/>
+<path d="M230 230L268 230" style="stroke:var(--muted);stroke-width:4.6;opacity:0.5"/>
+<path d="M230 268L230 306" style="stroke:var(--muted);stroke-width:2.6;opacity:0.35"/>
+<path d="M230 268L268 268" style="stroke:var(--muted);stroke-width:4.6;opacity:0.5"/>
+<path d="M230 306L230 344" style="stroke:var(--warm);stroke-width:1.2;stroke-dasharray:3 3;opacity:.8"/>
+<path d="M225.0 320.0L235.0 330.0M225.0 330.0L235.0 320.0" style="stroke:var(--warm);stroke-width:2.2"/>
+<path d="M230 306L268 306" style="stroke:var(--muted);stroke-width:2.6;opacity:0.35"/>
+<path d="M230 344L230 382" style="stroke:var(--muted);stroke-width:1.2;opacity:0.35"/>
+<path d="M230 344L268 344" style="stroke:var(--muted);stroke-width:2.6;opacity:0.35"/>
+<path d="M230 382L268 382" style="stroke:var(--muted);stroke-width:1.2;opacity:0.35"/>
+<path d="M268 40L268 78" style="stroke:var(--muted);stroke-width:1.2;opacity:0.35"/>
+<path d="M268 40L306 40" style="stroke:var(--muted);stroke-width:1.2;opacity:0.35"/>
+<path d="M268 78L268 116" style="stroke:var(--muted);stroke-width:2.6;opacity:0.35"/>
+<path d="M268 78L306 78" style="stroke:var(--muted);stroke-width:2.6;opacity:0.35"/>
+<path d="M268 116L268 154" style="stroke:var(--muted);stroke-width:2.6;opacity:0.35"/>
+<path d="M268 116L306 116" style="stroke:var(--muted);stroke-width:2.6;opacity:0.35"/>
+<path d="M268 154L268 192" style="stroke:var(--muted);stroke-width:4.6;opacity:0.5"/>
+<path d="M268 154L306 154" style="stroke:var(--muted);stroke-width:2.6;opacity:0.35"/>
+<path d="M268 192L268 230" style="stroke:var(--warm);stroke-width:1.2;stroke-dasharray:3 3;opacity:.8"/>
+<path d="M263.0 206.0L273.0 216.0M263.0 216.0L273.0 206.0" style="stroke:var(--warm);stroke-width:2.2"/>
+<path d="M268 192L306 192" style="stroke:var(--muted);stroke-width:2.6;opacity:0.35"/>
+<path d="M268 230L268 268" style="stroke:var(--muted);stroke-width:4.6;opacity:0.5"/>
+<path d="M268 230L306 230" style="stroke:var(--muted);stroke-width:2.6;opacity:0.35"/>
+<path d="M268 268L268 306" style="stroke:var(--muted);stroke-width:2.6;opacity:0.35"/>
+<path d="M268 268L306 268" style="stroke:var(--muted);stroke-width:2.6;opacity:0.35"/>
+<path d="M268 306L268 344" style="stroke:var(--muted);stroke-width:2.6;opacity:0.35"/>
+<path d="M268 306L306 306" style="stroke:var(--muted);stroke-width:2.6;opacity:0.35"/>
+<path d="M268 344L268 382" style="stroke:var(--muted);stroke-width:1.2;opacity:0.35"/>
+<path d="M268 344L306 344" style="stroke:var(--muted);stroke-width:2.6;opacity:0.35"/>
+<path d="M268 382L306 382" style="stroke:var(--muted);stroke-width:1.2;opacity:0.35"/>
+<path d="M306 40L306 78" style="stroke:var(--muted);stroke-width:1.2;opacity:0.35"/>
+<path d="M306 40L344 40" style="stroke:var(--muted);stroke-width:1.2;opacity:0.35"/>
+<path d="M306 78L306 116" style="stroke:var(--muted);stroke-width:2.6;opacity:0.35"/>
+<path d="M306 78L344 78" style="stroke:var(--muted);stroke-width:2.6;opacity:0.35"/>
+<path d="M306 116L306 154" style="stroke:var(--muted);stroke-width:2.6;opacity:0.35"/>
+<path d="M306 116L344 116" style="stroke:var(--muted);stroke-width:2.6;opacity:0.35"/>
+<path d="M306 154L306 192" style="stroke:var(--muted);stroke-width:2.6;opacity:0.35"/>
+<path d="M306 154L344 154" style="stroke:var(--muted);stroke-width:2.6;opacity:0.35"/>
+<path d="M306 192L306 230" style="stroke:var(--warm);stroke-width:1.2;stroke-dasharray:3 3;opacity:.8"/>
+<path d="M301.0 206.0L311.0 216.0M301.0 216.0L311.0 206.0" style="stroke:var(--warm);stroke-width:2.2"/>
+<path d="M306 192L344 192" style="stroke:var(--muted);stroke-width:2.6;opacity:0.35"/>
+<path d="M306 230L306 268" style="stroke:var(--muted);stroke-width:2.6;opacity:0.35"/>
+<path d="M306 230L344 230" style="stroke:var(--muted);stroke-width:2.6;opacity:0.35"/>
+<path d="M306 268L306 306" style="stroke:var(--muted);stroke-width:2.6;opacity:0.35"/>
+<path d="M306 268L344 268" style="stroke:var(--muted);stroke-width:2.6;opacity:0.35"/>
+<path d="M306 306L306 344" style="stroke:var(--muted);stroke-width:2.6;opacity:0.35"/>
+<path d="M306 306L344 306" style="stroke:var(--muted);stroke-width:2.6;opacity:0.35"/>
+<path d="M306 344L306 382" style="stroke:var(--muted);stroke-width:1.2;opacity:0.35"/>
+<path d="M306 344L344 344" style="stroke:var(--muted);stroke-width:2.6;opacity:0.35"/>
+<path d="M306 382L344 382" style="stroke:var(--muted);stroke-width:1.2;opacity:0.35"/>
+<path d="M344 40L344 78" style="stroke:var(--muted);stroke-width:1.2;opacity:0.35"/>
+<path d="M344 40L382 40" style="stroke:var(--muted);stroke-width:1.2;opacity:0.35"/>
+<path d="M344 78L344 116" style="stroke:var(--muted);stroke-width:2.6;opacity:0.35"/>
+<path d="M344 78L382 78" style="stroke:var(--muted);stroke-width:1.2;opacity:0.35"/>
+<path d="M344 116L344 154" style="stroke:var(--muted);stroke-width:2.6;opacity:0.35"/>
+<path d="M344 116L382 116" style="stroke:var(--muted);stroke-width:1.2;opacity:0.35"/>
+<path d="M344 154L344 192" style="stroke:var(--muted);stroke-width:2.6;opacity:0.35"/>
+<path d="M344 154L382 154" style="stroke:var(--muted);stroke-width:1.2;opacity:0.35"/>
+<path d="M344 192L344 230" style="stroke:var(--muted);stroke-width:2.6;opacity:0.35"/>
+<path d="M344 192L382 192" style="stroke:var(--muted);stroke-width:1.2;opacity:0.35"/>
+<path d="M344 230L344 268" style="stroke:var(--muted);stroke-width:2.6;opacity:0.35"/>
+<path d="M344 230L382 230" style="stroke:var(--muted);stroke-width:1.2;opacity:0.35"/>
+<path d="M344 268L344 306" style="stroke:var(--muted);stroke-width:2.6;opacity:0.35"/>
+<path d="M344 268L382 268" style="stroke:var(--warm);stroke-width:1.2;stroke-dasharray:3 3;opacity:.8"/>
+<path d="M358.0 263.0L368.0 273.0M358.0 273.0L368.0 263.0" style="stroke:var(--warm);stroke-width:2.2"/>
+<path d="M344 306L344 344" style="stroke:var(--muted);stroke-width:2.6;opacity:0.35"/>
+<path d="M344 306L382 306" style="stroke:var(--muted);stroke-width:1.2;opacity:0.35"/>
+<path d="M344 344L344 382" style="stroke:var(--muted);stroke-width:1.2;opacity:0.35"/>
+<path d="M344 344L382 344" style="stroke:var(--muted);stroke-width:1.2;opacity:0.35"/>
+<path d="M344 382L382 382" style="stroke:var(--muted);stroke-width:1.2;opacity:0.35"/>
+<path d="M382 40L382 78" style="stroke:var(--muted);stroke-width:1.2;opacity:0.35"/>
+<path d="M382 78L382 116" style="stroke:var(--muted);stroke-width:1.2;opacity:0.35"/>
+<path d="M382 116L382 154" style="stroke:var(--muted);stroke-width:1.2;opacity:0.35"/>
+<path d="M382 154L382 192" style="stroke:var(--muted);stroke-width:1.2;opacity:0.35"/>
+<path d="M382 192L382 230" style="stroke:var(--muted);stroke-width:1.2;opacity:0.35"/>
+<path d="M382 230L382 268" style="stroke:var(--muted);stroke-width:1.2;opacity:0.35"/>
+<path d="M382 268L382 306" style="stroke:var(--muted);stroke-width:1.2;opacity:0.35"/>
+<path d="M382 306L382 344" style="stroke:var(--muted);stroke-width:1.2;opacity:0.35"/>
+<path d="M382 344L382 382" style="stroke:var(--muted);stroke-width:1.2;opacity:0.35"/>
+<path d="M40 40L40 78L40 116L40 154L40 192L78 192L116 192L154 192L192 192L230 192" style="fill:none;stroke:var(--accent);stroke-width:4;stroke-linejoin:round;stroke-linecap:round;opacity:.9"/>
+<path d="M40 40L40 78L78 78L78 116L78 154L116 154L154 154L154 116L154 78L192 78L230 78L230 116L230 154L230 192" style="fill:none;stroke:var(--warm);stroke-width:4;stroke-linejoin:round;stroke-linecap:round;opacity:.9;stroke-dasharray:8 5"/>
+<circle cx="40" cy="40" r="10" style="fill:var(--d-casa)"/>
+<text x="40" y="44" class="t t-s t-b" text-anchor="middle" style="fill:var(--card)">@</text>
+<circle cx="382" cy="230" r="10" style="fill:var(--c-enl)"/>
+<text x="382" y="234" class="t t-s t-b" text-anchor="middle" style="fill:var(--card)">R</text>
+<circle cx="154" cy="78" r="10" style="fill:var(--c-tra)"/>
+<text x="154" y="82" class="t t-s t-b" text-anchor="middle" style="fill:var(--card)">A</text>
+<circle cx="344" cy="78" r="10" style="fill:var(--c-tra)"/>
+<text x="344" y="82" class="t t-s t-b" text-anchor="middle" style="fill:var(--card)">B</text>
+<circle cx="230" cy="192" r="10" style="fill:var(--c-tra)"/>
+<text x="230" y="196" class="t t-s t-b" text-anchor="middle" style="fill:var(--card)">C</text>
+<circle cx="78" cy="268" r="10" style="fill:var(--c-tra)"/>
+<text x="78" y="272" class="t t-s t-b" text-anchor="middle" style="fill:var(--card)">D</text>
+<circle cx="306" cy="306" r="10" style="fill:var(--c-tra)"/>
+<text x="306" y="310" class="t t-s t-b" text-anchor="middle" style="fill:var(--card)">E</text>
+<circle cx="192" cy="382" r="10" style="fill:var(--c-tra)"/>
+<text x="192" y="386" class="t t-s t-b" text-anchor="middle" style="fill:var(--card)">F</text>
+<text x="440" y="40" class="t t-xs t-b t-m" text-anchor="start">DOS RUTAS DEL DEPÓSITO A C</text>
+<path d="M440 66L480 66" class="ln" style="stroke:var(--accent);stroke-width:4"/>
+<text x="490" y="70" class="t t-b" text-anchor="start" style="fill:var(--accent)">Ruta directa</text>
+<text x="490" y="88" class="t t-s" text-anchor="start">baja por la avenida oeste y entra al</text>
+<text x="490" y="103" class="t t-s" text-anchor="start">centro por la fila 4: la más barata</text>
+<text x="490" y="118" class="t t-s" text-anchor="start">seco 15 min · con lluvia 45 min</text>
+<path d="M440 152L480 152" class="ln" style="stroke:var(--warm);stroke-width:4;stroke-dasharray:8 5"/>
+<text x="490" y="156" class="t t-b" text-anchor="start" style="fill:var(--warm)">Rodeo por los soportales</text>
+<text x="490" y="174" class="t t-s" text-anchor="start">rodea la obra, sube a la fila 1, con</text>
+<text x="490" y="189" class="t t-s" text-anchor="start">aceras techadas, y baja a C</text>
+<text x="490" y="204" class="t t-s" text-anchor="start">25 min, llueva o no</text>
+<text x="440" y="240" class="t t-xs t-b t-m" text-anchor="start">CÓMO LEER EL MAPA</text>
+<path d="M440 262L480 262" style="stroke:var(--muted);stroke-width:1.2;opacity:.6"/>
+<text x="490" y="266" class="t t-s" text-anchor="start">borde: 1 min</text>
+<path d="M440 282L480 282" style="stroke:var(--muted);stroke-width:2.6;opacity:.6"/>
+<text x="490" y="286" class="t t-s" text-anchor="start">anillo medio: 2 min</text>
+<path d="M440 302L480 302" style="stroke:var(--muted);stroke-width:4.6;opacity:.6"/>
+<text x="490" y="306" class="t t-s" text-anchor="start">centro: 3 min</text>
+<path d="M440 322L480 322" style="stroke:var(--warm);stroke-width:1.2;stroke-dasharray:3 3"/>
+<path d="M455 317L465 327M455 327L465 317" style="stroke:var(--warm);stroke-width:2.2"/>
+<text x="490" y="326" class="t t-s" text-anchor="start">calle cerrada</text>
+<circle cx="450" cy="350" r="9" style="fill:var(--d-casa)"/>
+<text x="464" y="354" class="t t-s" text-anchor="start">depósito</text>
+<circle cx="540" cy="350" r="9" style="fill:var(--c-tra)"/>
+<text x="554" y="354" class="t t-s" text-anchor="start">entrega</text>
+<circle cx="620" cy="350" r="9" style="fill:var(--c-enl)"/>
+<text x="634" y="354" class="t t-s" text-anchor="start">recarga</text>
+<text x="440" y="384" class="t t-s t-b" text-anchor="start">P(lluvia) = 0,20, como en el capítulo 11.</text>
+<text x="440" y="402" class="t t-s t-m" text-anchor="start">Los tiempos con lluvia son una regla de este capítulo.</text>
+</svg></div><figcaption><b>Las dos rutas de R-1 hacia C.</b> El mapa canónico del curso: 10 × 10 cruces, el depósito arriba a la izquierda (@), las entregas A a F y la recarga (R) en el borde este. Las calles del centro, más gruesas, cuestan 3 minutos; las del anillo medio, 2; las del borde, 1. Las X son calles cerradas: tres de ellas, entre las columnas 2 y 3, son la obra que separa el depósito de A. En azul, la ruta directa, la más barata del mapa: 15 minutos con tiempo seco y 45 con lluvia. En naranja punteado, el rodeo por los soportales: 25 minutos, llueva o no. Que la lluvia triplique la directa y no toque los soportales es una regla de este capítulo, no un dato del archivo del mapa.</figcaption></figure><div class="prose"><p>La teoría que responde esa pregunta empieza por algo más humilde que los números: las <b>preferencias</b> (<i>preferences</i>). Entre dos resultados, el agente prefiere uno, prefiere el otro o le dan lo mismo. Los resultados inciertos se describen como <b>loterías</b> (<i>lotteries</i>): «con probabilidad 0,8 llego en 15 minutos y con 0,2 llego en 45» es una lotería con dos premios. «Llego en 25 minutos seguro» es una lotería con uno solo. Decidir es elegir entre loterías.</p></div><div class="analogia"><b>Imagínalo así</b><p>Piensa en cómo eliges un vuelo. Uno es barato pero sale a las cinco de la mañana; otro es caro y sale a mediodía; un tercero tiene escala y a veces se atrasa. No los comparas con una sola regla («el más barato» o «el más rápido»): sopesas precio, horario y riesgo de atraso, y algún precio te haría cambiar de opinión. La utilidad es ponerle un número a ese sopeso, de modo que el vuelo con más puntos sea el que de verdad prefieres.</p></div><div class="prose"><p>En 1944, John von Neumann y Oskar Morgenstern demostraron un resultado que sostiene todo el capítulo. Si las preferencias de un agente entre loterías cumplen cuatro condiciones razonables, existe una función de <b>utilidad</b> (<i>utility</i>) <span class="math">U</span> que asigna un número a cada resultado, de modo que el agente prefiere una lotería a otra exactamente cuando su utilidad promedio es mayor. Las condiciones, llamadas <b>axiomas de la utilidad</b> (<i>utility axioms</i>), son:</p><ul><li><b>Completitud</b> (<i>completeness</i>): entre dos loterías cualesquiera, el agente prefiere una o le son indiferentes; nunca se queda sin opinión.</li><li><b>Transitividad</b> (<i>transitivity</i>): si prefiere A a B y B a C, prefiere A a C. Un agente que no la cumple se puede explotar: pagaría por cambiar C por B, luego B por A y luego A por C, y volvería al principio con menos dinero.</li><li><b>Continuidad</b> (<i>continuity</i>): si prefiere A a B y B a C, hay alguna probabilidad <span class="math">p</span> con la que le da lo mismo B seguro que la lotería «A con <span class="math">p</span>, C con <span class="math">1-p</span>».</li><li><b>Independencia</b> (<i>independence</i>): si prefiere A a B, también prefiere una lotería que mezcla A con un tercer resultado C a la que mezcla B con el mismo C, en la misma proporción. Lo que no cambia entre dos opciones no debería decidir entre ellas.</li></ul><p>El teorema no dice qué debe preferir el agente: eso lo decide quien lo diseña. Dice que, si sus preferencias son coherentes, se pueden resumir en una sola escala numérica. Y esa escala no es única: si a todas las utilidades se les suma una constante o se las multiplica por un número positivo, las decisiones no cambian, igual que una temperatura dice lo mismo en grados Celsius que en Fahrenheit.</p><p>Inés empezó por la utilidad más simple posible: cada minuto en la calle cuenta igual, por batería, por desgaste y porque el robot podría estar haciendo otra entrega. La utilidad de un viaje de <span class="math">t</span> minutos es entonces</p><div class="math-display">U(t) = -\,t</div><p>Es negativa porque el tiempo es un costo: un viaje de 15 minutos vale −15 y uno de 45 vale −45, y siempre se prefiere el número más alto, es decir, el viaje más corto.</p></div></section>
+<section><h2>Maximizar la utilidad esperada</h2><div class="prose"><p>Con utilidades y probabilidades, la regla de decisión es una sola: elegir la acción con la mayor <b>utilidad esperada</b> (<i>expected utility</i>), el promedio de las utilidades de sus resultados pesado por sus probabilidades:</p><div class="math-display">UE(a) = \sum_{s} P(s \mid a)\, U(s)</div><p>Es el <b>principio de máxima utilidad esperada</b> (<i>maximum expected utility</i>, MEU), y es la definición precisa del agente racional que el curso viene usando desde el capítulo 1: elegir la acción que maximiza la medida de desempeño <b>en promedio</b>, con lo que sabe.</p><p>Para R-1, con <span class="math">P(\text{lluvia}) = 0{,}20</span> y <span class="math">U(t) = -t</span>:</p><div class="tbl"><table><thead><tr><th>Ruta</th><th>Sin lluvia (0,8)</th><th>Con lluvia (0,2)</th><th>Utilidad esperada</th></tr></thead><tbody><tr><td>Directa</td><td>15 min → −15</td><td>45 min → −45</td><td>0,8 · (−15) + 0,2 · (−45) = <b>−21</b></td></tr><tr><td>Rodeo por los soportales</td><td>25 min → −25</td><td>25 min → −25</td><td><b>−25</b></td></tr></tbody></table></div><p>Gana la directa: en promedio tarda 21 minutos, cuatro menos que el rodeo. Es lo que haría un agente al que solo le importa el promedio.</p></div><figure class="fig fig-esquema" id="12-diagrama-2"><div class="lienzo"><svg viewBox="0 0 780 350" style="min-width:620px" role="img" aria-label="Árbol de decisión: la decisión de R-1 entre la ruta directa y los soportales, cada una seguida por el azar de la lluvia con probabilidad 0,2 y sin lluvia 0,8; utilidades −15 y −45 para la directa, −25 y −25 para el rodeo; utilidades esperadas −21 y −25; se elige la directa">
+<defs></defs>
+<text x="20" y="24" class="t t-xs t-b t-m" text-anchor="start">EL TIEMPO CORRE DE IZQUIERDA A DERECHA · LOS VALORES SE CALCULAN DE DERECHA A IZQUIERDA</text>
+<rect x="40" y="145" width="56" height="56" rx="4" class="caja" style="stroke:var(--accent);stroke-width:2"/>
+<text x="68" y="170" class="t t-b" text-anchor="middle">Ruta</text>
+<text x="68" y="188" class="t t-s t-m" text-anchor="middle">máx</text>
+<text x="68" y="226" class="t t-b" text-anchor="middle" style="fill:var(--accent)">= −21</text>
+<path d="M96 173L298 90" class="ln" style="stroke:var(--accent);stroke-width:3.5"/>
+<text x="170" y="115.5" class="t t-b" text-anchor="middle">Directa</text>
+<circle cx="320" cy="90" r="22" style="fill:var(--card);stroke:var(--muted);stroke-width:1.6"/>
+<text x="320" y="94" class="t t-s t-b" text-anchor="middle">−21</text>
+<path d="M342 90L518 45" class="ln" style="stroke:var(--muted);stroke-width:1.6"/>
+<text x="440" y="53.5" class="t t-s" text-anchor="middle">sin lluvia · 0,8</text>
+<rect x="520" y="27" width="90" height="36" rx="8" class="caja"/>
+<text x="565.0" y="49.0" class="t t-b" text-anchor="middle">U = −15</text>
+<path d="M342 90L518 135" class="ln" style="stroke:var(--muted);stroke-width:1.6"/>
+<text x="440" y="132.5" class="t t-s" text-anchor="middle">con lluvia · 0,2</text>
+<rect x="520" y="117" width="90" height="36" rx="8" class="caja"/>
+<text x="565.0" y="139.0" class="t t-b" text-anchor="middle">U = −45</text>
+<text x="620" y="49" class="t t-s t-m" text-anchor="start">15 min</text>
+<text x="620" y="139" class="t t-s t-m" text-anchor="start">45 min</text>
+<path d="M96 173L298 250" class="ln" style="stroke:var(--muted);stroke-width:1.6"/>
+<text x="170" y="239.5" class="t t-b" text-anchor="middle">Soportales</text>
+<path d="M190 204.5L204 218.5M204 204.5L190 218.5" style="stroke:var(--warm);stroke-width:2.4"/>
+<circle cx="320" cy="250" r="22" style="fill:var(--card);stroke:var(--muted);stroke-width:1.6"/>
+<text x="320" y="254" class="t t-s t-b" text-anchor="middle">−25</text>
+<path d="M342 250L518 205" class="ln" style="stroke:var(--muted);stroke-width:1.6"/>
+<text x="440" y="213.5" class="t t-s" text-anchor="middle">sin lluvia · 0,8</text>
+<rect x="520" y="187" width="90" height="36" rx="8" class="caja"/>
+<text x="565.0" y="209.0" class="t t-b" text-anchor="middle">U = −25</text>
+<path d="M342 250L518 295" class="ln" style="stroke:var(--muted);stroke-width:1.6"/>
+<text x="440" y="292.5" class="t t-s" text-anchor="middle">con lluvia · 0,2</text>
+<rect x="520" y="277" width="90" height="36" rx="8" class="caja"/>
+<text x="565.0" y="299.0" class="t t-b" text-anchor="middle">U = −25</text>
+<text x="620" y="209" class="t t-s t-m" text-anchor="start">25 min</text>
+<text x="620" y="299" class="t t-s t-m" text-anchor="start">25 min</text>
+<text x="320" y="182" class="t t-s t-m" text-anchor="middle">○ promedio</text>
+<text x="390" y="338" class="t t-s t-mono t-b" text-anchor="middle">0,8 · (−15) + 0,2 · (−45) = −21   &gt;   −25</text>
+</svg></div><figcaption><b>El árbol de decisión de la ruta.</b> El tiempo corre de izquierda a derecha. El cuadrado es la decisión de R-1: directa o soportales. Cada círculo es un nodo de azar, la lluvia, con sus dos ramas y sus probabilidades (0,8 sin lluvia, 0,2 con lluvia). A la derecha, la utilidad de cada final en minutos negativos: −15 y −45 para la directa, −25 y −25 para el rodeo. Los valores se calculan de derecha a izquierda: cada círculo vale el promedio de sus ramas (−21 y −25) y el cuadrado elige el máximo. La rama de la directa, resaltada, es la decisión; la del rodeo queda tachada.</figcaption></figure><div class="prose"><p>El árbol de la figura se resuelve de derecha a izquierda, igual que el minimax del capítulo 6, con una diferencia: en los nodos de azar no se toma el mínimo, como si el rival fuera la naturaleza, sino el promedio. Es el mismo cálculo que el expectiminimax de los juegos con dados.</p><p>Cuánta lluvia hace falta para cambiar la decisión es una pregunta muy útil, porque las probabilidades casi nunca se conocen con precisión. Las dos utilidades esperadas son iguales cuando <span class="math">-15 - 30\,p = -25</span>, es decir, con <span class="math">p = 1/3</span>. Por debajo de un 33 % de lluvia conviene la directa; por encima, el rodeo. Con el 20 % de hoy hay un margen razonable, pero un día de pronóstico dudoso puede dar vuelta la decisión. A esa pregunta se la llama <b>análisis de sensibilidad</b> (<i>sensitivity analysis</i>), y el laboratorio de la sección 4 la muestra en vivo.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>La utilidad esperada en el código de ejemplo</h3></div><p>Vas a calcular con el proyecto del curso la utilidad esperada de las dos rutas de R-1 y el umbral de lluvia que cambia la decisión. Si todavía no lo tienes, descarga y descomprime el proyecto <code>iacl-ejemplo</code> (Python 3.11 o más reciente, sin bibliotecas extra; las instrucciones completas están en su <code>README.md</code>).</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>cd $HOME\Downloads</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>Invoke-WebRequest https://aaramirez.github.io/inteligencia-artificial/iacl-ejemplo.zip -OutFile iacl-ejemplo.zip</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>Expand-Archive iacl-ejemplo.zip -DestinationPath . -Force</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>cd iacl-ejemplo</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python -m cap12</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>cd ~/Downloads</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>curl -LO https://aaramirez.github.io/inteligencia-artificial/iacl-ejemplo.zip</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>unzip -o iacl-ejemplo.zip</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>cd iacl-ejemplo</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python3 -m cap12</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>En la primera tabla, mira las dos filas de la actitud neutral: los minutos esperados de cada ruta, su utilidad esperada y cuál marca <code>&lt;- elige</code>.</span></li><li><span>Al final de la salida, busca el umbral de decisión.</span></li></ol><p><b>Qué observar:</b> la salida repite las cifras del texto: −21 para la directa, −25 para los soportales y un umbral de 0,3333, un tercio. Las dos filas de la actitud con aversión al riesgo adelantan la sección siguiente: con los mismos tiempos, eligen los soportales. La probabilidad de lluvia, 0,2, es la misma de la red bayesiana del capítulo 11 (<code>bayes/red.py</code>), y los 15 minutos de la directa son la ruta más barata del mapa canónico <code>mundo/ciudad.json</code>.</p></div></section>
+<section><h2>Actitud ante el riesgo</h2><div class="prose"><p>La directa gana en promedio, pero Inés no quedó tranquila. Una vez de cada cinco, el paquete llega con media hora de atraso, y operaciones le explicó que un atraso de 30 minutos no duele el doble que uno de 15: duele mucho más, porque el cliente pierde la franja, llama para quejarse y quizá no vuelve. ¿Vale lo mismo cada minuto?</p><p>La pregunta es vieja. En 1738, Daniel Bernoulli analizó un juego que hoy se conoce como la <b>paradoja de San Petersburgo</b> (<i>St. Petersburg paradox</i>). Se lanza una moneda hasta que sale cara; si sale en el primer lanzamiento ganas 2 monedas, en el segundo 4, en el tercero 8, y así se duplica. El valor esperado del premio es infinito: <span class="math">\tfrac12 \cdot 2 + \tfrac14 \cdot 4 + \tfrac18 \cdot 8 + \dots = 1 + 1 + 1 + \dots</span>. Y sin embargo casi nadie pagaría más de unas pocas monedas por jugar. La explicación de Bernoulli fue que la utilidad del dinero crece cada vez más despacio: la primera moneda que ganas te importa mucho más que la moneda número un millón.</p><p>Una utilidad que castiga cada vez más los resultados malos describe a un agente con <b>aversión al riesgo</b> (<i>risk aversion</i>): prefiere un resultado seguro a una lotería con el mismo valor esperado. Una utilidad que es una recta describe a un agente <b>neutral al riesgo</b> (<i>risk neutral</i>), al que solo le importa el promedio, como el <span class="math">U(t) = -t</span> de la sección anterior. Y una utilidad que premia cada vez más los resultados buenos describe a uno <b>amante del riesgo</b> (<i>risk seeking</i>). Con dinero, la aversión se dibuja como una curva cóncava; con tiempo, que es un costo, como una curva que cae cada vez más rápido.</p><p>Para R-1, Inés probó una utilidad con aversión al riesgo:</p><div class="math-display">U(t) = -\,e^{\,t/\tau}</div><p>La constante <span class="math">\tau</span> (la letra griega tau), en minutos, regula cuánta aversión hay: cuanto más chica, más pesan los atrasos largos. Con <span class="math">\tau = 10</span>, un viaje de 15 minutos vale <span class="math">-e^{1{,}5} \approx -4{,}5</span>, uno de 25 vale <span class="math">-12{,}2</span> y uno de 45 vale <span class="math">-90</span>. Pasar de 15 a 45 minutos cuesta unas once veces más utilidad que pasar de 15 a 25, aunque sean solo tres veces más minutos. Con esa utilidad, la directa tiene una utilidad esperada de <span class="math">0{,}8 \cdot (-4{,}5) + 0{,}2 \cdot (-90) \approx -21{,}6</span> y el rodeo, <span class="math">-12{,}2</span>. <b>Ahora gana el rodeo.</b> Las probabilidades y los tiempos no cambiaron: cambió cuánto le importa a R-1 el caso malo.</p></div><figure class="fig fig-comparacion" id="12-diagrama-3"><div class="lienzo"><svg viewBox="0 0 780 370" style="min-width:620px" role="img" aria-label="Utilidad neutral y con aversión al riesgo en función de los minutos del viaje, de 0 a 50: la recta cae parejo y la curva exponencial cae cada vez más rápido; para la lotería de la ruta directa, 15 minutos con 0,8 y 45 con 0,2, el tiempo esperado es 21 minutos y el equivalente cierto con aversión es 30,7 minutos; el rodeo de 25 minutos seguros queda en medio">
+<defs></defs>
+<path d="M70 50L70 300M70 50L530 50" style="fill:none;stroke:var(--muted);stroke-width:1.2"/>
+<text x="70.0" y="40" class="t t-xs t-m" text-anchor="middle">0</text>
+<text x="162.0" y="40" class="t t-xs t-m" text-anchor="middle">10</text>
+<text x="254.0" y="40" class="t t-xs t-m" text-anchor="middle">20</text>
+<text x="346.0" y="40" class="t t-xs t-m" text-anchor="middle">30</text>
+<text x="438.0" y="40" class="t t-xs t-m" text-anchor="middle">40</text>
+<text x="530.0" y="40" class="t t-xs t-m" text-anchor="middle">50</text>
+<text x="300.0" y="24" class="t t-s t-m" text-anchor="middle">minutos de viaje</text>
+<text x="60" y="54" class="t t-xs t-m" text-anchor="end">0</text>
+<text x="60" y="254.0" class="t t-xs t-m" text-anchor="end">−1</text>
+<text x="60" y="175.0" class="t t-s t-b" text-anchor="end">U</text>
+<path d="M70.0 50.0L74.6 52.2L79.2 54.4L83.8 56.7L88.4 58.9L93.0 61.1L97.6 63.3L102.2 65.6L106.8 67.8L111.4 70.0L116.0 72.2L120.6 74.4L125.2 76.7L129.8 78.9L134.4 81.1L139.0 83.3L143.6 85.6L148.2 87.8L152.8 90.0L157.4 92.2L162.0 94.4L166.6 96.7L171.2 98.9L175.8 101.1L180.4 103.3L185.0 105.6L189.6 107.8L194.2 110.0L198.8 112.2L203.4 114.4L208.0 116.7L212.6 118.9L217.2 121.1L221.8 123.3L226.4 125.6L231.0 127.8L235.6 130.0L240.2 132.2L244.8 134.4L249.4 136.7L254.0 138.9L258.6 141.1L263.2 143.3L267.8 145.6L272.4 147.8L277.0 150.0L281.6 152.2L286.2 154.4L290.8 156.7L295.4 158.9L300.0 161.1L304.6 163.3L309.2 165.6L313.8 167.8L318.4 170.0L323.0 172.2L327.6 174.4L332.2 176.7L336.8 178.9L341.4 181.1L346.0 183.3L350.6 185.6L355.2 187.8L359.8 190.0L364.4 192.2L369.0 194.4L373.6 196.7L378.2 198.9L382.8 201.1L387.4 203.3L392.0 205.6L396.6 207.8L401.2 210.0L405.8 212.2L410.4 214.4L415.0 216.7L419.6 218.9L424.2 221.1L428.8 223.3L433.4 225.6L438.0 227.8L442.6 230.0L447.2 232.2L451.8 234.4L456.4 236.7L461.0 238.9L465.6 241.1L470.2 243.3L474.8 245.6L479.4 247.8L484.0 250.0L488.6 252.2L493.2 254.4L497.8 256.7L502.4 258.9L507.0 261.1L511.6 263.3L516.2 265.6L520.8 267.8L525.4 270.0L530.0 272.2" style="fill:none;stroke:var(--muted);stroke-width:3;stroke-dasharray:6 4"/>
+<path d="M70.0 50.0L74.6 50.1L79.2 50.2L83.8 50.4L88.4 50.5L93.0 50.6L97.6 50.8L102.2 50.9L106.8 51.1L111.4 51.3L116.0 51.5L120.6 51.6L125.2 51.8L129.8 52.1L134.4 52.3L139.0 52.5L143.6 52.8L148.2 53.0L152.8 53.3L157.4 53.6L162.0 53.9L166.6 54.2L171.2 54.5L175.8 54.8L180.4 55.2L185.0 55.6L189.6 56.0L194.2 56.4L198.8 56.9L203.4 57.3L208.0 57.8L212.6 58.3L217.2 58.9L221.8 59.5L226.4 60.1L231.0 60.7L235.6 61.3L240.2 62.0L244.8 62.8L249.4 63.5L254.0 64.4L258.6 65.2L263.2 66.1L267.8 67.0L272.4 68.0L277.0 69.1L281.6 70.2L286.2 71.3L290.8 72.5L295.4 73.8L300.0 75.1L304.6 76.5L309.2 78.0L313.8 79.6L318.4 81.2L323.0 82.9L327.6 84.7L332.2 86.6L336.8 88.6L341.4 90.7L346.0 92.9L350.6 95.2L355.2 97.6L359.8 100.2L364.4 102.9L369.0 105.7L373.6 108.7L378.2 111.8L382.8 115.1L387.4 118.5L392.0 122.2L396.6 126.0L401.2 130.0L405.8 134.2L410.4 138.6L415.0 143.3L419.6 148.2L424.2 153.3L428.8 158.7L433.4 164.4L438.0 170.4L442.6 176.7L447.2 183.3L451.8 190.3L456.4 197.6L461.0 205.3L465.6 213.3L470.2 221.8L474.8 230.8L479.4 240.1L484.0 250.0L488.6 260.4L493.2 271.3L497.8 282.7L502.4 294.8" style="fill:none;stroke:var(--accent);stroke-width:3"/>
+<path d="M208.0 57.8L484.0 250.0" style="stroke:var(--accent);stroke-width:1.2;stroke-dasharray:2 3"/>
+<circle cx="208.0" cy="57.82251465413749" r="4" style="fill:var(--accent)"/>
+<circle cx="484.0" cy="250.0" r="4" style="fill:var(--accent)"/>
+<circle cx="263.2" cy="96.25801172330999" r="5" style="fill:var(--card);stroke:var(--accent);stroke-width:2"/>
+<circle cx="352.6399730625639" cy="96.25801172330999" r="5" style="fill:var(--good)"/>
+<path d="M263.2 96.3L352.6 96.3" style="stroke:var(--good);stroke-width:2"/>
+<path d="M263.2 96.3L263.2 50M352.6 96.3L352.6 50" style="stroke:var(--muted);stroke-width:1;stroke-dasharray:3 3"/>
+<text x="257.2" y="114.25801172330999" class="t t-s" text-anchor="end">promedio 21 min</text>
+<text x="362.6399730625639" y="92.25801172330999" class="t t-s t-b" text-anchor="start" style="fill:var(--good)">equivalente cierto 30,7</text>
+<text x="307.91998653128195" y="114.25801172330999" class="t t-s t-b" text-anchor="middle" style="fill:var(--good)">prima 9,7</text>
+<circle cx="300.0" cy="75.12436381026788" r="5" style="fill:var(--warm)"/>
+<path d="M305.0 72.1L388.0 68" style="stroke:var(--warm);stroke-width:1"/>
+<text x="392.0" y="72" class="t t-s" text-anchor="start" style="fill:var(--warm)">soportales: 25 seguros</text>
+<text x="560" y="60" class="t t-xs t-b t-m" text-anchor="start">DOS ACTITUDES</text>
+<path d="M560 88L594 88" style="stroke:var(--muted);stroke-width:3;stroke-dasharray:6 4"/>
+<text x="602" y="92" class="t t-b" text-anchor="start">Neutral</text>
+<text x="602" y="108" class="t t-s t-m" text-anchor="start">U = −t: cada minuto igual</text>
+<path d="M560 136L594 136" style="stroke:var(--accent);stroke-width:3"/>
+<text x="602" y="140" class="t t-b" text-anchor="start">Aversión al riesgo</text>
+<text x="602" y="156" class="t t-s t-m" text-anchor="start">U = −e^(t/10): los atrasos</text>
+<text x="602" y="171" class="t t-s t-m" text-anchor="start">largos pesan mucho más</text>
+<text x="560" y="232" class="t t-xs t-b t-m" text-anchor="start">LA RUTA DIRECTA</text>
+<text x="560" y="252" class="t t-s" text-anchor="start">15 min con 0,8 · 45 min con 0,2</text>
+<text x="560" y="267" class="t t-s" text-anchor="start">neutral: vale como 21 min</text>
+<text x="560" y="282" class="t t-s" text-anchor="start">con aversión: como 30,7 min</text>
+<text x="560" y="297" class="t t-s" text-anchor="start">→ el averso prefiere 25 seguros</text>
+<text x="70" y="340" class="t t-s t-m" text-anchor="start">Escala vertical ajustada para que las dos utilidades valgan 0 en 0 minutos y −1 en 45.</text>
+</svg></div><figcaption><b>Neutral frente a aversión al riesgo, en minutos.</b> El eje horizontal son los minutos del viaje, de 0 a 50; el vertical, la utilidad, escalada para que las dos curvas coincidan en 0 y en 45 minutos. La recta es la utilidad neutral, −t: cada minuto pesa igual. La curva es la utilidad con aversión, −e^(t/10): casi plana al principio y cada vez más empinada. Sobre el eje, la lotería de la ruta directa (15 minutos con 0,8 y 45 con 0,2): su tiempo esperado es 21 minutos, pero para el agente con aversión vale lo mismo que un viaje seguro de 30,7 minutos, su equivalente cierto. El rodeo, 25 minutos seguros, queda en medio: mejor que 30,7 para el averso, peor que 21 para el neutral.</figcaption></figure><div class="prose"><p>Dos cifras resumen la actitud de un agente frente a una lotería. El <b>equivalente cierto</b> (<i>certainty equivalent</i>) es el resultado seguro que le resulta igual de bueno que la lotería. La <b>prima de riesgo</b> (<i>risk premium</i>) es la diferencia entre el valor esperado de la lotería y su equivalente cierto: cuánto está dispuesto a resignar por eliminar la incertidumbre. Para R-1 con <span class="math">\tau = 10</span>, la directa equivale a un viaje seguro de unos 30,7 minutos: la prima de riesgo es de unos 9,7 minutos sobre los 21 del promedio. Como el rodeo tarda 25 seguros, menos que 30,7, el robot lo prefiere. Con <span class="math">\tau = 40</span>, en cambio, la aversión es tan leve que la directa equivale a 23,1 minutos y vuelve a ganar.</p><p>La aversión al riesgo explica muchas decisiones de empresa. Reparto Ejemplo asegura a R-1 contra averías aunque, en promedio, el seguro cueste más de lo que paga: para una empresa pequeña, perder el robot de golpe es mucho peor que pagar una cuota fija cada mes. Las aseguradoras pueden venderle ese seguro porque, al repartir el riesgo entre miles de clientes, para ellas la utilidad es casi una recta.</p><p>Las personas reales no siempre siguen los axiomas. En 1953, Maurice Allais mostró unas apuestas en que la mayoría de la gente elige de un modo que viola el axioma de independencia, y en 1979 Daniel Kahneman y Amos Tversky propusieron la <b>teoría de las perspectivas</b> (<i>prospect theory</i>): las personas evalúan ganancias y pérdidas respecto de un punto de referencia y sienten las pérdidas con más fuerza que las ganancias del mismo tamaño. Para un agente artificial, eso marca una frontera clara. La utilidad esperada dice cómo <b>debería</b> decidir un agente coherente; la psicología describe cómo <b>deciden</b> las personas. Un sistema que decide por personas tiene que saber cuál de las dos cosas está modelando.</p></div></section>
+<section><h2>Redes de decisión y diagramas de influencia</h2><div class="prose"><p>Un árbol de decisión crece muy rápido: con tres nodos de azar de tres valores y dos decisiones de cuatro opciones, ya tiene cientos de hojas. El capítulo 11 resolvió ese problema para las probabilidades con las redes bayesianas, que guardan solo qué depende de qué. Las <b>redes de decisión</b> (<i>decision networks</i>), también llamadas <b>diagramas de influencia</b> (<i>influence diagrams</i>), hacen lo mismo para las decisiones. Los propusieron Ronald Howard y James Matheson en 1981, y usan tres tipos de nodo, los de azar de la red bayesiana y dos nuevos:</p><ul><li><b>Nodos de azar</b> (<i>chance nodes</i>), dibujados como óvalos: variables aleatorias, igual que en una red bayesiana, con su tabla de probabilidades condicionales. Aquí, la lluvia y el tiempo de viaje.</li><li><b>Nodos de decisión</b> (<i>decision nodes</i>), dibujados como rectángulos: lo que el agente elige. Aquí, la ruta.</li><li><b>Nodos de utilidad</b> (<i>utility nodes</i>), dibujados como rombos: la utilidad, como función de sus padres. Aquí, la utilidad depende del tiempo de viaje.</li></ul><p>Las flechas que llegan a un nodo de azar significan dependencia, como en el capítulo 11: el tiempo de viaje depende de la ruta y de la lluvia. Las flechas que llegan a un nodo de decisión significan <b>información</b>: lo que el agente sabe en el momento de decidir. Si hay una flecha del pronóstico a la ruta, R-1 mira el pronóstico antes de elegir; si no la hay, decide sin mirarlo.</p></div><figure class="fig fig-esquema" id="12-diagrama-4"><div class="lienzo"><svg viewBox="0 0 780 340" style="min-width:620px" role="img" aria-label="Diagrama de influencia: el óvalo Lluvia y el rectángulo Ruta apuntan al óvalo Tiempo de viaje, que apunta al rombo Utilidad; con línea punteada, el óvalo Pronóstico, que depende de la lluvia, apunta a la Ruta como flecha de información">
+<defs><marker id="c12d4-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker><marker id="c12d4-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<text x="20" y="24" class="t t-xs t-b t-m" text-anchor="start">LAS FORMAS</text>
+<text x="110" y="24" class="t t-s" text-anchor="start">○ azar · □ decisión · ◇ utilidad · → dependencia · ⇢ información</text>
+<ellipse cx="110" cy="80" rx="80" ry="32" style="fill:var(--card);stroke:var(--muted);stroke-width:1.6"/>
+<text x="110" y="78" class="t t-b" text-anchor="middle">Lluvia</text>
+<text x="110" y="95" class="t t-s t-m" text-anchor="middle">P = 0,20</text>
+<ellipse cx="110" cy="250" rx="90" ry="32" style="fill:var(--card);stroke:var(--muted);stroke-width:1.6;stroke-dasharray:5 4"/>
+<text x="110" y="248" class="t t-b" text-anchor="middle">Pronóstico</text>
+<text x="110" y="265" class="t t-s t-m" text-anchor="middle">sens. 0,8 · espec. 0,9</text>
+<path d="M110 112L110 214" class="ln" style="stroke:var(--muted);stroke-width:1.4;stroke-dasharray:5 4" marker-end="url(#c12d4-muted)"/>
+<text x="120" y="168" class="t t-s t-m" text-anchor="start">depende</text>
+<rect x="300" y="220" width="140" height="60" rx="4" class="caja" style="stroke:var(--accent);stroke-width:2"/>
+<text x="370" y="246" class="t t-b" text-anchor="middle">Ruta</text>
+<text x="370" y="264" class="t t-s t-m" text-anchor="middle">directa o soportales</text>
+<path d="M200 250L296 250" class="ln" style="stroke:var(--accent);stroke-width:1.8;stroke-dasharray:5 4" marker-end="url(#c12d4-accent)"/>
+<text x="248" y="240" class="t t-s" text-anchor="middle" style="fill:var(--accent)">información</text>
+<ellipse cx="470" cy="140" rx="90" ry="34" style="fill:var(--card);stroke:var(--muted);stroke-width:1.6"/>
+<text x="470" y="138" class="t t-b" text-anchor="middle">Tiempo de viaje</text>
+<text x="470" y="155" class="t t-s t-m" text-anchor="middle">15, 25 o 45 min</text>
+<path d="M188 92L384 128" class="ln" style="stroke:var(--muted);stroke-width:1.6" marker-end="url(#c12d4-muted)"/>
+<path d="M395 220L438 174" class="ln" style="stroke:var(--muted);stroke-width:1.6" marker-end="url(#c12d4-muted)"/>
+<path d="M660 100L715 140L660 180L605 140Z" style="fill:var(--good-soft);stroke:var(--good);stroke-width:2"/>
+<text x="660" y="137" class="t t-s t-b" text-anchor="middle">Utilidad</text>
+<text x="660" y="154" class="t t-s t-m" text-anchor="middle">U(t)</text>
+<path d="M560 140L601 140" class="ln" style="stroke:var(--muted);stroke-width:1.6" marker-end="url(#c12d4-muted)"/>
+<text x="590" y="204" class="t t-s t-mono" text-anchor="start">neutral: U = −t</text>
+<text x="590" y="219" class="t t-s t-mono" text-anchor="start">aversión: U = −e^(t/τ)</text>
+<text x="470" y="306" class="t t-s t-m" text-anchor="middle">Si la flecha punteada existe, R-1 decide después de mirar el pronóstico.</text>
+<text x="470" y="324" class="t t-s t-m" text-anchor="middle">Las flechas que llegan a la decisión dicen qué se sabe al decidir.</text>
+</svg></div><figcaption><b>El diagrama de influencia de la ruta.</b> El óvalo «Lluvia» apunta al óvalo «Tiempo de viaje». El rectángulo «Ruta», la decisión de R-1, también apunta a «Tiempo de viaje». El tiempo apunta al rombo «Utilidad», que es −t para el agente neutral o −e^(t/τ) para el que tiene aversión al riesgo. Con línea punteada, el óvalo «Pronóstico», que depende de la lluvia, y la flecha de información del pronóstico a la ruta: si existe, R-1 decide después de mirarlo. Arriba, la leyenda de las formas; dentro de cada nodo, su dato, y al lado del rombo, la regla de utilidad.</figcaption></figure><div class="prose"><p>Para evaluar una red de decisión se prueba cada valor posible del nodo de decisión: se fija la ruta, se calcula con inferencia bayesiana la distribución de los padres del nodo de utilidad (aquí, el tiempo de viaje) y se promedia la utilidad. Se elige la ruta con el promedio más alto. Es el principio MEU, pero calculado sobre una red compacta en lugar de un árbol enorme. Herramientas como pyAgrum, una biblioteca de Python de código abierto, o GeNIe, una aplicación gratuita para uso académico, dibujan y resuelven diagramas de influencia; en la industria se usan para decisiones médicas, de inversión en petróleo y gas y de mantenimiento de equipos.</p></div><div class="lab" id="12-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Diagrama de influencia: la ruta de R-1 con riesgo de lluvia</h3></div><p class="hint">Mueve la probabilidad de lluvia, cuánto tarda la ruta directa cuando llueve y la aversión al riesgo de R-1. El diagrama resalta la ruta que maximiza la utilidad esperada, las barras comparan el equivalente cierto de cada ruta en minutos y la gráfica de abajo muestra, para cada probabilidad de lluvia, qué ruta gana y dónde está el umbral.</p><style>
+[id="12-lab-1"] .c12a-rot{font:700 .7rem var(--f-display);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:block;margin:10px 0 6px}
+[id="12-lab-1"] .c12a-dos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;align-items:start}
+[id="12-lab-1"] svg{width:100%;height:auto;display:block}
+[id="12-lab-1"] svg text{font-family:var(--f-display);fill:var(--ink)}
+[id="12-lab-1"] .c12a-m{fill:var(--muted)}
+[id="12-lab-1"] .c12a-nodo{fill:var(--card);stroke:var(--muted);stroke-width:1.5}
+[id="12-lab-1"] .c12a-on{fill:var(--accent-soft);stroke:var(--accent);stroke-width:2.5}
+[id="12-lab-1"] .c12a-ut{fill:var(--good-soft);stroke:var(--good);stroke-width:2}
+</style>
+<div class="btns" role="group" aria-label="Actitud ante el riesgo">
+  <button type="button" class="c12a-a" data-a="neutral" aria-pressed="true">Neutral al riesgo: U = −t</button>
+  <button type="button" class="c12a-a" data-a="aversa" aria-pressed="false">Con aversión: U = −e^(t/τ)</button>
+</div>
+<div class="ctls">
+  <div class="ctl"><label for="c12a-p">Probabilidad de lluvia</label><input type="range" id="c12a-p" min="0" max="1" step="0.01" value="0.2"><output id="c12a-pv">20 %</output></div>
+  <div class="ctl"><label for="c12a-t">Directa con lluvia (minutos)</label><input type="range" id="c12a-t" min="25" max="60" step="1" value="45"><output id="c12a-tv">45</output></div>
+  <div class="ctl"><label for="c12a-u">τ: cuanto más chico, más aversión</label><input type="range" id="c12a-u" min="5" max="40" step="1" value="10"><output id="c12a-uv">10</output></div>
+</div>
+<div class="c12a-dos">
+  <div><span class="c12a-rot">Diagrama de influencia</span><svg id="c12a-dia" viewBox="0 0 360 250" role="img" aria-label="Diagrama de influencia con lluvia, ruta, tiempo de viaje y utilidad"></svg></div>
+  <div><span class="c12a-rot">Equivalente cierto de cada ruta (minutos; menos es mejor)</span><svg id="c12a-bar" viewBox="0 0 360 250" role="img" aria-label="Barras con el equivalente cierto en minutos de la ruta directa y del rodeo"></svg></div>
+</div>
+<span class="c12a-rot">Equivalente cierto según la probabilidad de lluvia</span>
+<svg id="c12a-lin" viewBox="0 0 720 240" role="img" aria-label="Curvas del equivalente cierto de cada ruta en función de la probabilidad de lluvia y el umbral donde se cruzan"></svg>
+<div class="legend"><span><i style="background:var(--accent)"></i>ruta directa (15 min seco)</span><span><i style="background:var(--warm)"></i>rodeo por los soportales (25 min siempre)</span></div>
+<div class="readout texto" id="c12a-out" aria-live="polite"></div></div><div class="prose"><p>El laboratorio muestra algo que las tablas esconden. Para el agente neutral, las utilidades esperadas son rectas en función de <span class="math">p</span>, y la decisión cambia donde se cruzan, en un tercio. Si le das aversión al riesgo, el umbral se corre hacia la izquierda: con <span class="math">\tau = 10</span> basta un 9 % de lluvia para preferir el rodeo, y con <span class="math">\tau = 5</span>, menos de un 2 %. Si la directa con lluvia tarda solo 30 minutos, el rodeo pierde casi todo su atractivo. Cambiar la utilidad cambia la conducta racional, la misma lección del capítulo 1, cuando cambiar la medida de desempeño cambiaba la conducta del robot.</p></div></section>
+<section><h2>El valor de la información: cuándo vale la pena mirar antes de actuar</h2><div class="prose"><p>Antes de salir, R-1 podría consultar un servicio de pronóstico de corto plazo que dice «lloverá» o «no lloverá» para la próxima hora. Consultarlo cuesta algo: unos segundos de espera, una suscripción. ¿Vale la pena? La teoría de la decisión responde con una cifra, el <b>valor de la información</b> (<i>value of information</i>), que Ronald Howard formalizó en 1966. Desde aquí, R-1 vuelve a ser neutral al riesgo, para que las cuentas se lean en minutos.</p></div><div class="analogia"><b>Imagínalo así</b><p>Antes de comprar un auto usado puedes pagarle a un mecánico para que lo revise. Si estabas decidido a comprarlo pasara lo que pasara, la revisión no vale nada: no cambiaría lo que haces. Si un mal informe te haría desistir, la revisión vale tanto como el disgusto que te ahorra en los casos en que el auto estaba mal. La información vale porque puede cambiar una decisión, no porque sea interesante.</p></div><div class="prose"><p>Empieza por el caso ideal, una información perfecta: un oráculo que dice con certeza si va a llover. Si dice «seco», R-1 toma la directa y tarda 15; si dice «lluvia», toma el rodeo y tarda 25. Antes de consultarlo no sabe qué dirá, pero sabe que dirá «seco» el 80 % de las veces. La utilidad esperada <b>con</b> el oráculo es <span class="math">0{,}8 \cdot (-15) + 0{,}2 \cdot (-25) = -17</span>. <b>Sin</b> el oráculo, la mejor decisión era la directa, con −21. El <b>valor de la información perfecta</b> (<i>value of perfect information</i>, VPI) es la diferencia: <span class="math">-17 - (-21) = 4</span> minutos. Ninguna información sobre la lluvia, por buena que sea, vale más que eso.</p><p>Un pronóstico real se equivoca, y de dos maneras distintas. Su <b>sensibilidad</b> (<i>sensitivity</i>) es la probabilidad de que diga «lloverá» cuando de verdad llueve; su <b>especificidad</b> (<i>specificity</i>), la de que diga «no lloverá» cuando el día es seco. Supón un pronóstico con sensibilidad 0,8 y especificidad 0,9. Dice «lloverá» con probabilidad <span class="math">0{,}2 \cdot 0{,}8 + 0{,}8 \cdot 0{,}1 = 0{,}24</span>. Si lo dice, la regla de Bayes del capítulo 11 sube la probabilidad de lluvia a <span class="math">0{,}16 / 0{,}24 \approx 0{,}67</span>, por encima del umbral, y R-1 toma el rodeo: −25. Si dice «no lloverá», la probabilidad baja a <span class="math">0{,}04 / 0{,}76 \approx 0{,}05</span> y R-1 toma la directa, con utilidad esperada <span class="math">-15 - 30 \cdot 0{,}05 \approx -16{,}6</span>. Promediando las dos respuestas: <span class="math">0{,}24 \cdot (-25) + 0{,}76 \cdot (-16{,}6) \approx -18{,}6</span>. El pronóstico vale <span class="math">-18{,}6 - (-21) = 2{,}4</span> minutos: si consultarlo cuesta menos que eso, conviene.</p></div><figure class="fig fig-flujo" id="12-diagrama-5"><div class="lienzo"><svg viewBox="0 0 780 380" style="min-width:640px" role="img" aria-label="Valor de la información: sin pronóstico R-1 elige la directa con utilidad esperada −21; con pronóstico, este dice lloverá el 24 por ciento de las veces, R-1 sube la probabilidad de lluvia a 67 por ciento y elige los soportales con −25, o dice no lloverá el 76 por ciento, la baja a 5 por ciento y elige la directa con −16,6; el promedio es −18,6 y el pronóstico vale 2,4 minutos, frente a 4 del oráculo perfecto">
+<defs><marker id="c12d5-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<text x="20" y="24" class="t t-xs t-b t-m" text-anchor="start">SIN INFORMACIÓN</text>
+<rect x="20" y="36" width="200" height="44" rx="8" class="caja"/>
+<text x="120.0" y="55.0" class="t t-b" text-anchor="middle">Elige la directa</text>
+<text x="120.0" y="71.0" class="t t-s t-m" text-anchor="middle">UE = −21</text>
+<text x="20" y="118" class="t t-xs t-b t-m" text-anchor="start">CON PRONÓSTICO (SENS. 0,8 · ESPEC. 0,9)</text>
+<rect x="20" y="200" width="130" height="50" rx="8" class="caja" style="stroke:var(--accent);stroke-width:2"/>
+<text x="85.0" y="222.0" class="t t-b" text-anchor="middle">Consultar</text>
+<text x="85.0" y="238.0" class="t t-s t-m" text-anchor="middle">antes de salir</text>
+<circle cx="30" cy="200" r="9" style="fill:var(--accent)"/>
+<text x="30" y="204" class="t t-s t-b" text-anchor="middle" style="fill:var(--card)">1</text>
+<path d="M150 225L226 150" class="ln" style="stroke:var(--muted);stroke-width:1.6" marker-end="url(#c12d5-muted)"/>
+<text x="176" y="175.5" class="t t-s t-b" text-anchor="middle">24 %</text>
+<rect x="230" y="126" width="170" height="48" rx="8" class="caja"/>
+<text x="315.0" y="147.0" class="t t-b" text-anchor="middle">Dice «lloverá»</text>
+<text x="315.0" y="163.0" class="t t-s t-m" text-anchor="middle">P(lluvia) = 67 %</text>
+<path d="M400 150L446 150" class="ln" style="stroke:var(--muted);stroke-width:1.6" marker-end="url(#c12d5-muted)"/>
+<rect x="450" y="126" width="140" height="48" rx="8" class="caja" style="stroke:var(--warm);stroke-width:2"/>
+<text x="520.0" y="147.0" class="t t-b" text-anchor="middle">Elige soportales</text>
+<text x="520.0" y="163.0" class="t t-s t-m" text-anchor="middle">UE = −25</text>
+<path d="M150 225L226 300" class="ln" style="stroke:var(--muted);stroke-width:1.6" marker-end="url(#c12d5-muted)"/>
+<text x="176" y="284.5" class="t t-s t-b" text-anchor="middle">76 %</text>
+<rect x="230" y="276" width="170" height="48" rx="8" class="caja"/>
+<text x="315.0" y="297.0" class="t t-b" text-anchor="middle">Dice «no lloverá»</text>
+<text x="315.0" y="313.0" class="t t-s t-m" text-anchor="middle">P(lluvia) = 5 %</text>
+<path d="M400 300L446 300" class="ln" style="stroke:var(--muted);stroke-width:1.6" marker-end="url(#c12d5-muted)"/>
+<rect x="450" y="276" width="140" height="48" rx="8" class="caja" style="stroke:var(--accent);stroke-width:2"/>
+<text x="520.0" y="297.0" class="t t-b" text-anchor="middle">Elige la directa</text>
+<text x="520.0" y="313.0" class="t t-s t-m" text-anchor="middle">UE = −16,6</text>
+<circle cx="240" cy="126" r="9" style="fill:var(--accent)"/>
+<text x="240" y="130" class="t t-s t-b" text-anchor="middle" style="fill:var(--card)">2</text>
+<circle cx="460" cy="126" r="9" style="fill:var(--accent)"/>
+<text x="460" y="130" class="t t-s t-b" text-anchor="middle" style="fill:var(--card)">3</text>
+<path d="M590 150L640 212" class="ln" style="stroke:var(--muted);stroke-width:1.4" marker-end="url(#c12d5-muted)"/>
+<path d="M590 300L640 250" class="ln" style="stroke:var(--muted);stroke-width:1.4" marker-end="url(#c12d5-muted)"/>
+<rect x="640" y="206" width="136" height="50" rx="8" class="caja"/>
+<text x="708.0" y="228.0" class="t t-b" text-anchor="middle">Promedio</text>
+<text x="708.0" y="244.0" class="t t-xs t-m" text-anchor="middle">0,24·(−25) + 0,76·(−16,6)</text>
+<circle cx="652" cy="206" r="9" style="fill:var(--accent)"/>
+<text x="652" y="210" class="t t-s t-b" text-anchor="middle" style="fill:var(--card)">4</text>
+<text x="708" y="280" class="t t-b" text-anchor="middle" style="fill:var(--accent)">= −18,6</text>
+<text x="250" y="40" class="t t-b" text-anchor="start">Valor del pronóstico: −18,6 − (−21) = 2,4 minutos</text>
+<text x="250" y="60" class="t t-s" text-anchor="start">Valor del oráculo perfecto: −17 − (−21) = 4 (el techo)</text>
+<text x="250" y="80" class="t t-s t-m" text-anchor="start">Consultar conviene si cuesta menos de 2,4 minutos.</text>
+<text x="390" y="360" class="t t-s t-m" text-anchor="middle">② la regla de Bayes del capítulo 11 actualiza la probabilidad con lo que dice el pronóstico</text>
+</svg></div><figcaption><b>Mirar antes de actuar.</b> Arriba, la decisión sin información: R-1 elige la directa y espera −21. Abajo, con pronóstico: ① el pronóstico responde «lloverá» (24 % de las veces) o «no lloverá» (76 %); ② R-1 actualiza la probabilidad de lluvia con la regla de Bayes, a 67 % o a 5 %; ③ elige la mejor ruta para cada caso, el rodeo o la directa; ④ se promedian los dos resultados, −25 y −16,6, pesados por la frecuencia de cada respuesta: −18,6. Arriba a la derecha, el valor del pronóstico, 2,4 minutos, al lado del valor del oráculo perfecto, 4, que es el techo de cualquier información sobre la lluvia.</figcaption></figure><div class="prose"><p>Hay tres propiedades que conviene recordar, y el laboratorio las muestra todas:</p><ol class="steps"><li><span><b>La información nunca vale menos que cero</b>, en valor esperado: en el peor caso se ignora. (Para un agente que decide bien; a una persona la información puede confundirla.)</span></li><li><span><b>Vale cero si no puede cambiar la decisión.</b> Un pronóstico que acierta el 65 % de las veces, llueva o no, no vale nada para R-1, aunque sea mejor que tirar una moneda.</span></li><li><span><b>Es mayor cuando el agente está más indeciso.</b> Cerca del umbral, donde las dos rutas casi empatan, cualquier pista inclina la balanza; con una probabilidad de lluvia de 0,9, el rodeo gana tan claro que no hace falta preguntar.</span></li></ol></div><div class="lab" id="12-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Calculadora del valor de la información: ¿conviene consultar el pronóstico antes de salir?</h3></div><p class="hint">Mueve la probabilidad de lluvia, la sensibilidad y la especificidad del pronóstico y lo que cuesta consultarlo. El árbol muestra qué ruta elige R-1 después de cada respuesta, y la lectura compara el valor del pronóstico con el del oráculo perfecto y con su costo. La gráfica dibuja el valor de la información para cada probabilidad de lluvia.</p><style>
+[id="12-lab-2"] .c12b-rot{font:700 .7rem var(--f-display);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:block;margin:10px 0 6px}
+[id="12-lab-2"] svg{width:100%;height:auto;display:block}
+[id="12-lab-2"] svg text{font-family:var(--f-display);fill:var(--ink)}
+[id="12-lab-2"] .c12b-m{fill:var(--muted)}
+[id="12-lab-2"] .c12b-caja{fill:var(--card);stroke:var(--line)}
+[id="12-lab-2"] .c12b-wrap{overflow-x:auto}
+[id="12-lab-2"] .c12b-veredicto{font:700 1rem var(--f-display);padding:6px 10px;border-radius:8px;display:inline-block;margin:6px 0}
+[id="12-lab-2"] .c12b-si{background:var(--good-soft);color:var(--good)}
+[id="12-lab-2"] .c12b-no{background:var(--warm-soft);color:var(--warm)}
+</style>
+<div class="ctls">
+  <div class="ctl"><label for="c12b-p">Probabilidad de lluvia</label><input type="range" id="c12b-p" min="0" max="1" step="0.01" value="0.2"><output id="c12b-pv">20 %</output></div>
+  <div class="ctl"><label for="c12b-s">Sensibilidad: dice «lloverá» cuando llueve</label><input type="range" id="c12b-s" min="0.5" max="1" step="0.01" value="0.8"><output id="c12b-sv">80 %</output></div>
+  <div class="ctl"><label for="c12b-e">Especificidad: dice «no lloverá» cuando está seco</label><input type="range" id="c12b-e" min="0.5" max="1" step="0.01" value="0.9"><output id="c12b-ev">90 %</output></div>
+  <div class="ctl"><label for="c12b-k">Costo de consultarlo (minutos)</label><input type="range" id="c12b-k" min="0" max="5" step="0.1" value="1"><output id="c12b-kv">1,0</output></div>
+</div>
+<p class="hint">R-1 neutral al riesgo: la directa tarda 15 minutos sin lluvia y 45 con lluvia; el rodeo por los soportales, 25 siempre.</p>
+<div id="c12b-ver" aria-live="polite"></div>
+<span class="c12b-rot">Qué hace R-1 después de cada respuesta del pronóstico</span>
+<div class="c12b-wrap"><svg id="c12b-arb" viewBox="0 0 720 250" style="min-width:560px" role="img" aria-label="Árbol: sin pronóstico, y con pronóstico que dice lloverá o no lloverá, con la ruta elegida y el tiempo esperado de cada rama"></svg></div>
+<span class="c12b-rot">Valor de la información según la probabilidad de lluvia (minutos)</span>
+<svg id="c12b-cur" viewBox="0 0 720 230" role="img" aria-label="Curvas del valor de la información perfecta y del pronóstico en función de la probabilidad de lluvia"></svg>
+<div class="legend"><span><i style="background:var(--muted)"></i>información perfecta (el techo)</span><span><i style="background:var(--accent)"></i>pronóstico con la sensibilidad y especificidad elegidas</span><span><i style="background:var(--warm)"></i>costo de consultar</span></div>
+<div class="readout texto" id="c12b-out" aria-live="polite"></div></div><div class="prose"><p>El valor de la información es la base de un agente que <b>pregunta con criterio</b>. Un sistema de diagnóstico no pide todos los análisis posibles: pide el que más valor de información tiene en relación con su costo, actualiza y vuelve a calcular. Un robot no enciende todos sus sensores todo el tiempo. Y un agente con modelo de lenguaje que le pregunta algo al usuario antes de actuar, como se ve en el curso <a href="https://aaramirez.github.io/agentes-personales/temario.html" target="_blank" rel="noopener">Agentes personales</a>, debería preguntar solo lo que podría cambiar lo que va a hacer.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>El valor de la información en el código de ejemplo</h3></div><p>Vas a calcular con el proyecto el valor de la información perfecta y el de un pronóstico imperfecto, cambiando la probabilidad de lluvia, el costo de consultar y la calidad del pronóstico. Entra a la carpeta <code>iacl-ejemplo</code> de la práctica anterior.</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>python -m cap12</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python -m cap12 --p-lluvia 0.4 --costo-consulta 1</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python -m cap12 --sensibilidad 0.65 --especificidad 0.65</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 -m cap12</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python3 -m cap12 --p-lluvia 0.4 --costo-consulta 1</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python3 -m cap12 --sensibilidad 0.65 --especificidad 0.65</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>En la primera corrida, busca el valor de la información perfecta, el del pronóstico y la conclusión: por omisión, consultarlo cuesta 3 minutos.</span></li><li><span>En la segunda, con 40 % de lluvia y una consulta de 1 minuto, mira qué ruta se elige sin información y qué cambia en la conclusión.</span></li><li><span>En la tercera, mira la columna <code>ruta</code> de la tabla del pronóstico.</span></li></ol><p><b>Qué observar:</b> con los valores del texto, el oráculo vale 4 minutos y el pronóstico 2,4: como consultarlo cuesta 3, no conviene. Con 40 % de lluvia, R-1 ya elige los soportales sin mirar, el pronóstico vale 3,8 minutos y, a 1 minuto la consulta, conviene. Con un pronóstico que acierta el 65 %, las dos respuestas llevan a la misma ruta y su valor es exactamente 0,00: no sirve para nada aunque acierte más de la mitad de las veces.</p></div></section>
+<section><h2>Decisiones en secuencia: los procesos de decisión de Markov en una línea</h2><div class="prose"><p>Todo este capítulo trató decisiones de <b>un solo paso</b>: R-1 elige una ruta, pasa lo que pasa y se cobra la utilidad. Pero un día de reparto es una secuencia de decisiones, en la que cada una cambia la situación de la siguiente: la batería que queda, los paquetes que faltan, la hora. Cuando las acciones tienen resultados inciertos y se encadenan, el modelo es un <b>proceso de decisión de Markov</b> (<i>Markov decision process</i>, MDP): estados, acciones, probabilidades de transición <span class="math">p(s' \mid s, a)</span>, recompensas y un factor de descuento <span class="math">\gamma</span> que dice cuánto vale el futuro. En lugar de una acción, la solución es una <b>política</b>: una regla que dice qué hacer en cada estado, y se calcula con la ecuación de Bellman, que es la utilidad esperada aplicada paso a paso. Está desarrollado a fondo, con un robot de almacén que patina, en <a href="https://aaramirez.github.io/aprendizaje-por-refuerzo/02-procesos-de-decision-de-markov.html" target="_blank" rel="noopener">Procesos de decisión de Markov</a>, del curso «Aprendizaje por refuerzo», y si además el agente no ve todo el estado, es un MDP parcialmente observable (POMDP).</p></div><figure class="fig fig-esquema" id="12-diagrama-6"><div class="lienzo"><svg viewBox="0 0 780 300" style="min-width:620px" role="img" aria-label="De una decisión a una secuencia: a la izquierda una sola decisión, un nodo de azar y la utilidad; a la derecha el mismo esquema repetido en el tiempo con estados, acciones y recompensas, que es un proceso de decisión de Markov">
+<defs><marker id="c12d6-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<text x="20" y="24" class="t t-xs t-b t-m" text-anchor="start">ESTE CAPÍTULO: UNA DECISIÓN</text>
+<rect x="30" y="90" width="70" height="46" rx="4" class="caja" style="stroke:var(--accent);stroke-width:2"/>
+<text x="65" y="118" class="t t-s t-b" text-anchor="middle">Acción</text>
+<ellipse cx="170" cy="113" rx="44" ry="24" style="fill:var(--card);stroke:var(--muted);stroke-width:1.6"/>
+<text x="170" y="117" class="t t-s t-b" text-anchor="middle">Azar</text>
+<path d="M262 88L292 113L262 138L232 113Z" style="fill:var(--good-soft);stroke:var(--good);stroke-width:2"/>
+<text x="262" y="117" class="t t-s t-b" text-anchor="middle">U</text>
+<path d="M100 113L124 113" class="ln" style="stroke:var(--muted);stroke-width:1.6" marker-end="url(#c12d6-muted)"/>
+<path d="M214 113L228 113" class="ln" style="stroke:var(--muted);stroke-width:1.6" marker-end="url(#c12d6-muted)"/>
+<text x="160" y="170" class="t t-s t-m" text-anchor="middle">se elige la acción con</text>
+<text x="160" y="186" class="t t-s t-m" text-anchor="middle">mayor utilidad esperada</text>
+<path d="M330 40L330 260" style="stroke:var(--line);stroke-width:1.2"/>
+<text x="350" y="24" class="t t-xs t-b t-m" text-anchor="start">UN MDP: MUCHAS DECISIONES ENCADENADAS</text>
+<ellipse cx="390" cy="80" rx="26" ry="20" style="fill:var(--card);stroke:var(--muted);stroke-width:1.6"/>
+<text x="390" y="84" class="t t-s t-b" text-anchor="middle">s0</text>
+<rect x="366" y="130" width="48" height="36" rx="4" class="caja" style="stroke:var(--accent);stroke-width:2"/>
+<text x="390" y="152" class="t t-s t-b" text-anchor="middle">a0</text>
+<path d="M450 196L466 210L450 224L434 210Z" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.6"/>
+<text x="450" y="214" class="t t-xs t-b" text-anchor="middle">r1</text>
+<path d="M390 100L390 126" class="ln" style="stroke:var(--muted);stroke-width:1.6" marker-end="url(#c12d6-muted)"/>
+<path d="M414 140L486 94" class="ln" style="stroke:var(--muted);stroke-width:1.4" marker-end="url(#c12d6-muted)"/>
+<path d="M416 80L482 80" class="ln" style="stroke:var(--muted);stroke-width:1.4" marker-end="url(#c12d6-muted)"/>
+<path d="M414 162L438 202" class="ln" style="stroke:var(--muted);stroke-width:1.2" marker-end="url(#c12d6-muted)"/>
+<ellipse cx="530" cy="80" rx="26" ry="20" style="fill:var(--card);stroke:var(--muted);stroke-width:1.6"/>
+<text x="530" y="84" class="t t-s t-b" text-anchor="middle">s1</text>
+<rect x="506" y="130" width="48" height="36" rx="4" class="caja" style="stroke:var(--accent);stroke-width:2"/>
+<text x="530" y="152" class="t t-s t-b" text-anchor="middle">a1</text>
+<path d="M590 196L606 210L590 224L574 210Z" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.6"/>
+<text x="590" y="214" class="t t-xs t-b" text-anchor="middle">r2</text>
+<path d="M530 100L530 126" class="ln" style="stroke:var(--muted);stroke-width:1.6" marker-end="url(#c12d6-muted)"/>
+<path d="M554 140L626 94" class="ln" style="stroke:var(--muted);stroke-width:1.4" marker-end="url(#c12d6-muted)"/>
+<path d="M556 80L622 80" class="ln" style="stroke:var(--muted);stroke-width:1.4" marker-end="url(#c12d6-muted)"/>
+<path d="M554 162L578 202" class="ln" style="stroke:var(--muted);stroke-width:1.2" marker-end="url(#c12d6-muted)"/>
+<ellipse cx="670" cy="80" rx="26" ry="20" style="fill:var(--card);stroke:var(--muted);stroke-width:1.6"/>
+<text x="670" y="84" class="t t-s t-b" text-anchor="middle">s2</text>
+<rect x="646" y="130" width="48" height="36" rx="4" class="caja" style="stroke:var(--accent);stroke-width:2"/>
+<text x="670" y="152" class="t t-s t-b" text-anchor="middle">a2</text>
+<path d="M730 196L746 210L730 224L714 210Z" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.6"/>
+<text x="730" y="214" class="t t-xs t-b" text-anchor="middle">r3</text>
+<path d="M670 100L670 126" class="ln" style="stroke:var(--muted);stroke-width:1.6" marker-end="url(#c12d6-muted)"/>
+<path d="M694 162L718 202" class="ln" style="stroke:var(--muted);stroke-width:1.2" marker-end="url(#c12d6-muted)"/>
+<text x="560" y="256" class="t t-s" text-anchor="middle">p(s′ | s, a), recompensas y descuento γ: se busca una política</text>
+<text x="560" y="276" class="t t-s t-m" text-anchor="middle">utilidad esperada de un paso → retorno descontado de muchos</text>
+</svg></div><figcaption><b>De una decisión a una secuencia.</b> A la izquierda, lo que vio este capítulo: un solo nodo de decisión, un nodo de azar y la utilidad al final. A la derecha, el mismo esquema repetido en el tiempo: en cada paso el agente ve un estado, elige una acción, el azar decide el estado siguiente y llega una recompensa. Abajo, la correspondencia: la utilidad esperada de un paso se convierte en el retorno descontado de muchos pasos, y la decisión, en una política. El detalle está en el curso «Aprendizaje por refuerzo».</figcaption></figure><div class="prose"><p>El capítulo siguiente toma el otro camino para las secuencias: en lugar de probabilidades y políticas, supone un mundo determinista y describe las acciones por sus precondiciones y efectos, para que un planificador arme el día completo de R-1.</p></div><div class="caso"><b>Un caso real</b><p>El valor de la información se usa todos los días en la industria del petróleo y el gas, donde la teoría de la decisión nació como disciplina aplicada. Antes de perforar un pozo exploratorio, que cuesta millones, una empresa puede encargar un estudio sísmico que dice, con cierto margen de error, si hay hidrocarburos. Los equipos de análisis de decisiones calculan el valor de ese estudio exactamente como R-1 calculó el del pronóstico: si su valor esperado supera su costo, se encarga; si la decisión de perforar no cambiaría con ningún resultado posible, no. Los mismos cálculos se usan en medicina para decidir qué análisis pedir antes de un tratamiento.</p></div><div class="ml"><b>En la práctica</b><p><b>La regla que quedó en el robot.</b> Inés no programó en R-1 una regla del tipo «si llueve, toma los soportales». Programó la utilidad, con la aversión al riesgo que acordó con operaciones, y el cálculo de la utilidad esperada para cada ruta candidata. Así, cuando cambia la probabilidad de lluvia, cuando un cliente acepta una franja más holgada o cuando la empresa decide que un atraso duele menos, se cambia un número y el robot ajusta solo su conducta. También dejó escrita la regla del pronóstico: R-1 lo consulta solo cuando su valor de información supera su costo, lo que pasa los días de pronóstico dudoso. El primer día de lluvia fuerte, el jefe de operaciones vio al robot tomar el rodeo sin que nadie se lo dijera y preguntó quién lo había cambiado. Nadie: cambió la probabilidad.</p></div></section>
+<section><h2>La idea clave</h2><div class="prose"><p>Para decidir bajo incertidumbre hacen falta dos cosas: probabilidades, que dicen qué puede pasar, y utilidades, que dicen cuánto vale cada resultado. Si las preferencias cumplen los axiomas de von Neumann y Morgenstern, se resumen en una función de utilidad, y la decisión racional es la que <b>maximiza la utilidad esperada</b>, no la que apuesta al mejor caso ni al caso más probable. La forma de la utilidad codifica la actitud ante el riesgo: con aversión, un agente paga por eliminar incertidumbre y puede preferir el rodeo seguro a la ruta que es mejor en promedio. Los diagramas de influencia representan decisiones con la misma economía que las redes bayesianas, y el valor de la información dice cuándo conviene mirar antes de actuar: solo cuando lo que se va a ver podría cambiar lo que se va a hacer.</p></div></section>
+<section><h2>Pruébate</h2><div class="quiz"><h3>Pruébate</h3><details><summary>¿Por qué el agente neutral elige la directa aunque una vez de cada cinco tarde 45 minutos?</summary><p>Porque solo le importa el promedio: la directa tarda en promedio 0,8 · 15 + 0,2 · 45 = 21 minutos, menos que los 25 seguros del rodeo.</p></details><details><summary>¿Qué dice el teorema de von Neumann y Morgenstern?</summary><p>Que si las preferencias de un agente entre loterías cumplen completitud, transitividad, continuidad e independencia, existe una función de utilidad tal que el agente prefiere una lotería a otra exactamente cuando su utilidad esperada es mayor.</p></details><details><summary>¿Por qué el agente con aversión al riesgo (τ = 10) prefiere el rodeo, si los tiempos y las probabilidades son los mismos?</summary><p>Porque su utilidad castiga mucho más los atrasos largos: los 45 minutos valen −90 y los 15, −4,5, así que la directa tiene utilidad esperada −21,6, peor que los −12,2 del rodeo. Su equivalente cierto es de unos 30,7 minutos, más que los 25 del rodeo.</p></details><details><summary>¿Qué significa una flecha que llega a un nodo de decisión en un diagrama de influencia?</summary><p>Que el valor del nodo de origen se conoce en el momento de decidir: es una flecha de información, no de dependencia causal.</p></details><details><summary>¿Por qué un pronóstico que acierta el 65 % de las veces no vale nada para R-1?</summary><p>Porque, diga lo que diga, la mejor decisión sigue siendo la directa: ni siquiera cuando dice «lloverá» la probabilidad de lluvia sube por encima del umbral de un tercio (queda en un 32 %). La información solo vale si puede cambiar la decisión.</p></details><details><summary>¿Qué tiene de distinto un MDP de las decisiones de este capítulo?</summary><p>Un MDP encadena muchas decisiones: cada acción cambia el estado en que se toma la siguiente, y la solución es una política para todos los estados, no una sola acción.</p></details></div></section>
+<section><h2>Para investigar</h2><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es el axioma de «sustituibilidad» y cómo se relaciona con la paradoja de Allais?<small>Pista: busca «paradoja de Allais axioma de independencia ejemplo».</small></li><li>¿Qué es la utilidad multiatributo y cómo se decide cuando hay varios objetivos que no se pueden sumar fácilmente, como tiempo, costo y seguridad?<small>Pista: busca «multi-attribute utility theory Keeney Raiffa».</small></li><li>¿Qué es la dominancia estocástica y por qué permite decidir a veces sin conocer la función de utilidad exacta?<small>Pista: busca «dominancia estocástica de primer orden».</small></li><li>¿Qué es el coeficiente de aversión al riesgo de Arrow-Pratt y qué mide?<small>Pista: busca «Arrow-Pratt absolute risk aversion».</small></li><li>¿Qué es un QALY y por qué los sistemas de salud lo usan como utilidad para decidir qué tratamientos financiar?<small>Pista: busca «QALY año de vida ajustado por calidad».</small></li></ol></div></section>
+<section><h2>Para saber más</h2><div class="vids"><span>Para saber más</span><a class="vid" href="https://plato.stanford.edu/entries/rationality-normative-utility/" target="_blank" rel="noopener">Normative Theories of Rational Choice: Expected Utility <small>la entrada de la Enciclopedia de Filosofía de Stanford sobre la utilidad esperada y sus axiomas, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Influence_diagram" target="_blank" rel="noopener">Influence diagram <small>la notación de los diagramas de influencia, con ejemplos, en inglés</small></a><a class="vid" href="https://pyagrum.readthedocs.io/" target="_blank" rel="noopener">pyAgrum <small>biblioteca de Python para redes bayesianas y diagramas de influencia, en inglés</small></a><a class="vid" href="https://aima.cs.berkeley.edu/" target="_blank" rel="noopener">Artificial Intelligence: A Modern Approach <small>el libro de Russell y Norvig; su capítulo sobre decisiones simples trata este tema, en inglés</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const raiz=document.querySelector('[id="12-lab-1"]');
+  const $=s=>raiz.querySelector(s), $$=s=>[...raiz.querySelectorAll(s)];
+  let actitud='neutral';
+  const nf=(n,d=1)=>{const s=Math.abs(n).toFixed(d).replace('.',',');return (n<0&&Number(Math.abs(n).toFixed(d))!==0?'−':'')+s;};
+  const col={directa:'var(--accent)',rodeo:'var(--warm)'};
+  const nom={directa:'Directa',rodeo:'Soportales'};
+  /* Equivalente cierto en minutos de una lotería de tiempos [[t, prob], ...]. Neutral: el tiempo esperado.
+     Aversión U = −e^(t/τ): EC = τ·ln(Σ p·e^(t/τ)). */
+  function ec(lot,tau){
+    if(actitud==='neutral')return lot.reduce((s,[t,q])=>s+q*t,0);
+    return tau*Math.log(lot.reduce((s,[t,q])=>s+q*Math.exp(t/tau),0));}
+  function rutas(p,tl){return {directa:[[15,1-p],[tl,p]],rodeo:[[25,1]]};}
+  function el(svg,tag,at,txt){const e=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const k in at)e.setAttribute(k,at[k]);if(txt!==undefined)e.textContent=txt;svg.appendChild(e);return e;}
+  function umbral(tl,tau){/* p donde las dos rutas empatan (bisección) */
+    const f=p=>{const R=rutas(p,tl);return ec(R.directa,tau)-ec(R.rodeo,tau);};
+    if(f(0)>=0||f(1)<=0)return null;let lo=0,hi=1;for(let i=0;i<50;i++){const m=(lo+hi)/2;if(f(m)<0)lo=m;else hi=m;}return (lo+hi)/2;}
+  function pinta(){
+    const p=+$('#c12a-p').value,tl=+$('#c12a-t').value,tau=+$('#c12a-u').value;
+    $('#c12a-pv').textContent=Math.round(p*100)+' %';$('#c12a-tv').textContent=tl;$('#c12a-uv').textContent=tau;
+    $('#c12a-u').disabled=actitud==='neutral';
+    const R=rutas(p,tl),E={directa:ec(R.directa,tau),rodeo:ec(R.rodeo,tau)};
+    const esp=(1-p)*15+p*tl;
+    const mejor=E.directa<E.rodeo-1e-9?'directa':E.rodeo<E.directa-1e-9?'rodeo':'empate';
+    const u=umbral(tl,tau);
+    /* Diagrama */
+    const D=$('#c12a-dia');D.innerHTML='';
+    el(D,'defs',{}).innerHTML='<marker id="c12a-fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker>';
+    [[95,52,180,118],[95,178,180,138],[264,128,280,128]].forEach(a=>el(D,'line',{x1:a[0],y1:a[1],x2:a[2],y2:a[3],style:'stroke:var(--muted);stroke-width:1.5','marker-end':'url(#c12a-fl)'}));
+    el(D,'ellipse',{cx:60,cy:40,rx:52,ry:26,class:'c12a-nodo'});el(D,'text',{x:60,y:37,'text-anchor':'middle','font-size':13,'font-weight':700},'Lluvia');el(D,'text',{x:60,y:53,'text-anchor':'middle','font-size':12,class:'c12a-m'},'P = '+nf(p,2));
+    el(D,'rect',{x:10,y:168,width:100,height:50,rx:4,class:mejor==='empate'?'c12a-nodo':'c12a-on'});el(D,'text',{x:60,y:189,'text-anchor':'middle','font-size':13,'font-weight':700},'Ruta');el(D,'text',{x:60,y:206,'text-anchor':'middle','font-size':12,style:'fill:'+(mejor==='empate'?'var(--muted)':col[mejor])},mejor==='empate'?'empate':nom[mejor]);
+    el(D,'ellipse',{cx:220,cy:128,rx:44,ry:30,class:'c12a-nodo'});el(D,'text',{x:220,y:124,'text-anchor':'middle','font-size':12,'font-weight':700},'Tiempo');
+    el(D,'text',{x:220,y:140,'text-anchor':'middle','font-size':11,class:'c12a-m'},mejor==='rodeo'?'25 min':'15 o '+tl+' min');
+    el(D,'path',{d:'M318 98L352 128L318 158L284 128Z',class:'c12a-ut'});el(D,'text',{x:318,y:132,'text-anchor':'middle','font-size':12,'font-weight':700},'U');
+    el(D,'text',{x:180,y:200,'font-size':11,class:'c12a-m'},actitud==='neutral'?'U = −t':'U = −e^(t/'+tau+')');
+    el(D,'text',{x:180,y:236,'font-size':11,class:'c12a-m'},'□ decisión · ○ azar · ◇ utilidad');
+    /* Barras: equivalente cierto */
+    const B=$('#c12a-bar');B.innerHTML='';const tmax=60,y0=30,y1=200,Y=v=>y1-v/tmax*(y1-y0);
+    [0,15,30,45,60].forEach(v=>{el(B,'line',{x1:40,y1:Y(v),x2:350,y2:Y(v),style:'stroke:var(--grid)'});el(B,'text',{x:34,y:Y(v)+4,'text-anchor':'end','font-size':10,class:'c12a-m'},v);});
+    ['directa','rodeo'].forEach((k,i)=>{const x=80+i*140,v=Math.min(E[k],tmax);
+      el(B,'rect',{x,y:Y(v),width:90,height:Y(0)-Y(v),style:'fill:'+col[k]+';opacity:'+(mejor===k?1:0.45)});
+      el(B,'text',{x:x+45,y:Y(v)-6,'text-anchor':'middle','font-size':13,'font-weight':700},nf(E[k])+' min');
+      el(B,'text',{x:x+45,y:222,'text-anchor':'middle','font-size':12,'font-weight':700},nom[k]);
+      el(B,'text',{x:x+45,y:238,'text-anchor':'middle','font-size':10,class:'c12a-m'},k==='directa'?'promedio '+nf(esp)+' min':'seguro');});
+    /* Curvas */
+    const L=$('#c12a-lin');L.innerHTML='';const X=q=>50+q*640,YL=v=>200-v/tmax*170;
+    [0,15,30,45,60].forEach(v=>{el(L,'line',{x1:50,y1:YL(v),x2:690,y2:YL(v),style:'stroke:var(--grid)'});el(L,'text',{x:44,y:YL(v)+4,'text-anchor':'end','font-size':10,class:'c12a-m'},v);});
+    [0,0.25,0.5,0.75,1].forEach(q=>el(L,'text',{x:X(q),y:222,'text-anchor':'middle','font-size':10,class:'c12a-m'},Math.round(q*100)+' %'));
+    el(L,'text',{x:370,y:238,'text-anchor':'middle','font-size':11,class:'c12a-m'},'probabilidad de lluvia');
+    let d='';for(let i=0;i<=200;i++){const q=i/200;d+=(i?'L':'M')+X(q).toFixed(1)+' '+YL(Math.min(tmax,ec(rutas(q,tl).directa,tau))).toFixed(1);}
+    el(L,'path',{d,style:'fill:none;stroke:var(--accent);stroke-width:3'});
+    el(L,'line',{x1:X(0),y1:YL(25),x2:X(1),y2:YL(25),style:'stroke:var(--warm);stroke-width:3'});
+    if(u!==null){el(L,'line',{x1:X(u),y1:28,x2:X(u),y2:200,style:'stroke:var(--muted);stroke-dasharray:4 3'});el(L,'text',{x:Math.min(X(u)+4,600),y:22,'font-size':11,'font-weight':700},'umbral '+nf(u*100)+' %');}
+    el(L,'line',{x1:X(p),y1:28,x2:X(p),y2:200,style:'stroke:var(--ink);opacity:.35'});
+    ['directa','rodeo'].forEach(k=>el(L,'circle',{cx:X(p),cy:YL(Math.min(tmax,E[k])),r:6,style:'fill:'+col[k]+';stroke:var(--card);stroke-width:2'}));
+    /* Lectura */
+    let t='Con '+Math.round(p*100)+' % de lluvia, la directa tarda en promedio '+nf(esp)+' minutos';
+    t+=actitud==='aversa'?' y para R-1 equivale a '+nf(E.directa)+' minutos seguros (prima de riesgo '+nf(E.directa-esp)+'); el rodeo, 25 seguros. ':' y el rodeo, 25 seguros. ';
+    t+=mejor==='empate'?'Empatan. ':'R-1 elige <b>'+(mejor==='directa'?'la ruta directa':'el rodeo por los soportales')+'</b>. ';
+    if(u!==null)t+='La decisión se da vuelta con '+nf(u*100)+' % de lluvia'+(Math.abs(p-u)<0.04?': estás muy cerca del umbral.':'.');
+    else t+=E.directa<=25?'La directa gana con cualquier probabilidad de lluvia.':'El rodeo gana con cualquier probabilidad de lluvia.';
+    $('#c12a-out').innerHTML='<span>'+t+'</span>';
+  }
+  $$('.c12a-a').forEach(b=>b.addEventListener('click',()=>{$$('.c12a-a').forEach(x=>x.setAttribute('aria-pressed',x===b));actitud=b.dataset.a;pinta();}));
+  ['#c12a-p','#c12a-t','#c12a-u'].forEach(s=>$(s).addEventListener('input',pinta));
+  pinta();
+})();
+</script>
+<script>
+(function(){
+  const raiz=document.querySelector('[id="12-lab-2"]');
+  const $=s=>raiz.querySelector(s);
+  const T={directa:[15,45],soportales:[25,25]};   // [sin lluvia, con lluvia], minutos
+  const nf=(n,d=1)=>{const s=Math.abs(n).toFixed(d).replace('.',',');return (n<0&&Number(Math.abs(n).toFixed(d))!==0?'−':'')+s;};
+  const pc=x=>nf(100*x,0)+' %';
+  /* Utilidad neutral U = −t: la mejor ruta es la de menor tiempo esperado. */
+  function mejor(q){let b=null,v=1e9;for(const r in T){const e=(1-q)*T[r][0]+q*T[r][1];if(e<v-1e-9){v=e;b=r;}}return {r:b,t:v};}
+  function calc(p,se,es){
+    const sin=mejor(p);
+    const perf=(1-p)*Math.min(T.directa[0],T.soportales[0])+p*Math.min(T.directa[1],T.soportales[1]);
+    const pdl=p*se+(1-p)*(1-es);
+    const qdl=pdl>0?p*se/pdl:0, qds=pdl<1?p*(1-se)/(1-pdl):0;
+    const bl=mejor(qdl),bs=mejor(qds);
+    const con=pdl*bl.t+(1-pdl)*bs.t;
+    return {sin,perf,vpi:sin.t-perf,pdl,qdl,qds,bl,bs,con,vsi:Math.max(0,sin.t-con)};}
+  function el(svg,tag,at,txt){const e=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const k in at)e.setAttribute(k,at[k]);if(txt!==undefined)e.textContent=txt;svg.appendChild(e);return e;}
+  function caja(S,x,y,w,h,l1,l2,st){el(S,'rect',{x,y,width:w,height:h,rx:8,class:'c12b-caja',style:st||''});el(S,'text',{x:x+w/2,y:y+h/2-3,'text-anchor':'middle','font-size':12,'font-weight':700},l1);el(S,'text',{x:x+w/2,y:y+h/2+13,'text-anchor':'middle','font-size':11,class:'c12b-m'},l2);}
+  const nom={directa:'la directa',soportales:'los soportales'};
+  function pinta(){
+    const p=+$('#c12b-p').value,se=+$('#c12b-s').value,es=+$('#c12b-e').value,k=+$('#c12b-k').value;
+    $('#c12b-pv').textContent=pc(p);$('#c12b-sv').textContent=pc(se);$('#c12b-ev').textContent=pc(es);$('#c12b-kv').textContent=nf(k);
+    const R=calc(p,se,es);
+    /* Árbol */
+    const S=$('#c12b-arb');S.innerHTML='';
+    el(S,'text',{x:10,y:22,'font-size':12,'font-weight':700},'Sin pronóstico');
+    caja(S,10,32,190,44,'Elige '+nom[R.sin.r],'tiempo esperado '+nf(R.sin.t)+' min');
+    el(S,'text',{x:10,y:112,'font-size':12,'font-weight':700},'Con pronóstico');
+    caja(S,10,150,130,44,'① Consulta','antes de salir','stroke:var(--accent)');
+    const ramas=[['«lloverá»',R.pdl,R.qdl,R.bl,124],['«no lloverá»',1-R.pdl,R.qds,R.bs,206]];
+    ramas.forEach(([t,pr,q,b,y])=>{
+      el(S,'line',{x1:140,y1:172,x2:230,y2:y,style:'stroke:var(--muted);stroke-width:1.5'});
+      el(S,'text',{x:186,y:(172+y)/2+(y<172?-6:16),'text-anchor':'middle','font-size':11,'font-weight':700},pc(pr));
+      caja(S,230,y-22,180,44,'Dice '+t,'② P(lluvia) = '+pc(q));
+      el(S,'line',{x1:410,y1:y,x2:450,y2:y,style:'stroke:var(--muted);stroke-width:1.5'});
+      caja(S,450,y-22,160,44,'③ Elige '+nom[b.r],nf(b.t)+' min esperados','stroke:'+(b.r==='directa'?'var(--accent)':'var(--warm)'));});
+    el(S,'text',{x:620,y:160,'font-size':12,'font-weight':700},'④ Promedio');
+    el(S,'text',{x:620,y:178,'font-size':13,'font-weight':700,style:'fill:var(--accent)'},nf(R.con)+' min');
+    el(S,'text',{x:620,y:196,'font-size':11,class:'c12b-m'},'ahorra '+nf(R.vsi,2));
+    /* Curvas */
+    const C=$('#c12b-cur');C.innerHTML='';const X=q=>50+q*640,ymax=8,Y=v=>190-v/ymax*160;
+    [0,2,4,6,8].forEach(v=>{el(C,'line',{x1:50,y1:Y(v),x2:690,y2:Y(v),style:'stroke:var(--grid)'});el(C,'text',{x:44,y:Y(v)+4,'text-anchor':'end','font-size':10,class:'c12b-m'},v);});
+    [0,0.25,0.5,0.75,1].forEach(q=>el(C,'text',{x:X(q),y:208,'text-anchor':'middle','font-size':10,class:'c12b-m'},pc(q)));
+    el(C,'text',{x:370,y:225,'text-anchor':'middle','font-size':11,class:'c12b-m'},'probabilidad de lluvia');
+    let d1='',d2='';for(let i=0;i<=200;i++){const q=i/200,r=calc(q,se,es);d1+=(i?'L':'M')+X(q).toFixed(1)+' '+Y(Math.min(ymax,r.vpi)).toFixed(1);d2+=(i?'L':'M')+X(q).toFixed(1)+' '+Y(Math.min(ymax,r.vsi)).toFixed(1);}
+    el(C,'path',{d:d1,style:'fill:none;stroke:var(--muted);stroke-width:2;stroke-dasharray:6 4'});
+    el(C,'path',{d:d2,style:'fill:none;stroke:var(--accent);stroke-width:3'});
+    el(C,'line',{x1:50,y1:Y(Math.min(k,ymax)),x2:690,y2:Y(Math.min(k,ymax)),style:'stroke:var(--warm);stroke-width:1.5'});
+    el(C,'line',{x1:X(p),y1:24,x2:X(p),y2:190,style:'stroke:var(--ink);opacity:.35'});
+    el(C,'circle',{cx:X(p),cy:Y(Math.min(ymax,R.vsi)),r:6,style:'fill:var(--accent);stroke:var(--card);stroke-width:2'});
+    /* Veredicto y lectura */
+    const conv=R.vsi>k+1e-9;
+    $('#c12b-ver').innerHTML='<span class="c12b-veredicto '+(conv?'c12b-si':'c12b-no')+'">'+(conv?'Conviene consultar el pronóstico':'No conviene consultarlo')+'</span>';
+    let t='Sin pronóstico, R-1 elige '+nom[R.sin.r]+' ('+nf(R.sin.t)+' min esperados). La información perfecta valdría '+nf(R.vpi,2)+' minutos; este pronóstico vale '+nf(R.vsi,2)+'. ';
+    if(R.vsi<1e-6)t+='Vale cero porque, diga lo que diga, R-1 elegiría la misma ruta: la información no cambia la decisión. ';
+    else t+='Vale porque cambia la decisión: si dice «lloverá» toma '+nom[R.bl.r]+' y si dice «no lloverá», '+nom[R.bs.r]+'. ';
+    t+=conv?'Como cuesta '+nf(k)+', le quedan '+nf(R.vsi-k,2)+' minutos de ganancia esperada.':'Cuesta '+nf(k)+', más de lo que vale.';
+    $('#c12b-out').innerHTML='<span>'+t+'</span>';
+  }
+  ['#c12b-p','#c12b-s','#c12b-e','#c12b-k'].forEach(s=>$(s).addEventListener('input',pinta));
+  pinta();
+})();
+</script>
+</body>
+</html>
