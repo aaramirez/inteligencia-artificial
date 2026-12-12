@@ -1,0 +1,40 @@
+# Inteligencia artificial clásica
+
+> Agentes racionales, búsqueda informada y adversaria, restricciones, lógica, razonamiento con incertidumbre, planificación y sistemas expertos: las ideas de la IA simbólica, con laboratorios donde ves a los algoritmos pensar paso a paso.
+
+Curso visual e interactivo de Alexander A. Ramírez M., con licencia CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.es). Sitio: https://aaramirez.github.io/inteligencia-artificial/
+
+Cada página tiene su versión en Markdown (el mismo nombre con .md). El curso entero en un solo archivo: https://aaramirez.github.io/inteligencia-artificial/curso-completo.md
+
+## Tabla de contenido
+
+- [Tabla de contenido](https://aaramirez.github.io/inteligencia-artificial/temario.md)
+
+## Parte 1 · Agentes y problemas
+
+- [01. Qué es la IA](https://aaramirez.github.io/inteligencia-artificial/01-que-es-la-ia.md)
+- [02. Agentes y entornos](https://aaramirez.github.io/inteligencia-artificial/02-agentes-y-entornos.md)
+
+## Parte 2 · Buscar
+
+- [03. Búsqueda a ciegas](https://aaramirez.github.io/inteligencia-artificial/03-busqueda-no-informada.md)
+- [04. A* y heurísticas](https://aaramirez.github.io/inteligencia-artificial/04-busqueda-informada.md)
+- [05. Búsqueda local](https://aaramirez.github.io/inteligencia-artificial/05-busqueda-local.md)
+- [06. Juegos](https://aaramirez.github.io/inteligencia-artificial/06-juegos.md)
+- [07. Restricciones](https://aaramirez.github.io/inteligencia-artificial/07-restricciones.md)
+
+## Parte 3 · Conocer y razonar
+
+- [08. Agentes lógicos](https://aaramirez.github.io/inteligencia-artificial/08-agentes-logicos.md)
+- [09. Primer orden](https://aaramirez.github.io/inteligencia-artificial/09-primer-orden.md)
+- [10. Sistemas expertos](https://aaramirez.github.io/inteligencia-artificial/10-sistemas-expertos.md)
+
+## Parte 4 · Incertidumbre y decisión
+
+- [11. Redes bayesianas](https://aaramirez.github.io/inteligencia-artificial/11-redes-bayesianas.md)
+- [12. Decisiones](https://aaramirez.github.io/inteligencia-artificial/12-decisiones.md)
+
+## Parte 5 · Planificar y conectar
+
+- [13. Planificación](https://aaramirez.github.io/inteligencia-artificial/13-planificacion.md)
+- [14. La IA clásica hoy](https://aaramirez.github.io/inteligencia-artificial/14-ia-clasica-hoy.md)
